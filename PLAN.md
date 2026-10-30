@@ -1,6 +1,8 @@
 # PLAN – Blender Leerpakket
 
-*Versie 0.1, concept, 30-10-2026. Status: **wacht op akkoord van Kevin**. Er is nog geen code gebouwd.*
+*Versie 0.2, 30-10-2026. Antwoorden van Kevin op de eerste tien vragen zijn verwerkt (§7). Status: proof of concept (0.3) loopt; de poort van Bouwfase 0 is nog niet gepasseerd.*
+
+**Belangrijkste wijziging in 0.2:** studenten gebruiken het pakket op hun **eigen laptops** (net als hun portable Blender), niet op schoolpc's. Voortgang leveren ze in via **Canvas, als afbeelding**. Er zijn **geen cloudaccounts** voor de stemtest.
 
 Lees eerst `docs/00-bronanalyse.md` (wat er technisch kan) en daarna dit plan (wat we gaan doen).
 Elke ontwerpkeuze staat met reden in `DECISIONS.md` (D-01, D-02, ...).
@@ -25,8 +27,8 @@ De student start `Start.bat` en ziet een lege 3D-ruimte met een grid. Bovenin st
 ```
 Blenema4D/                     ← projectroot (zie D-01)
 ├─ app/                        # officiële portable Blender 5.2.x LTS (niet in git, D-02)
-├─ app_template/               # dunne schil: de app-template die Blender opstart (D-03)
-│  └─ <Pakketnaam>/
+├─ app_template_scripts/       # dunne schil: de app-template die Blender opstart (D-03)
+│  └─ startup/bl_app_templates_system/Leerpad/   (vaste plek die Blender verwacht)
 │     ├─ __init__.py           #   laadt het pakket leerpad/ en roept register() aan
 │     ├─ startup.blend         #   lege scene + layouts (gegenereerd door tools/bouw_startup.py)
 │     └─ userpref.blend        #   keymap- en app-voorkeuren (gegenereerd)
@@ -63,20 +65,22 @@ Blenema4D/                     ← projectroot (zie D-01)
 │  ├─ bouw_startup.py          #   maakt startup.blend/userpref.blend reproduceerbaar
 │  └─ bouw_pakket.py           #   maakt de portable zip
 ├─ docs/
+├─ poc/                        # proof of concept uit Bouwfase 0 (wegwerpcode, D-25)
 ├─ source files/               # jouw Blender-bron (niet in git)
 ├─ Start.bat
 └─ PLAN.md  DECISIONS.md  CHANGELOG.md
 ```
 
-Wat afwijkt van jouw richtlijn: de map `app_template/` is erbij gekomen. Blender zoekt een app-template op een vaste plek in een scriptmap; deze schil wijst naar `leerpad/`, zodat jouw mappenstructuur verder intact blijft (D-03).
+Wat afwijkt van jouw richtlijn: de map `app_template_scripts/` is erbij gekomen. Blender zoekt een app-template op een vaste plek in een scriptmap; deze schil wijst naar `leerpad/`, zodat jouw mappenstructuur verder intact blijft (D-03).
 
 ### 2.2 Opstarten
 
 ```
 Start.bat
-  ├─ zet BLENDER_USER_RESOURCES = %APPDATA%\<Pakketnaam>\blender   ← per student, nooit de normale Blender-map
+  ├─ maakt %APPDATA%\Leerpad\blender aan (moet bestaan, anders valt Blender terug op zijn normale map)
+  ├─ zet BLENDER_USER_RESOURCES = %APPDATA%\Leerpad\blender         ← eigen map, nooit de normale Blender-map
   ├─ zet BLENDER_SYSTEM_SCRIPTS = <pakketmap>\app_template_scripts ← hier vindt Blender onze app-template
-  └─ start app\blender\blender.exe --app-template <Pakketnaam>
+  └─ start app\blender\blender.exe --app-template Leerpad
         └─ app_template/__init__.py → leerpad.register()
               ├─ voorkeuren vastzetten (niet opslaan, geen splash, geen hoeken splitsen, ...)
               ├─ keymap-whitelist toepassen
@@ -84,7 +88,9 @@ Start.bat
               └─ onthulling toepassen → alleen wat al ontgrendeld is
 ```
 
-Waar de voortgang precies staat (lokaal profiel, roaming profiel of netwerkschijf) hangt af van jouw antwoord op **vraag 3**. **[Zeker]** dat de mechanismen bestaan (bronanalyse §4). **[Waarschijnlijk]** dat het zonder adminrechten werkt: er is geen installatie, geen registry en geen schrijfactie in de pakketmap.
+De voortgang en de Blender-instellingen van het pakket staan in `%APPDATA%\Leerpad\` op de laptop van de student, dus **buiten** de pakketmap. Zo overleeft de voortgang het vervangen van het pakket door een nieuwere versie (D-04). **[Zeker]** dat de mechanismen bestaan (bronanalyse §4). **[Waarschijnlijk]** dat het zonder adminrechten werkt: er is geen installatie, geen registry en geen schrijfactie in de pakketmap.
+
+*Leerpad* is de technische naam (app-template, map). De weergavenaam van het pakket is nog open en komt op één plek te staan (D-24).
 
 ### 2.3 Hoe een hoofdstuk eruitziet (data, geen code)
 
@@ -176,9 +182,17 @@ Met de algemene `eigenschap` kun je ook later (keyframes, materialen, modifiers)
 
 ### 2.7 Voortgang
 
-- Eén JSON-bestand per student, met schemaversie, in de gebruikersmap van het pakket. Opslaan na elke voltooide stap en bij afsluiten. Atomisch schrijven (eerst naar tijdelijk bestand, dan vervangen) en de vorige versie als back-up bewaren (D-12).
+- Intern: één JSON-bestand per student, met schemaversie, in `%APPDATA%\Leerpad\`. Opslaan na elke voltooide stap en bij afsluiten. Atomisch schrijven (eerst naar tijdelijk bestand, dan vervangen) en de vorige versie als back-up bewaren (D-12).
 - Inhoud per hoofdstuk: status, voltooide stappen, aantal hints en resets, tijd en datum.
-- **Export:** knop *Voortgang exporteren* plus een script `tools/voortgang_overzicht.py` dat een map met exports omzet naar één CSV-overzicht voor jou. Waar die exports moeten landen, hangt af van **vraag 4**.
+- **Inleveren via Canvas: de voortgangskaart (PNG)** (D-19). Na elk hoofdstuk, en altijd via de knop *Voortgangskaart maken*, maakt het pakket één afbeelding met:
+  - naam van de student (één keer gevraagd bij de eerste start, alleen lokaal opgeslagen)
+  - hoofdstuk en datum
+  - een beeld van de eindopdracht zoals de student die heeft gemaakt
+  - een strook met alle hoofdstukken, voltooide in kleur
+  - tijd en aantal hints
+
+  De afbeelding komt in `Afbeeldingen\Leerpad\` en de motor opent die map, zodat de student het bestand direct in Canvas kan slepen. **[Waarschijnlijk]** te maken met `gpu.offscreen` + `blf` (onafhankelijk van de vensterindeling).
+- Later, in de animatiehoofdstukken: een korte **video** (viewport-render van de animatie van de student), want Canvas accepteert ook video. **[Waarschijnlijk]**
 
 ### 2.8 Wat de student ziet: leerpadbalk, ondertitels, aanwijzen
 
@@ -186,6 +200,16 @@ Met de algemene `eigenschap` kun je ook later (keyframes, materialen, modifiers)
 - **Ondertitels** onderin de viewport, groot en goed leesbaar, met de zin die op dat moment wordt uitgesproken.
 - **Uitlegkaart** (optioneel uitklapbaar) met de hele uitleg van de stap.
 - **Aanwijzen:** een pulserende pijl of rand rond een regio, rood oplichten (`alert`) voor een nieuw menu-item of een nieuwe knop, en in 3D een oplichtende as of punt. Bij elk nieuw element noemen we de Engelse naam ("dit heet de **Toolbar**").
+
+### 2.8b Muis of touchpad
+
+Op een laptop werken veel studenten met het touchpad, en H01 (rondkijken) leunt juist op de middelste muisknop. Bij de eerste start vraagt het pakket daarom: *muis met scrollwiel* (aanbevolen) of *touchpad* (D-23). Lesteksten kunnen per invoer een eigen `hoe`-variant hebben. De predicaten veranderen niet, want die kijken naar de toestand en niet naar de knop. Voor touchpad-gebruikers wordt in H01 ook de **navigatie-gizmo** (het assenkruis rechtsboven, met hand en vergrootglas) ontgrendeld. Of de touchpadgebaren van Windows (twee vingers) in Blender 5.2 werken, kan ik hier niet testen. **[Giswerk]**: dat staat op jouw checklist.
+
+### 2.8c Terugblik: herhaling en verdieping
+
+De terugblik van elk hoofdstuk krijgt twee optionele lijstjes (D-22):
+- **Herhaling:** knoppen terug naar een eerdere stap of een eerder hoofdstuk (bijvoorbeeld "nog eens: de assen uit H01").
+- **Verdieping:** externe bronnen, meestal in het Engels, bijvoorbeeld de pagina in de officiële Blender Manual 5.2 of een gratis tutorial. Ze openen in de browser. Het pakket blijft volledig offline bruikbaar; de links zijn een extraatje. `tools/controleer_links.py` controleert tijdens de ontwikkeling of de links nog werken.
 
 ### 2.9 Preview-demo's
 
@@ -201,6 +225,22 @@ Met de algemene `eigenschap` kun je ook later (keyframes, materialen, modifiers)
 - `tools/stem/lexicon.yaml` met uitspraakregels voor Blender-termen, per engine (SSML `<lang xml:lang="en-US">` of fonemen).
 - Synchronisatie per zin: de ondertitel wisselt op het moment dat het volgende fragment begint. Woordtiming is niet nodig.
 - In het pakket alleen de gegenereerde audio (bijv. Ogg). Geen TTS, geen internet.
+
+### 2.10b Stemtest zonder cloudaccounts
+
+Je opdracht vroeg om een lokale, een neurale cloud- en een commerciële stem. Er zijn geen cloudaccounts, en accounts aanmaken mag ik niet. Daarom test ik **lokale engines**. Dat kan goed: deze ontwikkel-pc heeft een RTX 5090 (32 GB) en 95 GB werkgeheugen **[Zeker]**, dus ook zware neurale modellen draaien hier. De gegenereerde audio gaat mee in het pakket; de studentenlaptops doen niets met TTS.
+
+| Kandidaat | Soort | Nederlands | Licentie (eerst controleren bij download) | Zekerheid |
+|---|---|---|---|---|
+| **Piper** | snel, klein, offline | ja (meerdere NL/BE-stemmen) | engine open source; licentie verschilt **per stem** | [Waarschijnlijk] |
+| **Chatterbox Multilingual** (Resemble AI) | neuraal, expressief | ja | MIT | [Waarschijnlijk] |
+| **XTTS-v2** (Coqui) | neuraal, stem klonen | ja | Coqui Public Model License: **niet-commercieel**. Mogelijk een probleem; ik zoek dit uit. | [Waarschijnlijk] |
+| **Parler-TTS Multilingual** | neuraal, stem te beschrijven in tekst | ja | Apache-2.0 | [Giswerk] |
+| Nieuwere modellen (2026) | | | Ik zoek actueel wat er voor Nederlands bestaat, voordat ik kies wat ik test. | – |
+
+**Optioneel:** wil je de kwaliteit van een commerciële stem ernaast horen, dan kun jij een gratis proefaccount aanmaken (bijv. ElevenLabs) en mij de sleutel geven. Let op: de gratis laag van zulke diensten staat verspreiding vaak niet toe. Het is dus alleen een vergelijking, geen kandidaat.
+
+Elke download (Python-pakketten, modellen van Hugging Face) meld ik vooraf met naam, bron en grootte. Alles komt in een aparte, git-genegeerde map `tools/stem/.venv` en `tools/stem/modellen/`.
 
 ### 2.11 Vrij spelen (sandbox)
 
@@ -232,8 +272,8 @@ Didactische kwaliteit, tempo, toon en "gevoel" kan ik **niet** beoordelen; dat b
 |---|---|---|
 | 0.1 | `docs/00-bronanalyse.md` | klaar |
 | 0.2 | `PLAN.md`, `DECISIONS.md`, `CHANGELOG.md` | concept, wacht op jou |
-| 0.3 | **Proof of concept UI-onthulling**: `Start.bat` + minimale app-template. (a) Alleen viewport + grid, verder niets; (b) één ding ontgrendelen (bijv. de X-as en draaien met de middelste muisknop); (c) automatische controle van sneltoetsen en F3; (d) screenshots. Verslag in `docs/01-poc-onthulling.md`, met een korte checklist voor jou. | nodig: vraag 1 en 2 |
-| 0.4 | **Stemtest**: dezelfde proefzinnen met minimaal drie engines (Piper lokaal, een neurale cloudstem zoals Azure, een commerciële zoals ElevenLabs), een luisterpagina en een vergelijking (Engelse termen, natuurlijkheid, tempo, kosten, licentie) met advies. Verslag in `docs/02-stemtest.md`. | nodig: vraag 5 |
+| 0.3 | **Proof of concept UI-onthulling**: `poc/Start-PoC.bat` + minimale app-template. (a) Alleen viewport + grid, verder niets; (b) één ding ontgrendelen (de X-as en draaien met de middelste muisknop); (c) automatische controle van sneltoetsen en sluiproutes met gesimuleerde toetsaanslagen; (d) screenshots. Verslag in `docs/01-poc-onthulling.md`, met een korte checklist voor jou. | loopt |
+| 0.4 | **Stemtest, alleen lokaal** (er zijn geen cloudaccounts): dezelfde proefzinnen met minimaal drie offline engines, een luisterpagina en een vergelijking (Engelse termen, natuurlijkheid, tempo, licentie voor verspreiding) met advies. Kandidaten staan in §2.10b. Verslag in `docs/02-stemtest.md`. | wacht op toestemming voor downloads (§7, vraag B) |
 | 0.5 | **Poort:** jouw akkoord op het plan, de PoC en je stemkeuze | |
 
 ### Bouwfase 1 – Motor + vertical slice (H01 en H02)
@@ -259,7 +299,7 @@ UV, materialen verdiept, sculpting, geometry nodes, simulaties, afwerking. Poort
 
 ### Bouwfase 4 – Verpakken
 
-`bouw_pakket.py` → zip; testprotocol voor de schoolpc's (incl. een account zonder adminrechten); docentenhandleiding (*hoofdstuk toevoegen*, *voortgang bekijken*); Ansible-notities. Daarna pas macOS (`platform/macos/`).
+`bouw_pakket.py` → zip om te downloaden (via Canvas, OneDrive of GitHub Releases); testprotocol voor studentlaptops (incl. een Windows-account zonder adminrechten en een "schone" laptop); studenthandleiding (downloaden, uitpakken, Windows-waarschuwing bij `Start.bat`); docentenhandleiding (*hoofdstuk toevoegen*, *voortgangskaarten beoordelen*). Daarna pas macOS (`platform/macos/`).
 
 ---
 
@@ -276,7 +316,7 @@ UV, materialen verdiept, sculpting, geometry nodes, simulaties, afwerking. Poort
 | # | Stap | Nieuw (precies één) | Klaar als | Aanname |
 |---|---|---|---|---|
 | 1 | Welkom: je scherm is plat, maar hierachter zit ruimte | – | knop *Verder* | Zie vraag 8 |
-| 2 | Rondkijken: middelste muisknop ingedrukt houden en slepen (**Orbit**) | `toets.orbit` | kijkrichting ≥ 30° veranderd | Elke pc heeft een muis met een klikbaar scrollwiel (vraag 6) |
+| 2 | Rondkijken: middelste muisknop ingedrukt houden en slepen (**Orbit**). Touchpad: de navigatie-gizmo (§2.8b). | `toets.orbit` | kijkrichting ≥ 30° veranderd | Muis aanbevolen; touchpad krijgt eigen tekst (D-23) |
 | 3 | Het grid is de vloer: kijk er eens onder | – (concept) | je kijkt van onderaf | Het grid is van onderaf zichtbaar **[Waarschijnlijk]** |
 | 4 | Zoomen met het scrollwiel (**Zoom**) | `toets.zoom` | afstand ≥ 40% veranderd | |
 | 5 | Schuiven: Shift + middelste muisknop (**Pan**) | `toets.pan` | kijkpunt ≥ 1 m verschoven | Shift+muisknop is de eerste combinatie; kan lastig zijn |
@@ -296,7 +336,7 @@ UV, materialen verdiept, sculpting, geometry nodes, simulaties, afwerking. Poort
 |---|---|---|---|---|
 | 1 | Een **object**: een ding met een eigen plek. Loop eromheen. | – (concept; draaien is herhaling) | ≥ 45° rond de kubus gedraaid | |
 | 2 | Selecteren: linkermuisknop. Oranje rand = geselecteerd. | `toets.selecteer_klik` | Kubus geselecteerd | Standaard: links klikken = selecteren |
-| 3 | De pijlen (**Move gizmo**): rood, groen en blauw zijn de assen uit H01. Sleep de rode. | `gizmo.verplaats` | ≥ 1 m langs X, niet langs Y/Z | Zie vraag 9: eerst pijlen, dan G |
+| 3 | De pijlen (**Move gizmo**): rood, groen en blauw zijn de assen uit H01. Sleep de rode. | `gizmo.verplaats` | ≥ 1 m langs X, niet langs Y/Z | Eerst pijlen, dan G (D-21) |
 | 4 | Zet de kubus omhoog met de blauwe pijl | – (herhaling) | Z ≥ 1 m | |
 | 5 | Oeps? **Ctrl+Z** = ongedaan maken. Fouten maken mag. | `toets.undo` | Undo gebruikt | |
 | 6 | De snelle manier: **G** (*Grab*), muis bewegen, links klikken | `toets.verplaats_G` | vrij verplaatst (over ≥ 2 assen tegelijk) | Zo onderscheiden we G van de pijlen **[Waarschijnlijk]** |
@@ -338,7 +378,7 @@ Leerdoel: aanzichten (voor, zij, boven) en het verschil tussen perspectief en or
 | | **Fase-project:** model een mok | | |
 
 ### Leerfase 4 – Kijken en licht
-24 Viewport Shading (Solid/Material Preview/Rendered) · 25 De camera (camera view, framing, brandpuntsafstand) · 26 Licht (Point/Sun/Spot/Area) · 27 **Eerste render** (F12, render-venster, afbeelding opslaan) · *Voorstel 27b: Eerste animatie* (Timeline, twee keyframes, afspelen; zie vraag 7).
+24 Viewport Shading (Solid/Material Preview/Rendered) · 25 De camera (camera view, framing, brandpuntsafstand) · 26 Licht (Point/Sun/Spot/Area) · 27 **Eerste render** (F12, render-venster, afbeelding opslaan) · **27b Eerste animatie** (Timeline, twee keyframes, afspelen, als video inleveren; D-20).
 
 ### Leerfase 5 – Materialen
 28 Wat is een materiaal (Base Color, Material-tab) · 29 Roughness en Metallic · 30 Shader Editor-basis (nodes) · 31 Image Texture · 32 Procedurele textures (Noise, ColorRamp).
@@ -372,9 +412,11 @@ Leerdoel: aanzichten (voor, zij, boven) en het verschil tussen perspectief en or
 | Blender-update breekt onze `draw()`-vervangingen | middel | UI klopt niet | vastzetten op 5.2 LTS, alle overrides in één module, een test die controleert dat de verwachte klassen bestaan |
 | Stilstand-detectie (modale operator) instabiel | middel | hint op het verkeerde moment | terugvallen op "tijd sinds stapstart" |
 | Reset via momentopname traag of verstoort de UI | laag–middel | haperen | PoC; alternatief: declaratieve scene per stap |
-| AppLocker of antivirus blokkeert `blender.exe` | onbekend | start niet | vraag 3; testen op een echte schoolpc |
-| Geen koptelefoons in het lokaal | onbekend | stem stoort | ondertitels zijn volwaardig; stem uit te zetten |
-| Zware hoofdstukken (Cycles, vloeistof) te traag | onbekend | frustratie | kleine scenes, lage samples; vraag 6 |
+| Windows SmartScreen waarschuwt bij `Start.bat` uit een gedownloade zip ("Mark of the Web") | hoog | student schrikt of haakt af | studenthandleiding met screenshot ("Meer informatie → Toch uitvoeren"); in Bouwfase 4 alternatieven onderzoeken | 
+| Studenten met een **MacBook** kunnen pas na de macOS-fase meedoen | zeker (een deel van de klas) | ongelijke start | platformcode vanaf dag 1 gescheiden (D-14); macOS direct na Bouwfase 4 |
+| Navigeren met een touchpad is lastig | hoog | frustratie in H01 | invoerkeuze + navigatie-gizmo (D-23); muis aanbevelen |
+| Geen koptelefoon bij zelfstudie in de klas | middel | stem stoort | ondertitels zijn volwaardig; stem uit te zetten |
+| Zware hoofdstukken (Cycles, vloeistof) te traag op sommige laptops | laag–middel | frustratie | laptops halen Adobe-specs; toch kleine scenes en lage samples |
 | Stemlicentie staat verspreiding niet toe | middel | opnieuw inspreken | licentie is een harde eis in de stemtest |
 | Ik beoordeel didactiek verkeerd | zeker | – | jouw poort per hoofdstuk; ik leg per stap mijn aannames vast |
 
@@ -382,7 +424,29 @@ Leerdoel: aanzichten (voor, zij, boven) en het verschil tussen perspectief en or
 
 ## 7. Open vragen
 
-De vragen die de **volgende stap blokkeren**, staan bovenaan.
+### Nieuwe vragen (versie 0.2)
+
+- **A. Muis verplicht?** Mag ik in de studenthandleiding "een muis met scrollwiel is verplicht" zetten, of moet touchpad volwaardig werken? Het pakket ondersteunt beide (D-23); het gaat om wat we beloven.
+- **B. Downloads voor de stemtest.** Mag ik voor de lokale stemtest Python-pakketten (o.a. PyTorch, enkele GB) en 3–4 stemmodellen van Hugging Face downloaden naar git-genegeerde mappen? Per download meld ik vooraf naam, bron en grootte.
+- **C. GitHub.** Onder welk account of welke organisatie komt de repo (bijv. `mediavormgever-3D`), met welke naam, en privé of openbaar? Mijn advies: voorlopig **privé**, later openbaar (GPL).
+- **D. Naam.** De weergavenaam van het pakket is nog open; technisch heet het *Leerpad* (D-24).
+
+### Beantwoord op 30-10-2026
+
+| # | Vraag | Antwoord Kevin | Verwerkt in |
+|---|---|---|---|
+| 1 | Blender-versie | 5.2.3 LTS gebruiken | D-02 |
+| 2 | Bovenbalk wordt leerpadbalk | akkoord | D-05 |
+| 3 | Uitrol en opslag | eigen laptops van studenten, net als hun portable Blender | D-04, §2.2, §6 |
+| 4 | Voortgang inzien | studenten leveren een export in via Canvas, meestal een afbeelding of video | D-19, §2.7 |
+| 5 | Cloudaccounts | geen | §2.10b |
+| 6 | Hardware | laptops met minimaal de aanbevolen specs van Adobe; Blender draait prima | §6 |
+| 7 | Eerste animatie eerder | aan mij gelaten → na de eerste render | D-20 |
+| 8 | Uitlegstap met *Verder* | ja, eventueel met suggesties voor verdieping, herhaling en externe bronnen | D-22, §2.8c |
+| 9 | Pijlen of G eerst | aan mij gelaten → eerst pijlen | D-21 |
+| 10 | Naam en git | GitHub koppelen mag; Kevin wil hulp daarbij | §7 vraag C |
+
+### Oorspronkelijke vragen (versie 0.1, ter referentie)
 
 1. **Blender-versie.** Tijdens mijn onderzoek verscheen `blender-5.2.3-windows-x64/` in de projectmap. Klopt het dat jij die hebt neergezet, en gebruiken we **5.2.3 LTS** in plaats van 5.2.0 (de versie van de bron)? Mijn advies is ja: het is dezelfde LTS-reeks met alleen bugfixes, en mijn API-controles zijn al op 5.2.3 gedaan (bronanalyse §3b). Mag ik die map in Bouwfase 1 verplaatsen naar `app/blender/`?
 2. **Bovenbalk.** Akkoord dat de bovenste balk onze *leerpadbalk* wordt (puur Python), in plaats van een eigen Blender-build die hem echt weghaalt? (bronanalyse §5.2)

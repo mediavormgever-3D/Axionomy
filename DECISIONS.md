@@ -16,7 +16,7 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 **Alternatief:** een submap `blender-leerpakket/`. Dat is later eenvoudig te verplaatsen.
 
 ### D-02 Officiële portable Blender 5.2.3 LTS, ongewijzigd; geen eigen build
-**Status:** Voorstel (vraag 1)
+**Status:** Kevin (30-10-2026: "Gebruik die, 5.2.3")
 **Keuze:** De officiële Windows x64-build van Blender **5.2.3 LTS**, ongewijzigd, in `app/blender/`. Die staat nu nog als `blender-5.2.3-windows-x64/` in de projectroot.
 **Reden:** Dezelfde LTS-reeks als de bron die jij klaarzette (5.2.0), maar met de nieuwste bugfixes. De API-controles zijn op 5.2.3 zelf gedaan [Zeker, bronanalyse §3b]. Alles wat we nodig hebben, lijkt met Python te kunnen (bronanalyse §5) [Waarschijnlijk]. Op deze pc ontbreken compiler en bibliotheken [Zeker]. Een eigen build kost uren per build en onderhoud bij elke update, en bij een gewijzigde binary moet je ook de gewijzigde bron aanbieden (GPL).
 **Gevolg:** de bronvermelding in het pakket verwijst naar de broncode van 5.2.3, niet naar de 5.2.0-map.
@@ -28,13 +28,14 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 **Reden:** Dit is het officiële Blender-mechanisme om een "eigen Blender" te maken: eigen startscene, eigen voorkeuren en speciale app-vlaggen (hoeken splitsen en randen verslepen uit) [Zeker, bronanalyse §4]. Een losse add-on kan geen eigen startup-bestand meenemen; met alleen `--python` mis je de voorkeuren.
 **Afwijking van de richtlijn:** de extra map `app_template/`. Blender zoekt templates op een vaste plek (`<scripts>/startup/bl_app_templates_system/`); via `BLENDER_SYSTEM_SCRIPTS` wijzen we die plek aan in de pakketmap [Zeker].
 
-### D-04 Isolatie via een eigen gebruikersmap per student
-**Status:** Voorstel (locatie hangt af van vraag 3)
-**Keuze:** `Start.bat` zet `BLENDER_USER_RESOURCES` naar een eigen map, bijvoorbeeld `%APPDATA%\<Pakketnaam>\blender`. De pakketmap is alleen-lezen. Voorkeuren worden nooit automatisch opgeslagen (`use_preferences_save = False`).
-**Reden:** Zo blijft de normale Blender-installatie van de pc onaangeroerd, en andersom. Het werkt zonder admin en zonder registry. Studenten hebben waarschijnlijk geen schrijfrechten in een centraal uitgerolde map [Giswerk].
+### D-04 Isolatie via een eigen gebruikersmap op de laptop van de student
+**Status:** Genomen (na antwoord Kevin: eigen laptops)
+**Keuze:** `Start.bat` maakt `%APPDATA%\Leerpad\blender` aan en zet `BLENDER_USER_RESOURCES` daarop. De voortgang komt in `%APPDATA%\Leerpad\`. Het pakket schrijft niets in zijn eigen map. Voorkeuren worden nooit automatisch opgeslagen (`use_preferences_save = False`).
+**Reden:** De eigen Blender (portable of geïnstalleerd) van de student blijft onaangeroerd, en andersom. De voortgang overleeft het vervangen van de pakketmap door een nieuwe versie; studenten gooien de oude map vaak gewoon weg [Giswerk]. De map moet vooraf bestaan, anders negeert Blender de variabele en valt hij terug op zijn normale map [Waarschijnlijk, `appdir.cc:506`]. Daarom maakt `Start.bat` hem eerst aan.
+**Alternatief:** alles in de pakketmap (echt "portable", bijv. op een USB-stick). Dan raakt de student zijn voortgang kwijt bij een update.
 
 ### D-05 De bovenbalk wordt de leerpadbalk
-**Status:** Voorstel (vraag 2)
+**Status:** Kevin (30-10-2026: "Yes, prima")
 **Keuze:** We vervangen de inhoud van Blenders Topbar (`TOPBAR_HT_upper_bar.draw`) door onze eigen balk. Blenders menu's (File, Edit, ...) verschijnen daarin pas als een hoofdstuk ze ontgrendelt.
 **Reden:** De Topbar is in een normaal hoofdvenster niet te verwijderen zonder C++ [Zeker, bronanalyse §5.2]. Echte Blender-knoppen klikken betrouwbaarder dan zelfgetekende knoppen met muisdetectie. Het leerpad krijgt zo een vaste, voorspelbare plek.
 **Alternatief:** de modus *Toggle Fullscreen Area*. Die werkt alleen zolang er één editor is, dus maar tot ongeveer H09.
@@ -97,6 +98,42 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 **Status:** Genomen
 **Keuze:** `lessen/hXX/demo.py` gebruikt hulpfuncties uit `leerpad/engine/demo.py`. Alles wat een demo maakt, wordt na afloop verwijderd; de scene staat daarna weer op de beginstand van het hoofdstuk.
 **Reden:** Je opdracht vraagt om `demo.py`. Met de hulpfuncties blijven demo's kort en consistent, en de student ziet nooit restanten van een demo.
+
+### D-19 Voortgang inleveren als afbeelding: de voortgangskaart (PNG)
+**Status:** Genomen (op basis van antwoord Kevin: inleveren via Canvas, meestal plaatje of video)
+**Keuze:** Het pakket maakt per hoofdstuk, en op verzoek, één PNG met naam, hoofdstuk, datum, een beeld van de eindopdracht, een hoofdstukkenstrook, tijd en hints. Het bestand komt in `Afbeeldingen\Leerpad\`, en die map wordt geopend. De interne JSON blijft de bron van waarheid.
+**Reden:** Canvas-inleveropdrachten met afbeeldingen zijn de gewoonte; een docent ziet zo in één oogopslag wat er gedaan is, zonder extra tool. Het beeld van de eindopdracht laat zien dat de student het echt heeft gemaakt.
+**Bewust niet:** een controlecode tegen knoeien. Die zou alleen schijnveiligheid geven, omdat de sleutel in het pakket zou zitten. Wil je dat toch, dan kan het later.
+
+### D-20 *Eerste animatie* direct na *Eerste render* (H27b)
+**Status:** Genomen (Kevin liet de keuze aan mij)
+**Keuze:** Een kort hoofdstuk met de Timeline, twee keyframes en afspelen, en de animatie inleveren als video. De verdieping (Graph Editor, de 12 principes, rigging) blijft in leerfase 7.
+**Reden:** Bouwfase 2 eindigt zo bij een echte mijlpaal (eerste render én eerste beweging), en het past de spiraalopbouw: eerst proeven, later verdiepen. Beweging motiveert sterk, en keyframes vragen niets uit de materialen- of UV-hoofdstukken.
+
+### D-21 H02: eerst de verplaatspijlen, daarna G
+**Status:** Genomen (Kevin liet de keuze aan mij)
+**Keuze:** Na het selecteren verschijnen de gekleurde pijlen (object-gizmo). De student sleept eerst de rode pijl en leert daarna G als "de snelle manier", met X/Y/Z voor asbeperking.
+**Reden:** De pijlen zijn zichtbaar en klikbaar, en hebben dezelfde kleuren als de assen uit H01: directe spiraal, concept vóór gereedschap. Ze vragen geen Toolbar (`show_gizmo_object_translate` werkt los van het actieve gereedschap [Zeker dat de eigenschap bestaat]). G komt meteen daarna, omdat internettutorials die overal gebruiken.
+
+### D-22 Uitlegstappen met *Verder*; terugblik met herhaling en verdieping
+**Status:** Genomen (Kevin: "Ja prima. Eventueel met suggesties voor verdieping of herhaling? Externe bronnen?")
+**Keuze:** Een stap zonder Blender-handeling (welkom, concept, terugblik) mag eindigen met de knop *Verder*. De validator staat dit alleen toe als de stap **geen** `nieuw`-element heeft: wie iets nieuws leert, moet het ook doen. De terugblik heeft optioneel `herhaling` (interne sprongen) en `verdieping` (externe links, openen in de browser).
+**Reden:** Concept-stappen ("de Z-as is omhoog") hebben niet altijd een zinnige handeling. De regel voorkomt dat *Verder* een sluiproute wordt om oefenen over te slaan. Externe links maken het pakket niet afhankelijk van internet: zonder verbinding werkt alles, behalve die links.
+
+### D-23 Invoerkeuze muis of touchpad
+**Status:** Genomen
+**Keuze:** Bij de eerste start kiest de student *muis* (aanbevolen) of *touchpad*. Teksten kunnen per invoer een eigen `hoe`-variant hebben; touchpad-gebruikers krijgen in H01 ook de navigatie-gizmo. De keuze is later te wijzigen.
+**Reden:** Eigen laptops betekent dat veel studenten een touchpad gebruiken, terwijl Blender is ontworpen voor een driekopsmuis. De predicaten blijven hetzelfde (D-07).
+
+### D-24 Technische naam *Leerpad*, weergavenaam op één plek
+**Status:** Genomen (tot Kevin een naam kiest)
+**Keuze:** App-template `Leerpad`, gebruikersmap `%APPDATA%\Leerpad`, Python-pakket `leerpad`. De zichtbare naam (titel in de leerpadbalk, de naam van de zip, de voortgangskaart) komt uit één instelling.
+**Reden:** De naam is nog open, en bouwen hoeft daar niet op te wachten. Een technische naam die niets met het Blender-merk te maken heeft, voorkomt verwarring (D-13).
+
+### D-25 Proof of concept in `poc/`, als wegwerpcode
+**Status:** Genomen
+**Keuze:** De PoC heeft een eigen map, een eigen startscript (`poc/Start-PoC.bat`) en een eigen app-template (`LeerpadPoC`). De echte motor wordt in Bouwfase 1 opnieuw en netjes opgebouwd volgens §2.
+**Reden:** Bouwfase 1 begint pas na jouw poort. Zo blijft de PoC een meetinstrument: de uitkomsten nemen we mee, de code niet automatisch.
 
 ### D-18 H01 en H02 met een tussenpoort
 **Status:** Voorstel
