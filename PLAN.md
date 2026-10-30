@@ -230,13 +230,17 @@ De terugblik van elk hoofdstuk krijgt twee optionele lijstjes (D-22):
 
 Je opdracht vroeg om een lokale, een neurale cloud- en een commerciële stem. Er zijn geen cloudaccounts, en accounts aanmaken mag ik niet. Daarom test ik **lokale engines**. Dat kan goed: deze ontwikkel-pc heeft een RTX 5090 (32 GB) en 95 GB werkgeheugen **[Zeker]**, dus ook zware neurale modellen draaien hier. De gegenereerde audio gaat mee in het pakket; de studentenlaptops doen niets met TTS.
 
-| Kandidaat | Soort | Nederlands | Licentie (eerst controleren bij download) | Zekerheid |
-|---|---|---|---|---|
-| **Piper** | snel, klein, offline | ja (meerdere NL/BE-stemmen) | engine open source; licentie verschilt **per stem** | [Waarschijnlijk] |
-| **Chatterbox Multilingual** (Resemble AI) | neuraal, expressief | ja | MIT | [Waarschijnlijk] |
-| **XTTS-v2** (Coqui) | neuraal, stem klonen | ja | Coqui Public Model License: **niet-commercieel**. Mogelijk een probleem; ik zoek dit uit. | [Waarschijnlijk] |
-| **Parler-TTS Multilingual** | neuraal, stem te beschrijven in tekst | ja | Apache-2.0 | [Giswerk] |
-| Nieuwere modellen (2026) | | | Ik zoek actueel wat er voor Nederlands bestaat, voordat ik kies wat ik test. | – |
+*Bijgewerkt na zoekwerk op 30-10-2026. Licenties controleer ik bij het downloaden opnieuw in het licentiebestand zelf.*
+
+| Kandidaat | Soort | Nederlands | Licentie | Download (schatting) | Rol in de test |
+|---|---|---|---|---|---|
+| **Piper** ([stemmen](https://huggingface.co/rhasspy/piper-voices), [overzicht NL](https://k2-fsa.github.io/sherpa/onnx/tts/all/Dutch/index.html)) | klein en snel, draait op elke pc | ja: nl_NL ronnie, pim, alex, dii, miro; nl_BE nathalie | engine open source; datasets van meerdere NL-stemmen CC0 of CC BY 4.0 [Waarschijnlijk, per stem te controleren] | ~60 MB per stem | kandidaat |
+| **Chatterbox Multilingual** ([Resemble](https://resemble.ai/learn/models/chatterbox-multilingual)) | neuraal, expressief, stem klonen | ja (`nl`) [Waarschijnlijk] | MIT; elke clip krijgt een onhoorbaar watermerk (PerTh) | ~2–3 GB + PyTorch ~3 GB [Giswerk] | kandidaat |
+| **Parkiet** ([GitHub](https://github.com/pevers/parkiet)) | neuraal, **speciaal voor Nederlands**, 1,6 miljard parameters | ja, alleen NL | code MIT; gewichten **RAIL-M** (gebruik toegestaan, met gedragsbeperkingen zoals geen misleiding) [Waarschijnlijk geschikt voor onderwijs; uitzoeken] | ~6–7 GB [Giswerk]; ~10–15 GB videogeheugen | kandidaat |
+| **XTTS-v2** (Coqui) | neuraal, stem klonen | ja | Coqui Public Model License: **alleen niet-commercieel**, en Coqui bestaat niet meer, dus er is geen commerciële licentie te krijgen | ~2 GB | alleen ter vergelijking, waarschijnlijk geen kandidaat |
+| ~~Qwen3-TTS~~, ~~Kokoro~~, ~~MMS-TTS~~ | | geen Nederlands (Qwen3, Kokoro) of NC-licentie en lage kwaliteit (MMS) | | | valt af |
+
+Bronnen voor de verkenning: [Parkiet](https://github.com/pevers/parkiet), [Chatterbox Multilingual](https://resemble.ai/learn/models/chatterbox-multilingual), [Piper MODEL_CARD nl_NL](https://huggingface.co/rhasspy/piper-voices/blob/5e74c24a88ed7d31e308633fa1542433ce2b28d4/nl/nl_NL/mls_7432/low/MODEL_CARD), [Piper-stemmen NL (sherpa-onnx)](https://k2-fsa.github.io/sherpa/onnx/tts/all/Dutch/index.html), [MMS-TTS nld](https://huggingface.co/facebook/mms-tts-nld), [overzicht open-source TTS 2026 (BentoML)](https://bentoml.com/blog/exploring-the-world-of-open-source-text-to-speech-models), [Qwen3-TTS talen](https://tts.ai/voices/qwen3-tts/?lang=nl).
 
 **Optioneel:** wil je de kwaliteit van een commerciële stem ernaast horen, dan kun jij een gratis proefaccount aanmaken (bijv. ElevenLabs) en mij de sleutel geven. Let op: de gratis laag van zulke diensten staat verspreiding vaak niet toe. Het is dus alleen een vergelijking, geen kandidaat.
 
@@ -429,7 +433,14 @@ Leerdoel: aanzichten (voor, zij, boven) en het verschil tussen perspectief en or
 ### Nieuwe vragen (versie 0.2)
 
 - **A. Muis verplicht?** Mag ik in de studenthandleiding "een muis met scrollwiel is verplicht" zetten, of moet touchpad volwaardig werken? Het pakket ondersteunt beide (D-23); het gaat om wat we beloven.
-- **B. Downloads voor de stemtest.** Mag ik voor de lokale stemtest Python-pakketten (o.a. PyTorch, enkele GB) en 3–4 stemmodellen van Hugging Face downloaden naar git-genegeerde mappen? Per download meld ik vooraf naam, bron en grootte.
+- **B. Downloads voor de stemtest.** Mag ik voor de lokale stemtest downloaden naar git-genegeerde mappen (`tools/stem/.venv`, `tools/stem/modellen/`)? In totaal naar schatting **15–20 GB** [Giswerk]:
+  - PyTorch met CUDA, geschikt voor de RTX 5090 (PyPI/pytorch.org)
+  - 2–3 Piper-stemmen (Hugging Face `rhasspy/piper-voices`)
+  - Chatterbox Multilingual (Hugging Face `ResembleAI`)
+  - Parkiet (Hugging Face, via de GitHub-pagina van `pevers/parkiet`)
+  - optioneel XTTS-v2, alleen ter vergelijking
+
+  Exacte namen en groottes meld ik vlak voor elke download.
 - **C. GitHub.** Onder welk account of welke organisatie komt de repo (bijv. `mediavormgever-3D`), met welke naam, en privé of openbaar? Mijn advies: voorlopig **privé**, later openbaar (GPL).
 - **D. Naam.** De weergavenaam van het pakket is nog open; technisch heet het *Leerpad* (D-24).
 
