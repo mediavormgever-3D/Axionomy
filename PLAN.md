@@ -272,7 +272,7 @@ Didactische kwaliteit, tempo, toon en "gevoel" kan ik **niet** beoordelen; dat b
 |---|---|---|
 | 0.1 | `docs/00-bronanalyse.md` | klaar |
 | 0.2 | `PLAN.md`, `DECISIONS.md`, `CHANGELOG.md` | concept, wacht op jou |
-| 0.3 | **Proof of concept UI-onthulling**: `poc/Start-PoC.bat` + minimale app-template. (a) Alleen viewport + grid, verder niets; (b) één ding ontgrendelen (de X-as en draaien met de middelste muisknop); (c) automatische controle van sneltoetsen en sluiproutes met gesimuleerde toetsaanslagen; (d) screenshots. Verslag in `docs/01-poc-onthulling.md`, met een korte checklist voor jou. | loopt |
+| 0.3 | **Proof of concept UI-onthulling**: `poc/Start-PoC.bat` + minimale app-template. (a) Alleen viewport + grid, verder niets; (b) één ding ontgrendelen (de X-as en draaien met de middelste muisknop); (c) automatische controle van sneltoetsen en sluiproutes met gesimuleerde toetsaanslagen; (d) screenshots. Verslag in `docs/01-poc-onthulling.md`, met een korte checklist voor jou. | **klaar**: 56/56 controles; checklist voor jou |
 | 0.4 | **Stemtest, alleen lokaal** (er zijn geen cloudaccounts): dezelfde proefzinnen met minimaal drie offline engines, een luisterpagina en een vergelijking (Engelse termen, natuurlijkheid, tempo, licentie voor verspreiding) met advies. Kandidaten staan in §2.10b. Verslag in `docs/02-stemtest.md`. | wacht op toestemming voor downloads (§7, vraag B) |
 | 0.5 | **Poort:** jouw akkoord op het plan, de PoC en je stemkeuze | |
 
@@ -409,6 +409,8 @@ Leerdoel: aanzichten (voor, zij, boven) en het verschil tussen perspectief en or
 |---|---|---|---|
 | Sluiproute naar verborgen functies (C-menu's, slepen en neerzetten, onbekende sneltoets) | middel | student "breekt uit" | whitelist (alles dicht tenzij open), automatische keymap-audit per stap, scene-bewaking |
 | Bovenbalk niet weg te krijgen | zeker | – | wordt de leerpadbalk (D-05, vraag 2) |
+| F3 doorzoekt alle menu's, ook verborgen | zeker (PoC B5) | hele Blender in één klap open | F3 dicht tot de menu's gefilterd zijn (D-27) |
+| Rechtsklik op een knop opent Blenders knop-contextmenu | zeker (PoC B7) | klein: geen toegang tot verborgen functies | accepteren als restrisico (D-26) |
 | Blender-update breekt onze `draw()`-vervangingen | middel | UI klopt niet | vastzetten op 5.2 LTS, alle overrides in één module, een test die controleert dat de verwachte klassen bestaan |
 | Stilstand-detectie (modale operator) instabiel | middel | hint op het verkeerde moment | terugvallen op "tijd sinds stapstart" |
 | Reset via momentopname traag of verstoort de UI | laag–middel | haperen | PoC; alternatief: declaratieve scene per stap |

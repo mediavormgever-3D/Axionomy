@@ -33,6 +33,7 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 **Keuze:** `Start.bat` maakt `%APPDATA%\Leerpad\blender` aan en zet `BLENDER_USER_RESOURCES` daarop. De voortgang komt in `%APPDATA%\Leerpad\`. Het pakket schrijft niets in zijn eigen map. Voorkeuren worden nooit automatisch opgeslagen (`use_preferences_save = False`).
 **Reden:** De eigen Blender (portable of geïnstalleerd) van de student blijft onaangeroerd, en andersom. De voortgang overleeft het vervangen van de pakketmap door een nieuwe versie; studenten gooien de oude map vaak gewoon weg [Giswerk]. De map moet vooraf bestaan, anders negeert Blender de variabele en valt hij terug op zijn normale map [Waarschijnlijk, `appdir.cc:506`]. Daarom maakt `Start.bat` hem eerst aan.
 **Alternatief:** alles in de pakketmap (echt "portable", bijv. op een USB-stick). Dan raakt de student zijn voortgang kwijt bij een update.
+**Aanvulling na PoC (B6):** `Start.bat` zet ook `TEMP` en `TMP` naar `%APPDATA%\Leerpad\tmp`. Anders schrijft Blender `quit.blend`, autosaves en crashlogs naar de algemene Windows-tempmap, en overschrijft het daar de `quit.blend` van de gewone Blender van de student [Zeker, gemeten].
 
 ### D-05 De bovenbalk wordt de leerpadbalk
 **Status:** Kevin (30-10-2026: "Yes, prima")
@@ -44,6 +45,7 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 **Status:** Genomen
 **Keuze:** Bij elke wijziging in de ontgrendeling zet de motor `active` van elk niet-modaal keymap-item op uit, tenzij het op de whitelist staat. Modale keymaps (bijv. bevestigen/annuleren/asbeperking tíjdens G) blijven aan, omdat ze alleen werken binnen een operator die al toegestaan is.
 **Reden:** Een blacklist mist altijd iets. Met een whitelist kan een automatische test bewijzen dat er niets openstaat wat niet open hoort. F3 en spatie (`wm.search_menu`) zitten standaard dicht.
+**Aanvulling na PoC (B3):** de whitelist past de **bron**-keymaps aan (`keyconfigs.active` + `keyconfigs.addon`) en roept daarna `keyconfigs.update()` aan. Wijzigingen in alleen de gebruikers-keymap gingen bij een herbouw soms verloren [Zeker, gemeten]. De audit kijkt naar de gebruikers-keymap, want die gebruikt Blender echt.
 
 ### D-07 Detectie op toestand, niet op knoppen
 **Status:** Genomen
@@ -134,6 +136,16 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 **Status:** Genomen
 **Keuze:** De PoC heeft een eigen map, een eigen startscript (`poc/Start-PoC.bat`) en een eigen app-template (`LeerpadPoC`). De echte motor wordt in Bouwfase 1 opnieuw en netjes opgebouwd volgens §2.
 **Reden:** Bouwfase 1 begint pas na jouw poort. Zo blijft de PoC een meetinstrument: de uitkomsten nemen we mee, de code niet automatisch.
+
+### D-26 Knop-contextmenu (rechtsklik op een knop) accepteren als restrisico
+**Status:** Voorstel (checklistpunt 11 in `docs/01-poc-onthulling.md`)
+**Keuze:** We laten het menu staan dat Blender toont bij een rechtsklik op een knop (*Add to Quick Favorites*, *Online Manual*, *Header ▸ Show Menus*).
+**Reden:** Het wordt in C getekend, buiten de keymaps, en is met Python niet uit te zetten [Waarschijnlijk]. Geen van de drie items geeft toegang tot verborgen functies: Q staat dicht, voorkeuren worden niet opgeslagen, *Show Menus* doet niets bij de leerpadbalk, en *Online Manual* opent alleen een webpagina. Het alternatief, een eigen build, staat niet in verhouding.
+
+### D-27 F3 blijft dicht tot de menu's zelf gefilterd zijn
+**Status:** Genomen
+**Keuze:** `wm.search_menu` (F3, spatie) wordt pas ontgrendeld als de motor de menu-`draw()`'s zo heeft vervangen dat F3 alleen ontgrendelde items vindt, of in de allerlaatste leerfase.
+**Reden:** F3 doorzoekt álle menu's van een editor, ook als de header verborgen is [Zeker, PoC B5]. Een vroeg geopende F3 zou in één klap de hele Blender ontsluiten.
 
 ### D-18 H01 en H02 met een tussenpoort
 **Status:** Voorstel

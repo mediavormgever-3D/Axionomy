@@ -1,0 +1,397 @@
+{
+  "blender": "5.2.3 LTS",
+  "checks": [
+    {
+      "naam": "Blender-versie is 5.2.3",
+      "ok": true,
+      "detail": "5.2.3 LTS"
+    },
+    {
+      "naam": "Gebruikersmap is geïsoleerd",
+      "ok": true,
+      "detail": "C:\\Users\\mulderk\\Desktop\\Blenema4D\\poc\\testresultaten\\gebruikersmap\\blender"
+    },
+    {
+      "naam": "Tijdelijke map ligt binnen de eigen gebruikersmap (niet in %TEMP%)",
+      "ok": true,
+      "detail": "C:\\Users\\mulderk\\Desktop\\Blenema4D\\poc\\testresultaten\\gebruikersmap\\tmp\\blender_a29224"
+    },
+    {
+      "naam": "Eén venster",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Alleen een 3D-viewport",
+      "ok": true,
+      "detail": [
+        "VIEW_3D"
+      ]
+    },
+    {
+      "naam": "Statusbalk verborgen",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Header, Toolbar, Sidebar, Tool Settings en HUD verborgen (eigenschappen)",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Geen enkele viewport-regio zichtbaar behalve de 3D-weergave zelf (gemeten)",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Alle gizmo's uit (ook navigatie)",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Grid aan, assen/cursor/tekst uit",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Scene is leeg",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "naam": "Voorkeuren: niet opslaan, geen splash, geen opslagvraag",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "App-vlaggen: geen hoeken splitsen, randen verslepen of regio-pijltjes",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Topbar vervangen door leerpadbalk",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Stap 0: geen enkele niet-modale sneltoets actief (van 3228 in totaal)",
+      "ok": true,
+      "detail": "0 actief"
+    },
+    {
+      "naam": "Stap 0 · F3 (zoekmenu): niets veranderd",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Stap 0 · Spatie: niets veranderd",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Stap 0 · Shift+A (Add-menu): niets veranderd",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Stap 0 · Tab (Edit Mode): niets veranderd",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Stap 0 · N (Sidebar): niets veranderd",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Stap 0 · T (Toolbar): niets veranderd",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Stap 0 · Ctrl+Spatie (editor maximaliseren): niets veranderd",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Stap 0 · Ctrl+Alt+Spatie (Focus Mode): niets veranderd",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Stap 0 · Ctrl+, (Preferences): niets veranderd",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Stap 0 · F4 (File-contextmenu): niets veranderd",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Stap 0 · F9 (laatste operatie aanpassen): niets veranderd",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Stap 0 · Z (shading-taartmenu): niets veranderd",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Stap 0 · ` (aanzicht-taartmenu): niets veranderd",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Stap 0 · Q (Quick Favorites): niets veranderd",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Stap 0 · Ctrl+N (nieuw bestand): niets veranderd",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Stap 0 · Ctrl+O (openen): niets veranderd",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Stap 0 · Ctrl+S (opslaan): niets veranderd",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Stap 0 · F12 (renderen): niets veranderd",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Stap 0 · Numpad 1 (vooraanzicht): niets veranderd",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Stap 0 · Numpad 5 (ortho/perspectief): niets veranderd",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Stap 0 · Home (alles in beeld): niets veranderd",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Stap 0 · Ctrl+Page Up (andere workspace): niets veranderd",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Stap 0 · Shift+F5 (editortype wisselen): niets veranderd",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Stap 0 · Ctrl+Z (undo): niets veranderd",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Stap 0 · F1 (handleiding, internet): niets veranderd",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Stap 0 · F2 (hernoemen): niets veranderd",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Stap 0 · Rechtermuisknop in de viewport: niets veranderd",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Stap 0 · Rechtermuisknop op de leerpadbalk: niets veranderd",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Stap 0 · Rechtermuisknop rechts op de leerpadbalk: niets veranderd",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Stap 0 · slepen met middelste muisknop draait NIET",
+      "ok": true,
+      "detail": "0.0°"
+    },
+    {
+      "naam": "Controle: na herstel van de whitelist weer 0 actieve sneltoetsen",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Stap 0 · Rechtermuisknop op een knop van de leerpadbalk: niets veranderd",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Klik op 'Ontgrendel volgende stap' zet de PoC op stap 1",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "naam": "Stap 1: alleen view3d.rotate actief",
+      "ok": true,
+      "detail": [
+        "3D View/view3d.rotate/MIDDLEMOUSE",
+        "3D View/view3d.rotate/MOUSEROTATE",
+        "3D View/view3d.rotate/TRACKPADPAN"
+      ]
+    },
+    {
+      "naam": "Stap 1: X-as zichtbaar, Y en Z niet",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Stap 1 · slepen met middelste muisknop draait WEL",
+      "ok": true,
+      "detail": "74.2°"
+    },
+    {
+      "naam": "Stap 1 · F3 nog steeds dicht",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Terug naar stap 0: weer geen sneltoets actief",
+      "ok": true,
+      "detail": "0 actief"
+    },
+    {
+      "naam": "Terug naar stap 0 · middelste muisknop draait weer NIET",
+      "ok": true,
+      "detail": "0.0°"
+    },
+    {
+      "naam": "Terug naar stap 0 · X-as weer verborgen",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "naam": "Ctrl+Q (afsluiten) doet niets",
+      "ok": true,
+      "detail": null
+    }
+  ],
+  "schermafdrukken": [
+    "01_start.png",
+    "sluiproute_f3.png",
+    "sluiproute_space.png",
+    "sluiproute_a_shift.png",
+    "sluiproute_n_ctrl.png",
+    "sluiproute_rmb_5.png",
+    "sluiproute_rmb_6.png",
+    "sluiproute_rmb_7.png",
+    "controle_f3_bewust_open.png",
+    "sluiproute_rmb_op_knop.png",
+    "02_stap1_x_as.png",
+    "03_stap1_gedraaid.png",
+    "04_stap1_f3.png"
+  ],
+  "fout": null,
+  "viewport_regios": [
+    {
+      "type": "HEADER",
+      "x": 0,
+      "y": 1318,
+      "breedte": 1,
+      "hoogte": 1
+    },
+    {
+      "type": "TOOL_HEADER",
+      "x": 0,
+      "y": 1318,
+      "breedte": 1,
+      "hoogte": 1
+    },
+    {
+      "type": "ASSET_SHELF",
+      "x": 0,
+      "y": 0,
+      "breedte": 1,
+      "hoogte": 1
+    },
+    {
+      "type": "ASSET_SHELF_HEADER",
+      "x": 0,
+      "y": 0,
+      "breedte": 1,
+      "hoogte": 1
+    },
+    {
+      "type": "TOOLS",
+      "x": 0,
+      "y": 0,
+      "breedte": 1,
+      "hoogte": 1
+    },
+    {
+      "type": "UI",
+      "x": 2559,
+      "y": 0,
+      "breedte": 1,
+      "hoogte": 1
+    },
+    {
+      "type": "HUD",
+      "x": 0,
+      "y": 0,
+      "breedte": 1,
+      "hoogte": 1
+    },
+    {
+      "type": "WINDOW",
+      "x": 0,
+      "y": 0,
+      "breedte": 2560,
+      "hoogte": 1319
+    }
+  ],
+  "sneltoetsen_totaal": 3228,
+  "actieve_sneltoetsen_stap0": [],
+  "actieve_sneltoetsen_stap1": [
+    {
+      "keymap": "3D View",
+      "operator": "view3d.rotate",
+      "toets": "MOUSEROTATE",
+      "shift": 0,
+      "ctrl": 0,
+      "alt": 0
+    },
+    {
+      "keymap": "3D View",
+      "operator": "view3d.rotate",
+      "toets": "MIDDLEMOUSE",
+      "shift": 0,
+      "ctrl": 0,
+      "alt": 0
+    },
+    {
+      "keymap": "3D View",
+      "operator": "view3d.rotate",
+      "toets": "TRACKPADPAN",
+      "shift": 0,
+      "ctrl": 0,
+      "alt": 0
+    }
+  ],
+  "samenvatting": {
+    "geslaagd": 56,
+    "mislukt": 0
+  }
+}

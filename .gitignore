@@ -3,6 +3,9 @@
 /app/
 /blender-*-windows-x64/
 
+# Testuitvoer
+/poc/testresultaten/
+
 # Bouwresultaten
 /build/
 /dist/
