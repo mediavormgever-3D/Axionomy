@@ -4,7 +4,12 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Versies
 
 ## [Onuitgebracht]
 
+### Gewijzigd
+- Naam: **Blenama4D** (app-template, gebruikersmap, zip); het Python-pakket blijft `leerpad` (D-24).
+- Muis met scrollwiel verplicht; invoerkeuze muis/touchpad vervalt (D-23). Knop-contextmenu geaccepteerd (D-26).
+
 ### Toegevoegd
+- README.md en .gitattributes; remote `mediavormgever-3D/Blenama4D` op GitHub.
 - Bouwfase 0, stap 0.3: proof of concept in `poc/` (`Start-PoC.bat`, app-template `LeerpadPoC`) en `docs/01-poc-onthulling.md`. Lege viewport, één stap ontgrendelen en weer vergrendelen; automatische GUI-test met gesimuleerde invoer (56/56), pixelvergelijking met een positieve controle, checklist voor Kevin.
 - `DECISIONS.md`: D-26 (knop-contextmenu als restrisico), D-27 (F3 dicht); aanvullingen op D-04 (`TEMP`/`TMP` omleiden) en D-06 (bron-keymaps aanpassen).
 - Blender 5.2.3 staat nu in `app/blender/` (niet in git).

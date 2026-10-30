@@ -28,7 +28,7 @@ De student start `Start.bat` en ziet een lege 3D-ruimte met een grid. Bovenin st
 Blenema4D/                     ← projectroot (zie D-01)
 ├─ app/                        # officiële portable Blender 5.2.x LTS (niet in git, D-02)
 ├─ app_template_scripts/       # dunne schil: de app-template die Blender opstart (D-03)
-│  └─ startup/bl_app_templates_system/Leerpad/   (vaste plek die Blender verwacht)
+│  └─ startup/bl_app_templates_system/Blenama4D/   (vaste plek die Blender verwacht)
 │     ├─ __init__.py           #   laadt het pakket leerpad/ en roept register() aan
 │     ├─ startup.blend         #   lege scene + layouts (gegenereerd door tools/bouw_startup.py)
 │     └─ userpref.blend        #   keymap- en app-voorkeuren (gegenereerd)
@@ -77,10 +77,10 @@ Wat afwijkt van jouw richtlijn: de map `app_template_scripts/` is erbij gekomen.
 
 ```
 Start.bat
-  ├─ maakt %APPDATA%\Leerpad\blender aan (moet bestaan, anders valt Blender terug op zijn normale map)
-  ├─ zet BLENDER_USER_RESOURCES = %APPDATA%\Leerpad\blender         ← eigen map, nooit de normale Blender-map
+  ├─ maakt %APPDATA%\Blenama4D\blender aan (moet bestaan, anders valt Blender terug op zijn normale map)
+  ├─ zet BLENDER_USER_RESOURCES = %APPDATA%\Blenama4D\blender         ← eigen map, nooit de normale Blender-map
   ├─ zet BLENDER_SYSTEM_SCRIPTS = <pakketmap>\app_template_scripts ← hier vindt Blender onze app-template
-  └─ start app\blender\blender.exe --app-template Leerpad
+  └─ start app\blender\blender.exe --app-template Blenama4D
         └─ app_template/__init__.py → leerpad.register()
               ├─ voorkeuren vastzetten (niet opslaan, geen splash, geen hoeken splitsen, ...)
               ├─ keymap-whitelist toepassen
@@ -88,9 +88,9 @@ Start.bat
               └─ onthulling toepassen → alleen wat al ontgrendeld is
 ```
 
-De voortgang en de Blender-instellingen van het pakket staan in `%APPDATA%\Leerpad\` op de laptop van de student, dus **buiten** de pakketmap. Zo overleeft de voortgang het vervangen van het pakket door een nieuwere versie (D-04). **[Zeker]** dat de mechanismen bestaan (bronanalyse §4). **[Waarschijnlijk]** dat het zonder adminrechten werkt: er is geen installatie, geen registry en geen schrijfactie in de pakketmap.
+De voortgang en de Blender-instellingen van het pakket staan in `%APPDATA%\Blenama4D\` op de laptop van de student, dus **buiten** de pakketmap. Zo overleeft de voortgang het vervangen van het pakket door een nieuwere versie (D-04). **[Zeker]** dat de mechanismen bestaan (bronanalyse §4). **[Waarschijnlijk]** dat het zonder adminrechten werkt: er is geen installatie, geen registry en geen schrijfactie in de pakketmap.
 
-*Leerpad* is de technische naam (app-template, map). De weergavenaam van het pakket is nog open en komt op één plek te staan (D-24).
+Het pakket heet **Blenama4D** (Kevin, 30-10-2026): de zichtbare naam, de app-template en de gebruikersmap. Het Python-pakket van de lesmotor heet `leerpad` (D-24).
 
 ### 2.3 Hoe een hoofdstuk eruitziet (data, geen code)
 
@@ -182,7 +182,7 @@ Met de algemene `eigenschap` kun je ook later (keyframes, materialen, modifiers)
 
 ### 2.7 Voortgang
 
-- Intern: één JSON-bestand per student, met schemaversie, in `%APPDATA%\Leerpad\`. Opslaan na elke voltooide stap en bij afsluiten. Atomisch schrijven (eerst naar tijdelijk bestand, dan vervangen) en de vorige versie als back-up bewaren (D-12).
+- Intern: één JSON-bestand per student, met schemaversie, in `%APPDATA%\Blenama4D\`. Opslaan na elke voltooide stap en bij afsluiten. Atomisch schrijven (eerst naar tijdelijk bestand, dan vervangen) en de vorige versie als back-up bewaren (D-12).
 - Inhoud per hoofdstuk: status, voltooide stappen, aantal hints en resets, tijd en datum.
 - **Inleveren via Canvas: de voortgangskaart (PNG)** (D-19). Na elk hoofdstuk, en altijd via de knop *Voortgangskaart maken*, maakt het pakket één afbeelding met:
   - naam van de student (één keer gevraagd bij de eerste start, alleen lokaal opgeslagen)
@@ -191,7 +191,7 @@ Met de algemene `eigenschap` kun je ook later (keyframes, materialen, modifiers)
   - een strook met alle hoofdstukken, voltooide in kleur
   - tijd en aantal hints
 
-  De afbeelding komt in `Afbeeldingen\Leerpad\` en de motor opent die map, zodat de student het bestand direct in Canvas kan slepen. **[Waarschijnlijk]** te maken met `gpu.offscreen` + `blf` (onafhankelijk van de vensterindeling).
+  De afbeelding komt in `Afbeeldingen\Blenama4D\` en de motor opent die map, zodat de student het bestand direct in Canvas kan slepen. **[Waarschijnlijk]** te maken met `gpu.offscreen` + `blf` (onafhankelijk van de vensterindeling).
 - Later, in de animatiehoofdstukken: een korte **video** (viewport-render van de animatie van de student), want Canvas accepteert ook video. **[Waarschijnlijk]**
 
 ### 2.8 Wat de student ziet: leerpadbalk, ondertitels, aanwijzen
@@ -201,9 +201,9 @@ Met de algemene `eigenschap` kun je ook later (keyframes, materialen, modifiers)
 - **Uitlegkaart** (optioneel uitklapbaar) met de hele uitleg van de stap.
 - **Aanwijzen:** een pulserende pijl of rand rond een regio, rood oplichten (`alert`) voor een nieuw menu-item of een nieuwe knop, en in 3D een oplichtende as of punt. Bij elk nieuw element noemen we de Engelse naam ("dit heet de **Toolbar**").
 
-### 2.8b Muis of touchpad
+### 2.8b Muis verplicht
 
-Op een laptop werken veel studenten met het touchpad, en H01 (rondkijken) leunt juist op de middelste muisknop. Bij de eerste start vraagt het pakket daarom: *muis met scrollwiel* (aanbevolen) of *touchpad* (D-23). Lesteksten kunnen per invoer een eigen `hoe`-variant hebben. De predicaten veranderen niet, want die kijken naar de toestand en niet naar de knop. Voor touchpad-gebruikers wordt in H01 ook de **navigatie-gizmo** (het assenkruis rechtsboven, met hand en vergrootglas) ontgrendeld. Of de touchpadgebaren van Windows (twee vingers) in Blender 5.2 werken, kan ik hier niet testen. **[Giswerk]**: dat staat op jouw checklist.
+Een **muis met klikbaar scrollwiel is verplicht** (Kevin, 30-10-2026; D-23). Dat komt in de studenthandleiding, en het pakket zegt het bij de eerste start één keer. De lesteksten gaan uit van een muis. Een touchpad werkt waar Blender dat vanzelf ondersteunt, want de predicaten kijken naar de toestand en niet naar de knop, maar we beloven het niet en schrijven er geen aparte teksten voor.
 
 ### 2.8c Terugblik: herhaling en verdieping
 
@@ -320,7 +320,7 @@ UV, materialen verdiept, sculpting, geometry nodes, simulaties, afwerking. Poort
 | # | Stap | Nieuw (precies één) | Klaar als | Aanname |
 |---|---|---|---|---|
 | 1 | Welkom: je scherm is plat, maar hierachter zit ruimte | – | knop *Verder* | Zie vraag 8 |
-| 2 | Rondkijken: middelste muisknop ingedrukt houden en slepen (**Orbit**). Touchpad: de navigatie-gizmo (§2.8b). | `toets.orbit` | kijkrichting ≥ 30° veranderd | Muis aanbevolen; touchpad krijgt eigen tekst (D-23) |
+| 2 | Rondkijken: middelste muisknop ingedrukt houden en slepen (**Orbit**) | `toets.orbit` | kijkrichting ≥ 30° veranderd | Muis verplicht (D-23) |
 | 3 | Het grid is de vloer: kijk er eens onder | – (concept) | je kijkt van onderaf | Het grid is van onderaf zichtbaar **[Waarschijnlijk]** |
 | 4 | Zoomen met het scrollwiel (**Zoom**) | `toets.zoom` | afstand ≥ 40% veranderd | |
 | 5 | Schuiven: Shift + middelste muisknop (**Pan**) | `toets.pan` | kijkpunt ≥ 1 m verschoven | Shift+muisknop is de eerste combinatie; kan lastig zijn |
@@ -420,7 +420,7 @@ Leerdoel: aanzichten (voor, zij, boven) en het verschil tussen perspectief en or
 | Reset via momentopname traag of verstoort de UI | laag–middel | haperen | PoC; alternatief: declaratieve scene per stap |
 | Windows SmartScreen waarschuwt bij `Start.bat` uit een gedownloade zip ("Mark of the Web") | hoog | student schrikt of haakt af | studenthandleiding met screenshot ("Meer informatie → Toch uitvoeren"); in Bouwfase 4 alternatieven onderzoeken | 
 | Studenten met een **MacBook** kunnen pas na de macOS-fase meedoen | zeker (een deel van de klas) | ongelijke start | platformcode vanaf dag 1 gescheiden (D-14); macOS direct na Bouwfase 4 |
-| Navigeren met een touchpad is lastig | hoog | frustratie in H01 | invoerkeuze + navigatie-gizmo (D-23); muis aanbevelen |
+| Student heeft (nog) geen muis | middel | vastlopen in H01 | muis verplicht (D-23); melding bij de eerste start en in de studenthandleiding |
 | Geen koptelefoon bij zelfstudie in de klas | middel | stem stoort | ondertitels zijn volwaardig; stem uit te zetten |
 | Zware hoofdstukken (Cycles, vloeistof) te traag op sommige laptops | laag–middel | frustratie | laptops halen Adobe-specs; toch kleine scenes en lage samples |
 | Stemlicentie staat verspreiding niet toe | middel | opnieuw inspreken | licentie is een harde eis in de stemtest |
@@ -432,7 +432,7 @@ Leerdoel: aanzichten (voor, zij, boven) en het verschil tussen perspectief en or
 
 ### Nieuwe vragen (versie 0.2)
 
-- **A. Muis verplicht?** Mag ik in de studenthandleiding "een muis met scrollwiel is verplicht" zetten, of moet touchpad volwaardig werken? Het pakket ondersteunt beide (D-23); het gaat om wat we beloven.
+- ~~**A. Muis verplicht?**~~ Ja (Kevin, 30-10-2026) → D-23.
 - **B. Downloads voor de stemtest.** Mag ik voor de lokale stemtest downloaden naar git-genegeerde mappen (`tools/stem/.venv`, `tools/stem/modellen/`)? In totaal naar schatting **15–20 GB** [Giswerk]:
   - PyTorch met CUDA, geschikt voor de RTX 5090 (PyPI/pytorch.org)
   - 2–3 Piper-stemmen (Hugging Face `rhasspy/piper-voices`)
@@ -442,7 +442,9 @@ Leerdoel: aanzichten (voor, zij, boven) en het verschil tussen perspectief en or
 
   Exacte namen en groottes meld ik vlak voor elke download.
 - **C. GitHub.** Onder welk account of welke organisatie komt de repo (bijv. `mediavormgever-3D`), met welke naam, en privé of openbaar? Mijn advies: voorlopig **privé**, later openbaar (GPL).
-- **D. Naam.** De weergavenaam van het pakket is nog open; technisch heet het *Leerpad* (D-24).
+- ~~**C. GitHub.**~~ `mediavormgever-3D/Blenama4D` (Kevin, 30-10-2026).
+- ~~**D. Naam.**~~ **Blenama4D** (Kevin, 30-10-2026) → D-24.
+- ~~**D-26.**~~ Knop-contextmenu geaccepteerd (Kevin, 30-10-2026).
 
 ### Beantwoord op 30-10-2026
 

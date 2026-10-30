@@ -30,10 +30,10 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 
 ### D-04 Isolatie via een eigen gebruikersmap op de laptop van de student
 **Status:** Genomen (na antwoord Kevin: eigen laptops)
-**Keuze:** `Start.bat` maakt `%APPDATA%\Leerpad\blender` aan en zet `BLENDER_USER_RESOURCES` daarop. De voortgang komt in `%APPDATA%\Leerpad\`. Het pakket schrijft niets in zijn eigen map. Voorkeuren worden nooit automatisch opgeslagen (`use_preferences_save = False`).
+**Keuze:** `Start.bat` maakt `%APPDATA%\Blenama4D\blender` aan en zet `BLENDER_USER_RESOURCES` daarop. De voortgang komt in `%APPDATA%\Blenama4D\`. Het pakket schrijft niets in zijn eigen map. Voorkeuren worden nooit automatisch opgeslagen (`use_preferences_save = False`).
 **Reden:** De eigen Blender (portable of geïnstalleerd) van de student blijft onaangeroerd, en andersom. De voortgang overleeft het vervangen van de pakketmap door een nieuwe versie; studenten gooien de oude map vaak gewoon weg [Giswerk]. De map moet vooraf bestaan, anders negeert Blender de variabele en valt hij terug op zijn normale map [Waarschijnlijk, `appdir.cc:506`]. Daarom maakt `Start.bat` hem eerst aan.
 **Alternatief:** alles in de pakketmap (echt "portable", bijv. op een USB-stick). Dan raakt de student zijn voortgang kwijt bij een update.
-**Aanvulling na PoC (B6):** `Start.bat` zet ook `TEMP` en `TMP` naar `%APPDATA%\Leerpad\tmp`. Anders schrijft Blender `quit.blend`, autosaves en crashlogs naar de algemene Windows-tempmap, en overschrijft het daar de `quit.blend` van de gewone Blender van de student [Zeker, gemeten].
+**Aanvulling na PoC (B6):** `Start.bat` zet ook `TEMP` en `TMP` naar `%APPDATA%\Blenama4D\tmp`. Anders schrijft Blender `quit.blend`, autosaves en crashlogs naar de algemene Windows-tempmap, en overschrijft het daar de `quit.blend` van de gewone Blender van de student [Zeker, gemeten].
 
 ### D-05 De bovenbalk wordt de leerpadbalk
 **Status:** Kevin (30-10-2026: "Yes, prima")
@@ -103,7 +103,7 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 
 ### D-19 Voortgang inleveren als afbeelding: de voortgangskaart (PNG)
 **Status:** Genomen (op basis van antwoord Kevin: inleveren via Canvas, meestal plaatje of video)
-**Keuze:** Het pakket maakt per hoofdstuk, en op verzoek, één PNG met naam, hoofdstuk, datum, een beeld van de eindopdracht, een hoofdstukkenstrook, tijd en hints. Het bestand komt in `Afbeeldingen\Leerpad\`, en die map wordt geopend. De interne JSON blijft de bron van waarheid.
+**Keuze:** Het pakket maakt per hoofdstuk, en op verzoek, één PNG met naam, hoofdstuk, datum, een beeld van de eindopdracht, een hoofdstukkenstrook, tijd en hints. Het bestand komt in `Afbeeldingen\Blenama4D\`, en die map wordt geopend. De interne JSON blijft de bron van waarheid.
 **Reden:** Canvas-inleveropdrachten met afbeeldingen zijn de gewoonte; een docent ziet zo in één oogopslag wat er gedaan is, zonder extra tool. Het beeld van de eindopdracht laat zien dat de student het echt heeft gemaakt.
 **Bewust niet:** een controlecode tegen knoeien. Die zou alleen schijnveiligheid geven, omdat de sleutel in het pakket zou zitten. Wil je dat toch, dan kan het later.
 
@@ -122,15 +122,16 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 **Keuze:** Een stap zonder Blender-handeling (welkom, concept, terugblik) mag eindigen met de knop *Verder*. De validator staat dit alleen toe als de stap **geen** `nieuw`-element heeft: wie iets nieuws leert, moet het ook doen. De terugblik heeft optioneel `herhaling` (interne sprongen) en `verdieping` (externe links, openen in de browser).
 **Reden:** Concept-stappen ("de Z-as is omhoog") hebben niet altijd een zinnige handeling. De regel voorkomt dat *Verder* een sluiproute wordt om oefenen over te slaan. Externe links maken het pakket niet afhankelijk van internet: zonder verbinding werkt alles, behalve die links.
 
-### D-23 Invoerkeuze muis of touchpad
-**Status:** Genomen
-**Keuze:** Bij de eerste start kiest de student *muis* (aanbevolen) of *touchpad*. Teksten kunnen per invoer een eigen `hoe`-variant hebben; touchpad-gebruikers krijgen in H01 ook de navigatie-gizmo. De keuze is later te wijzigen.
-**Reden:** Eigen laptops betekent dat veel studenten een touchpad gebruiken, terwijl Blender is ontworpen voor een driekopsmuis. De predicaten blijven hetzelfde (D-07).
+### D-23 Muis met scrollwiel verplicht
+**Status:** Kevin (30-10-2026: "Ja")
+**Keuze:** Een muis met klikbaar scrollwiel is verplicht. Dat staat in de studenthandleiding en wordt bij de eerste start één keer gemeld. Lesteksten gaan uit van een muis. Er is geen invoerkeuze en er zijn geen aparte touchpad-teksten.
+**Reden:** Blender is ontworpen voor een driekopsmuis, en H01 leunt op de middelste muisknop. Eén invoermethode houdt de lessen eenvoudig. Een touchpad werkt waar Blender dat vanzelf ondersteunt, want de predicaten kijken naar de toestand (D-07), maar dat beloven we niet.
+**Vervangt:** het eerdere voorstel met een invoerkeuze tussen muis en touchpad.
 
-### D-24 Technische naam *Leerpad*, weergavenaam op één plek
-**Status:** Genomen (tot Kevin een naam kiest)
-**Keuze:** App-template `Leerpad`, gebruikersmap `%APPDATA%\Leerpad`, Python-pakket `leerpad`. De zichtbare naam (titel in de leerpadbalk, de naam van de zip, de voortgangskaart) komt uit één instelling.
-**Reden:** De naam is nog open, en bouwen hoeft daar niet op te wachten. Een technische naam die niets met het Blender-merk te maken heeft, voorkomt verwarring (D-13).
+### D-24 Naam Blenama4D; Python-pakket `leerpad`
+**Status:** Kevin (30-10-2026: naam "Blenama4D")
+**Keuze:** Zichtbare naam, app-template, gebruikersmap (`%APPDATA%\Blenama4D`), map voor voortgangskaarten (`Afbeeldingen\Blenama4D`) en de naam van de zip: **Blenama4D**. Het Python-pakket van de lesmotor heet `leerpad`, zoals in de architectuur van de opdracht. De naam staat op één plek in de code.
+**Opmerking [Giswerk]:** de naam doet denken aan "Blender" en "Cinema 4D" (een merk van Maxon). Voor gebruik binnen de opleiding zie ik geen probleem. Gaat het pakket ooit publiek, dan is het verstandig om dit kort te laten checken.
 
 ### D-25 Proof of concept in `poc/`, als wegwerpcode
 **Status:** Genomen
@@ -138,7 +139,7 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 **Reden:** Bouwfase 1 begint pas na jouw poort. Zo blijft de PoC een meetinstrument: de uitkomsten nemen we mee, de code niet automatisch.
 
 ### D-26 Knop-contextmenu (rechtsklik op een knop) accepteren als restrisico
-**Status:** Voorstel (checklistpunt 11 in `docs/01-poc-onthulling.md`)
+**Status:** Kevin (30-10-2026: "Yes")
 **Keuze:** We laten het menu staan dat Blender toont bij een rechtsklik op een knop (*Add to Quick Favorites*, *Online Manual*, *Header ▸ Show Menus*).
 **Reden:** Het wordt in C getekend, buiten de keymaps, en is met Python niet uit te zetten [Waarschijnlijk]. Geen van de drie items geeft toegang tot verborgen functies: Q staat dicht, voorkeuren worden niet opgeslagen, *Show Menus* doet niets bij de leerpadbalk, en *Online Manual* opent alleen een webpagina. Het alternatief, een eigen build, staat niet in verhouding.
 

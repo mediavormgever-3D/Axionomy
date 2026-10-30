@@ -11,8 +11,11 @@
 /dist/
 *.zip
 
-# Stem: cache en geheimen
+# Stem: cache, omgevingen, modellen en geheimen
 /tools/stem/cache/
+/tools/stem/.venv-*/
+/tools/stem/modellen/
+/tools/stem/tmp/
 .env
 *.key
 

@@ -1,4 +1,4 @@
-# Leerpad (werktitel)
+# Blenama4D
 
 Een leeromgeving waarin eerstejaars studenten mediavormgeving de **echte Blender** leren, in een interface die met elk hoofdstuk groeit. Bij de start zien ze alleen een lege 3D-ruimte; stap voor stap komt er precies één nieuw stuk interface of één nieuw concept bij. De uitleg is Nederlands, met tekst en stem. De Blender-interface blijft Engels. Het pakket draait volledig offline op de laptop van de student.
 
