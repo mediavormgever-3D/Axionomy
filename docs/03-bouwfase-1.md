@@ -17,7 +17,7 @@ Dubbelklik `Start.bat` (of pak `dist\Blenama4D-0.1.0.zip` uit en start daar `Sta
 - **Eerste start**: Blenama4D vraagt de naam en meldt dat een muis met scrollwiel nodig is.
 - **Zip**: `tools\zip\Maak-Zip.bat` maakt `dist\Blenama4D-<versie>.zip` met de Python van Blender zelf.
 
-Nog **niet**: gesproken uitleg (de stemkeuze is aan jou, D-28; `audio.py` speelt bestanden af zodra ze er zijn), detectie van echte stilstand voor hints (nu: tijd sinds het begin van de stap).
+Nog **niet**: gesproken uitleg. De stemkeuze is aan jou (D-28). De pipeline staat klaar: na je keuze maakt één commando alle audio, bijvoorbeeld `tools\stem\.venv-piper\Scripts\python.exe tools\stem\maak_audio.py --engine piper --stem nl_NL-alex-medium` (H01: 40 zinnen in 16 s, getest in een proefmap). Blender leest die bestanden en de ondertitels volgen de lengte van de audio [Zeker]. Ook nog niet: detectie van echte stilstand voor hints (nu: tijd sinds het begin van de stap).
 
 ## 2. Hoe een stap werkt
 

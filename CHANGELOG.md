@@ -15,6 +15,7 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Versies
 - `tools/valideer_lessen.py`; headless tests (20) en een scenariotest voor H01 en H02 (84 controles) met `leerpad/tests/draai_gui.ps1`.
 - `docs/03-bouwfase-1.md` met testresultaten, bevindingen en een speel-checklist.
 - DECISIONS D-28 (doorbouwen zonder tussenpoorten) t/m D-33.
+- Stem-pipeline `tools/stem/maak_audio.py` (Piper, Chatterbox, Parkiet; lexicon `tools/stem/lexicon.yaml`; cache op hash; duurcontrole per fragment). Zonder standaardstem: de keuze is aan Kevin. Getest in een proefmap; `lessen/` heeft nog geen audio.
 
 ### Gewijzigd
 - De zip bevat nu Blenama4D zelf (`dist/Blenama4D-0.1.0.zip`) in plaats van de PoC; `tools/zip/Start-Blenama4D.bat` vervalt, `Start.bat` staat bovenin.

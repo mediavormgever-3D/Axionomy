@@ -1,0 +1,36 @@
+# Uitspraaklexicon voor de stem-pipeline (PLAN §2.10).
+# Links staat de term zoals in de ondertitel, rechts hoe de stem hem moet zeggen.
+# De ondertitel verandert nooit; alleen wat de TTS te lezen krijgt.
+# Verhoog `versie` na een wijziging: dan worden alle zinnen opnieuw ingesproken.
+#
+# `algemeen` geldt voor elke engine; een engine-blok vult aan of overschrijft.
+# Of een herspelling beter klinkt, beslist het oor (stemtest s2 en s2b).
+
+versie: 1
+
+algemeen:
+  Blenama4D: "Blenama vier-dee"
+  3D: "drie-dee"
+  Blender: "Blender"
+  Edit Mode: "Eddit Mood"
+  Object Mode: "Objekt Mood"
+  Orbit: "Orrbit"
+  Zoom: "Zoem"
+  Pan: "Pen"
+  Select: "Selekt"
+  Undo: "Andoe"
+  Grab: "Greb"
+  Move gizmo: "Moev gizmo"
+  Toolbar: "Toelbaar"
+  Properties: "Propperties"
+  Outliner: "Autlajner"
+  Location: "Lokeesjun"
+  Shader Editor: "Sjeeder Eddittor"
+  Geometry Nodes: "Djie-ommetrie Noods"
+  vertices: "vurtisies"
+  Ctrl+Z: "control zet"
+  Ctrl: "control"
+
+piper: {}
+chatterbox: {}
+parkiet: {}
