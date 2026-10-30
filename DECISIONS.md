@@ -219,3 +219,20 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 **Status:** Genomen
 **Keuze:** Bij het begin van een hoofdstuk zet de motor terug: alle objecten en collections weg, 3D Cursor naar de oorsprong, Pivot Point *Median Point*, oriëntatie *Global*, en het gereedschap *Select Box*. Een verse scene binnen een hoofdstuk (`nieuwe_scene`) zet alleen de objecten terug.
 **Reden:** Met bijv. Scale actief tekent Blender de Move gizmo niet, en een Pivot Point op *3D Cursor* uit H07 zou H08 verwarrend maken. Binnen een hoofdstuk moet een instelling die de student net koos (Pivot Point in de eindopdracht van H07) juist blijven staan.
+
+### D-41 Properties-editor onder de Outliner, met alleen ontgrendelde tabs en panels
+**Status:** Genomen (Bouwfase 2, blok C)
+**Keuze:** De Properties-editor komt onder de Outliner (40%), zonder header. Tabs gaan aan via `show_properties_*`; binnen een tab tonen alleen ontgrendelde panels. H11 opent alleen de Object-tab met de naam en *Transform*.
+**Hoe:** De panels van de Object-tab hebben geen eigen `poll()`, en Blender roept een later toegevoegde `poll()` niet aan (`rna_ui.cc`). De motor registreert die panels daarom één keer opnieuw met een `poll()` die eerst kijkt of het panel ontgrendeld is; bij afsluiten gaat alles terug [Zeker, getest]. Welk deel na een splitsing nieuw is, volgt uit de broncode (factor ≤ 0,5: onder), niet uit de posities.
+**Reden:** De Object-tab heeft ruim tien panels, waaronder *Relations* met een Parent-veld (H12) en *Visibility*. Eén nieuw ding per stap betekent: eerst alleen Transform.
+**Restrisico:** rechtsklik op een getalveld opent Blenders eigen contextmenu met o.a. *Insert Keyframe* (zoals D-26).
+
+### D-42 H12 en H13: Shift-klik, Ctrl+P, Alt+P en M; Collections vanuit het beeld
+**Status:** Genomen
+**Keuze:** Meerdere objecten selecteren met Shift-klik (eigen stap), ouder maken met Ctrl+P ▸ Object, losmaken met Alt+P, en Collections maken met M ▸ New Collection. Slepen in de Outliner blijft dicht.
+**Reden:** Ctrl+P en M zijn de wegen die in tutorials gebruikt worden. Slepen in de Outliner maakt ongemerkt ouder-kindrelaties of verplaatst naar een collection; dat is lastig te volgen voor een beginner.
+
+### D-43 Fase-projecten beginnen in een lege wereld
+**Status:** Genomen
+**Keuze:** Een stap met `nieuwe_scene: leeg` maakt de scene leeg zonder de beginscene terug te zetten. Het fase-project van H13 (sneeuwpop) gebruikt dit.
+**Reden:** Bij een eigen ontwerp horen geen restanten uit de oefenstappen in beeld; die maakten de voortgangskaart rommelig.

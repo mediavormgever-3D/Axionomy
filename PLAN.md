@@ -293,7 +293,7 @@ Didactische kwaliteit, tempo, toon en "gevoel" kan ik **niet** beoordelen; dat b
 
 Definition of done: jouw lijst in §12 van de opdracht, plus: alle automatische tests groen, en een testrapport dat eerlijk noemt wat handmatig moet.
 
-### Bouwfase 2 – Fundament (tot en met eerste render en eerste animatie) — bezig: H03–H10 gebouwd
+### Bouwfase 2 – Fundament (tot en met eerste render en eerste animatie) — bezig: H03–H13 gebouwd (leerfasen 1 en 2 compleet)
 
 Blokken van ongeveer vijf hoofdstukken, poort per blok. Zie vraag 7 over de volgorde.
 

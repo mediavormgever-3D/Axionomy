@@ -48,6 +48,11 @@ PREDICATEN = {
     "verborgen": {"verplicht": {"object"}, "optioneel": set()},
     "meer_objecten": {"verplicht": {"minimaal"}, "optioneel": {"naam_begint", "soort"}},
     "minder_objecten": {"verplicht": {"minimaal"}, "optioneel": set()},
+    "object_eigenschap": {"verplicht": {"object", "pad"}, "optioneel": {"is", "bij", "marge", "graden", "groter_dan", "kleiner_dan"}},
+    "actief": {"verplicht": {"object"}, "optioneel": set()},
+    "ouder_is": {"verplicht": {"object", "ouder"}, "optioneel": set()},
+    "collectie": {"verplicht": {"naam"}, "optioneel": {"minimaal_objecten"}},
+    "collectie_verborgen": {"verplicht": {"naam"}, "optioneel": set()},
 }
 
 # Mechanisme → verplichte velden in het UI-register (§2.4). Elk item mag ook `toetsen` hebben.
@@ -61,10 +66,22 @@ MECHANISMEN = {
     "header": {"element"},            # element in de header van de 3D-viewport
     "menu": {"menu", "items"},        # items in een menu, bijv. VIEW3D_MT_add
     "editor": {"soort"},              # een extra editor naast de viewport, bijv. OUTLINER
+    "panel": {"panels"},              # panels in de Properties-editor (en eventueel `tabs`)
+}
+
+# Tabs van de Properties-editor → de eigenschap die de tab zichtbaar maakt.
+PROPERTIES_TABS = {
+    "TOOL": "show_properties_tool", "RENDER": "show_properties_render", "OUTPUT": "show_properties_output",
+    "VIEW_LAYER": "show_properties_view_layer", "SCENE": "show_properties_scene", "WORLD": "show_properties_world",
+    "COLLECTION": "show_properties_collection", "OBJECT": "show_properties_object",
+    "CONSTRAINT": "show_properties_constraints", "MODIFIER": "show_properties_modifiers", "DATA": "show_properties_data",
+    "BONE": "show_properties_bone", "BONE_CONSTRAINT": "show_properties_bone_constraints",
+    "MATERIAL": "show_properties_material", "TEXTURE": "show_properties_texture",
+    "PARTICLES": "show_properties_particles", "PHYSICS": "show_properties_physics",
 }
 
 HEADER_ELEMENTEN = {"pivot", "orientatie"}
-EDITORS = {"OUTLINER"}
+EDITORS = {"OUTLINER", "PROPERTIES"}
 
 LEERPADKNOPPEN = {"beginbeeld"}
 

@@ -27,6 +27,9 @@ def _valideer_register(register, fouten):
                 fouten.append(f"{plek}: veld {veld!r} ontbreekt")
         if mechanisme == "header" and item.get("element") not in schema.HEADER_ELEMENTEN:
             fouten.append(f"{plek}: onbekend header-element {item.get('element')!r}")
+        for tab in item.get("tabs", []) or []:
+            if tab not in schema.PROPERTIES_TABS:
+                fouten.append(f"{plek}: onbekende Properties-tab {tab!r}")
         if mechanisme == "editor" and item.get("soort") not in schema.EDITORS:
             fouten.append(f"{plek}: onbekende editor {item.get('soort')!r}")
         if mechanisme == "menu" and not all(isinstance(i, dict) and i.get("operator") and i.get("tekst")
@@ -161,6 +164,8 @@ def _valideer_les(les, register, alle_ids, fouten):
         for veld in ("id", "tekst", "klaar_als"):
             if veld not in stap:
                 fouten.append(f"{splek}: veld {veld!r} ontbreekt")
+        if stap.get("nieuwe_scene") not in (None, True, False, "leeg"):
+            fouten.append(f"{splek}: nieuwe_scene is true of leeg")
         if stap.get("soort", "gewoon") not in schema.STAPSOORTEN:
             fouten.append(f"{splek}: onbekende soort {stap.get('soort')!r}")
         nieuw = stap.get("nieuw")

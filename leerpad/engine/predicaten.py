@@ -52,6 +52,8 @@ class Omgeving:
     regiogrootte: tuple = (1, 1)
     scene: object = None                                # bpy.types.Scene (voor eigenschap en 3D Cursor)
     gereedschap: str = ""                               # actief gereedschap in Object Mode, bijv. builtin.move
+    actief: str = ""                                    # naam van het actieve object
+    view_layer: object = None
 
 
 def operatornaam(naam):
@@ -289,13 +291,19 @@ def gereedschap_actief(arg, omg):
     return omg.gereedschap == arg
 
 
-def _lees_pad(pad, omg):
-    """'scene.tool_settings.transform_pivot_point' veilig uitlezen: alleen attributen, geen eval."""
+def _lees_pad(pad, omg, begin=None):
+    """'scene.tool_settings.transform_pivot_point' veilig uitlezen: alleen attributen, geen eval.
+
+    Met `begin` (bijv. een object) begint het pad daar: 'location.x'.
+    """
     delen = pad.split(".")
-    if delen[0] != "scene" or omg.scene is None:
+    if begin is not None:
+        waarde = begin
+    elif delen[0] == "scene" and omg.scene is not None:
+        waarde, delen = omg.scene, delen[1:]
+    else:
         return None
-    waarde = omg.scene
-    for deel in delen[1:]:
+    for deel in delen:
         index = None
         if deel.endswith("]") and "[" in deel:  # bijv. transform_orientation_slots[0]
             deel, index = deel[:-1].split("[", 1)
@@ -320,6 +328,59 @@ def eigenschap(arg, omg):
     if "kleiner_dan" in arg and not waarde < arg["kleiner_dan"]:
         return False
     return True
+
+
+def object_eigenschap(arg, omg):
+    """Een eigenschap van een object, bijv. {pad: location.x, bij: 2} of {pad: rotation_euler.z, bij: 45, graden: true}."""
+    obj = omg.objecten.get(arg["object"])
+    waarde = _lees_pad(arg["pad"], omg, begin=obj) if obj is not None else None
+    if waarde is None:
+        return False
+    if arg.get("graden"):
+        waarde = math.degrees(waarde)
+    if "is" in arg and waarde != arg["is"]:
+        return False
+    if "bij" in arg and abs(waarde - arg["bij"]) > arg.get("marge", 0.001 if not arg.get("graden") else 0.1):
+        return False
+    if "groter_dan" in arg and not waarde > arg["groter_dan"]:
+        return False
+    if "kleiner_dan" in arg and not waarde < arg["kleiner_dan"]:
+        return False
+    return True
+
+
+def actief(arg, omg):
+    """Het actieve object (het laatst aangeklikte; lichtere oranje rand)."""
+    return omg.actief == arg["object"]
+
+
+def ouder_is(arg, omg):
+    obj = omg.objecten.get(arg["object"])
+    return obj is not None and obj.parent is not None and obj.parent.name == arg["ouder"]
+
+
+def collectie(arg, omg):
+    """Er is een collection met deze naam, met minstens zoveel objecten."""
+    if omg.scene is None:
+        return False
+    for coll in omg.scene.collection.children_recursive:
+        if coll.name == arg["naam"]:
+            return len(coll.all_objects) >= arg.get("minimaal_objecten", 0)
+    return False
+
+
+def collectie_verborgen(arg, omg):
+    """Verborgen met het oogje in de Outliner (dat hoort bij de view layer)."""
+    def zoek(laag):
+        for kind in laag.children:
+            if kind.name == arg["naam"]:
+                return kind
+            gevonden = zoek(kind)
+            if gevonden is not None:
+                return gevonden
+        return None
+    laag = zoek(omg.view_layer.layer_collection) if omg.view_layer is not None else None
+    return laag is not None and laag.hide_viewport
 
 
 def cursor_bij(arg, omg):

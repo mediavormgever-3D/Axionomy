@@ -1,0 +1,59 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Een maan draait om een planeet, en de planeet draait om de zon."
+  - "Beweegt de planeet, dan gaat de maan vanzelf mee. Zo'n koppeling maak je nu zelf."
+
+meerdere:
+  waarom:
+    - "Om twee objecten aan elkaar te koppelen, selecteer je ze allebei. Het laatst aangeklikte object heet het actieve object; het heeft een lichtere oranje rand."
+  hoe:
+    - "Klik op de maan. Houd dan Shift ingedrukt en klik op de planeet. Nu zijn ze allebei geselecteerd, en de planeet is actief."
+meerdere_hint:
+  - "De maan is het kleinste bolletje. Klik daar gewoon op. Houd daarna Shift vast en klik op de middelgrote bol."
+
+ouder:
+  waarom:
+    - "Nu maak je de planeet de ouder van de maan. In Blender heet dat Parent: het kind beweegt mee met de ouder."
+  hoe:
+    - "Druk op Ctrl en P, en kies Object."
+ouder_hint:
+  - "Zijn de maan en de planeet allebei oranje, met de planeet als laatste aangeklikt? Druk dan op Ctrl+P en klik op Object."
+
+meedraaien:
+  waarom:
+    - "Een kind volgt zijn ouder: verplaatsen, draaien en schalen."
+  hoe:
+    - "Klik alleen op de planeet en draai hem met R en Z een flink stuk. Kijk wat de maan doet."
+meedraaien_hint:
+  - "Klik op de planeet zonder Shift, zodat alleen hij geselecteerd is. Typ dan R, Z, 90 en Enter."
+
+boom:
+  waarom:
+    - "Kijk in de Outliner: de maan staat nu niet meer los in de lijst, maar ín de planeet. Zo zie je wie het kind is van wie."
+  hoe:
+    - "Klik in de Outliner op het pijltje voor Planet om het open te klappen. Klik daarna op Verder."
+
+loskoppelen:
+  waarom:
+    - "Wil je een kind weer los? Dat heet Clear Parent."
+  hoe:
+    - "Klik op de maan, druk op Alt en P, en kies Clear Parent."
+loskoppelen_hint:
+  - "Selecteer alleen de maan. Houd Alt vast, druk op P en klik op Clear Parent. De maan staat dan weer los in de Outliner."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Maak een zonnestelsel: de maan hoort bij de planeet, en de planeet hoort bij de zon."
+  hoe:
+    - "Koppel eerst de maan aan de planeet, en dan de planeet aan de zon. Draai daarna de zon een kwartslag: alles moet meedraaien."
+eindopdracht_hint:
+  - "Maan klikken, Shift-klik op de planeet, Ctrl+P, Object. Dan planeet klikken, Shift-klik op de zon, Ctrl+P, Object. Klik dan alleen de zon en typ R, Z, 90, Enter."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! Met Shift en klikken selecteer je meerdere objecten; het laatste is actief."
+    - "Met Ctrl+P maak je het actieve object de ouder van de andere. Met Alt+P maak je het kind weer los. In de Outliner zie je de familie als een boom."
+  hoe:
+    - "Klik op Verder voor het volgende hoofdstuk."

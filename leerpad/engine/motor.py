@@ -19,7 +19,7 @@ from bpy.app.handlers import persistent
 from bpy_extras import view3d_utils
 
 from .. import NAAM
-from ..ui import aanwijzen, leerpadbalk, ondertitels, viewport
+from ..ui import aanwijzen, eigenschappen, leerpadbalk, ondertitels, viewport
 from . import (audio, demo as demomodule, kaart, lesloader, onthulling, predicaten, scene,
                sneltoetsen, ui_register, vangnet, voortgang)
 
@@ -162,7 +162,10 @@ class Motor:
         if stap.get("nieuwe_scene") and window is not None and momentopname:
             # Bijv. een eindopdracht met een verse kubus; niet na Reset stap (dan komt de momentopname).
             with bpy.context.temp_override(window=window, screen=window.screen):
-                scene.bouw_beginscene(self.les, instellingen_terug=False)
+                if stap["nieuwe_scene"] == "leeg":  # bijv. een fase-project: vanaf een lege wereld
+                    scene.maak_leeg(instellingen_terug=False)
+                else:
+                    scene.bouw_beginscene(self.les, instellingen_terug=False)
             scene.undo_punt(window, f"{NAAM}: nieuwe scene")
         self.pas_ui_toe()
         if stap.get("beginbeeld") and window is not None:  # bijv. een eindopdracht begint met overzicht
@@ -285,6 +288,8 @@ class Motor:
         omg.objecten = {obj.name: obj for obj in window.scene.objects}
         omg.modaal = {op.bl_idname for op in window.modal_operators if not op.bl_idname.startswith("LEERPAD_OT")}
         omg.scene = window.scene
+        omg.view_layer = window.view_layer
+        omg.actief = window.view_layer.objects.active.name if window.view_layer.objects.active else ""
         tool = window.workspace.tools.from_space_view3d_mode('OBJECT', create=False)
         omg.gereedschap = tool.idname if tool else ""
         omg.projecteer = lambda punt: view3d_utils.location_3d_to_region_2d(region, rv3d, punt)
@@ -544,6 +549,7 @@ def register():
     onthulling.zet_voorkeuren()
     leerpadbalk.register()
     viewport.register()
+    eigenschappen.register()
     ondertitels.register()
     aanwijzen.register()
     bpy.app.handlers.load_post.append(_na_laden)
@@ -565,5 +571,6 @@ def unregister():
     sneltoetsen.herstel()
     aanwijzen.unregister()
     ondertitels.unregister()
+    eigenschappen.unregister()
     viewport.unregister()
     leerpadbalk.unregister()

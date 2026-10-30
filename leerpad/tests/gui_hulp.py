@@ -240,3 +240,68 @@ def g_typ(sneltoets, as_, getal):
     yield from typ(getal)
     druk('RET')
     yield 0.3
+
+
+def typ_tekst(tekst):
+    """Tekst typen in een tekstveld of zoekmenu (letters met unicode, zoals een toetsenbord)."""
+    for teken in tekst:
+        x, y = _laatste
+        toets = teken.upper() if teken.isalpha() else {" ": "SPACE", ".": "PERIOD", "-": "MINUS"}.get(teken, teken)
+        if teken.isdigit():
+            toets = _CIJFERS[teken]
+        _event(toets, 'PRESS', x, y, unicode=teken)
+        _event(toets, 'RELEASE', x, y)
+        yield 0.04
+
+
+def object_(naam):
+    return bpy.data.objects.get(naam)
+
+
+def klik_object(naam, shift=False):
+    plek = scherm(bpy.data.objects[naam].matrix_world.translation)
+    if shift:
+        toets('LEFTMOUSE', shift=True, plek=plek)
+    else:
+        klik(*plek)
+    yield 0.3
+
+
+def menu_zoek(sneltoets, naam, shift=False, ctrl=False):
+    """Een menu openen en het item kiezen door de naam te typen (zoekfunctie van het menu) en Enter."""
+    muis(*midden())
+    druk(sneltoets, shift=shift, ctrl=ctrl)
+    yield 0.5
+    yield from typ_tekst(naam.lower())
+    yield 0.3
+    druk('RET')
+    yield 0.6
+
+
+def editor(soort):
+    """(area, WINDOW-regio) van een editor, bijv. 'OUTLINER' of 'PROPERTIES'."""
+    for area in venster().screen.areas:
+        if area.type == soort:
+            return area, next(r for r in area.regions if r.type == 'WINDOW')
+    return None, None
+
+
+def outliner_rij(index):
+    """Midden van de n-de regel in de Outliner (0 = Scene Collection)."""
+    _, region = editor('OUTLINER')
+    schaal = bpy.context.preferences.system.dpi / 72
+    return region.x + 90 * schaal, region.y + region.height - (index + 0.5) * 20 * schaal
+
+
+def outliner_oogje(index):
+    _, region = editor('OUTLINER')
+    schaal = bpy.context.preferences.system.dpi / 72
+    return region.x + region.width - 38 * schaal, outliner_rij(index)[1]
+
+
+def operator_in(soort, operator, *args, **kwargs):
+    """Een operator aanroepen met een editor als context (als terugval voor een menu-klik)."""
+    area, region = editor(soort) if soort != 'VIEW_3D' else viewport()[:2]
+    window = venster()
+    with bpy.context.temp_override(window=window, screen=window.screen, area=area, region=region):
+        return operator(*args, **kwargs)

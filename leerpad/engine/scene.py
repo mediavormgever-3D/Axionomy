@@ -110,6 +110,8 @@ def bouw_beginscene(les, instellingen_terug=True):
             obj = maak_cilinder(item["naam"], plek)
         if "rotatie" in item:
             obj.rotation_euler = [math.radians(g) for g in item["rotatie"]]
+        if "schaal" in item:
+            obj.scale = item["schaal"]
     for obj in bpy.context.scene.objects:
         obj.select_set(False)
     bpy.context.view_layer.objects.active = None

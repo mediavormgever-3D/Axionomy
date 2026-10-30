@@ -1,0 +1,65 @@
+id: h12-ouders-en-kinderen
+nummer: 12
+titel: Ouders en kinderen
+leerdoel: Je kunt meerdere objecten selecteren en een object aan een ander koppelen (Parent), zodat het meebeweegt. Je kunt die koppeling ook weer losmaken.
+vereist: [h11-exacte-getallen]
+demo: demo.py
+beginscene:
+  - {soort: bol, naam: Sun, plek: [0, 0, 1.5], schaal: [1.5, 1.5, 1.5]}
+  - {soort: bol, naam: Planet, plek: [5, 0, 1], schaal: [0.6, 0.6, 0.6]}
+  - {soort: bol, naam: Moon, plek: [6.5, 0, 1], schaal: [0.25, 0.25, 0.25]}
+
+stappen:
+  - id: meerdere
+    tekst: meerdere
+    nieuw: toets.selecteer_extra
+    klaar_als:
+      alle:
+        - {geselecteerd: {object: Moon}}
+        - {geselecteerd: {object: Planet}}
+        - {actief: {object: Planet}}
+    hint: {na_seconden: 30, tekst: meerdere_hint}
+
+  - id: ouder
+    tekst: ouder
+    nieuw: toets.ouder
+    klaar_als: {ouder_is: {object: Moon, ouder: Planet}}
+    hint: {na_seconden: 30, tekst: ouder_hint}
+
+  - id: meedraaien
+    tekst: meedraaien
+    vereist_scene: {ouder_is: {object: Moon, ouder: Planet}}
+    klaar_als: {gedraaid: {object: Planet, as: Z, minimaal: 45}}
+    hint: {na_seconden: 30, tekst: meedraaien_hint}
+
+  - id: boom
+    tekst: boom
+    klaar_als: {knop: verder}
+
+  - id: loskoppelen
+    tekst: loskoppelen
+    nieuw: toets.ouder_weg
+    klaar_als: {niet: {ouder_is: {object: Moon, ouder: Planet}}}
+    hint: {na_seconden: 30, tekst: loskoppelen_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    nieuwe_scene: true
+    beginbeeld: true
+    klaar_als:
+      alle:
+        - {ouder_is: {object: Moon, ouder: Planet}}
+        - {ouder_is: {object: Planet, ouder: Sun}}
+        - {gedraaid: {object: Sun, as: Z, minimaal: 80}}
+    hint: {na_seconden: 60, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: Parent met Ctrl+P", hoofdstuk: h12-ouders-en-kinderen, stap: ouder}
+      - {titel: "Nog eens: Pivot Point (H07)", hoofdstuk: h07-draaipunt, stap: pivot}
+    verdieping:
+      - {titel: "Blender Manual: Parent", url: "https://docs.blender.org/manual/en/5.2/scene_layout/object/editing/parent.html"}

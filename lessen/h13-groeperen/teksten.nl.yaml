@@ -1,0 +1,45 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Een echte scene heeft al snel tientallen objecten. Mappen houden het overzichtelijk."
+  - "Aan het eind van dit hoofdstuk bouw je je eigen figuur, helemaal van basisvormen."
+
+collecties:
+  waarom:
+    - "In de Outliner zie je bovenaan Scene Collection: één grote map met alles erin. Je kunt zelf mappen maken; die heten Collections."
+    - "Een collection kun je in één keer verbergen, net als een object."
+  hoe:
+    - "Klik op Verder."
+
+naar_collectie:
+  waarom:
+    - "Objecten verplaats je naar een collection met de sneltoets M, van Move to Collection."
+  hoe:
+    - "Klik op de kubus en Shift-klik op de bol. Druk op M, kies New Collection, typ Vormen en klik op OK."
+naar_collectie_hint:
+  - "Zijn beide objecten oranje? Druk dan met je muis in het beeld op M. Kies onderaan New Collection. Typ in het vakje Vormen en klik op OK."
+
+verbergen:
+  waarom:
+    - "In de Outliner staat nu een map Vormen, met de kubus en de bol erin."
+  hoe:
+    - "Klik op het oogje achter Vormen. Alles in de map verdwijnt uit beeld."
+verbergen_hint:
+  - "Het oogje staat rechts in de regel van Vormen, niet bij de objecten zelf."
+
+eindopdracht:
+  waarom:
+    - "Fase-project! Je kunt nu genoeg om een eigen figuur te bouwen: een sneeuwpop. Je begint met een lege wereld."
+  hoe:
+    - "Bouw een sneeuwpop van minstens drie bollen op elkaar, met een neus (een kegel) en een hoed (een cilinder). Samen minstens drie en een halve meter hoog."
+    - "Zet alle onderdelen in een collection met de naam Sneeuwpop. Gebruik alles wat je geleerd hebt."
+eindopdracht_hint:
+  - "Voeg bollen toe met Shift+A en maak ze kleiner met S. Stapel ze met G en Z, of typ de Location in Properties. Selecteer aan het eind alles met Shift-klik en druk op M."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! Met Collections orden je je scene in mappen. Met M zet je objecten in een collection, en met het oogje verberg je een hele map."
+    - "Je hebt nu het fundament: kijken, objecten maken, plaatsen, draaien, schalen, koppelen en ordenen. Hierna leer je modelleren: de vorm zelf veranderen."
+  hoe:
+    - "Klik op Verder."

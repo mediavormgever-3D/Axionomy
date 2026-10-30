@@ -11,6 +11,8 @@ Bevindingen uit de PoC (docs/01-poc-onthulling.md):
 
 import bpy
 
+from .schema import PROPERTIES_TABS
+
 # Gizmo's die een les kan ontgrendelen; de rest blijft altijd uit.
 OBJECT_GIZMOS = ("show_gizmo_object_translate", "show_gizmo_object_rotate", "show_gizmo_object_scale")
 GIZMOS = OBJECT_GIZMOS + ("show_gizmo_navigate",)
@@ -93,29 +95,63 @@ def zet_scherm(window, interface):
             if area.type == 'OUTLINER':
                 # Zonder header: geen weergavemodus (zoals Data API) en geen filter.
                 _zet(area.spaces.active, "show_region_header", False)
+            elif area.type == 'PROPERTIES':
+                space = area.spaces.active
+                _zet(space, "show_region_header", False)  # geen zoekveld en geen vastpin-knop
+                for tab, eigenschap in PROPERTIES_TABS.items():
+                    if hasattr(space, eigenschap):
+                        _zet(space, eigenschap, tab in interface.tabs)
+                if interface.tabs and space.context not in interface.tabs:
+                    try:
+                        space.context = sorted(interface.tabs)[0]
+                    except TypeError:  # tab nu niet beschikbaar (bijv. geen object geselecteerd)
+                        pass
+
+
+def _splits(window, area, richting, factor, soort):
+    """Splits `area` en maak van het nieuwe deel een editor van `soort`.
+
+    Het nieuwe gebied herkennen we aan zijn pointer: direct na het splitsen kloppen de posities
+    (x, width) nog niet, dus "het rechtse gebied" kiezen ging mis (gemeten).
+    """
+    screen = window.screen
+    bestaand = {a.as_pointer() for a in screen.areas}
+    with bpy.context.temp_override(window=window, screen=screen, area=area):
+        bpy.ops.screen.area_split(direction=richting, factor=factor)
+    nieuw = next(a for a in screen.areas if a.as_pointer() not in bestaand)
+    with bpy.context.temp_override(window=window, screen=screen):
+        nieuw.type = soort
+    return nieuw
+
+
+def _sluit(window, areas):
+    for area in areas:
+        with bpy.context.temp_override(window=window, screen=window.screen, area=area):
+            if bpy.ops.screen.area_close.poll():
+                bpy.ops.screen.area_close()
 
 
 def zet_editors(window, interface):
-    """Maak of sluit extra editors naast de viewport (nu: de Outliner rechts)."""
+    """Maak of sluit extra editors: de Outliner rechts, de Properties-editor daaronder."""
     screen = window.screen
-    outliners = [area for area in screen.areas if area.type == 'OUTLINER']
-    if "OUTLINER" in interface.editors and not outliners:
+    soorten = {area.type for area in screen.areas}
+    if "OUTLINER" in interface.editors and "OUTLINER" not in soorten:
         area, _, _ = viewport(window)
-        if area is None:
-            return
-        bestaand = {a.as_pointer() for a in screen.areas}
-        with bpy.context.temp_override(window=window, screen=screen, area=area):
-            bpy.ops.screen.area_split(direction='VERTICAL', factor=0.78)
-        # Het nieuwe gebied herkennen we aan zijn pointer: direct na het splitsen kloppen de
-        # posities (x, width) nog niet, dus "het rechtse gebied" kiezen ging mis (gemeten).
-        nieuw = next(a for a in screen.areas if a.as_pointer() not in bestaand)
-        with bpy.context.temp_override(window=window, screen=screen):
-            nieuw.type = 'OUTLINER'
-    elif "OUTLINER" not in interface.editors and outliners:
-        for area in outliners:
-            with bpy.context.temp_override(window=window, screen=screen, area=area):
-                if bpy.ops.screen.area_close.poll():
-                    bpy.ops.screen.area_close()
+        if area is not None:
+            _splits(window, area, 'VERTICAL', 0.78, 'OUTLINER')
+    if "PROPERTIES" in interface.editors and "PROPERTIES" not in soorten:
+        boven = next((a for a in screen.areas if a.type == 'OUTLINER'), None)
+        if boven is not None:
+            # Factor ≤ 0,5: het nieuwe deel komt onder (screen_edit.cc, area_split), dus de
+            # Outliner blijft boven, zoals in Blenders standaardindeling.
+            _splits(window, boven, 'HORIZONTAL', 0.4, 'PROPERTIES')
+        else:
+            area, _, _ = viewport(window)
+            if area is not None:
+                _splits(window, area, 'VERTICAL', 0.75, 'PROPERTIES')
+    for soort in ("PROPERTIES", "OUTLINER"):
+        if soort not in interface.editors:
+            _sluit(window, [a for a in screen.areas if a.type == soort])
 
 
 def viewport(window):

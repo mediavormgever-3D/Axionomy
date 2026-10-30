@@ -1,0 +1,46 @@
+id: h13-groeperen
+nummer: 13
+titel: Groeperen
+leerdoel: Je kunt objecten in mappen ordenen (Collections), een collection verbergen, en je bouwt een eigen figuur van basisvormen.
+vereist: [h12-ouders-en-kinderen]
+demo: demo.py
+beginscene:
+  - {soort: kubus, naam: Cube, plek: [-2, 0, 1]}
+  - {soort: bol, naam: Sphere, plek: [2, 0, 1]}
+
+stappen:
+  - id: collecties
+    tekst: collecties
+    klaar_als: {knop: verder}
+
+  - id: naar-collectie
+    tekst: naar_collectie
+    nieuw: toets.naar_collectie
+    klaar_als: {collectie: {naam: Vormen, minimaal_objecten: 2}}
+    hint: {na_seconden: 40, tekst: naar_collectie_hint}
+
+  - id: verbergen
+    tekst: verbergen
+    klaar_als: {collectie_verborgen: {naam: Vormen}}
+    hint: {na_seconden: 30, tekst: verbergen_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    nieuwe_scene: leeg
+    beginbeeld: true
+    klaar_als:
+      alle:
+        - {collectie: {naam: Sneeuwpop, minimaal_objecten: 5}}
+        - {hoogste_punt: {minimaal: 3.5}}
+    hint: {na_seconden: 120, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: Collections", hoofdstuk: h13-groeperen, stap: naar-collectie}
+      - {titel: "Nog eens: het Add-menu (H09)", hoofdstuk: h09-meer-vormen, stap: add-menu}
+    verdieping:
+      - {titel: "Blender Manual: Collections", url: "https://docs.blender.org/manual/en/5.2/scene_layout/collections/collections.html"}

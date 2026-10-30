@@ -1,0 +1,68 @@
+id: h11-exacte-getallen
+nummer: 11
+titel: Exacte getallen
+leerdoel: Je kunt de plek, draaiing en schaal van een object als getallen aflezen en precies intypen in de Properties-editor.
+vereist: [h10-outliner]
+demo: demo.py
+beginscene:
+  - {soort: kubus, naam: Cube}
+  - {soort: bol, naam: Sphere, plek: [-4, 0, 1]}
+  - {soort: cilinder, naam: Cylinder, plek: [4, 0, 1]}
+
+stappen:
+  - id: properties
+    tekst: properties
+    nieuw: editor.eigenschappen
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {geselecteerd: {object: Cube}}
+    hint: {na_seconden: 20, tekst: properties_hint}
+
+  - id: location
+    tekst: location
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {object_eigenschap: {object: Cube, pad: location.x, bij: 2}}
+    hint: {na_seconden: 30, tekst: location_hint}
+
+  - id: rotation
+    tekst: rotation
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {object_eigenschap: {object: Cube, pad: rotation_euler.z, bij: 45, graden: true}}
+    hint: {na_seconden: 30, tekst: rotation_hint}
+
+  - id: scale
+    tekst: scale
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {object_eigenschap: {object: Cube, pad: scale.z, bij: 3}}
+    hint: {na_seconden: 30, tekst: scale_hint}
+
+  - id: slepen
+    tekst: slepen
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {verplaatst: {object: Cube, as: Y, minimaal: 0.5}}
+    hint: {na_seconden: 30, tekst: slepen_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    nieuwe_scene: true
+    beginbeeld: true
+    aanwijzen: {punten: [[3, 3, 1], [-3, 3, 1], [0, -3, 1]]}
+    klaar_als:
+      alle:
+        - {positie_bij: {object: Cube, punt: [3, 3, 1], afstand: 0.01}}
+        - {positie_bij: {object: Sphere, punt: [-3, 3, 1], afstand: 0.01}}
+        - {schaal_bij: {object: Sphere, schaal: [0.5, 0.5, 0.5], marge: 0.02}}
+        - {positie_bij: {object: Cylinder, punt: [0, -3, 1], afstand: 0.01}}
+        - {object_eigenschap: {object: Cylinder, pad: rotation_euler.x, bij: 90, graden: true}}
+    hint: {na_seconden: 90, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: getallen intypen", hoofdstuk: h11-exacte-getallen, stap: location}
+      - {titel: "Nog eens: de Outliner (H10)", hoofdstuk: h10-outliner, stap: outliner}
+    verdieping:
+      - {titel: "Blender Manual: de Properties-editor", url: "https://docs.blender.org/manual/en/5.2/editors/properties_editor.html"}
+      - {titel: "Blender Manual: Object Properties ▸ Transform", url: "https://docs.blender.org/manual/en/5.2/scene_layout/object/properties/transforms.html"}

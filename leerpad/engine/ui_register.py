@@ -19,6 +19,8 @@ class Interface:
     header: set = field(default_factory=set)       # elementen in de header van de viewport
     menu: dict = field(default_factory=dict)       # menunaam → lijst items
     editors: set = field(default_factory=set)      # extra editors, bijv. OUTLINER
+    tabs: set = field(default_factory=set)         # tabs in de Properties-editor, bijv. OBJECT
+    panels: set = field(default_factory=set)       # panels in de Properties-editor, bijv. OBJECT_PT_transform
 
 
 def bereken(register, ontgrendeld, tijdelijk_uit=()):
@@ -49,6 +51,8 @@ def bereken(register, ontgrendeld, tijdelijk_uit=()):
         elif mechanisme == "editor":
             interface.editors.add(item["soort"])
         interface.toetsen.extend(item.get("toetsen", []) or [])
+        interface.tabs.update(item.get("tabs", []) or [])
+        interface.panels.update(item.get("panels", []) or [])
     return interface
 
 

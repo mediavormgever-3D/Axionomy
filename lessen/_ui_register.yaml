@@ -192,3 +192,37 @@ toets.outliner_hernoem:
   naam: Rename
   toetsen:
     - {keymap: Outliner, operator: outliner.item_rename, toets: LEFTMOUSE, waarde: DOUBLE_CLICK}
+
+# --- Properties, ouders en kinderen, collections (H11–H13) ----------------------------------
+
+editor.eigenschappen:
+  mechanisme: editor
+  naam: Properties
+  soort: PROPERTIES
+  # Alleen de Object-tab, en daarin alleen de naam en Transform (Location, Rotation, Scale).
+  tabs: [OBJECT]
+  panels: [OBJECT_PT_context_object, OBJECT_PT_transform]
+
+toets.selecteer_extra:
+  mechanisme: toets
+  naam: Shift+click (extend selection)
+  toetsen:
+    - {keymap: 3D View, operator: view3d.select, toets: LEFTMOUSE, waarde: CLICK, shift: true}
+
+toets.ouder:
+  mechanisme: toets
+  naam: Parent (Ctrl+P)
+  toetsen:
+    - {keymap: Object Mode, operator: object.parent_set, toets: P, ctrl: true}
+
+toets.ouder_weg:
+  mechanisme: toets
+  naam: Clear Parent (Alt+P)
+  toetsen:
+    - {keymap: Object Mode, operator: object.parent_clear, toets: P, alt: true}
+
+toets.naar_collectie:
+  mechanisme: toets
+  naam: Move to Collection (M)
+  toetsen:
+    - {keymap: Object Mode, operator: wm.call_menu, toets: M}

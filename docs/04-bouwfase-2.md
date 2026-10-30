@@ -1,6 +1,6 @@
 # 04 – Bouwfase 2: het fundament (H03 en verder)
 
-*30-10-2026. Status: **bezig**. Gebouwd en automatisch getest: H03–H10. Volgt: H11–H13 (blok C), H14–H23 (mesh), H24–H27b (kijken, licht, render, animatie).*
+*30-10-2026. Status: **bezig**. Gebouwd en automatisch getest: H03–H13 (leerfasen 1 en 2). Volgt: H14–H23 (mesh), H24–H27b (kijken, licht, render, animatie).*
 
 Zekerheidslabels: **[Zeker]** = gemeten of getest. **[Waarschijnlijk]** = afgeleid. **[Giswerk]** = niet getest.
 
@@ -16,6 +16,9 @@ Zekerheidslabels: **[Zeker]** = gemeten of getest. **[Waarschijnlijk]** = afgele
 | 08 | Wereld en lokaal | Transform Orientation (Global/Local) | een schuine plank 4 m in zijn eigen richting schuiven |
 | 09 | Meer vormen | Add-menu (Shift+A); Shift+D; X/Delete | toren van minstens drie vormen tot 5 m |
 | 10 | De Outliner | Outliner; hernoemen (dubbelklik); oogje als begrip | scene opruimen: hernoemen, verbergen, zichtbaar maken |
+| 11 | Exacte getallen | Properties-editor (Object-tab, Transform) | drie objecten op exacte plek, schaal en draaiing |
+| 12 | Ouders en kinderen | Shift-klik; Ctrl+P; Alt+P | zonnestelsel: maan ▸ planeet ▸ zon, en meedraaien |
+| 13 | Groeperen | M (Move to Collection); oogje van een collection | **fase-project:** sneeuwpop in een collection |
 
 Elk hoofdstuk heeft een demo, hints, een eindopdracht met voortgangskaart en een terugblik met herhaling en verdieping (Blender Manual 5.2; alle links gecontroleerd).
 
@@ -27,12 +30,16 @@ Elk hoofdstuk heeft een demo, hints, een eindopdracht met voortgangskaart en een
 | Headless (`leerpad/tests/run.py`) | 22/22 [Zeker] |
 | Scenario H01–H02 | 85/85 [Zeker] |
 | Scenario H03–H05 | 36/36 [Zeker] |
-| Scenario H06–H10 | 43/43 [Zeker] |
+| Scenario H06–H10 | 47/47 [Zeker] |
+| Scenario H11–H13 | 34/34 [Zeker] |
 
 De scenariotests spelen elk hoofdstuk van demo tot terugblik met gesimuleerde muis en toetsen, en controleren na stappen dat de sneltoetsen precies de whitelist zijn. Waar een klik niet betrouwbaar te simuleren is, zet de test de instelling direct; dat staat dan in de naam van de controle:
 - Pivot Point en Transform Orientation kiezen in de header (dropdown).
 - Een gereedschap kiezen in de Toolbar (`wm.tool_set_by_id`, hetzelfde als een klik).
 - Hernoemen in de Outliner: gesimuleerde klikken worden in Blender nooit een dubbelklik, dus de test roept dezelfde operator aan. Dat de dubbelklik open staat, bewijst de audit.
+- Getallen intypen in Properties (H11): de test zet de waarden direct; de velden zelf zijn gewone Blender-velden.
+- Ctrl+P en Alt+P zijn met het echte menu getest; in de eindopdracht van H12 roept de test de Parent-operator aan, omdat Blender een menu op het laatst gekozen item opent.
+- M ▸ New Collection (H13): de test gebruikt dezelfde operator met een naam.
 
 ## 3. Bevindingen
 
@@ -45,6 +52,9 @@ De scenariotests spelen elk hoofdstuk van demo tot terugblik met gesimuleerde mu
 | F13 | Blender opent een menu met het laatst gekozen item onder de muis. In het Add-menu kun je typen om te zoeken; dat zoekt alleen in ons gefilterde menu. [Zeker] | Geen sluiproute; de test zoekt door te typen. |
 | F14 | De navigatie-gizmo werkt met dezelfde generieke gizmo-sneltoetsen als de Move gizmo. Een aanzicht via de gizmo wordt vanzelf Orthographic (*Auto Perspective*). [Zeker] | H03 gebruikt dat (D-34). |
 | F15 | Doelvakken die in een object lagen, waren niet te zien. | Doelvakken worden bovenop getekend. |
+| F16 | De panels van de Object-tab hebben geen `poll()`; een later toegevoegde wordt niet aangeroepen. [Zeker, rna_ui.cc] | Eenmalig opnieuw registreren met filter (D-41). |
+| F17 | Bij een horizontale splitsing met factor ≤ 0,5 komt het nieuwe gebied onder. [Zeker, screen_edit.cc] | Properties komt direct onder de Outliner. |
+| F18 | `move_to_collection` vraagt in 5.2 de ouder-collection als `collection_uid` (session-ID), niet als index. [Zeker] | Alleen relevant voor de tests. |
 
 ## 4. Bekende restrisico's (nieuw in deze bouwfase)
 
@@ -61,3 +71,6 @@ De scenariotests spelen elk hoofdstuk van demo tot terugblik met gesimuleerde mu
 6. H08: wordt het verschil Global/Local duidelijk?
 7. H09: werkt Shift+A, Shift+D en X zoals verwacht? Is de toren leuk?
 8. H10: staat de Outliner goed rechts? Lukt hernoemen met een dubbelklik?
+9. H11: is de Properties-editor rechtsonder duidelijk? Lukt intypen en slepen in de vakjes?
+10. H12: is het verschil tussen geselecteerd en actief te zien? Werkt Ctrl+P ▸ Object?
+11. H13: lukt M ▸ New Collection met een eigen naam? Is de sneeuwpop een leuk fase-project?
