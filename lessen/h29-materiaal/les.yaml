@@ -1,0 +1,54 @@
+id: h29-materiaal
+nummer: 29
+titel: Wat is een materiaal
+leerdoel: Je weet dat een materiaal bepaalt hoe het oppervlak van een object eruitziet. Je kunt een object een nieuw materiaal geven en de kleur (Base Color) instellen, en je bekijkt het resultaat in Material Preview.
+vereist: [h28-eerste-animatie]
+demo: demo.py
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [12, 12, 0.1], plek: [0, 0, -0.05]}
+  - {soort: bol, naam: Sphere, plek: [0, 0, 1]}
+  - {soort: kubus, naam: Cube, plek: [0, -3.5, 1]}
+  - {soort: cilinder, naam: Cylinder, plek: [0, 3.5, 1]}
+
+stappen:
+  - id: tab
+    tekst: tab
+    nieuw: tab.materiaal
+    vereist_scene: {bestaat: {object: Sphere}}
+    klaar_als: {alle: [{actief: {object: Sphere}}, {properties_tab: MATERIAL}]}
+    hint: {na_seconden: 30, tekst: tab_hint}
+
+  - id: nieuw
+    tekst: nieuw
+    vereist_scene: {bestaat: {object: Sphere}}
+    klaar_als: {materiaal: {object: Sphere}}
+    hint: {na_seconden: 30, tekst: nieuw_hint}
+
+  - id: preview
+    tekst: preview
+    mag_al_waar: true
+    klaar_als: {eigenschap: {pad: space.shading.type, is: MATERIAL}}
+    hint: {na_seconden: 30, tekst: preview_hint}
+
+  - id: kleur
+    tekst: kleur
+    nieuw: invoer.base_color
+    vereist_scene: {materiaal: {object: Sphere}}
+    klaar_als: {shader_invoer: {object: Sphere, invoer: Base Color, veranderd: true}}
+    hint: {na_seconden: 40, tekst: kleur_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    vereist_scene: {alle: [{bestaat: {object: Cube}}, {bestaat: {object: Cylinder}}, {bestaat: {object: Floor}}]}
+    klaar_als: {kleuren_verschillend: {objecten: [Cube, Cylinder, Floor]}}
+    hint: {na_seconden: 90, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: Viewport Shading (H24)", hoofdstuk: h24-shading, stap: material}
+    verdieping:
+      - {titel: "Blender Manual: Materials", url: "https://docs.blender.org/manual/en/5.2/render/materials/introduction.html"}

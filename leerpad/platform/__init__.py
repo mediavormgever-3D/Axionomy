@@ -2,3 +2,8 @@
 """Alles wat per besturingssysteem verschilt (D-14). Nu alleen Windows; macOS volgt later."""
 
 from .windows import afbeeldingenmap, gebruikersmap, open_map  # noqa: F401
+
+
+def texturemap():
+    """Afbeeldingen/Blenama4D/Textures: textures uit de lessen, en eigen foto's van de student."""
+    return afbeeldingenmap() / "Textures"

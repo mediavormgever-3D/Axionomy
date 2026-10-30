@@ -1,0 +1,53 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Kleur is niet alles. Een rode bal kan glimmen als plastic, of dof zijn als rubber."
+  - "En metaal weerspiegelt de wereld eromheen. Dat regel je met twee schuifjes: Roughness en Metallic."
+
+glanzend:
+  waarom:
+    - "Roughness betekent ruwheid. Een glad oppervlak glimt, een ruw oppervlak is dof."
+  hoe:
+    - "Klik op de rode bol, Plastic. Zet in de Material-tab Roughness op 0,1 of lager. Sleep het schuifje, of dubbelklik erop en typ 0.1."
+glanzend_hint:
+  - "Staat de Properties-editor op een andere tab? Klik op de tab Material. Het schuifje Roughness staat onder Base Color; sleep het helemaal naar links."
+
+dof:
+  waarom:
+    - "Nu andersom: een ruw oppervlak, zoals rubber of steen, glimt bijna niet."
+  hoe:
+    - "Klik op de zwarte bol, Rubber. Zet Roughness op 0,9 of hoger."
+dof_hint:
+  - "Klik eerst op de zwarte bol rechts. Sleep dan het schuifje Roughness bijna helemaal naar rechts."
+
+metaal:
+  waarom:
+    - "Metaal is anders dan plastic: het weerspiegelt zijn omgeving, en zijn kleur zit in die weerspiegeling. Dat zet je aan met Metallic."
+  hoe:
+    - "Klik op de middelste bol, Metal. Zet Metallic op 1."
+metaal_hint:
+  - "Metallic staat boven Roughness. Sleep het schuifje helemaal naar rechts, of dubbelklik en typ 1."
+
+spiegel:
+  waarom:
+    - "Glad metaal is een spiegel, zoals chroom. Ruw metaal is mat, zoals een oude pan."
+  hoe:
+    - "Zet bij de bol Metal ook Roughness op 0,1 of lager. Kijk eens rond: je ziet de omgeving erin."
+spiegel_hint:
+  - "Klik op de middelste bol en sleep Roughness naar links. Metallic moet op 1 blijven staan."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Maak drie echte materialen."
+  hoe:
+    - "Maak van de middelste bol goud: een geel-oranje Base Color, Metallic op 1 en Roughness op 0,3 of lager. Geef de andere twee bollen een kleur die jij kiest."
+eindopdracht_hint:
+  - "Goud: klik op Metal, kies bij Base Color een warm geel, laat Metallic op 1 staan en houd Roughness laag. Daarna Plastic en Rubber elk een nieuwe kleur."
+
+terugblik:
+  waarom:
+    - "Mooi! Je hebt plastic, rubber en goud gemaakt met dezelfde drie instellingen."
+    - "Roughness bepaalt of iets glimt of dof is. Metallic maakt er metaal van. Samen met Base Color maak je hiermee bijna elk materiaal."
+  hoe:
+    - "Klik op Verder."

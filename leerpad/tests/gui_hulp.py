@@ -317,3 +317,64 @@ def venster_zichtbaar(naam="zichtbaarheid"):
     beeld.pixels.foreach_get(data)
     bpy.data.images.remove(beeld)
     return float(data.std()) > 0.01
+
+
+# --- Shader Editor ---------------------------------------------------------------------------
+
+def shader_editor():
+    """(area, WINDOW-regio) van de Shader Editor, of (None, None)."""
+    from leerpad.engine import onthulling
+    return onthulling.shader_editor(venster())
+
+
+def node_plek(node, rij=None, rechts=False):
+    """Venstercoördinaten van een node: zijn kopregel (rij None) of een socket-rij.
+
+    Node-coördinaten keer de UI-schaal zijn view-coördinaten (gemeten in een probe). De eerste
+    socket-rij ligt 33 eenheden onder de bovenrand, elke volgende 22 verder (Principled BSDF:
+    BSDF 33, Base Color 55; Material Output: Surface 59, onder de keuzelijst All). Uitgangen
+    zitten op de rechterrand, ingangen op de linkerrand.
+    """
+    _, region = shader_editor()
+    schaal = bpy.context.preferences.system.dpi / 72
+    links = node.location_absolute
+    if rij is None:
+        x, y = links.x + node.width / 2, links.y - 10
+    else:
+        x, y = links.x + (node.width if rechts else 0.0), links.y - rij
+    rx, ry = region.view2d.view_to_region(x * schaal, y * schaal, clip=False)
+    return region.x + rx, region.y + ry
+
+
+def in_shader(fx=0.5, fy=0.5):
+    """Een punt in de Shader Editor, als fractie van de breedte en hoogte."""
+    _, region = shader_editor()
+    return region.x + region.width * fx, region.y + region.height * fy
+
+
+def shader_toets(type_, shift=False, ctrl=False, plek=None):
+    toets(type_, shift=shift, ctrl=ctrl, plek=plek or in_shader())
+
+
+def shader_wiel(omhoog=True, keer=1):
+    x, y = in_shader()
+    _event('MOUSEMOVE', 'NOTHING', x, y)
+    for _ in range(keer):
+        _event('WHEELUPMOUSE' if omhoog else 'WHEELDOWNMOUSE', 'PRESS', x, y)
+
+
+def shader_toevoegen(naam, plek=None):
+    """Shift+A in de Shader Editor, het item zoeken door te typen, Enter, en neerzetten met een klik."""
+    x, y = plek or in_shader(0.15, 0.5)
+    muis(x, y)
+    druk('A', shift=True)
+    yield 0.5
+    yield from typ_tekst(naam.lower())
+    yield 0.3
+    druk('RET')
+    yield 0.4
+    _event('MOUSEMOVE', 'NOTHING', x + 5, y)
+    yield 0.1
+    _event('LEFTMOUSE', 'PRESS', x + 5, y)
+    _event('LEFTMOUSE', 'RELEASE', x + 5, y)
+    yield 0.4

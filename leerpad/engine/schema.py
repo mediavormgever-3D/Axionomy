@@ -76,6 +76,17 @@ PREDICATEN = {
     "keyframes": {"verplicht": {"object", "minimaal"}, "optioneel": set()},
     "bestand_bewaard": {"verplicht": {"extensies"}, "optioneel": set()},
     "speelt": "vlag",
+    # Materialen en de Shader Editor
+    "materiaal": {"verplicht": {"object"}, "optioneel": set()},
+    "shader_invoer": {"verplicht": {"object", "invoer"},
+                      "optioneel": {"node", "minimaal", "maximaal", "veranderd", "gekoppeld"}},
+    "kleuren_verschillend": {"verplicht": {"objecten"}, "optioneel": {"afstand"}},
+    "node_bestaat": {"verplicht": {"object", "node"}, "optioneel": {"minimaal", "afbeelding"}},
+    "node_verbonden": {"verplicht": {"object", "van", "naar"}, "optioneel": {"uitvoer", "invoer"}},
+    "node_geselecteerd": {"verplicht": {"object", "node"}, "optioneel": set()},
+    "node_verplaatst": {"verplicht": {"object", "node", "minimaal"}, "optioneel": set()},
+    "node_beeld_veranderd": {"verplicht": {"minimaal"}, "optioneel": set()},
+    "kleurverloop_gekleurd": {"verplicht": {"object"}, "optioneel": set()},
 }
 
 # Mechanisme → verplichte velden in het UI-register (§2.4). Elk item mag ook `toetsen` hebben.
@@ -91,6 +102,7 @@ MECHANISMEN = {
     "editor": {"soort"},              # een extra editor naast de viewport, bijv. OUTLINER
     "panel": {"panels"},              # panels in de Properties-editor (en eventueel `tabs`)
     "voorkeur": {"pad"},              # een Blender-voorkeur die aan gaat, bijv. view.show_navigate_ui
+    "invoer": {"node", "invoer"},     # invoer van een shader-node in de Material-tab, bijv. Base Color
 }
 
 VOORKEUREN = {"view.show_navigate_ui"}
@@ -107,7 +119,7 @@ PROPERTIES_TABS = {
 }
 
 HEADER_ELEMENTEN = {"pivot", "orientatie", "modus", "selectiemodus", "xray", "shading"}
-EDITORS = {"OUTLINER", "PROPERTIES", "TIMELINE"}
+EDITORS = {"OUTLINER", "PROPERTIES", "TIMELINE", "SHADER"}
 
 LEERPADKNOPPEN = {"beginbeeld"}
 
@@ -120,6 +132,13 @@ STAPVELDEN = {"id", "tekst", "nieuw", "klaar_als", "hint", "soort", "aanwijzen",
 
 AANWIJZEN = {"punt", "punten", "doos", "assen"}
 
-LESVELDEN = {"id", "nummer", "titel", "leerdoel", "vereist", "demo", "beginscene", "beginbeeld", "stappen", "render"}
+LESVELDEN = {"id", "nummer", "titel", "leerdoel", "vereist", "demo", "beginscene", "beginbeeld", "stappen", "render",
+             "weergave"}
+
+# Viewport Shading bij het begin van een hoofdstuk (standaard SOLID; materialen zie je pas in MATERIAL).
+WEERGAVEN = {"SOLID", "MATERIAL", "RENDERED", "WIREFRAME"}
 
 BEGINSCENE_SOORTEN = {"kubus", "pijl", "plank", "bol", "cilinder", "camera", "licht"}
+
+# Een object in de beginscene kan een materiaal krijgen: `materiaal: {kleur: [r, g, b], ...}`.
+MATERIAALVELDEN = {"naam", "kleur", "metallic", "roughness"}

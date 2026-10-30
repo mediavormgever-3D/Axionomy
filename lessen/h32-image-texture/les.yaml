@@ -1,0 +1,49 @@
+id: h32-image-texture
+nummer: 32
+titel: Image Texture
+leerdoel: Je weet dat je een afbeelding (een texture) op een object kunt leggen. Je kunt een Image Texture-node toevoegen, een afbeelding openen en die aan Base Color verbinden.
+vereist: [h31-shader-editor]
+demo: demo.py
+weergave: MATERIAL
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [12, 12, 0.1], plek: [0, 0, -0.05], materiaal: {kleur: [0.6, 0.6, 0.6]}}
+  - {soort: kubus, naam: Crate, plek: [0, 0, 1], materiaal: {kleur: [0.8, 0.8, 0.8]}}
+
+stappen:
+  - id: toevoegen
+    tekst: toevoegen
+    nieuw: menu.shader_image
+    vereist_scene: {materiaal: {object: Crate}}
+    klaar_als: {node_bestaat: {object: Crate, node: ShaderNodeTexImage}}
+    hint: {na_seconden: 40, tekst: toevoegen_hint}
+
+  - id: openen
+    tekst: openen
+    vereist_scene: {materiaal: {object: Crate}}
+    klaar_als: {node_bestaat: {object: Crate, node: ShaderNodeTexImage, afbeelding: true}}
+    hint: {na_seconden: 45, tekst: openen_hint}
+
+  - id: verbinden
+    tekst: verbinden
+    vereist_scene: {materiaal: {object: Crate}}
+    klaar_als: {shader_invoer: {object: Crate, invoer: Base Color, gekoppeld: ShaderNodeTexImage}}
+    hint: {na_seconden: 40, tekst: verbinden_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    vereist_scene: {materiaal: {object: Floor}}
+    klaar_als:
+      alle:
+        - {node_bestaat: {object: Floor, node: ShaderNodeTexImage, afbeelding: true}}
+        - {shader_invoer: {object: Floor, invoer: Base Color, gekoppeld: ShaderNodeTexImage}}
+    hint: {na_seconden: 90, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: nodes verbinden (H31)", hoofdstuk: h31-shader-editor, stap: vast}
+    verdieping:
+      - {titel: "Blender Manual: Image Texture Node", url: "https://docs.blender.org/manual/en/5.2/render/shader_nodes/textures/image.html"}

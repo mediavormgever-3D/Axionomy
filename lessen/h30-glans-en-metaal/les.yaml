@@ -1,0 +1,64 @@
+id: h30-glans-en-metaal
+nummer: 30
+titel: Glans en metaal
+leerdoel: Je weet wat Roughness (hoe ruw, dus hoe dof een oppervlak is) en Metallic (metaal of niet) doen, en je kunt ze instellen om plastic, rubber en metaal te maken.
+vereist: [h29-materiaal]
+demo: demo.py
+weergave: MATERIAL
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [12, 12, 0.1], plek: [0, 0, -0.05], materiaal: {kleur: [0.35, 0.35, 0.38]}}
+  - {soort: bol, naam: Plastic, plek: [0, -3, 1], materiaal: {kleur: [0.8, 0.08, 0.05]}}
+  - {soort: bol, naam: Metal, plek: [0, 0, 1], materiaal: {kleur: [0.75, 0.75, 0.75]}}
+  - {soort: bol, naam: Rubber, plek: [0, 3, 1], materiaal: {kleur: [0.05, 0.05, 0.05]}}
+
+stappen:
+  - id: glanzend
+    tekst: glanzend
+    nieuw: invoer.roughness
+    vereist_scene: {materiaal: {object: Plastic}}
+    klaar_als: {shader_invoer: {object: Plastic, invoer: Roughness, maximaal: 0.15}}
+    hint: {na_seconden: 40, tekst: glanzend_hint}
+
+  - id: dof
+    tekst: dof
+    vereist_scene: {materiaal: {object: Rubber}}
+    klaar_als: {shader_invoer: {object: Rubber, invoer: Roughness, minimaal: 0.85}}
+    hint: {na_seconden: 40, tekst: dof_hint}
+
+  - id: metaal
+    tekst: metaal
+    nieuw: invoer.metallic
+    vereist_scene: {materiaal: {object: Metal}}
+    klaar_als: {shader_invoer: {object: Metal, invoer: Metallic, minimaal: 0.95}}
+    hint: {na_seconden: 40, tekst: metaal_hint}
+
+  - id: spiegel
+    tekst: spiegel
+    vereist_scene: {materiaal: {object: Metal}}
+    klaar_als:
+      alle:
+        - {shader_invoer: {object: Metal, invoer: Metallic, minimaal: 0.95}}
+        - {shader_invoer: {object: Metal, invoer: Roughness, maximaal: 0.1}}
+    hint: {na_seconden: 40, tekst: spiegel_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    vereist_scene: {alle: [{materiaal: {object: Plastic}}, {materiaal: {object: Metal}}, {materiaal: {object: Rubber}}]}
+    klaar_als:
+      alle:
+        - {shader_invoer: {object: Metal, invoer: Base Color, veranderd: true}}
+        - {shader_invoer: {object: Metal, invoer: Metallic, minimaal: 0.9}}
+        - {shader_invoer: {object: Metal, invoer: Roughness, maximaal: 0.35}}
+        - {shader_invoer: {object: Plastic, invoer: Base Color, veranderd: true}}
+        - {shader_invoer: {object: Rubber, invoer: Base Color, veranderd: true}}
+    hint: {na_seconden: 90, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: Base Color (H29)", hoofdstuk: h29-materiaal, stap: kleur}
+    verdieping:
+      - {titel: "Blender Manual: Principled BSDF", url: "https://docs.blender.org/manual/en/5.2/render/shader_nodes/shader/principled.html"}

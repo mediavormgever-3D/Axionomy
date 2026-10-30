@@ -9,8 +9,11 @@ Bevindingen uit de PoC (docs/01-poc-onthulling.md):
 - Alleen schrijven als de waarde verschilt: elke schrijfactie start een update.
 """
 
+import os
+
 import bpy
 
+from .. import platform
 from .schema import PROPERTIES_TABS
 
 # Gizmo's die een les kan ontgrendelen; de rest blijft altijd uit.
@@ -35,6 +38,9 @@ def zet_voorkeuren():
     prefs.apps.show_corner_split = False
     prefs.apps.show_edge_resize = False
     prefs.apps.show_regions_visibility_toggle = False
+    # Open in een Image Texture-node begint in Afbeeldingen\Blenama4D\Textures (image_open_invoke
+    # gebruikt deze map; gemeten). Daar zet de motor de textures van een hoofdstuk neer.
+    prefs.filepaths.texture_directory = str(platform.texturemap()) + os.sep
 
 
 def zet_voorkeuren_interface(interface):
@@ -102,6 +108,11 @@ def zet_scherm(window, interface):
             if area.type == 'OUTLINER':
                 # Zonder header: geen weergavemodus (zoals Data API) en geen filter.
                 _zet(area.spaces.active, "show_region_header", False)
+            elif area.ui_type == 'ShaderNodeTree':
+                # Geen header (menu's, materiaalkeuze), geen Toolbar en geen Sidebar: alleen de nodes.
+                space = area.spaces.active
+                for naam in ("show_region_header", "show_region_toolbar", "show_region_ui"):
+                    _zet(space, naam, False)
             elif area.ui_type == 'TIMELINE':
                 # Alleen de tijdlijn zelf; zijn header (met Playback-, Keying- en View-menu's) blijft dicht.
                 _zet(area.spaces.active, "show_region_header", False)
@@ -166,11 +177,40 @@ def zet_editors(window, interface):
             tijdlijn = _splits(window, area, 'HORIZONTAL', 0.2, 'DOPESHEET_EDITOR')
             with bpy.context.temp_override(window=window, screen=screen):
                 tijdlijn.ui_type = 'TIMELINE'
+    if "SHADER" in interface.editors and not any(a.ui_type == 'ShaderNodeTree' for a in screen.areas):
+        area, _, _ = viewport(window)
+        if area is not None:
+            # Onder de viewport (en boven de Timeline), zoals in Blenders werkruimte Shading.
+            shader = _splits(window, area, 'HORIZONTAL', 0.42, 'NODE_EDITOR')
+            with bpy.context.temp_override(window=window, screen=screen):
+                shader.ui_type = 'ShaderNodeTree'
+    if "SHADER" not in interface.editors:
+        _sluit(window, [a for a in screen.areas if a.ui_type == 'ShaderNodeTree'])
     if "TIMELINE" not in interface.editors:
         _sluit(window, [a for a in screen.areas if a.ui_type == 'TIMELINE'])
     for soort in ("PROPERTIES", "OUTLINER"):
         if soort not in interface.editors:
             _sluit(window, [a for a in screen.areas if a.type == soort])
+
+
+def shader_editor(window):
+    """(area, region) van de Shader Editor in dit venster, of (None, None)."""
+    for area in window.screen.areas:
+        if area.ui_type == 'ShaderNodeTree':
+            for region in area.regions:
+                if region.type == 'WINDOW':
+                    return area, region
+    return None, None
+
+
+def node_beeld(window):
+    """Het zichtbare deel van de Shader Editor in view-coördinaten (x0, y0, x1, y1), of None."""
+    _, region = shader_editor(window)
+    if region is None or region.width < 2 or region.height < 2:
+        return None
+    x0, y0 = region.view2d.region_to_view(0, 0)
+    x1, y1 = region.view2d.region_to_view(region.width, region.height)
+    return (x0, y0, x1, y1)
 
 
 def viewport(window):

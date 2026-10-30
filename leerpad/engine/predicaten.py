@@ -65,6 +65,9 @@ class Omgeving:
     properties_tab: str = ""                            # actieve tab van de Properties-editor
     stap_begin: float = 0.0                             # time.monotonic() bij stapbegin (voor bestanden)
     speelt: bool = False                                # speelt de animatie af (spatie)?
+    start_nodes: dict = field(default_factory=dict)     # object → {node: {"plek": Vector, "invoer": {naam: waarde}}}
+    node_beeld: tuple = None                            # (x0, y0, x1, y1) van de Shader Editor, of None
+    start_node_beeld: tuple = None
 
 
 def operatornaam(naam):
@@ -692,7 +695,7 @@ def keyframes(arg, omg):
 
 
 def bestand_bewaard(arg, omg):
-    """Er staat een nieuw bestand (bijv. .png of .mp4) in Afbeeldingen\Blenama4D, gemaakt na het stapbegin."""
+    """Er staat een nieuw bestand (bijv. .png of .mp4) in Afbeeldingen/Blenama4D, gemaakt na het stapbegin."""
     import time
     from .. import platform
     map_ = platform.afbeeldingenmap()
@@ -701,6 +704,143 @@ def bestand_bewaard(arg, omg):
     grens = time.time() - (time.monotonic() - omg.stap_begin) - 1.0
     return any(p.suffix.lower() in arg["extensies"] and p.stat().st_mtime >= grens
                for p in map_.iterdir() if p.is_file())
+
+
+def _boom(arg, omg):
+    """De node tree van het actieve materiaal van een object, of None."""
+    obj = omg.objecten.get(arg["object"])
+    mat = obj.active_material if obj is not None else None
+    return mat.node_tree if mat is not None else None
+
+
+def _node(boom, soort):
+    return next((n for n in boom.nodes if n.bl_idname == soort), None) if boom is not None else None
+
+
+def _waarde(socket):
+    waarde = getattr(socket, "default_value", None)
+    try:
+        return tuple(waarde)
+    except TypeError:
+        return waarde
+
+
+def _afwijking(a, b):
+    if isinstance(a, tuple) and isinstance(b, tuple):
+        return max(abs(x - y) for x, y in zip(a[:3], b[:3]))
+    return abs(a - b)
+
+
+def node_toestand(obj):
+    """Plek en invoerwaarden van alle nodes in het materiaal van `obj` (start van een stap)."""
+    mat = obj.active_material
+    if mat is None or mat.node_tree is None:
+        return {}
+    return {n.name: {"plek": n.location.copy(),
+                     "invoer": {s.name: _waarde(s) for s in n.inputs if hasattr(s, "default_value")}}
+            for n in mat.node_tree.nodes}
+
+
+def materiaal(arg, omg):
+    obj = omg.objecten.get(arg["object"])
+    return obj is not None and obj.active_material is not None
+
+
+def shader_invoer(arg, omg):
+    """Een invoer van een shader-node, bijv. Roughness ≤ 0,2 of Base Color veranderd.
+
+    Met `gekoppeld` moet er een node van dat soort aan hangen (bijv. een Image Texture aan
+    Base Color). Een gekoppelde invoer telt niet mee voor waarden: zijn eigen waarde is dan niet te zien.
+    """
+    node = _node(_boom(arg, omg), arg.get("node", "ShaderNodeBsdfPrincipled"))
+    socket = node.inputs.get(arg["invoer"]) if node is not None else None
+    if socket is None:
+        return False
+    if "gekoppeld" in arg:
+        return socket.is_linked and socket.links[0].from_node.bl_idname == arg["gekoppeld"]
+    if socket.is_linked:
+        return False
+    waarde = _waarde(socket)
+    if "minimaal" in arg and not waarde >= arg["minimaal"]:
+        return False
+    if "maximaal" in arg and not waarde <= arg["maximaal"]:
+        return False
+    if arg.get("veranderd"):
+        start = omg.start_nodes.get(arg["object"], {}).get(node.name, {}).get("invoer", {}).get(socket.name)
+        if start is None or _afwijking(waarde, start) < 0.02:
+            return False
+    return True
+
+
+def kleuren_verschillend(arg, omg):
+    """Elk object heeft een eigen Base Color: niet het standaardgrijs en duidelijk anders dan de rest."""
+    kleuren = []
+    for naam in arg["objecten"]:
+        node = _node(_boom({"object": naam}, omg), "ShaderNodeBsdfPrincipled")
+        socket = node.inputs.get("Base Color") if node is not None else None
+        if socket is None or socket.is_linked:
+            return False
+        kleur = _waarde(socket)
+        if _afwijking(kleur, (0.8, 0.8, 0.8)) < 0.05:
+            return False
+        kleuren.append(kleur)
+    afstand = arg.get("afstand", 0.15)
+    return all(_afwijking(a, b) >= afstand for i, a in enumerate(kleuren) for b in kleuren[i + 1:])
+
+
+def node_bestaat(arg, omg):
+    boom = _boom(arg, omg)
+    if boom is None:
+        return False
+    nodes = [n for n in boom.nodes if n.bl_idname == arg["node"]]
+    if arg.get("afbeelding"):
+        nodes = [n for n in nodes if getattr(n, "image", None) is not None]
+    return len(nodes) >= arg.get("minimaal", 1)
+
+
+def node_verbonden(arg, omg):
+    """Een verbinding van een node van soort `van` naar een node van soort `naar` (eventueel per socket)."""
+    boom = _boom(arg, omg)
+    if boom is None:
+        return False
+    return any(link.from_node.bl_idname == arg["van"] and link.to_node.bl_idname == arg["naar"]
+               and arg.get("uitvoer", link.from_socket.name) == link.from_socket.name
+               and arg.get("invoer", link.to_socket.name) == link.to_socket.name
+               and link.is_valid and not link.is_muted
+               for link in boom.links)
+
+
+def node_geselecteerd(arg, omg):
+    boom = _boom(arg, omg)
+    actief = boom.nodes.active if boom is not None else None
+    return actief is not None and actief.bl_idname == arg["node"] and actief.select
+
+
+def node_verplaatst(arg, omg):
+    node = _node(_boom(arg, omg), arg["node"])
+    start = omg.start_nodes.get(arg["object"], {}).get(node.name) if node is not None else None
+    return start is not None and (node.location - start["plek"]).length >= arg["minimaal"]
+
+
+def node_beeld_veranderd(arg, omg):
+    """Ingezoomd, uitgezoomd of geschoven in de Shader Editor (relatief aan de breedte van het beeld)."""
+    if omg.node_beeld is None or omg.start_node_beeld is None:
+        return False
+    x0, y0, x1, y1 = omg.start_node_beeld
+    nx0, ny0, nx1, ny1 = omg.node_beeld
+    breedte = max(1e-6, x1 - x0)
+    zoom = abs((nx1 - nx0) / breedte - 1.0)
+    schuif = math.hypot((nx0 + nx1 - x0 - x1) / 2, (ny0 + ny1 - y0 - y1) / 2) / breedte
+    return max(zoom, schuif) >= arg["minimaal"]
+
+
+def kleurverloop_gekleurd(arg, omg):
+    """Een Color Ramp met minstens één echte kleur (niet zwart, wit of grijs)."""
+    boom = _boom(arg, omg)
+    if boom is None:
+        return False
+    return any(max(e.color[:3]) - min(e.color[:3]) >= 0.15
+               for n in boom.nodes if n.bl_idname == "ShaderNodeValToRGB" for e in n.color_ramp.elements)
 
 
 def modaal_geannuleerd(arg, omg):
@@ -721,7 +861,7 @@ def modaal_geannuleerd(arg, omg):
 PREDICATEN = {naam: functie for naam, functie in globals().items()
               if callable(functie) and not naam.startswith("_") and naam not in
               {"evalueer", "operatornaam", "Kijk", "Omgeving", "Quaternion", "Vector", "dataclass", "field",
-               "mesh_gegevens"}}
+               "mesh_gegevens", "node_toestand"}}
 
 
 def evalueer(pred, omg):

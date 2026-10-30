@@ -146,9 +146,17 @@ def _valideer_les(les, register, alle_ids, fouten):
         fouten.append(f"{plek}: demo {les['demo']!r} bestaat niet")
     if les.get("demo") and "demo" not in les.get("_teksten", {}):
         fouten.append(f"{plek}: een demo heeft een tekst 'demo' nodig")
+    if les.get("weergave", "SOLID") not in schema.WEERGAVEN:
+        fouten.append(f"{plek}: weergave is een van {', '.join(sorted(schema.WEERGAVEN))}")
     for i, obj in enumerate(les.get("beginscene", []) or []):
         if not isinstance(obj, dict) or obj.get("soort") not in schema.BEGINSCENE_SOORTEN or not obj.get("naam"):
             fouten.append(f"{plek} › beginscene[{i}]: verwacht soort ({', '.join(sorted(schema.BEGINSCENE_SOORTEN))}) en naam")
+        elif "materiaal" in obj:
+            materiaal = obj["materiaal"]
+            if not isinstance(materiaal, dict) or set(materiaal) - schema.MATERIAALVELDEN:
+                fouten.append(f"{plek} › beginscene[{i}]: materiaal kent alleen {', '.join(sorted(schema.MATERIAALVELDEN))}")
+            elif "kleur" in materiaal and len(materiaal["kleur"]) != 3:
+                fouten.append(f"{plek} › beginscene[{i}]: kleur is [r, g, b]")
 
     stappen = les.get("stappen") or []
     stap_ids = [s.get("id") for s in stappen if isinstance(s, dict)]

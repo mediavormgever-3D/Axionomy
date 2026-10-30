@@ -151,6 +151,7 @@ class Motor:
         with bpy.context.temp_override(window=window, screen=window.screen):
             scene.bouw_beginscene(les)
         scene.zet_render(window.scene, les.get("render"))
+        scene.kopieer_textures(les)
         if area is not None:
             # Elk hoofdstuk begint met het gewone selectiegereedschap: met bijv. Scale actief tekent
             # Blender de Move gizmo niet (de tool heeft dan een eigen gizmo).
@@ -158,7 +159,10 @@ class Motor:
                 bpy.ops.wm.tool_set_by_id(name="builtin.select_box", space_type='VIEW_3D')
         if space is not None:
             vangnet.zet_beginbeeld(space, les)
-        scene.undo_punt(window, f"{NAAM}: begin {les['id']}")
+            # Elk hoofdstuk begint in Solid, tenzij het iets anders vraagt: in Solid toont Blender
+            # de Viewport Display-kleur, niet de Base Color, dus materiaalhoofdstukken kiezen MATERIAL.
+            space.shading.type = les.get("weergave", "SOLID")
+        scene.na_opbouw(window, f"{NAAM}: begin {les['id']}")
         if met_demo and les.get("demo") and stap == 0:
             self.start_demo()
         else:
@@ -181,7 +185,7 @@ class Motor:
                     scene.maak_leeg(instellingen_terug=False)
                 else:
                     scene.bouw_beginscene(self.les, instellingen_terug=False)
-            scene.undo_punt(window, f"{NAAM}: nieuwe scene")
+            scene.na_opbouw(window, f"{NAAM}: nieuwe scene")
         self.pas_ui_toe()
         if stap.get("beginbeeld") and window is not None:  # bijv. een eindopdracht begint met overzicht
             _, _, space = onthulling.viewport(window)
@@ -254,6 +258,7 @@ class Motor:
 
     def start_demo(self):
         window = venster()
+        self.stop_demo()  # bijv. Herhaal tijdens de demo: anders blijven de oude demo-objecten staan
         _, _, space = onthulling.viewport(window)
         try:
             with bpy.context.temp_override(window=window, screen=window.screen):
@@ -264,6 +269,13 @@ class Motor:
         if self.demo is None:
             self.start_stap(0)
             return
+        # De demo speelt op een leeg toneel: de beginscene staat vaak op dezelfde plek (dubbele
+        # objecten). Lampen, camera's en het decor (bijv. de vloer) blijven. Na de demo bouwt
+        # einde_demo de beginscene opnieuw op.
+        eigen = set(self.demo.objecten) | set(self.demo.decor)
+        for obj in window.scene.objects:
+            if obj.name not in eigen and obj.type not in {'LIGHT', 'CAMERA'}:
+                obj.hide_set(True, view_layer=window.view_layer)
         self.modus = "demo"
         self.pas_ui_toe()
         self.demo_begin = time.monotonic()
@@ -286,7 +298,7 @@ class Motor:
             scene.bouw_beginscene(self.les)
         if space is not None:
             vangnet.zet_beginbeeld(space, self.les)
-        scene.undo_punt(window, f"{NAAM}: na demo")
+        scene.na_opbouw(window, f"{NAAM}: na demo")
         self.start_stap(0)
 
     # --- meten -----------------------------------------------------------------------------
@@ -317,7 +329,11 @@ class Motor:
         omg.gereedschap = tool.idname if tool else ""
         omg.projecteer = lambda punt: view3d_utils.location_3d_to_region_2d(region, rv3d, punt)
         omg.regiogrootte = (max(1, region.width), max(1, region.height))
+        omg.node_beeld = onthulling.node_beeld(window)
         if begin:
+            omg.start_node_beeld = omg.node_beeld
+            omg.start_nodes = {naam: predicaten.node_toestand(obj) for naam, obj in omg.objecten.items()
+                               if getattr(obj, "active_material", None) is not None}
             omg.start_kijk = omg.kijk
             omg.start_plek = {naam: obj.location.copy() for naam, obj in omg.objecten.items()}
             omg.start_rotatie = {naam: obj.matrix_world.to_quaternion() for naam, obj in omg.objecten.items()}
@@ -466,7 +482,7 @@ class Motor:
         with bpy.context.temp_override(window=window, screen=window.screen):
             bpy.ops.wm.save_as_mainfile(filepath=str(pad), copy=True, check_existing=False)
             scene.bouw_beginscene(self.les)
-        scene.undo_punt(window, f"{NAAM}: vrij spelen")
+        scene.na_opbouw(window, f"{NAAM}: vrij spelen")
         self.modus = "vrij"
         self.pas_ui_toe()
         self._toon(["Vrij spelen: probeer alles uit wat je tot nu toe hebt geleerd.",

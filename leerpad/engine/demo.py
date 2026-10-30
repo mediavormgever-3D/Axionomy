@@ -43,6 +43,11 @@ class Demo:
         self.objecten = []
         self.lijnen = []      # markeringen voor ui/aanwijzen
         self.einde = 0.0
+        self.map = None       # map van het hoofdstuk (voor textures)
+        self.materialen = []
+        self.afbeeldingen = []
+        self.shading = None   # oorspronkelijke weergave, als de demo die verandert
+        self.decor = {"Floor"}  # objecten uit de beginscene die tijdens de demo zichtbaar blijven
 
     # --- bouwstenen ------------------------------------------------------------------------
 
@@ -69,8 +74,91 @@ class Demo:
         self.objecten.append(obj.name)
         return obj.name
 
+    def bol(self, plek=(0.0, 0.0, 1.0)):
+        obj = scene.maak_bol("Demo-bol", plek)
+        obj.scale = (0.0, 0.0, 0.0)
+        self.objecten.append(obj.name)
+        return obj.name
+
     def _obj(self, naam):
         return bpy.data.objects.get(naam)
+
+    # --- materialen ------------------------------------------------------------------------
+
+    def materiaal(self, naam, kleur=(0.8, 0.8, 0.8), metallic=0.0, roughness=0.5):
+        """Meteen een materiaal (Principled BSDF) op het object."""
+        mat = scene.maak_materiaal(self._obj(naam), "Demo-materiaal", kleur, metallic, roughness)
+        self.materialen.append(mat.name)
+        return mat.name
+
+    def _bsdf(self, naam):
+        obj = self._obj(naam)
+        mat = obj.active_material if obj is not None else None
+        return mat.node_tree.nodes.get("Principled BSDF") if mat is not None else None
+
+    def kleur(self, naam, begin, duur, naar, invoer="Base Color"):
+        """Een kleur van de Principled BSDF (bijv. Base Color of Emission Color) vloeiend naar een andere."""
+        basis = {}
+
+        def zet(f):
+            bsdf = self._bsdf(naam)
+            if bsdf is not None:
+                socket = bsdf.inputs[invoer]
+                basis.setdefault("kleur", Vector(socket.default_value[:3]))
+                socket.default_value = (*basis["kleur"].lerp(Vector(naar), _zacht(f)), 1.0)
+        self._actie(begin, duur, zet)
+
+    def invoer(self, naam, begin, duur, invoer, naar):
+        """Een getal van de Principled BSDF (bijv. Roughness) vloeiend naar een andere waarde."""
+        basis = {}
+
+        def zet(f):
+            bsdf = self._bsdf(naam)
+            if bsdf is not None:
+                socket = bsdf.inputs[invoer]
+                basis.setdefault("waarde", socket.default_value)
+                socket.default_value = basis["waarde"] + (naar - basis["waarde"]) * _zacht(f)
+        self._actie(begin, duur, zet)
+
+    def afbeelding(self, naam, begin, bestand):
+        """Op tijdstip `begin` een Image Texture (uit de map textures/ van het hoofdstuk) aan Base Color."""
+        def zet(_f):
+            bsdf = self._bsdf(naam)
+            if bsdf is None or bsdf.inputs["Base Color"].is_linked:
+                return
+            boom = bsdf.id_data
+            node = boom.nodes.new("ShaderNodeTexImage")
+            node.location = (bsdf.location.x - 320, bsdf.location.y)
+            node.image = bpy.data.images.load(str(self.map / "textures" / bestand), check_existing=True)
+            self.afbeeldingen.append(node.image.name)
+            boom.links.new(node.outputs["Color"], bsdf.inputs["Base Color"])
+        self._actie(begin, 0.01, zet)
+
+    def ruis(self, naam, begin, kleuren, schaal=5.0):
+        """Op tijdstip `begin` een Noise Texture via een Color Ramp (twee kleuren) aan Base Color."""
+        def zet(_f):
+            bsdf = self._bsdf(naam)
+            if bsdf is None or bsdf.inputs["Base Color"].is_linked:
+                return
+            boom = bsdf.id_data
+            ruis = boom.nodes.new("ShaderNodeTexNoise")
+            ruis.inputs["Scale"].default_value = schaal
+            ruis.location = (bsdf.location.x - 560, bsdf.location.y)
+            verloop = boom.nodes.new("ShaderNodeValToRGB")
+            verloop.location = (bsdf.location.x - 300, bsdf.location.y)
+            for element, kleur in zip(verloop.color_ramp.elements, kleuren):
+                element.color = (*kleur, 1.0)
+            boom.links.new(ruis.outputs[0], verloop.inputs[0])
+            boom.links.new(verloop.outputs["Color"], bsdf.inputs["Base Color"])
+        self._actie(begin, 0.01, zet)
+
+    def weergave(self, begin, soort):
+        """Viewport Shading, bijv. MATERIAL: in Solid zijn materialen niet te zien. Na de demo terug."""
+        def zet(_f):
+            if self.shading is None:
+                self.shading = self.space.shading.type
+            self.space.shading.type = soort
+        self._actie(begin, 0.01, zet)
 
     def verschijn(self, naam, begin, duur=0.6):
         def zet(f):
@@ -218,6 +306,19 @@ class Demo:
                     bpy.data.meshes.remove(mesh)
         self.objecten.clear()
         self.lijnen.clear()
+        for naam in self.materialen:
+            mat = bpy.data.materials.get(naam)
+            if mat is not None and mat.users == 0:
+                bpy.data.materials.remove(mat)
+        for naam in self.afbeeldingen:
+            afbeelding = bpy.data.images.get(naam)
+            if afbeelding is not None and afbeelding.users == 0:
+                bpy.data.images.remove(afbeelding)
+        self.materialen.clear()
+        self.afbeeldingen.clear()
+        if self.shading is not None:
+            self.space.shading.type = self.shading
+            self.shading = None
 
 
 def laad(les, space):
@@ -230,5 +331,6 @@ def laad(les, space):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     d = Demo(space)
+    d.map = les["_map"]
     module.demo(d)
     return d

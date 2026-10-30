@@ -6,7 +6,8 @@
   aan (`VIEW3D_HT_header.append`), en dat mislukte toen de klasse weg was (gemeten).
 - De Toolbar toont alleen ontgrendeld gereedschap: `VIEW3D_PT_tools_active.tools_from_context`
   krijgt een filter.
-- Een menu met ontgrendelde items (bijv. het Add-menu, Shift+A) tekent alleen die items.
+- Een menu met ontgrendelde items (bijv. het Add-menu, Shift+A) tekent alleen die items. Ook het
+  Add-menu van de Shader Editor (`NODE_MT_add`): plat, zonder Blenders submenu's.
 Alles wordt bij unregister teruggezet.
 """
 
@@ -78,7 +79,8 @@ def _tools_gefilterd(context, mode=None):
 def _maak_menu_draw(menunaam):
     def draw(self, context):
         layout = self.layout
-        layout.operator_context = 'EXEC_REGION_WIN'  # zoals Blender: meteen op de 3D Cursor
+        # Zoals Blender: in de viewport meteen op de 3D Cursor, in de Shader Editor aan de muis.
+        layout.operator_context = _MENU_CONTEXT.get(menunaam, 'EXEC_REGION_WIN')
         items = _interface().menu.get(menunaam, [])
         if not items:
             layout.label(text="(nog leeg)")
@@ -89,7 +91,8 @@ def _maak_menu_draw(menunaam):
     return draw
 
 
-GEFILTERDE_MENUS = ("VIEW3D_MT_add", "OBJECT_MT_modifier_add", "VIEW3D_MT_object_context_menu")
+GEFILTERDE_MENUS = ("VIEW3D_MT_add", "OBJECT_MT_modifier_add", "VIEW3D_MT_object_context_menu", "NODE_MT_add")
+_MENU_CONTEXT = {"NODE_MT_add": 'INVOKE_REGION_WIN'}
 
 
 def register():

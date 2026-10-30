@@ -1,0 +1,79 @@
+id: h33-procedureel
+nummer: 33
+titel: Procedurele textures
+leerdoel: Je weet dat Blender zelf patronen kan uitrekenen (een procedurele texture), zonder afbeelding. Je kunt een Noise Texture via een Color Ramp aan Base Color verbinden en de schaal en de kleuren aanpassen.
+vereist: [h32-image-texture]
+demo: demo.py
+weergave: MATERIAL
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [12, 12, 0.1], plek: [0, 0, -0.05], materiaal: {kleur: [0.35, 0.35, 0.38]}}
+  - {soort: bol, naam: Ball, plek: [0, 0, 1], materiaal: {kleur: [0.8, 0.8, 0.8], roughness: 0.4}}
+
+stappen:
+  - id: noise
+    tekst: noise
+    nieuw: menu.shader_noise
+    vereist_scene: {materiaal: {object: Ball}}
+    klaar_als: {node_bestaat: {object: Ball, node: ShaderNodeTexNoise}}
+    hint: {na_seconden: 40, tekst: noise_hint}
+
+  - id: kleur
+    tekst: kleur
+    vereist_scene: {materiaal: {object: Ball}}
+    klaar_als: {shader_invoer: {object: Ball, invoer: Base Color, gekoppeld: ShaderNodeTexNoise}}
+    hint: {na_seconden: 40, tekst: kleur_hint}
+
+  - id: schaal
+    tekst: schaal
+    vereist_scene: {node_bestaat: {object: Ball, node: ShaderNodeTexNoise}}
+    klaar_als: {shader_invoer: {object: Ball, node: ShaderNodeTexNoise, invoer: Scale, veranderd: true}}
+    hint: {na_seconden: 40, tekst: schaal_hint}
+
+  - id: colorramp
+    tekst: colorramp
+    nieuw: menu.shader_colorramp
+    vereist_scene: {materiaal: {object: Ball}}
+    klaar_als: {node_bestaat: {object: Ball, node: ShaderNodeValToRGB}}
+    hint: {na_seconden: 40, tekst: colorramp_hint}
+
+  - id: keten
+    tekst: keten
+    vereist_scene: {materiaal: {object: Ball}}
+    klaar_als:
+      alle:
+        - {node_verbonden: {object: Ball, van: ShaderNodeTexNoise, uitvoer: Factor, naar: ShaderNodeValToRGB}}
+        - {shader_invoer: {object: Ball, invoer: Base Color, gekoppeld: ShaderNodeValToRGB}}
+    hint: {na_seconden: 60, tekst: keten_hint}
+
+  - id: kleuren
+    tekst: kleuren
+    vereist_scene: {node_bestaat: {object: Ball, node: ShaderNodeValToRGB}}
+    klaar_als: {kleurverloop_gekleurd: {object: Ball}}
+    hint: {na_seconden: 45, tekst: kleuren_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    nieuwe_scene: true
+    beginbeeld: true
+    vereist_scene: {materiaal: {object: Ball}}
+    klaar_als:
+      alle:
+        - {node_verbonden: {object: Ball, van: ShaderNodeTexNoise, naar: ShaderNodeValToRGB}}
+        - {shader_invoer: {object: Ball, invoer: Base Color, gekoppeld: ShaderNodeValToRGB}}
+        - {kleurverloop_gekleurd: {object: Ball}}
+        - een_van:
+            - {shader_invoer: {object: Ball, node: ShaderNodeTexNoise, invoer: Scale, maximaal: 4.5}}
+            - {shader_invoer: {object: Ball, node: ShaderNodeTexNoise, invoer: Scale, minimaal: 5.5}}
+    hint: {na_seconden: 120, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: Image Texture (H32)", hoofdstuk: h32-image-texture, stap: toevoegen}
+      - {titel: "Nog eens: nodes verbinden (H31)", hoofdstuk: h31-shader-editor, stap: vast}
+    verdieping:
+      - {titel: "Blender Manual: Noise Texture Node", url: "https://docs.blender.org/manual/en/5.2/render/shader_nodes/textures/noise.html"}
+      - {titel: "Blender Manual: Color Ramp Node", url: "https://docs.blender.org/manual/en/5.2/render/shader_nodes/color/color_ramp.html"}

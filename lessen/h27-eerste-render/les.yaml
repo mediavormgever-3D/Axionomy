@@ -20,6 +20,7 @@ stappen:
 
   - id: opslaan
     tekst: opslaan
+    nieuw: toets.bestandskiezer
     klaar_als: {bestand_bewaard: {extensies: [.png, .jpg, .jpeg]}}
     hint: {na_seconden: 60, tekst: opslaan_hint}
 

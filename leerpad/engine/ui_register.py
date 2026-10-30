@@ -22,6 +22,7 @@ class Interface:
     tabs: set = field(default_factory=set)         # tabs in de Properties-editor, bijv. OBJECT
     panels: set = field(default_factory=set)       # panels in de Properties-editor, bijv. OBJECT_PT_transform
     voorkeuren: set = field(default_factory=set)   # voorkeuren die aan staan, bijv. view.show_navigate_ui
+    invoer: dict = field(default_factory=dict)     # shader-node → invoer in de Material-tab, bijv. Base Color
 
 
 def bereken(register, ontgrendeld, tijdelijk_uit=(), les_id=None):
@@ -59,6 +60,8 @@ def bereken(register, ontgrendeld, tijdelijk_uit=(), les_id=None):
             interface.editors.add(item["soort"])
         elif mechanisme == "voorkeur":
             interface.voorkeuren.add(item["pad"])
+        elif mechanisme == "invoer":
+            interface.invoer.setdefault(item["node"], set()).update(item["invoer"])
         interface.toetsen.extend(item.get("toetsen", []) or [])
         interface.tabs.update(item.get("tabs", []) or [])
         interface.header.update(item.get("header_elementen", []) or [])  # bijv. Edit Mode: Tab én knoppen

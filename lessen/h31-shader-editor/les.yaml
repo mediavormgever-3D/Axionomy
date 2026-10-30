@@ -1,0 +1,75 @@
+id: h31-shader-editor
+nummer: 31
+titel: De Shader Editor
+leerdoel: Je weet dat een materiaal uit nodes bestaat die met lijnen aan elkaar zitten. Je kunt in de Shader Editor nodes kiezen, verslepen, verbinden en toevoegen.
+vereist: [h30-glans-en-metaal]
+demo: demo.py
+weergave: MATERIAL
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [12, 12, 0.1], plek: [0, 0, -0.05], materiaal: {kleur: [0.35, 0.35, 0.38]}}
+  - {soort: bol, naam: Ball, plek: [0, 0, 1], materiaal: {kleur: [0.1, 0.3, 0.8], roughness: 0.3}}
+
+stappen:
+  - id: editor
+    tekst: editor
+    nieuw: editor.shader
+    vereist_scene: {materiaal: {object: Ball}}
+    klaar_als: {node_geselecteerd: {object: Ball, node: ShaderNodeBsdfPrincipled}}
+    hint: {na_seconden: 40, tekst: editor_hint}
+
+  - id: verslepen
+    tekst: verslepen
+    vereist_scene: {materiaal: {object: Ball}}
+    klaar_als: {node_verplaatst: {object: Ball, node: ShaderNodeBsdfPrincipled, minimaal: 60}}
+    hint: {na_seconden: 30, tekst: verslepen_hint}
+
+  - id: rondkijken
+    tekst: rondkijken
+    klaar_als: {node_beeld_veranderd: {minimaal: 0.15}}
+    hint: {na_seconden: 30, tekst: rondkijken_hint}
+
+  - id: waarde
+    tekst: waarde
+    vereist_scene: {materiaal: {object: Ball}}
+    klaar_als: {shader_invoer: {object: Ball, invoer: Base Color, veranderd: true}}
+    hint: {na_seconden: 40, tekst: waarde_hint}
+
+  - id: los
+    tekst: los
+    nieuw: toets.node_verbinden
+    vereist_scene: {materiaal: {object: Ball}}
+    klaar_als:
+      niet: {node_verbonden: {object: Ball, van: ShaderNodeBsdfPrincipled, naar: ShaderNodeOutputMaterial, invoer: Surface}}
+    hint: {na_seconden: 40, tekst: los_hint}
+
+  - id: vast
+    tekst: vast
+    vereist_scene: {materiaal: {object: Ball}}
+    klaar_als: {node_verbonden: {object: Ball, van: ShaderNodeBsdfPrincipled, naar: ShaderNodeOutputMaterial, invoer: Surface}}
+    hint: {na_seconden: 40, tekst: vast_hint}
+
+  - id: toevoegen
+    tekst: toevoegen
+    nieuw: menu.shader_emission
+    vereist_scene: {materiaal: {object: Ball}}
+    klaar_als: {node_bestaat: {object: Ball, node: ShaderNodeEmission}}
+    hint: {na_seconden: 30, tekst: toevoegen_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    vereist_scene: {materiaal: {object: Ball}}
+    klaar_als:
+      alle:
+        - {node_verbonden: {object: Ball, van: ShaderNodeEmission, naar: ShaderNodeOutputMaterial, invoer: Surface}}
+        - {shader_invoer: {object: Ball, node: ShaderNodeEmission, invoer: Strength, minimaal: 4.9}}
+    hint: {na_seconden: 90, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: Roughness en Metallic (H30)", hoofdstuk: h30-glans-en-metaal, stap: glanzend}
+    verdieping:
+      - {titel: "Blender Manual: Shader Editor", url: "https://docs.blender.org/manual/en/5.2/editors/shader_editor.html"}

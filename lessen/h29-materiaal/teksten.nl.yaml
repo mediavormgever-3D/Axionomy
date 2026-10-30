@@ -1,0 +1,53 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Tot nu toe was alles grijs. Met een materiaal bepaal je hoe het oppervlak eruitziet: de kleur, en straks ook of het glimt."
+  - "Zo kan dezelfde bol rood plastic zijn, blauw glas of groen rubber."
+
+tab:
+  waarom:
+    - "Een materiaal hoort bij een object. Je stelt het in op een eigen tab in de Properties-editor: Material."
+  hoe:
+    - "Klik op de bol in het midden. Klik dan in de Properties-editor op de tab met het rood-witte bolletje: Material."
+tab_hint:
+  - "De tabs staan in een smalle kolom links in de Properties-editor. Het rood-witte bolletje staat onderaan. Zie je hem niet? Klik dan eerst op de bol."
+
+nieuw:
+  waarom:
+    - "De bol heeft nog geen materiaal. Je maakt er een met één klik."
+  hoe:
+    - "Klik op de knop New. Er staat nu een materiaal met de naam Material, en daaronder het blok Surface."
+nieuw_hint:
+  - "De knop New staat bovenaan in de Material-tab, met een plusje ervoor."
+
+preview:
+  waarom:
+    - "In de gewone weergave, Solid, zie je materialen niet. Daarvoor is Material Preview: die toont de kleuren en het glimmen."
+  hoe:
+    - "Klik rechtsboven in de header van de viewport op het derde bolletje: Material Preview. Staat hij er al op? Dan ben je klaar."
+preview_hint:
+  - "De vier bolletjes rechts in de header zijn de weergaven: Wireframe, Solid, Material Preview en Rendered. Kies de derde."
+
+kleur:
+  waarom:
+    - "De belangrijkste instelling van een materiaal is de kleur. In Blender heet die Base Color."
+  hoe:
+    - "Klik in Surface op het witte vlak naast Base Color. Kies een kleur in de cirkel en klik daarna naast het venstertje."
+kleur_hint:
+  - "Het witte vlak staat naast het woord Base Color. In de kleurencirkel kies je de kleur, met de balk ernaast maak je hem lichter of donkerder."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Kleur de hele scene."
+  hoe:
+    - "Geef de kubus, de cilinder en de vloer elk een eigen materiaal, met een eigen kleur. Klik steeds eerst op het object en dan op New."
+eindopdracht_hint:
+  - "Klik op de kubus, klik op New en kies een kleur. Doe hetzelfde met de cilinder en met de vloer. Alle drie een andere kleur, en geen grijs."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! Elk object heeft nu zijn eigen materiaal."
+    - "Een materiaal maak je met New in de Material-tab. Base Color is de kleur, en je ziet materialen pas in Material Preview of Rendered."
+  hoe:
+    - "Klik op Verder."

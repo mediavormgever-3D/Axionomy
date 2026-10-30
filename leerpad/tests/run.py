@@ -325,6 +325,77 @@ def tijdelijk_uit_haalt_gizmo_weg():
     assert len(zonder.toetsen) == len(vol.toetsen) - 1
 
 
+@test
+def materialen_en_nodes():
+    import bpy
+    from leerpad.engine import scene
+    ev = predicaten.evalueer
+    bol = scene.maak_bol("Testbol")
+    kubus = scene.maak_kubus("Testkubus")
+    assert bol.data.uv_layers, "een mesh van de motor heeft een UV-map (nodig voor een Image Texture)"
+    omg = _omg(SCHUIN, objecten={"Testbol": bol, "Testkubus": kubus})
+    assert not ev({"materiaal": {"object": "Testbol"}}, omg)
+    mat = scene.maak_materiaal(bol, kleur=(0.1, 0.3, 0.8))
+    assert ev({"materiaal": {"object": "Testbol"}}, omg)
+    assert mat.node_tree.nodes.active is None and not any(n.select for n in mat.node_tree.nodes)
+    omg.start_nodes = {"Testbol": predicaten.node_toestand(bol)}
+    bsdf = mat.node_tree.nodes["Principled BSDF"]
+    uit = mat.node_tree.nodes["Material Output"]
+    kleur = {"shader_invoer": {"object": "Testbol", "invoer": "Base Color", "veranderd": True}}
+    assert not ev(kleur, omg)
+    bsdf.inputs["Base Color"].default_value = (0.9, 0.3, 0.8, 1.0)
+    assert ev(kleur, omg)
+    assert ev({"shader_invoer": {"object": "Testbol", "invoer": "Roughness", "minimaal": 0.4, "maximaal": 0.6}}, omg)
+    # Kiezen en verslepen
+    assert not ev({"node_geselecteerd": {"object": "Testbol", "node": "ShaderNodeBsdfPrincipled"}}, omg)
+    bsdf.select = True
+    mat.node_tree.nodes.active = bsdf
+    assert ev({"node_geselecteerd": {"object": "Testbol", "node": "ShaderNodeBsdfPrincipled"}}, omg)
+    verplaatst = {"node_verplaatst": {"object": "Testbol", "node": "ShaderNodeBsdfPrincipled", "minimaal": 60}}
+    assert not ev(verplaatst, omg)
+    bsdf.location.x -= 100
+    assert ev(verplaatst, omg)
+    # Verbinden en losmaken
+    verbonden = {"node_verbonden": {"object": "Testbol", "van": "ShaderNodeBsdfPrincipled",
+                                    "naar": "ShaderNodeOutputMaterial", "invoer": "Surface"}}
+    assert ev(verbonden, omg)
+    mat.node_tree.links.remove(uit.inputs["Surface"].links[0])
+    assert ev({"niet": verbonden}, omg)
+    # Image Texture: bestaat, met afbeelding, gekoppeld aan Base Color (dan telt de waarde niet meer)
+    beeld = mat.node_tree.nodes.new("ShaderNodeTexImage")
+    assert ev({"node_bestaat": {"object": "Testbol", "node": "ShaderNodeTexImage"}}, omg)
+    assert not ev({"node_bestaat": {"object": "Testbol", "node": "ShaderNodeTexImage", "afbeelding": True}}, omg)
+    beeld.image = bpy.data.images.new("testbeeld", 4, 4)
+    assert ev({"node_bestaat": {"object": "Testbol", "node": "ShaderNodeTexImage", "afbeelding": True}}, omg)
+    mat.node_tree.links.new(beeld.outputs["Color"], bsdf.inputs["Base Color"])
+    assert ev({"shader_invoer": {"object": "Testbol", "invoer": "Base Color", "gekoppeld": "ShaderNodeTexImage"}}, omg)
+    assert not ev(kleur, omg)
+    # Color Ramp: standaard zwart-wit telt niet als gekleurd
+    verloop = mat.node_tree.nodes.new("ShaderNodeValToRGB")
+    assert not ev({"kleurverloop_gekleurd": {"object": "Testbol"}}, omg)
+    verloop.color_ramp.elements[0].color = (0.8, 0.1, 0.0, 1.0)
+    assert ev({"kleurverloop_gekleurd": {"object": "Testbol"}}, omg)
+    # Verschillende kleuren: de kubus heeft nog geen materiaal, daarna grijs, daarna rood
+    paar = {"kleuren_verschillend": {"objecten": ["Testbol", "Testkubus"]}}
+    beeld_link = bsdf.inputs["Base Color"].links[0]
+    mat.node_tree.links.remove(beeld_link)
+    assert not ev(paar, omg)
+    scene.maak_materiaal(kubus)
+    assert not ev(paar, omg)
+    kubus.active_material.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.9, 0.1, 0.1, 1)
+    assert ev(paar, omg)
+    # Beeld in de Shader Editor: zoom of schuif relatief aan de breedte
+    omg.start_node_beeld = (0, 0, 100, 50)
+    omg.node_beeld = (0, 0, 110, 55)
+    assert not ev({"node_beeld_veranderd": {"minimaal": 0.25}}, omg)
+    omg.node_beeld = (-20, 0, 140, 80)
+    assert ev({"node_beeld_veranderd": {"minimaal": 0.25}}, omg)
+    for obj in (bol, kubus):
+        bpy.data.objects.remove(obj)
+    scene.maak_leeg()
+    assert "testbeeld" not in bpy.data.images and not [m for m in bpy.data.materials if m.users == 0]
+
+
 def _kmi(idname, type_, value="PRESS", shift=0, ctrl=0, alt=0, any_=False):
     return SimpleNamespace(idname=idname, type=type_, value=value, shift=shift, ctrl=ctrl, alt=alt, any=any_)
 
@@ -339,6 +410,14 @@ def whitelist_let_op_modifiers():
     assert not sneltoetsen.toegestaan("Object Mode", _kmi("transform.translate", "LEFTMOUSE", "CLICK_DRAG"), [g])
     gizmo = {"keymap": ["Generic Gizmo"], "operator": "gizmogroup.gizmo_tweak", "toets": "LEFTMOUSE", "elke_modifier": True}
     assert sneltoetsen.toegestaan("Generic Gizmo", _kmi("gizmogroup.gizmo_tweak", "LEFTMOUSE", any_=True, shift=-1), [gizmo])
+
+
+@test
+def timers_blijven_aan():
+    # Afspelen (TIMER0) en vloeiende beeldovergangen (TIMER1) zijn geen invoer van de student.
+    assert sneltoetsen.systeem(_kmi("screen.animation_step", "TIMER0", "ANY", any_=True))
+    assert sneltoetsen.systeem(_kmi("view2d.smoothview", "TIMER1", "ANY", any_=True))
+    assert not sneltoetsen.systeem(_kmi("view3d.select", "LEFTMOUSE", "CLICK"))
 
 
 def main():

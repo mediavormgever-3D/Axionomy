@@ -1,0 +1,77 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Achter elk materiaal zit een schema van blokjes met lijnen ertussen. Een blokje heet een node."
+  - "Met nodes kun je veel meer dan met de Material-tab: een bol kan bijvoorbeeld zelf licht geven."
+
+editor:
+  waarom:
+    - "Onder de viewport staat nu de Shader Editor. Daarin zie je het materiaal van het gekozen object als nodes."
+  hoe:
+    - "Klik eerst op de bol. Klik dan in de Shader Editor op de grote node Principled BSDF: hij krijgt een witte rand."
+editor_hint:
+  - "Zie je geen nodes? Klik dan eerst in de viewport op de bol. Klik daarna in de Shader Editor op de groene kopregel waar Principled BSDF staat."
+
+verslepen:
+  waarom:
+    - "Nodes mag je neerzetten waar je wilt. Een opgeruimd schema lees je makkelijker."
+  hoe:
+    - "Klik op de kopregel van Principled BSDF, houd de muisknop ingedrukt en sleep de node een stukje opzij."
+verslepen_hint:
+  - "Pak de node bij de groene kopregel bovenaan, niet bij een schuifje. Je kunt ook op de node klikken, G drukken en de muis bewegen."
+
+rondkijken:
+  waarom:
+    - "Een schema kan groot worden. Rondkijken gaat hier bijna zoals in de viewport, maar alles is plat: draaien kan niet."
+  hoe:
+    - "Zoom met het scrollwiel. Schuif met de middelste muisknop ingedrukt. Kwijt? Wijs in de Shader Editor en druk op Home: dan zie je alles."
+rondkijken_hint:
+  - "Wijs met de muis in de Shader Editor en draai aan het scrollwiel."
+
+waarde:
+  waarom:
+    - "De Principled BSDF is hetzelfde als het blok Surface in de Material-tab. Je kunt dus ook hier de kleur veranderen."
+  hoe:
+    - "Klik in de node op het gekleurde vlak naast Base Color en kies een andere kleur."
+waarde_hint:
+  - "Het kleurvlak staat in de node, rechts naast Base Color. Je kunt ook inzoomen als de node klein is."
+
+los:
+  waarom:
+    - "De lijn van BSDF naar Surface zegt: dit is het oppervlak van de bol. Zonder die lijn heeft de bol geen oppervlak."
+  hoe:
+    - "Pak de lijn vast bij het groene bolletje Surface, links op Material Output, en sleep hem weg in de lege ruimte. De bol wordt zwart."
+los_hint:
+  - "Begin precies op het groene bolletje naast het woord Surface. Houd de muisknop ingedrukt, sleep een stuk weg en laat los."
+
+vast:
+  waarom:
+    - "Verbinden doe je door van een bolletje naar een ander bolletje te slepen. Zo'n bolletje heet een socket."
+  hoe:
+    - "Sleep van het groene bolletje BSDF, rechts op Principled BSDF, naar het bolletje Surface. Komt er een lange lijst? Druk dan op Esc en probeer het opnieuw."
+vast_hint:
+  - "Begin op het bolletje rechts naast BSDF en laat pas los als je precies op het bolletje Surface staat. De lijst verschijnt als je loslaat in de lege ruimte."
+
+toevoegen:
+  waarom:
+    - "Een nieuwe node voeg je toe zoals een nieuw object: met Shift+A. Emission is een shader die licht geeft."
+  hoe:
+    - "Wijs met de muis in de Shader Editor, druk Shift+A en kies Emission. Klik om de node neer te zetten."
+toevoegen_hint:
+  - "Houd Shift ingedrukt en druk op A, terwijl de muis in de Shader Editor staat (niet in de viewport)."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Laat de bol gloeien."
+  hoe:
+    - "Verbind de uitgang Emission met Surface. Zet in de node Strength op 5 of hoger en kies een kleur bij Color."
+eindopdracht_hint:
+  - "Sleep van het groene bolletje rechts op de Emission-node naar Surface. Dubbelklik dan op Strength en typ 5."
+
+terugblik:
+  waarom:
+    - "Prachtig! Je bol geeft nu zelf licht."
+    - "Een materiaal is een schema van nodes. Je verbindt sockets door te slepen, je voegt nodes toe met Shift+A, en de lijn naar Surface bepaalt wat je ziet."
+  hoe:
+    - "Klik op Verder."

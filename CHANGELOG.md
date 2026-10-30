@@ -5,6 +5,29 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Versies
 ## [Onuitgebracht]
 
 ### Toegevoegd
+- Bouwfase 3, blok A (leerfase 5, materialen): H29 *Wat is een materiaal* (Material-tab, New, Material Preview, Base Color), H30 *Glans en metaal* (Roughness, Metallic; goud), H31 *De Shader Editor* (nodes kiezen, verslepen, rondkijken, verbinden, Shift+A ▸ Emission; gloeiende bol), H32 *Image Texture* (Open, verbinden; houten kist en tegelvloer), H33 *Procedurele textures* (Noise Texture, Color Ramp; lava of marmer).
+- Motor: Material-tab met eigen panels en mechanisme `invoer` (D-51); Shader Editor als editor onder de viewport met gefilterd Add-menu (D-57); predicaten `materiaal`, `shader_invoer`, `kleuren_verschillend`, `node_bestaat`, `node_verbonden`, `node_geselecteerd`, `node_verplaatst`, `node_beeld_veranderd`, `kleurverloop_gekleurd`; beginscene met `materiaal`; hoofdstukveld `weergave` (D-56); textures per hoofdstuk naar Afbeeldingen\Blenama4D\Textures (D-54); demo-hulpen voor materialen en textures.
+- `tools/textures/maak_textures.py`: zelf gemaakte textures `hout.png` en `tegels.png`.
+- Headless tests voor materialen en nodes en voor timer-items (24 tests); scenariotest H29–H33 (65 controles) met echte Shift+A, node-klikken, slepen en verbinden; testhulp voor de Shader Editor in `gui_hulp.py`. Volledige regressie H01–H33: 384/384.
+- `docs/05-bouwfase-3.md` met testresultaten, bevindingen en een speel-checklist.
+
+### Gewijzigd
+- Bestandskiezer: klikken, dubbelklikken en scrollen werken vanaf H27; scrollen in Outliner en Properties-editor vanaf H10 (D-53).
+- Demo's spelen op een leeg toneel: de beginscene is tijdens de demo verborgen, behalve lampen, camera's en de vloer (D-55).
+- Elk hoofdstuk begint in Solid, tenzij het een andere weergave vraagt (D-56).
+- Meshes van de motor hebben een UV-map, zoals Blenders eigen vormen.
+- PLAN: leerfasen 6–11 één nummer opgeschoven (D-48).
+
+### Gerepareerd
+- H28: afspelen met de spatiebalk bleef op één frame staan, omdat de whitelist ook Blenders timer-items uitzette (D-58). De H28-test controleert nu of de frames echt doorlopen.
+- H27: de hint vroeg om dubbelklikken in de bestandskiezer, maar dat stond dicht; ook Esc en Enter werkten daar niet (D-53).
+- Herhaal tijdens een demo liet de demo-objecten van de vorige keer staan.
+- Crash bij een klik in de Outliner vlak nadat de motor de scene opnieuw had opgebouwd (D-59).
+- Waarschuwing over een ongeldige escape (`\B`) in een docstring van `predicaten.py`.
+
+## [0.3.0] – 30-10-2026 – Bouwfase 2: H14–H28
+
+### Toegevoegd
 - Bouwfase 2, blok D (leerfase 3, Edit Mode): H14 *Waar bestaat een model uit?* (Tab, vertices/edges/faces), H15 *Selecteren in Edit Mode* (Select Mode 1/2/3, X-Ray), H16 *Vervormen* (G/R/S op onderdelen; piramide), H17 *Extruderen* (E; toren met uitbouw), H18 *Loop cuts* (Ctrl+R, scrollwiel; raster).
 - Motor: header-elementen Object/Edit Mode, Select Mode en X-Ray (D-44); predicaten `modus_is`, `selectiemodus`, `mesh_selectie`, `mesh_aantal`, `mesh_gegroeid`, `mesh_vervormd`, `hoogste_vertex`, `punt_boven`, `mesh_breedte` (D-45); `space.` als begin van een eigenschap-pad; terug naar Object Mode vóór de scene wordt vervangen.
 - Scenariotest H14–H18 (39 controles; loop cuts met de echte muis en het scrollwiel).
@@ -13,6 +36,7 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Versies
 - Scenariotest H19–H23 (35 controles; Add Modifier en rechtsklik via de echte menu's).
 - Bouwfase 2, blok F (leerfase 4, Bouwfase 2 af): H24 *Viewport Shading*, H25 *De camera* (camera-view, Focal Length, kadreren), H26 *Licht* (Power, Sun, kleur), H27 *Eerste render* (F12, Image ▸ Save As), H28 *Eerste animatie* (Timeline, keyframes met I, spatie, Ctrl+F12 naar MP4). *Eerste animatie* is H28 in plaats van H27b (D-48).
 - Motor: header-element Viewport Shading; mechanisme `voorkeur` (camera- en perspectiefknoppen bij de gizmo); Timeline als editor onderin; beginscene-soorten camera en licht; render-instellingen per hoofdstuk met uitvoer naar Afbeeldingen\Blenama4D (D-49); handlers voor render en animatie-render; predicaten `in_camerabeeld`, `gerenderd`, `animatie_gerenderd`, `keyframes`, `bestand_bewaard`, `speelt`; het render-venster (tijdelijk scherm) wordt overgeslagen (D-50).
+- Zip `dist/Blenama4D-0.3.0.zip` met H01–H28. Volledige regressie vanuit de uitgepakte zip: alle zeven scenariotests groen, 318/318 controles.
 
 ## [0.2.0] – 30-10-2026 – Bouwfase 2: H03–H13
 

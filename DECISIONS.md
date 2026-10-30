@@ -272,3 +272,48 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 **Status:** Genomen
 **Keuze:** F12 opent Blenders eigen render-venster (Image Editor). Daarin zijn de menu's (View, Image) volledig open; sneltoetsen blijven dicht door de whitelist.
 **Reden:** *Image ▸ Save As* is wat een student in elke tutorial ziet en nodig heeft. Het venster filteren zou veel werk zijn voor weinig risico: het bevat geen modelleer- of scenefuncties.
+
+### D-51 De Material-tab krijgt eigen panels
+**Status:** Genomen (Bouwfase 3, blok A)
+**Keuze:** De Material-tab toont twee panels van het leerpad: de materiaalkeuze (Blenders eigen `template_ID`: lijst, naam en New) en *Surface* met alleen de ontgrendelde invoer van de Principled BSDF (H29 Base Color, H30 Metallic en Roughness). Een gekoppelde invoer toont waar hij vandaan komt (bijv. *Image Texture*). Andere shaders (bijv. Emission) tonen al hun invoer. Blenders eigen materiaalpanels blijven dicht via het panelfilter (D-41). Nieuw mechanisme in het UI-register: `invoer`.
+**Reden:** Blenders Surface-panel toont alle 30 invoeren van de Principled BSDF tegelijk, plus zeven uitklapblokken. In de Shader Editor (H31) ziet de student de hele node wél; dan kent de student de drie belangrijkste al.
+
+### D-52 Zoeklijst na een losgelaten lijn in de Shader Editor (restrisico)
+**Status:** Genomen, ter beoordeling bij de speeltest
+**Keuze:** Een nieuwe lijn die je in lege ruimte loslaat, opent Blenders *link-drag-search*: een zoeklijst met álle passende nodes [Zeker, gemeten]. Die lijst tekent Blender in C, niet via `NODE_MT_add`, dus het menufilter werkt er niet op. We accepteren dit als restrisico (zoals D-26 en D-50); de tekst van H31 zegt: "Komt er een lange lijst? Druk dan op Esc." Een bestaande lijn losslepen opent de lijst niet [Zeker, gemeten].
+**Alternatief:** de motor haalt nodes weg die nog niet ontgrendeld zijn, met een melding. Dat voorkomt verrassingen, maar gooit ook iets weg wat de student net zelf deed. Kevin kiest na de speeltest.
+
+### D-53 De bestandskiezer krijgt eigen sneltoetsen (H27)
+**Status:** Genomen
+**Keuze:** Vanaf H27 (*Image ▸ Save As*) werken in Blenders bestandskiezer: aanwijzen, klikken, dubbelklikken (map openen, bestand kiezen), scrollen, Enter en Esc. Verwijderen, hernoemen en nieuwe mappen blijven dicht. Ook scrollen in de Outliner en de Properties-editor (wiel en schuifbalk) gaat nu open, met de Outliner (H10).
+**Reden:** De hint van H27 vroeg om dubbelklikken op de map Blenama4D, maar de whitelist liet dat niet toe: een student was daar vastgelopen. Ook Esc (annuleren) en Enter werkten niet: die staan in Blenders Screen-keymap. Scrollen was nog niet nodig, maar wordt dat bij langere lijsten wel. Gevonden bij het ontwerpen van H32 (*Open* in een Image Texture).
+
+### D-54 Textures staan in Afbeeldingen\Blenama4D\Textures
+**Status:** Genomen
+**Keuze:** Een hoofdstuk met een map `textures/` (H32: `hout.png`, `tegels.png`) kopieert die bij de start naar *Afbeeldingen\Blenama4D\Textures*. Een bestand dat er al staat, blijft staan. *Open* in een Image Texture-node begint in die map (`filepaths.texture_directory`; [Zeker, gemeten]). De textures maakt `tools/textures/maak_textures.py` zelf (ruis en patronen), dus zonder download of licentievraag.
+**Reden:** Eén vaste map naast de renders en voortgangskaarten (D-49). Studenten kunnen er ook hun eigen foto's in zetten.
+
+### D-55 Demo's spelen op een leeg toneel
+**Status:** Genomen
+**Keuze:** Tijdens een demo zijn de objecten van de beginscene verborgen, behalve lampen, camera's en het decor (standaard `Floor`; een demo kan dat aanpassen met `d.decor`). Na de demo bouwt de motor de beginscene opnieuw op, zoals al gebeurde. *Herhaal* tijdens een demo ruimt eerst de vorige demo op.
+**Reden:** Demo-objecten stonden vaak precies op de plek van een object uit de beginscene: in H28 bleef er een stilstaande bal naast de stuiterende staan, in H25 en H26 groeide de demokubus binnen de echte kubus. Herhaal tijdens een demo liet de oude demo-objecten staan.
+
+### D-56 Elk hoofdstuk begint in Solid, tenzij het iets anders vraagt
+**Status:** Genomen
+**Keuze:** Bij het begin van een hoofdstuk zet de motor Viewport Shading op Solid, of op de `weergave` van het hoofdstuk (H30–H33: Material Preview). Samen met de andere beginwaarden (D-40, D-44).
+**Reden:** In Solid toont Blender de *Viewport Display*-kleur, niet de Base Color: een materiaalhoofdstuk in Solid laat geen enkele kleur zien. Andersom moet een hoofdstuk niet in Rendered beginnen omdat een vorig hoofdstuk daar eindigde.
+
+### D-57 De Shader Editor staat onder de viewport
+**Status:** Genomen
+**Keuze:** Vanaf H31 staat de Shader Editor tussen de viewport en de Timeline (42% van de hoogte van de viewport), zonder header, Toolbar en Sidebar. Nodes toevoegen gaat met Shift+A (gefilterd Add-menu, plat, zonder Blenders submenu's). Nieuwe meshes van de motor hebben een UV-map, zoals Blenders eigen vormen.
+**Reden:** Zo ziet ook Blenders werkruimte *Shading* eruit. De header van de Shader Editor heeft menu's (View, Select, Add, Node) en keuzes die nog niet aan bod komen. Zonder UV-map toont een Image Texture één egale kleur.
+
+### D-58 Timer-items in de keymap blijven altijd aan
+**Status:** Genomen
+**Keuze:** De whitelist laat keymap-items op een timer-gebeurtenis (TIMER, TIMER0, TIMER1, ...) altijd aan, en de audit telt ze niet mee. Het gaat om o.a. `screen.animation_step` (de frames laten lopen tijdens het afspelen), `view2d.smoothview` en `view3d.smoothview` (vloeiend naar een nieuw beeld, bijv. Home) en `file.smoothscroll`.
+**Reden:** Timers zijn geen invoer van de student, maar Blenders eigen motor. De whitelist zette ze uit. Gevolgen [Zeker, gemeten]: afspelen met de spatiebalk in H28 bleef op één frame staan (Blender meldde wel "speelt af"; de test keek alleen daarnaar), en Home in de Shader Editor deed niets, zodat de nodes piepklein bleven. De scenariotest van H28 controleert nu dat de frames echt doorlopen.
+
+### D-59 Na elke opbouw van de scene meteen tekenen
+**Status:** Genomen
+**Keuze:** Na elke keer dat de motor de scene opnieuw opbouwt (nieuw hoofdstuk, einde demo, verse scene, vrij spelen) volgen een undo-stap én meteen een tekenronde van het venster (`scene.na_opbouw`).
+**Reden:** De Outliner bouwt zijn regels pas opnieuw op als hij tekent. Een klik in de Outliner tussen het weggooien van de objecten en de volgende tekenronde liet Blender crashen: de regel wees nog naar het weggegooide object [Zeker, gemeten: EXCEPTION_ACCESS_VIOLATION in `BKE_scene_object_base_flag_sync_from_base`, via `outliner.item_activate`]. De test klikte snel genoeg om dat te raken; een student kan het raken door precies bij het einde van een demo in de Outliner te klikken.

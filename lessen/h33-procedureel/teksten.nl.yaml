@@ -1,0 +1,69 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Een patroon hoeft geen afbeelding te zijn. Blender kan patronen ook zelf uitrekenen: dat heet een procedurele texture."
+  - "Met ruis en twee kleuren maak je bijvoorbeeld lava, marmer of een vlekkerige steen. En het patroon heeft nooit een rand."
+
+noise:
+  waarom:
+    - "De bekendste procedurele texture is Noise: een wolkerig ruispatroon."
+  hoe:
+    - "Klik op de bol. Wijs in de Shader Editor, druk Shift+A en kies Noise Texture. Zet hem links van de Principled BSDF neer."
+noise_hint:
+  - "De muis moet in de Shader Editor staan als je Shift+A drukt. Klik om de node neer te zetten."
+
+kleur:
+  waarom:
+    - "Net als een afbeelding doet de ruis pas mee als hij aan het materiaal vastzit."
+  hoe:
+    - "Sleep van het gele bolletje Color, rechts op de Noise Texture, naar Base Color. De bol krijgt bonte vlekken."
+kleur_hint:
+  - "Color is het onderste gele bolletje rechts op de Noise Texture. Laat los op het gele bolletje naast Base Color."
+
+schaal:
+  waarom:
+    - "Met Scale bepaal je hoe groot de vlekken zijn. Een klein getal geeft grote vlekken, een groot getal kleine vlekken."
+  hoe:
+    - "Verander in de Noise Texture het getal Scale, bijvoorbeeld in 2 of in 15. Kijk wat er met de bol gebeurt."
+schaal_hint:
+  - "Scale staat in de Noise Texture-node. Sleep het getal naar links of rechts, of dubbelklik erop en typ een getal."
+
+colorramp:
+  waarom:
+    - "Bonte ruis is zelden mooi. Met een Color Ramp kies je zelf welke kleuren de ruis krijgt."
+  hoe:
+    - "Druk in de Shader Editor op Shift+A en kies Color Ramp. Zet hem tussen de Noise Texture en de Principled BSDF neer."
+colorramp_hint:
+  - "Shift+A met de muis in de Shader Editor, en dan Color Ramp. Maak eerst wat ruimte door de Principled BSDF naar rechts te slepen."
+
+keten:
+  waarom:
+    - "Nu maak je een ketting: de ruis gaat als grijswaarden de Color Ramp in, en daar komen jouw kleuren uit."
+  hoe:
+    - "Sleep van het grijze bolletje Factor op de Noise Texture naar Factor op de Color Ramp. Sleep dan van Color op de Color Ramp naar Base Color."
+keten_hint:
+  - "Factor is het bovenste, grijze bolletje rechts op de Noise Texture. De oude lijn naar Base Color verdwijnt vanzelf als je Color Ramp aan Base Color vastmaakt."
+
+kleuren:
+  waarom:
+    - "De Color Ramp loopt nu van zwart naar wit. Die twee kleuren mag je vervangen."
+  hoe:
+    - "Klik in de Color Ramp op het zwarte vlaggetje onder de kleurenbalk. Klik dan op het kleurvlak eronder en kies een kleur. Doe dat ook met het witte vlaggetje."
+kleuren_hint:
+  - "De vlaggetjes zijn de kleine pijltjes onder de balk, links en rechts. Na een klik op een vlaggetje verandert het kleurvlak eronder mee."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Maak lava, marmer of een eigen patroon."
+  hoe:
+    - "De bol is weer wit. Maak de ketting opnieuw: Noise Texture, Color Ramp, Base Color. Kies je eigen kleuren en een andere Scale."
+eindopdracht_hint:
+  - "Lava: zwart en fel oranje, Scale 3. Marmer: wit en lichtgrijs, Scale 8. Vergeet de lijn van Factor naar de Color Ramp niet."
+
+terugblik:
+  waarom:
+    - "Knap gedaan! Je hebt een patroon gemaakt zonder één afbeelding."
+    - "Een Noise Texture rekent zelf een patroon uit. Met Scale regel je de grootte, en een Color Ramp geeft het je eigen kleuren. Hiermee heb je de basis van materialen."
+  hoe:
+    - "Klik op Verder."

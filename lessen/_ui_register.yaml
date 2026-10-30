@@ -186,6 +186,11 @@ editor.outliner:
     - {keymap: Outliner, operator: outliner.highlight_update, toets: MOUSEMOVE, elke_modifier: true}
     - {keymap: Outliner, operator: outliner.item_activate, toets: LEFTMOUSE, waarde: CLICK}
     - {keymap: Outliner, operator: outliner.item_openclose, toets: LEFTMOUSE, waarde: CLICK}
+    # Scrollen in lange lijsten (met het wiel of de schuifbalk). Deze keymap geldt ook voor de
+    # Properties-editor, die in H11 verschijnt.
+    - {keymap: View2D Buttons List, operator: view2d.scroll_up, toets: WHEELUPMOUSE}
+    - {keymap: View2D Buttons List, operator: view2d.scroll_down, toets: WHEELDOWNMOUSE}
+    - {keymap: View2D Buttons List, operator: view2d.scroller_activate, toets: LEFTMOUSE}
 
 toets.outliner_hernoem:
   mechanisme: toets
@@ -368,6 +373,22 @@ toets.render:
   toetsen:
     - {keymap: Screen, operator: render.render, toets: F12}
 
+toets.bestandskiezer:
+  mechanisme: toets
+  naam: File Browser
+  toetsen:
+    # Aanwijzen, klikken, dubbelklikken (map openen of bestand kiezen) en scrollen. Verwijderen,
+    # hernoemen en nieuwe mappen (X, F2, I) blijven dicht.
+    - {keymap: File Browser Main, operator: file.highlight, toets: MOUSEMOVE, elke_modifier: true}
+    - {keymap: File Browser Main, operator: file.select, toets: LEFTMOUSE, waarde: PRESS}
+    - {keymap: File Browser Main, operator: file.select, toets: LEFTMOUSE, waarde: DOUBLE_CLICK}
+    - {keymap: File Browser Main, operator: file.mouse_execute, toets: LEFTMOUSE, waarde: DOUBLE_CLICK}
+    # Enter (bewaren of openen) en Esc (annuleren) staan in de Screen-keymap; ze werken alleen in de bestandskiezer.
+    - {keymap: Screen, operator: file.execute, toets: RET}
+    - {keymap: Screen, operator: file.cancel, toets: ESC}
+    - {keymap: View2D, operator: view2d.scroll_up, toets: WHEELUPMOUSE}
+    - {keymap: View2D, operator: view2d.scroll_down, toets: WHEELDOWNMOUSE}
+
 editor.timeline:
   mechanisme: editor
   naam: Timeline
@@ -394,3 +415,92 @@ toets.render_animatie:
   naam: Render Animation (Ctrl+F12)
   toetsen:
     - {keymap: Screen, operator: render.render, toets: F12, ctrl: true}
+
+# --- Materialen en de Shader Editor (H29–H33) ---------------------------------------------
+
+tab.materiaal:
+  mechanisme: panel
+  naam: Material Properties
+  tabs: [MATERIAL]
+  # Eigen panels (ui/eigenschappen.py): de materiaalkeuze met New, en Surface met alleen de
+  # ontgrendelde invoer van de Principled BSDF. Blenders eigen panels blijven dicht.
+  panels: [LEERPAD_PT_materiaal, LEERPAD_PT_oppervlak]
+
+invoer.base_color:
+  mechanisme: invoer
+  naam: Base Color
+  node: ShaderNodeBsdfPrincipled
+  invoer: [Base Color]
+
+invoer.roughness:
+  mechanisme: invoer
+  naam: Roughness
+  node: ShaderNodeBsdfPrincipled
+  invoer: [Roughness]
+
+invoer.metallic:
+  mechanisme: invoer
+  naam: Metallic
+  node: ShaderNodeBsdfPrincipled
+  invoer: [Metallic]
+
+editor.shader:
+  mechanisme: editor
+  naam: Shader Editor
+  soort: SHADER
+  toetsen:
+    # Nodes kiezen, verslepen en weggooien; rondkijken met wiel en middelste muisknop; Home = alles.
+    # Verbinden (node.link) komt apart, met toets.node_verbinden.
+    - {keymap: Node Editor, operator: node.select, toets: LEFTMOUSE, waarde: CLICK}
+    - {keymap: Node Editor, operator: node.select_box, toets: LEFTMOUSE, waarde: CLICK_DRAG}
+    - {keymap: Node Editor, operator: node.translate_attach, toets: LEFTMOUSE, waarde: CLICK_DRAG}
+    - {keymap: Node Editor, operator: node.translate_attach, toets: G}
+    - {keymap: Node Editor, operator: node.delete, toets: X}
+    - {keymap: Node Editor, operator: node.delete, toets: DEL}
+    - {keymap: Node Editor, operator: node.view_all, toets: HOME}
+    - {keymap: View2D, operator: view2d.pan, toets: MIDDLEMOUSE}
+    - {keymap: View2D, operator: view2d.zoom_in, toets: WHEELINMOUSE}
+    - {keymap: View2D, operator: view2d.zoom_out, toets: WHEELOUTMOUSE}
+
+toets.node_verbinden:
+  mechanisme: toets
+  naam: Connect (drag from a socket)
+  toetsen:
+    # Restrisico (D-52): een nieuwe lijn loslaten in lege ruimte opent Blenders zoeklijst met álle nodes.
+    - {keymap: Node Editor, operator: node.link, toets: LEFTMOUSE, waarde: CLICK_DRAG}
+
+menu.shader_emission:
+  mechanisme: menu
+  naam: Add ▸ Shader ▸ Emission
+  menu: NODE_MT_add
+  items:
+    - {operator: node.add_node, tekst: Emission, icoon: LIGHT, eigenschappen: {type: ShaderNodeEmission, use_transform: true}}
+  toetsen:
+    - {keymap: Node Editor, operator: wm.call_menu, toets: A, shift: true}
+
+menu.shader_image:
+  mechanisme: menu
+  naam: Add ▸ Texture ▸ Image Texture
+  menu: NODE_MT_add
+  items:
+    - {operator: node.add_node, tekst: Image Texture, icoon: IMAGE_DATA, eigenschappen: {type: ShaderNodeTexImage, use_transform: true}}
+  toetsen:
+    - {keymap: Node Editor, operator: wm.call_menu, toets: A, shift: true}
+
+menu.shader_noise:
+  mechanisme: menu
+  naam: Add ▸ Texture ▸ Noise Texture
+  menu: NODE_MT_add
+  items:
+    - {operator: node.add_node, tekst: Noise Texture, icoon: TEXTURE, eigenschappen: {type: ShaderNodeTexNoise, use_transform: true}}
+  toetsen:
+    - {keymap: Node Editor, operator: wm.call_menu, toets: A, shift: true}
+
+menu.shader_colorramp:
+  mechanisme: menu
+  naam: Add ▸ Color ▸ Color Ramp
+  menu: NODE_MT_add
+  items:
+    - {operator: node.add_node, tekst: Color Ramp, icoon: COLOR, eigenschappen: {type: ShaderNodeValToRGB, use_transform: true}}
+  toetsen:
+    - {keymap: Node Editor, operator: wm.call_menu, toets: A, shift: true}

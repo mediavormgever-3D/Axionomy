@@ -10,6 +10,11 @@ We passen de *bron*-keymaps aan (actieve configuratie + add-ons) en bouwen daarn
 gebruikers-keymap opnieuw op; alleen de gebruikers-keymap aanpassen ging soms verloren
 (PoC-bevinding B3). Modale keymaps blijven aan: die werken alleen binnen een operator die
 zelf al is toegestaan, bijvoorbeeld X/Y/Z en Esc tijdens G.
+
+Items op een timer-gebeurtenis (TIMER, TIMER0, TIMER1, ...) blijven ook altijd aan. Dat is geen
+invoer van de student maar Blenders eigen motor: `screen.animation_step` laat de frames lopen
+tijdens het afspelen, `view2d.smoothview` en `view3d.smoothview` laten een beeld (bijv. Home)
+vloeiend verspringen. Zonder die items bleef de Shader Editor na Home ver uitgezoomd (gemeten).
 """
 
 import bpy
@@ -38,6 +43,11 @@ def _past(km_naam, kmi, toets):
     return all(int(getattr(kmi, mod)) == (1 if toets.get(mod) else 0) for mod in ("shift", "ctrl", "alt"))
 
 
+def systeem(kmi):
+    """Een item dat Blender zelf afvuurt (timers), geen toets of muisknop van de student."""
+    return kmi.type.startswith("TIMER")
+
+
 def toegestaan(km_naam, kmi, toetsen):
     return any(_past(km_naam, kmi, toets) for toets in toetsen)
 
@@ -49,7 +59,7 @@ def pas_whitelist_toe(toetsen):
                 continue
             for kmi in km.keymap_items:
                 _origineel.setdefault((kc.name, km.name, kmi.id), kmi.active)
-                actief = toegestaan(km.name, kmi, toetsen)
+                actief = systeem(kmi) or toegestaan(km.name, kmi, toetsen)
                 if kmi.active != actief:
                     kmi.active = actief
     # Gebruikers-keymap nu meteen opnieuw opbouwen, zodat de audit de echte toestand ziet.
@@ -57,13 +67,14 @@ def pas_whitelist_toe(toetsen):
 
 
 def actieve_items():
-    """Alle actieve, niet-modale items in de gebruikers-keymap (die Blender echt gebruikt)."""
+    """Alle actieve, niet-modale items in de gebruikers-keymap (die Blender echt gebruikt), zonder
+    de timer-items: die zijn geen invoer van de student."""
     items = []
     for km in bpy.context.window_manager.keyconfigs.user.keymaps:
         if km.is_modal:
             continue
         for kmi in km.keymap_items:
-            if kmi.active:
+            if kmi.active and not systeem(kmi):
                 items.append({"keymap": km.name, "operator": kmi.idname, "toets": kmi.type,
                               "waarde": kmi.value, "shift": int(kmi.shift), "ctrl": int(kmi.ctrl),
                               "alt": int(kmi.alt)})

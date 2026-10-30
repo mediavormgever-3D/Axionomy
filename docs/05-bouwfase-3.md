@@ -1,0 +1,82 @@
+# 05 – Bouwfase 3: het volledige traject (H29 en verder)
+
+*30-10-2026. Status: **blok A gebouwd en automatisch getest**: H29–H33 (leerfase 5, materialen). Jouw speelronde staat nog open (§5). Gebouwd zonder tussenpoorten (D-28).*
+
+Zekerheidslabels: **[Zeker]** = gemeten of getest. **[Waarschijnlijk]** = afgeleid. **[Giswerk]** = niet getest.
+
+## 1. Hoofdstukken
+
+| H | Titel | Nieuw (één per stap) | Eindopdracht |
+|---|---|---|---|
+| 29 | Wat is een materiaal | Material-tab (met New); Material Preview als begrip; Base Color | kubus, cilinder en vloer elk een eigen kleur |
+| 30 | Glans en metaal | Roughness; Metallic | een gouden bol, en twee bollen in een eigen kleur |
+| 31 | De Shader Editor | Shader Editor (kiezen, verslepen, rondkijken); verbinden door te slepen; Shift+A ▸ Emission | een bol die gloeit (Emission aan Surface, Strength ≥ 5) |
+| 32 | Image Texture | Shift+A ▸ Image Texture; *Open* (bestandskiezer, al open sinds H27) | een tegelvloer met `tegels.png` |
+| 33 | Procedurele textures | Shift+A ▸ Noise Texture; Shift+A ▸ Color Ramp | lava, marmer of een eigen patroon (Noise ▸ Color Ramp ▸ Base Color) |
+
+Elk hoofdstuk heeft een demo, hints, een eindopdracht en een terugblik met herhaling en verdieping (Blender Manual 5.2).
+
+**Nieuw in de motor**
+- Material-tab met eigen panels: materiaalkeuze en *Surface* met alleen de ontgrendelde invoer (D-51); mechanisme `invoer`.
+- Shader Editor onder de viewport, zonder header (D-57); gefilterd Add-menu (Shift+A) in de Shader Editor.
+- Predicaten `materiaal`, `shader_invoer` (waarde, veranderd, gekoppeld), `kleuren_verschillend`, `node_bestaat`, `node_verbonden`, `node_geselecteerd`, `node_verplaatst`, `node_beeld_veranderd`, `kleurverloop_gekleurd`.
+- Beginscene met `materiaal` per object; hoofdstukveld `weergave` (D-56); meshes met een UV-map.
+- Textures per hoofdstuk naar *Afbeeldingen\Blenama4D\Textures*; *Open* begint daar (D-54). `tools/textures/maak_textures.py` maakt `hout.png` en `tegels.png`.
+- Demo-hulpen `bol`, `materiaal`, `kleur`, `invoer`, `afbeelding`, `ruis`, `weergave`, en `decor`; demo's spelen op een leeg toneel (D-55).
+
+**Ook gerepareerd (eerdere hoofdstukken)**
+- H28: afspelen met de spatiebalk bleef op één frame staan; de whitelist zette ook Blenders timers uit (D-58).
+- Een klik in de Outliner precies na een nieuwe scene (bijv. aan het eind van een demo) kon Blender laten crashen (D-59).
+- H27: dubbelklikken, Esc en Enter in de bestandskiezer werkten niet, terwijl de hint om dubbelklikken vroeg (D-53).
+- Scrollen in de Outliner en de Properties-editor (wiel en schuifbalk) was dicht (D-53).
+- Demo's van H24–H28 stonden door de beginscene heen; Herhaal tijdens een demo liet demo-objecten staan (D-55).
+
+## 2. Hoe het getest is
+
+| Test | Uitkomst |
+|---|---|
+| Validator (alle lessen) | in orde: 33 hoofdstukken, 198 stappen, 65 UI-ID's [Zeker] |
+| Headless (`leerpad/tests/run.py`) | 24/24, met nieuwe tests voor materialen en nodes en voor timer-items [Zeker] |
+| Scenario H29–H33 | 65/65 [Zeker] |
+| Volledige regressie H01–H33 (alle acht scenariotests, na D-58 en D-59) | 384/384: H01–H02 86, H03–H05 36, H06–H10 47, H11–H13 34, H14–H18 39, H19–H23 35, H24–H28 42 (nu met een controle dat afspelen echt loopt), H29–H33 65 [Zeker] |
+
+Wat de scenariotest echt met muis en toetsenbord doet: een object aanklikken in de viewport en de Outliner, in de Shader Editor een node aanklikken en aan zijn kopregel verslepen, zoomen met het wiel, Home, een lijn bij *Surface* losslepen, verbinden door van socket naar socket te slepen (BSDF ▸ Surface, Emission ▸ Surface, Image Texture ▸ Base Color, Noise ▸ Base Color, Color Ramp ▸ Base Color) en nodes toevoegen met Shift+A en zoeken door te typen. Na stappen controleert de test dat de sneltoetsen precies de whitelist zijn, ook terwijl de bestandskiezer open staat.
+
+Direct gezet (en zo genoemd in de controle):
+- Een tab in de Properties-editor kiezen, en de knop New (de test roept `material.new` aan en zet het materiaal op het object).
+- Kleuren en getallen in de Material-tab en in nodes (Base Color, Roughness, Metallic, Strength, Scale, de kleuren van de Color Ramp).
+- Een bestand kiezen in de bestandskiezer: gesimuleerde klikken worden nooit een dubbelklik. De test controleert wel dat *Open* in de map Textures begint, en de audit dat dubbelklikken open staat.
+- De plek van een net toegevoegde node (zodat de test de sockets kan vinden), en de lijn Noise ▸ Color Ramp (de hoogte van het kleurverloop in de node is niet gemeten).
+- De eindopdracht van H33 bouwt de test via Python op.
+
+## 3. Bevindingen
+
+| # | Bevinding | Gevolg |
+|---|---|---|
+| F19 | Een nieuwe lijn die je in lege ruimte loslaat, opent een zoeklijst met álle passende nodes (*link-drag-search*). Die lijst komt niet uit `NODE_MT_add`. Een bestaande lijn losslepen opent hem niet. [Zeker, gemeten] | Restrisico, uitleg in de tekst van H31 (D-52). |
+| F20 | *Open* in een Image Texture begint in `preferences.filepaths.texture_directory`. [Zeker, gemeten] | Textures-map in Afbeeldingen (D-54). |
+| F21 | Node-coördinaten keer de UI-schaal zijn view-coördinaten; sockets liggen in rijen van 22 eenheden, de eerste 33 onder de bovenrand (Material Output: Surface op 59). Er is geen Python-API voor socketposities. [Zeker, gemeten] | Testhulp `node_plek`; echte sleeptests. |
+| F22 | In Solid toont Blender de *Viewport Display*-kleur, niet de Base Color. [Zeker] | Hoofdstukveld `weergave` (D-56). |
+| F23 | De hint van H27 vroeg om dubbelklikken in de bestandskiezer, maar de whitelist liet dat niet toe. [Zeker] | Bestandskiezer-sneltoetsen vanaf H27 (D-53). |
+| F24 | Met links-klikken selecteren heeft `node.select` alleen een CLICK-variant, geen PRESS. Eén wieltik zoomt in een 2D-editor ongeveer 7,5%. [Zeker, gemeten] | Whitelist en drempel van H31 daarop aangepast. |
+| F25 | Een afbeelding die in Python wordt gemaakt, heeft soort `UV_TEST`, niet `IMAGE`. [Zeker] | Opruimen spaart alleen Render Result en Viewer Node. |
+| F26 | De whitelist zette ook Blenders timer-items uit. Afspelen in H28 bleef daardoor op één frame staan (48 → 48), terwijl Blender "speelt af" meldde; Home in de Shader Editor deed niets. [Zeker, gemeten met de oude whitelist] | Timer-items blijven altijd aan (D-58); de H28-test meet nu of de frames doorlopen. |
+| F27 | Esc (annuleren) en Enter in de bestandskiezer staan in Blenders Screen-keymap, niet in die van de bestandskiezer. [Zeker] | Open met de bestandskiezer (D-53); de test sluit hem met een echte Esc. |
+| F28 | Direct na het splitsen voor de Shader Editor klopt de maat van de viewport nog niet; een klik op een object kwam dan op de vloer terecht. [Zeker, gemeten] | Alleen de test wacht nu even; een student klikt nooit zo snel. |
+| F29 | Een klik in de Outliner vlak nadat de motor de scene opnieuw had opgebouwd, liet Blender crashen: de Outliner-regel wees nog naar het weggegooide object. [Zeker, gemeten] | Na elke opbouw meteen tekenen (D-59). |
+
+## 4. Bekende restrisico's (nieuw in dit blok)
+
+- **Zoeklijst na een losgelaten lijn** (D-52): via die lijst kan een student elke node toevoegen. Niets gaat stuk, maar het is een sluiproute. Kevin beslist na de speeltest of de motor zulke nodes weghaalt.
+- **De knoppen in een node** (bijv. de lijstjes *Linear* en *Flat* in een Image Texture, of *3D* en *fBM* in een Noise Texture) zijn gewone Blender-knoppen en dus allemaal te gebruiken. Ze veranderen alleen dat ene materiaal.
+- **De Shader Editor volgt het actieve object.** Zonder actief object is hij leeg; de teksten zeggen steeds "klik eerst op ...".
+
+## 5. Speel-checklist (H29–H33)
+
+1. H29: vind je de Material-tab? Is het verschil Solid / Material Preview duidelijk? Werkt de kleurencirkel prettig?
+2. H30: is het verschil tussen Roughness en Metallic zichtbaar in Material Preview? Is goud maken te doen zonder hint?
+3. H31: is de Shader Editor groot genoeg op een laptopscherm? Lukt slepen van socket naar socket? Kom je de zoeklijst tegen, en is Esc dan duidelijk?
+4. H32: opent *Open* echt in de map Textures? Lukt de dubbelklik op `hout.png`? Is de tegelvloer leuk?
+5. H33: is de ketting Noise ▸ Color Ramp ▸ Base Color te volgen? Lukt het om de vlaggetjes van de Color Ramp te kiezen en te kleuren?
+6. Algemeen: zijn de demo's nu rustiger, zonder dubbele objecten (ook H24–H28)?
+7. Algemeen: de Timeline (sinds H28) toont in Blender 5.2 links een kolom met *Summary* en een zoekveld. Storend, of laten staan?

@@ -1,0 +1,45 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Met één kleur maak je geen houten kist. Daarvoor leg je een afbeelding op het oppervlak: een texture."
+  - "Zo wordt een grijze kubus een kist, en een grijze plaat een tegelvloer."
+
+toevoegen:
+  waarom:
+    - "Een afbeelding komt in het materiaal via een eigen node: Image Texture."
+  hoe:
+    - "Klik op de kubus. Wijs in de Shader Editor, druk Shift+A en kies Image Texture. Zet hem links van de Principled BSDF neer."
+toevoegen_hint:
+  - "De muis moet in de Shader Editor staan als je Shift+A drukt. Klik om de node neer te zetten."
+
+openen:
+  waarom:
+    - "De node is nog leeg. Je kiest zelf welke afbeelding erin komt."
+  hoe:
+    - "Klik in de node op Open. De map Textures gaat open. Dubbelklik op hout.png."
+openen_hint:
+  - "Open staat in de Image Texture-node, met een mapje ervoor. Staat de map Textures niet open? Klik links op Pictures en open Blenama4D en dan Textures."
+
+verbinden:
+  waarom:
+    - "De afbeelding doet pas mee als hij aan het materiaal vastzit. De kleuren van de afbeelding worden dan de Base Color."
+  hoe:
+    - "Sleep van het gele bolletje Color, rechts op de Image Texture, naar het gele bolletje Base Color op de Principled BSDF."
+verbinden_hint:
+  - "Het gele bolletje van Color staat rechts bovenaan de Image Texture-node. Laat los op het gele bolletje links naast Base Color."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Maak een tegelvloer."
+  hoe:
+    - "Klik op de vloer. Geef hem een Image Texture met tegels.png en verbind die met Base Color."
+eindopdracht_hint:
+  - "Klik op de vloer, Shift+A in de Shader Editor, Image Texture, Open, dubbelklik op tegels.png, en sleep van Color naar Base Color."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! De kist is van hout en de vloer heeft tegels."
+    - "Een Image Texture legt een afbeelding op je object. Dat werkt ook met je eigen foto's: zet ze in Pictures, Blenama4D, Textures."
+  hoe:
+    - "Klik op Verder."

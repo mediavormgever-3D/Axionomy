@@ -188,9 +188,13 @@ def h28():
     ok = yield from h.wacht_op_stap("afspelen")
     h.check("Frame 48, G X 8, I ▸ Afspelen", ok)
     h.muis(*h.midden())
+    begin = bpy.context.scene.frame_current
     h.druk('SPACE')
     ok = yield from h.wacht_op_stap("video", "h28-eerste-animatie")
     h.check("Spatie speelt af ▸ Video", ok)
+    yield 0.8
+    h.check("Tijdens het afspelen lopen de frames echt door", bpy.context.scene.frame_current != begin,
+            f"{begin} → {bpy.context.scene.frame_current}")
     h.druk('SPACE')
     yield 0.5
     h.muis(*h.midden())

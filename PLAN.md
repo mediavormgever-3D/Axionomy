@@ -297,9 +297,9 @@ Definition of done: jouw lijst in §12 van de opdracht, plus: alle automatische 
 
 Blokken van ongeveer vijf hoofdstukken, poort per blok. Zie vraag 7 over de volgorde.
 
-### Bouwfase 3 – Volledig traject
+### Bouwfase 3 – Volledig traject — in aanbouw: blok A (H29–H33, materialen) gebouwd, zie docs/05-bouwfase-3.md
 
-UV, materialen verdiept, sculpting, geometry nodes, simulaties, afwerking. Poort per blok.
+UV, materialen verdiept, sculpting, geometry nodes, simulaties, afwerking. Zonder tussenpoorten gebouwd (D-28); elk blok met tests, checklist en een eigen commit.
 
 ### Bouwfase 4 – Verpakken
 
@@ -384,26 +384,26 @@ Leerdoel: aanzichten (voor, zij, boven) en het verschil tussen perspectief en or
 ### Leerfase 4 – Kijken en licht
 24 Viewport Shading (Solid/Material Preview/Rendered) · 25 De camera (camera view, framing, brandpuntsafstand) · 26 Licht (Point/Sun/Spot/Area) · 27 **Eerste render** (F12, render-venster, afbeelding opslaan) · **27b Eerste animatie** (Timeline, twee keyframes, afspelen, als video inleveren; D-20).
 
-### Leerfase 5 – Materialen
-28 Wat is een materiaal (Base Color, Material-tab) · 29 Roughness en Metallic · 30 Shader Editor-basis (nodes) · 31 Image Texture · 32 Procedurele textures (Noise, ColorRamp).
+### Leerfase 5 – Materialen (gebouwd als H29–H33, D-48)
+29 Wat is een materiaal (Base Color, Material-tab) · 30 Roughness en Metallic · 31 Shader Editor-basis (nodes) · 32 Image Texture · 33 Procedurele textures (Noise, ColorRamp).
 
 ### Leerfase 6 – UV-mapping
-33 Waarom UV's (een doos uitvouwen) · 34 UV Editor en Unwrap · 35 Seams · 36 Textuur aanbrengen en controleren (checker).
+34 Waarom UV's (een doos uitvouwen) · 35 UV Editor en Unwrap · 36 Seams · 37 Textuur aanbrengen en controleren (checker).
 
 ### Leerfase 7 – Animatie
-37 Tijd: frames en fps · 38 Keyframes verdiept · 39 Graph Editor en easing · 40–42 De 12 animatieprincipes (stuiterende bal, anticipatie, follow-through, arcs) · 43 Rigging-basis (armature, bones, automatic weights).
+38 Tijd: frames en fps · 39 Keyframes verdiept · 40 Graph Editor en easing · 41–43 De 12 animatieprincipes (stuiterende bal, anticipatie, follow-through, arcs) · 44 Rigging-basis (armature, bones, automatic weights).
 
 ### Leerfase 8 – Geavanceerd modelleren
-44 Sculpting · 45 Retopologie · 46 Curves · 47 Boolean · 48 Hard-surface (bevel-modifier, weighted normals).
+45 Sculpting · 46 Retopologie · 47 Curves · 48 Boolean · 49 Hard-surface (bevel-modifier, weighted normals).
 
 ### Leerfase 9 – Procedureel
-49 Geometry Nodes-intro · 50 Instances (punten verdelen, objecten plaatsen) · 51 Shader nodes verdiept (bump, normal map).
+50 Geometry Nodes-intro · 51 Instances (punten verdelen, objecten plaatsen) · 52 Shader nodes verdiept (bump, normal map).
 
 ### Leerfase 10 – Simulaties
-52 Rigid Body · 53 Cloth · 54 Particles · 55 Vloeistof en rook (zwaar voor de pc; vraag 6).
+53 Rigid Body · 54 Cloth · 55 Particles · 56 Vloeistof en rook (zwaar voor de pc; vraag 6).
 
 ### Leerfase 11 – Afwerking
-56 Eevee vs. Cycles · 57 Compositing · 58 Video Editor · 59 Exporteren (FBX, glTF, OBJ).
+57 Eevee vs. Cycles · 58 Compositing · 59 Video Editor · 60 Exporteren (FBX, glTF, OBJ).
 
 ---
 
