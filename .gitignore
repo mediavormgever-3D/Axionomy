@@ -5,6 +5,7 @@
 
 # Testuitvoer
 /poc/testresultaten/
+/testresultaten/
 
 # Bouwresultaten
 /build/

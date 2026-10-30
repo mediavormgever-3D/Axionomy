@@ -1,0 +1,251 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""De leerpadbalk: vervangt de inhoud van Blenders Topbar (D-05), plus de knoppen erin.
+
+De knoppen zijn echte Blender-operators; ze roepen alleen de motor aan. Klikken in de balk
+werkt zonder sneltoetsen, want knoppen en menu's in een header gaan via de UI, niet via de
+keymaps die de whitelist dichtzet.
+"""
+
+import bpy
+
+from .. import NAAM
+
+_topbar_origineel = None
+
+
+def _motor():
+    from ..engine.motor import M
+    return M
+
+
+class LEERPAD_HT_balk(bpy.types.Header):
+    bl_space_type = 'TOPBAR'
+
+    def draw(self, context):
+        # De Topbar heeft een linker- en een rechterregio; rechts tonen we niets.
+        if context.region.alignment == 'RIGHT':
+            return
+        m = _motor()
+        layout = self.layout
+        layout.label(text=NAAM)
+        layout.separator(type='LINE')
+        les, stap = m.les, m.stap
+
+        if m.modus == "fout":
+            layout.alert = True
+            layout.label(text="Fout in de lessen", icon='ERROR')
+            return
+        if les is None:
+            return
+
+        layout.label(text=f"H{les['nummer']:02d} {les['titel']}")
+        if m.modus in ("stap", "goed"):
+            layout.label(text=f"Stap {m.stap_i + 1} van {len(les['stappen'])}")
+
+        rij = layout.row(align=True)
+        if m.modus == "demo":
+            rij.operator("leerpad.demo_overslaan", text="Demo overslaan", icon='FF')
+        if m.modus == "vrij":
+            rij.operator("leerpad.terug_naar_leerpad", text="Terug naar leerpad", icon='LOOP_BACK')
+        if m.modus == "stap" and stap and "knop" in str(stap.get("klaar_als")):
+            rij.operator("leerpad.verder", text="Verder", icon='TRIA_RIGHT')
+        if "beginbeeld" in m.interface.knoppen:
+            sub = rij.row(align=True)
+            sub.alert = m.modus == "stap" and stap.get("nieuw") == "leerpadknop.beginbeeld"
+            sub.operator("leerpad.beginbeeld", text="Beginbeeld", icon='HOME')
+
+        layout.separator(type='LINE')
+        rij = layout.row(align=True)
+        rij.enabled = m.modus in ("stap", "goed")
+        rij.operator("leerpad.hint", text="Hint", icon='QUESTION')
+        rij.operator("leerpad.herhaal", text="Herhaal uitleg", icon='FILE_REFRESH')
+        rij.operator("leerpad.reset_stap", text="Reset stap", icon='LOOP_BACK')
+        rij = layout.row(align=True)
+        rij.enabled = m.modus in ("stap", "goed")
+        rij.operator("leerpad.vorig_hoofdstuk", text="Vorig hoofdstuk", icon='REW')
+        if les.get("demo"):
+            rij.operator("leerpad.bekijk_demo", text="Bekijk demo", icon='PLAY')
+
+        if stap and stap.get("soort") == "terugblik" and m.modus == "stap":
+            layout.separator(type='LINE')
+            rij = layout.row(align=True)
+            if stap.get("herhaling") or stap.get("verdieping"):
+                rij.menu("LEERPAD_MT_terugblik", text="Herhaling en verdieping", icon='BOOKMARKS')
+            rij.operator("leerpad.vrij_spelen", text="Vrij spelen", icon='MESH_CUBE')
+
+        layout.separator_spacer()
+        layout.operator("leerpad.voortgangskaart", text="Voortgangskaart", icon='IMAGE_DATA')
+
+
+class LEERPAD_MT_terugblik(bpy.types.Menu):
+    bl_label = "Herhaling en verdieping"
+
+    def draw(self, context):
+        stap = _motor().stap or {}
+        layout = self.layout
+        if stap.get("herhaling"):
+            layout.label(text="Herhaling")
+            for item in stap["herhaling"]:
+                op = layout.operator("leerpad.ga_naar", text=item["titel"], icon='LOOP_BACK')
+                op.hoofdstuk = item["hoofdstuk"]
+                op.stap = item.get("stap", "")
+        if stap.get("verdieping"):
+            if stap.get("herhaling"):
+                layout.separator()
+            layout.label(text="Verdieping (opent in je browser)")
+            for item in stap["verdieping"]:
+                op = layout.operator("wm.url_open", text=item["titel"], icon='URL')
+                op.url = item["url"]
+
+
+def _knop(idname, label, beschrijving, actie):
+    """Maak een eenvoudige operator die alleen een functie van de motor aanroept."""
+    def execute(self, context):
+        getattr(_motor(), actie)()
+        ververs()
+        return {'FINISHED'}
+    return type(f"LEERPAD_OT_{idname}", (bpy.types.Operator,), {
+        "bl_idname": f"leerpad.{idname}",
+        "bl_label": label,
+        "bl_description": beschrijving,
+        "execute": execute,
+    })
+
+
+_KNOPPEN = [
+    _knop("verder", "Verder", "Ga naar de volgende stap", "verder"),
+    _knop("beginbeeld", "Beginbeeld", "Zet het beeld terug zoals het was bij het begin (handig als je verdwaald bent)", "beginbeeld"),
+    _knop("hint", "Hint", "Een extra tip voor deze stap", "toon_hint"),
+    _knop("herhaal", "Herhaal uitleg", "Laat de uitleg van deze stap nog een keer zien en horen", "herhaal"),
+    _knop("reset_stap", "Reset stap", "Zet de scene terug zoals die was bij het begin van deze stap", "reset_stap"),
+    _knop("vorig_hoofdstuk", "Vorig hoofdstuk", "Ga terug naar het vorige hoofdstuk; wat je al kon, blijft open", "vorig_hoofdstuk"),
+    _knop("demo_overslaan", "Demo overslaan", "Sla de demo over en begin met het hoofdstuk (of druk op Esc)", "demo_overslaan"),
+    _knop("bekijk_demo", "Bekijk demo", "Bekijk de demo van dit hoofdstuk nog een keer", "bekijk_demo"),
+    _knop("vrij_spelen", "Vrij spelen", "Probeer vrij uit wat je tot nu toe hebt geleerd, zonder opdrachten", "vrij_spelen"),
+    _knop("terug_naar_leerpad", "Terug naar leerpad", "Ga verder waar je was", "terug_naar_leerpad"),
+]
+
+
+class LEERPAD_OT_ga_naar(bpy.types.Operator):
+    bl_idname = "leerpad.ga_naar"
+    bl_label = "Ga naar"
+    bl_description = "Doe dit stuk nog een keer"
+
+    hoofdstuk: bpy.props.StringProperty()
+    stap: bpy.props.StringProperty()
+
+    def execute(self, context):
+        _motor().ga_naar(self.hoofdstuk, self.stap or None)
+        ververs()
+        return {'FINISHED'}
+
+
+class LEERPAD_OT_voortgangskaart(bpy.types.Operator):
+    bl_idname = "leerpad.voortgangskaart"
+    bl_label = "Voortgangskaart maken"
+    bl_description = "Maak een afbeelding van je voortgang om in Canvas in te leveren; de map gaat open"
+
+    def execute(self, context):
+        m = _motor()
+        if not m.voortgang.get("naam"):
+            bpy.ops.leerpad.naam('INVOKE_DEFAULT', daarna_kaart=True)
+            return {'FINISHED'}
+        pad = m.maak_kaart(open_map=True)
+        if pad:
+            self.report({'INFO'}, f"Voortgangskaart: {pad}")
+        return {'FINISHED'}
+
+
+class LEERPAD_OT_naam(bpy.types.Operator):
+    bl_idname = "leerpad.naam"
+    bl_label = f"Welkom bij {NAAM}"
+    bl_description = "Je naam voor op de voortgangskaart"
+
+    naam: bpy.props.StringProperty(name="Je naam", description="Komt op je voortgangskaart; wordt alleen op deze laptop bewaard")
+    daarna_kaart: bpy.props.BoolProperty(options={'HIDDEN'})
+
+    def invoke(self, context, event):
+        return context.window_manager.invoke_props_dialog(self, width=420, confirm_text="Beginnen")
+
+    def draw(self, context):
+        layout = self.layout
+        layout.label(text="Hoe heet je? Je naam komt op je voortgangskaart.")
+        layout.prop(self, "naam", text="")
+        layout.separator()
+        layout.label(text="Je hebt een muis met scrollwiel nodig.", icon='MOUSE_MMB')
+
+    def execute(self, context):
+        m = _motor()
+        m.voortgang["naam"] = self.naam.strip()
+        m.bewaar()
+        if self.daarna_kaart and m.voortgang["naam"]:
+            m.maak_kaart(open_map=True)
+        return {'FINISHED'}
+
+
+class LEERPAD_OT_demo_esc(bpy.types.Operator):
+    """Loopt mee tijdens een demo: Esc slaat de demo over, al het andere gaat gewoon door."""
+    bl_idname = "leerpad.demo_esc"
+    bl_label = "Demo (Esc = overslaan)"
+    bl_options = {'INTERNAL'}
+
+    def invoke(self, context, event):
+        context.window_manager.modal_handler_add(self)
+        return {'RUNNING_MODAL'}
+
+    def modal(self, context, event):
+        m = _motor()
+        if m.modus != "demo":
+            return {'FINISHED'}
+        if event.type == 'ESC' and event.value == 'PRESS':
+            m.demo_overslaan()
+            ververs()
+            return {'FINISHED'}
+        return {'PASS_THROUGH'}
+
+
+_klassen = (LEERPAD_HT_balk, LEERPAD_MT_terugblik, LEERPAD_OT_ga_naar, LEERPAD_OT_voortgangskaart,
+            LEERPAD_OT_naam, LEERPAD_OT_demo_esc, *_KNOPPEN)
+
+
+def vraag_naam(window):
+    with bpy.context.temp_override(window=window, screen=window.screen):
+        bpy.ops.leerpad.naam('INVOKE_DEFAULT')
+
+
+def start_demo_esc(window):
+    from ..engine.onthulling import viewport
+    area, region, _ = viewport(window)
+    if area is None:
+        return
+    with bpy.context.temp_override(window=window, screen=window.screen, area=area, region=region):
+        bpy.ops.leerpad.demo_esc('INVOKE_DEFAULT')
+
+
+def ververs():
+    """Laat de Topbar opnieuw tekenen.
+
+    De Topbar is een 'globaal' gebied en zit niet in `screen.areas`, dus `tag_redraw()` kan
+    niet. Hij luistert wel naar workspace-meldingen (`NC_WORKSPACE`); een workspace-eigenschap
+    op dezelfde waarde zetten stuurt die melding zonder iets te veranderen (PoC).
+    """
+    for window in bpy.context.window_manager.windows:
+        workspace = window.workspace
+        workspace.use_pin_scene = workspace.use_pin_scene
+
+
+def register():
+    global _topbar_origineel
+    _topbar_origineel = bpy.types.TOPBAR_HT_upper_bar
+    bpy.utils.unregister_class(_topbar_origineel)
+    for cls in _klassen:
+        bpy.utils.register_class(cls)
+
+
+def unregister():
+    global _topbar_origineel
+    for cls in reversed(_klassen):
+        bpy.utils.unregister_class(cls)
+    if _topbar_origineel is not None:
+        bpy.utils.register_class(_topbar_origineel)
+        _topbar_origineel = None

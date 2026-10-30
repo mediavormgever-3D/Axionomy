@@ -1,0 +1,88 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Dit is een kubus. Hij kan draaien, springen, krimpen en zelfs buigen."
+  - "Maar we beginnen met hem verplaatsen."
+
+object:
+  waarom:
+    - "Dit is een kubus. Alles wat in de wereld staat, heet in Blender een object: een ding met een eigen plek in de ruimte."
+  hoe:
+    - "Loop er eens omheen: draai met de middelste muisknop een flink stuk rond de kubus."
+object_hint:
+  - "Houd de middelste muisknop vast en schuif de muis ver opzij, tot je de kubus van een andere kant ziet."
+
+selecteren:
+  waarom:
+    - "Voordat je iets met de kubus kunt doen, moet Blender weten wélk object je bedoelt."
+  hoe:
+    - "Klik met de linkermuisknop op de kubus."
+    - "Zie je de oranje rand? Dat betekent: geselecteerd. In Blender heet dit Select."
+selecteren_hint:
+  - "Wijs met je muis precies op de kubus en klik één keer links. Niet slepen, alleen klikken."
+
+rode_pijl:
+  waarom:
+    - "Bij een geselecteerd object verschijnen gekleurde pijlen. Dat heet de Move gizmo."
+    - "Rood, groen en blauw: dezelfde kleuren als de assen uit hoofdstuk 1."
+  hoe:
+    - "Pak de rode pijl met de linkermuisknop en sleep de kubus minstens één meter langs de X-as. Eén vakje van het grid is één meter."
+rode_pijl_hint:
+  - "Wijs precies op de punt van de rode pijl, houd de linkermuisknop vast en sleep. Zie je geen pijlen? Klik dan eerst weer op de kubus."
+
+omhoog:
+  waarom:
+    - "De andere pijlen werken precies zo, elk langs hun eigen as."
+  hoe:
+    - "Zet de kubus minstens één meter omhoog met de blauwe pijl."
+omhoog_hint:
+  - "De blauwe pijl wijst omhoog: dat is de Z-as. Pak de punt en sleep omhoog."
+
+ongedaan_maken:
+  waarom:
+    - "Iets gedaan wat je niet wilde? Geen probleem: fouten maken mag."
+  hoe:
+    - "Houd Ctrl ingedrukt en druk op Z. Je laatste stap wordt dan teruggedraaid. Dit heet Undo."
+
+g_vrij:
+  waarom:
+    - "Er is ook een snellere manier, die je in bijna elke Blender-video ziet: de sneltoets G, van Grab. De pijlen zijn even weg, zodat je G oefent."
+  hoe:
+    - "Zorg dat de kubus oranje is. Wijs met je muis in het beeld, druk één keer op G en beweeg de muis: de kubus gaat mee."
+    - "Klik met de linkermuisknop om hem neer te zetten."
+g_vrij_hint:
+  - "Is de kubus niet oranje? Klik er eerst op. Druk dan op G (niet vasthouden) en beweeg de muis schuin over het beeld."
+
+annuleren:
+  waarom:
+    - "Ben je met G bezig en wil je toch niet verplaatsen? Dan kun je annuleren."
+  hoe:
+    - "Druk op G en beweeg de muis. Klik dan met de rechtermuisknop, of druk op Esc: de kubus springt terug."
+annuleren_hint:
+  - "Eerst G, dan de muis bewegen, en dan de rechtermuisknop. Niet links klikken, want dat zet de kubus neer."
+
+g_as:
+  waarom:
+    - "Met G gaat de kubus alle kanten op. Vaak wil je juist precies langs één as bewegen."
+  hoe:
+    - "Druk op G en daarna op X, Y of Z. Nu kan de kubus alleen nog langs die as bewegen."
+    - "Verplaats hem zo minstens één meter en klik om hem neer te zetten."
+g_as_hint:
+  - "Druk eerst op G, dan op X, en beweeg de muis. Je ziet een lijn in de kleur van de as: daarlangs beweegt de kubus."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Er staat een blauw spookvak in de ruimte."
+  hoe:
+    - "Zet de kubus precies in het spookvak. Gebruik de pijlen, of G met X, Y en Z."
+    - "Kijk van verschillende kanten: van één kant lijkt het vaak al goed, terwijl het nog niet past."
+eindopdracht_hint:
+  - "Doe het per as: eerst G en X tot hij van voren goed staat, dan G en Y, dan G en Z. Draai tussendoor om te controleren."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! Je weet nu wat een object is, en je kunt het selecteren en verplaatsen."
+    - "Met de pijlen van de Move gizmo, of sneller met G. Met X, Y of Z erachter beweeg je langs één as, en met Ctrl+Z draai je iets terug."
+  hoe:
+    - "Klik op Verder om af te sluiten. Je kunt ook eerst vrij spelen, of iets herhalen."

@@ -1,0 +1,101 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Dit is een lege 3D-wereld. Hier kan straks van alles staan."
+  - "Maar eerst leer je hoe je hier rondkijkt."
+
+welkom:
+  waarom:
+    - "Welkom bij Blenama4D! Je leert hier Blender, stap voor stap."
+    - "Je scherm is plat, maar daarachter zit ruimte: diepte, net als in het echt."
+  hoe:
+    - "Je hebt een muis met scrollwiel nodig. Klik bovenin op Verder als je er klaar voor bent."
+
+draaien:
+  waarom:
+    - "Om in 3D te werken, moet je om dingen heen kunnen kijken."
+  hoe:
+    - "Houd de middelste muisknop ingedrukt en beweeg de muis. De middelste muisknop is het scrollwiel: je kunt het indrukken."
+    - "Dit heet Orbit: je draait om het midden van je beeld heen."
+draaien_hint:
+  - "Druk het scrollwiel in alsof het een knop is, houd het vast en schuif de muis een stuk opzij."
+
+onderkant:
+  waarom:
+    - "Het raster op de grond heet het grid. Het is de vloer van de wereld: alles wat je maakt, staat daar straks op."
+  hoe:
+    - "Draai het beeld zo ver dat je van onder de vloer omhoog kijkt."
+onderkant_hint:
+  - "Houd de middelste muisknop vast en beweeg de muis omhoog, tot je onder het grid uitkomt."
+
+zoomen:
+  waarom:
+    - "Soms wil je iets van dichtbij bekijken, en soms juist het overzicht."
+  hoe:
+    - "Draai aan het scrollwiel om in en uit te zoomen. Dit heet Zoom."
+zoomen_hint:
+  - "Rol het scrollwiel een paar tikken naar je toe of van je af. Je hoeft het niet in te drukken."
+
+schuiven:
+  waarom:
+    - "Bij draaien en zoomen blijft het midden van je beeld op dezelfde plek. Soms wil je het beeld juist opzij schuiven."
+  hoe:
+    - "Houd Shift ingedrukt, druk dan ook de middelste muisknop in en beweeg de muis. Dit heet Pan."
+schuiven_hint:
+  - "Eerst Shift vasthouden met je andere hand, dan pas het scrollwiel indrukken en de muis bewegen."
+
+beginbeeld:
+  waarom:
+    - "Ben je verdwaald, of zie je niets meer? Dat overkomt iedereen."
+  hoe:
+    - "Klik bovenin op de knop Beginbeeld. Dan sta je weer waar je begon."
+
+x_as:
+  waarom:
+    - "In 3D heeft alles drie richtingen. Blender geeft ze een letter en een kleur."
+  hoe:
+    - "De rode lijn is de X-as: van links naar rechts."
+    - "Draai het beeld zo dat de rode lijn recht van links naar rechts over je scherm loopt."
+x_as_hint:
+  - "Draai met de middelste muisknop opzij, tot je recht van voren tegen de wereld aan kijkt. Dan ligt de rode lijn plat over je scherm."
+
+y_as:
+  waarom:
+    - "De groene lijn is de Y-as: van voor naar achter, de diepte in."
+  hoe:
+    - "Draai het beeld een kwartslag, tot nu de groene lijn recht van links naar rechts over je scherm loopt."
+y_as_hint:
+  - "Draai met de middelste muisknop opzij, tot je van de zijkant kijkt. De lijnen zelf blijven liggen: alleen jouw beeld draait."
+
+z_as:
+  waarom:
+    - "De blauwe lijn is de Z-as: omhoog en omlaag. In Blender is Z altijd boven."
+  hoe:
+    - "Draai zo dat je recht van bovenaf op de vloer kijkt. De blauwe lijn wijst dan recht naar jou."
+z_as_hint:
+  - "Houd de middelste muisknop vast en beweeg de muis omlaag, tot je als een vogel recht op het grid neerkijkt."
+
+oorsprong:
+  waarom:
+    - "Waar de drie lijnen elkaar kruisen, is het midden van de wereld. Dat heet de oorsprong: daar zijn X, Y en Z alle drie nul."
+  hoe:
+    - "Zoom in tot de oorsprong groot en midden in je beeld staat. Het oranje punt wijst hem aan."
+oorsprong_hint:
+  - "Staat het oranje punt niet in het midden? Klik eerst op Beginbeeld en zoom dan in met het scrollwiel."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht: spot de stippen! Er zweven drie oranje stippen in de ruimte."
+  hoe:
+    - "Zoek ze één voor één op en bekijk ze van dichtbij: zet een stip in het midden van je beeld en zoom in."
+    - "Een stip wordt groen als je hem goed hebt bekeken."
+eindopdracht_hint:
+  - "Schuif het beeld met Shift en de middelste muisknop tot een stip in het midden staat. Zoom dan in met het scrollwiel."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! Je kunt nu rondkijken in 3D: draaien met Orbit, zoomen met Zoom en schuiven met Pan."
+    - "Je kent de drie assen: X is rood, Y is groen en Z is blauw en wijst omhoog. In het midden ligt de oorsprong."
+  hoe:
+    - "Klik op Verder voor het volgende hoofdstuk. Je kunt ook eerst vrij spelen, of iets herhalen."

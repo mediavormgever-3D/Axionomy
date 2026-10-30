@@ -1,0 +1,201 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Controle van het UI-register en de lessen, inclusief de didactische regels (D-16, D-22).
+
+Geeft een lijst foutmeldingen terug; een lege lijst betekent: alles in orde.
+"""
+
+from . import schema
+
+
+def _valideer_register(register, fouten):
+    if not isinstance(register, dict):
+        fouten.append("_ui_register.yaml: verwacht een lijst van UI-ID's")
+        return
+    for ui_id, item in register.items():
+        plek = f"_ui_register.yaml › {ui_id}"
+        if "." not in ui_id:
+            fouten.append(f"{plek}: een UI-ID heeft de vorm soort.naam")
+        if not isinstance(item, dict):
+            fouten.append(f"{plek}: verwacht velden")
+            continue
+        mechanisme = item.get("mechanisme")
+        if mechanisme not in schema.MECHANISMEN:
+            fouten.append(f"{plek}: onbekend mechanisme {mechanisme!r}")
+            continue
+        for veld in schema.MECHANISMEN[mechanisme]:
+            if veld not in item:
+                fouten.append(f"{plek}: veld {veld!r} ontbreekt")
+        if mechanisme == "leerpadknop" and item.get("knop") not in schema.LEERPADKNOPPEN:
+            fouten.append(f"{plek}: onbekende leerpadknop {item.get('knop')!r}")
+        for i, toets in enumerate(item.get("toetsen", []) or []):
+            if not isinstance(toets, dict) or "keymap" not in toets or "operator" not in toets:
+                fouten.append(f"{plek} › toetsen[{i}]: keymap en operator zijn verplicht")
+                continue
+            onbekend = set(toets) - schema.TOETSVELDEN
+            if onbekend:
+                fouten.append(f"{plek} › toetsen[{i}]: onbekende velden {sorted(onbekend)}")
+
+
+def _valideer_predicaat(pred, plek, fouten):
+    if not isinstance(pred, dict) or len(pred) != 1:
+        fouten.append(f"{plek}: een predicaat is precies één sleutel, bijv. {{geselecteerd: {{object: Cube}}}}")
+        return
+    naam, arg = next(iter(pred.items()))
+    vorm = schema.PREDICATEN.get(naam)
+    if vorm is None:
+        fouten.append(f"{plek}: onbekend predicaat {naam!r}")
+    elif vorm == "tekst":
+        if not isinstance(arg, str):
+            fouten.append(f"{plek} › {naam}: verwacht één woord")
+    elif vorm == "vlag":
+        if arg is not True:
+            fouten.append(f"{plek} › {naam}: verwacht true")
+    elif vorm == "lijst":
+        if not isinstance(arg, list) or not arg:
+            fouten.append(f"{plek} › {naam}: verwacht een lijst predicaten")
+        else:
+            for i, deel in enumerate(arg):
+                _valideer_predicaat(deel, f"{plek} › {naam}[{i}]", fouten)
+    elif vorm == "predicaat":
+        _valideer_predicaat(arg, f"{plek} › {naam}", fouten)
+    else:
+        arg = arg or {}
+        if not isinstance(arg, dict):
+            fouten.append(f"{plek} › {naam}: verwacht velden")
+            return
+        for veld in vorm["verplicht"] - set(arg):
+            fouten.append(f"{plek} › {naam}: veld {veld!r} ontbreekt")
+        for veld in set(arg) - vorm["verplicht"] - vorm["optioneel"]:
+            fouten.append(f"{plek} › {naam}: onbekend veld {veld!r}")
+        if "as" in arg and arg["as"] not in ("X", "Y", "Z"):
+            fouten.append(f"{plek} › {naam}: as is X, Y of Z")
+
+
+def _predicaatnamen(pred):
+    if not isinstance(pred, dict):
+        return set()
+    namen = set()
+    for naam, arg in pred.items():
+        namen.add(naam)
+        if isinstance(arg, list):
+            for deel in arg:
+                namen |= _predicaatnamen(deel)
+        elif naam == "niet":
+            namen |= _predicaatnamen(arg)
+    return namen
+
+
+def _valideer_tekst(les, sleutel, plek, fouten, moet_hoe):
+    teksten = les.get("_teksten", {})
+    if sleutel not in teksten:
+        fouten.append(f"{plek}: tekst {sleutel!r} ontbreekt in teksten.nl.yaml")
+        return
+    tekst = teksten[sleutel]
+    if isinstance(tekst, dict):
+        if list(tekst)[:1] != ["waarom"]:
+            fouten.append(f"{plek}: tekst {sleutel!r} begint met 'waarom' (eerst waarom, dan hoe)")
+        onbekend = set(tekst) - {"waarom", "hoe"}
+        if onbekend:
+            fouten.append(f"{plek}: tekst {sleutel!r} heeft onbekende delen {sorted(onbekend)}")
+        for deel in ("waarom", "hoe"):
+            if deel in tekst and not (isinstance(tekst[deel], list) and all(isinstance(z, str) and z.strip() for z in tekst[deel])):
+                fouten.append(f"{plek}: tekst {sleutel!r} › {deel} is een lijst zinnen")
+        if moet_hoe and not tekst.get("hoe"):
+            fouten.append(f"{plek}: tekst {sleutel!r} mist 'hoe': wie iets nieuws leert, krijgt ook uitleg hoe")
+    elif isinstance(tekst, list):
+        if not tekst or not all(isinstance(z, str) and z.strip() for z in tekst):
+            fouten.append(f"{plek}: tekst {sleutel!r} is een lijst zinnen")
+        if moet_hoe:
+            fouten.append(f"{plek}: tekst {sleutel!r} heeft 'waarom' en 'hoe' nodig")
+    else:
+        fouten.append(f"{plek}: tekst {sleutel!r} is een lijst zinnen of waarom/hoe")
+
+
+def _valideer_les(les, register, alle_ids, fouten):
+    map_naam = les["_map"].name if "_map" in les else "?"
+    plek = f"{map_naam}/les.yaml"
+    if les.get("id") != map_naam:
+        fouten.append(f"{plek}: id {les.get('id')!r} hoort gelijk te zijn aan de mapnaam")
+    for veld in ("id", "nummer", "titel", "leerdoel", "stappen"):
+        if not les.get(veld):
+            fouten.append(f"{plek}: veld {veld!r} ontbreekt")
+    for veld in set(les) - schema.LESVELDEN - {"_map", "_teksten", "_audio"}:
+        fouten.append(f"{plek}: onbekend veld {veld!r}")
+    for nodig in les.get("vereist", []) or []:
+        if nodig not in alle_ids:
+            fouten.append(f"{plek}: vereist onbekend hoofdstuk {nodig!r}")
+    if les.get("demo") and not (les["_map"] / les["demo"]).exists():
+        fouten.append(f"{plek}: demo {les['demo']!r} bestaat niet")
+    if les.get("demo") and "demo" not in les.get("_teksten", {}):
+        fouten.append(f"{plek}: een demo heeft een tekst 'demo' nodig")
+    for i, obj in enumerate(les.get("beginscene", []) or []):
+        if not isinstance(obj, dict) or obj.get("soort") not in schema.BEGINSCENE_SOORTEN or not obj.get("naam"):
+            fouten.append(f"{plek} › beginscene[{i}]: verwacht soort ({', '.join(sorted(schema.BEGINSCENE_SOORTEN))}) en naam")
+
+    stappen = les.get("stappen") or []
+    stap_ids = [s.get("id") for s in stappen if isinstance(s, dict)]
+    if len(stap_ids) != len(set(stap_ids)):
+        fouten.append(f"{plek}: stap-id's zijn niet uniek")
+    soorten = [s.get("soort", "gewoon") for s in stappen if isinstance(s, dict)]
+    if "eindopdracht" not in soorten:
+        fouten.append(f"{plek}: een hoofdstuk heeft een eindopdracht (soort: eindopdracht)")
+    if not soorten or soorten[-1] != "terugblik":
+        fouten.append(f"{plek}: de laatste stap is de terugblik (soort: terugblik)")
+    elif "eindopdracht" in soorten and soorten.index("eindopdracht") > soorten.index("terugblik"):
+        fouten.append(f"{plek}: de eindopdracht komt vóór de terugblik")
+
+    for i, stap in enumerate(stappen):
+        splek = f"{plek} › stap {i + 1} ({stap.get('id', '?') if isinstance(stap, dict) else '?'})"
+        if not isinstance(stap, dict):
+            fouten.append(f"{splek}: verwacht velden")
+            continue
+        for veld in set(stap) - schema.STAPVELDEN:
+            fouten.append(f"{splek}: onbekend veld {veld!r}")
+        for veld in ("id", "tekst", "klaar_als"):
+            if veld not in stap:
+                fouten.append(f"{splek}: veld {veld!r} ontbreekt")
+        if stap.get("soort", "gewoon") not in schema.STAPSOORTEN:
+            fouten.append(f"{splek}: onbekende soort {stap.get('soort')!r}")
+        nieuw = stap.get("nieuw")
+        if isinstance(nieuw, list):
+            fouten.append(f"{splek}: hoogstens één nieuw element per stap")
+        elif nieuw is not None and nieuw not in register:
+            fouten.append(f"{splek}: onbekend UI-ID {nieuw!r}")
+        for ui_id in stap.get("tijdelijk_uit", []) or []:
+            if ui_id not in register:
+                fouten.append(f"{splek}: tijdelijk_uit bevat onbekend UI-ID {ui_id!r}")
+        if "klaar_als" in stap:
+            _valideer_predicaat(stap["klaar_als"], f"{splek} › klaar_als", fouten)
+            namen = _predicaatnamen(stap["klaar_als"])
+            if "knop" in namen and nieuw:
+                fouten.append(f"{splek}: 'knop: verder' mag alleen zonder nieuw element (D-22)")
+        if "vereist_scene" in stap:
+            _valideer_predicaat(stap["vereist_scene"], f"{splek} › vereist_scene", fouten)
+        if "tekst" in stap:
+            _valideer_tekst(les, stap["tekst"], splek, fouten, moet_hoe=bool(nieuw))
+        hint = stap.get("hint")
+        if hint is not None:
+            if not isinstance(hint, dict) or "tekst" not in hint:
+                fouten.append(f"{splek} › hint: verwacht tekst (en optioneel na_seconden)")
+            else:
+                _valideer_tekst(les, hint["tekst"], f"{splek} › hint", fouten, moet_hoe=False)
+        for sleutel in set(stap.get("aanwijzen", {}) or {}) - schema.AANWIJZEN:
+            fouten.append(f"{splek} › aanwijzen: onbekend {sleutel!r}")
+        for j, item in enumerate(stap.get("herhaling", []) or []):
+            if not isinstance(item, dict) or not item.get("titel") or item.get("hoofdstuk") not in alle_ids:
+                fouten.append(f"{splek} › herhaling[{j}]: verwacht titel en een bestaand hoofdstuk")
+        for j, item in enumerate(stap.get("verdieping", []) or []):
+            if not isinstance(item, dict) or not item.get("titel") or not str(item.get("url", "")).startswith("https://"):
+                fouten.append(f"{splek} › verdieping[{j}]: verwacht titel en een https-link")
+
+
+def valideer(register, lessen):
+    fouten = []
+    _valideer_register(register, fouten)
+    alle_ids = {les.get("id") for les in lessen}
+    nummers = [les.get("nummer") for les in lessen]
+    if len(nummers) != len(set(nummers)):
+        fouten.append("lessen: hoofdstuknummers zijn niet uniek")
+    for les in lessen:
+        _valideer_les(les, register if isinstance(register, dict) else {}, alle_ids, fouten)
+    return fouten

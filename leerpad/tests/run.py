@@ -1,0 +1,306 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Headless tests van de lesmotor: validator, voortgang, predicaten, UI-register, whitelist.
+
+    app\\blender\\blender.exe -b --factory-startup --python-exit-code 1 --python leerpad\\tests\\run.py
+"""
+
+import copy
+import json
+import math
+import os
+import sys
+import tempfile
+import traceback
+from pathlib import Path
+from types import SimpleNamespace
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from mathutils import Euler, Quaternion, Vector  # noqa: E402
+
+from leerpad.engine import lesloader, predicaten, schema, sneltoetsen, ui_register, validatie, voortgang  # noqa: E402
+
+TESTS = []
+
+
+def test(functie):
+    TESTS.append(functie)
+    return functie
+
+
+# --- validator -----------------------------------------------------------------------------
+
+def _echte():
+    register, lessen, fouten = lesloader.laad_alles()
+    return register, lessen, fouten
+
+
+@test
+def echte_lessen_zijn_geldig():
+    _, lessen, fouten = _echte()
+    assert lessen, "geen lessen gevonden"
+    assert not fouten, fouten
+
+
+def _kapot(wijzig):
+    register, lessen, _ = _echte()
+    lessen = [dict(les, stappen=copy.deepcopy(les["stappen"]), _teksten=copy.deepcopy(les["_teksten"])) for les in lessen]
+    wijzig(register, lessen)
+    return validatie.valideer(register, lessen)
+
+
+@test
+def twee_nieuwe_elementen_in_een_stap_is_fout():
+    def wijzig(r, lessen):
+        lessen[0]["stappen"][1]["nieuw"] = ["toets.orbit", "toets.zoom"]
+    assert any("hoogstens één nieuw" in f for f in _kapot(wijzig))
+
+
+@test
+def verder_bij_nieuw_element_is_fout():
+    def wijzig(r, lessen):
+        lessen[0]["stappen"][1]["klaar_als"] = {"knop": "verder"}
+    assert any("D-22" in f for f in _kapot(wijzig))
+
+
+@test
+def nieuw_element_zonder_hoe_is_fout():
+    def wijzig(r, lessen):
+        sleutel = lessen[0]["stappen"][1]["tekst"]
+        lessen[0]["_teksten"][sleutel] = {"waarom": ["Alleen waarom."]}
+    assert any("mist 'hoe'" in f for f in _kapot(wijzig))
+
+
+@test
+def hoe_voor_waarom_is_fout():
+    def wijzig(r, lessen):
+        sleutel = lessen[0]["stappen"][1]["tekst"]
+        lessen[0]["_teksten"][sleutel] = {"hoe": ["Eerst hoe."], "waarom": ["Dan waarom."]}
+    assert any("eerst waarom" in f for f in _kapot(wijzig))
+
+
+@test
+def onbekend_predicaat_en_ui_id_zijn_fout():
+    def wijzig(r, lessen):
+        lessen[0]["stappen"][1]["klaar_als"] = {"kan_vliegen": {}}
+        lessen[0]["stappen"][2]["nieuw"] = "toets.bestaat_niet"
+    fouten = _kapot(wijzig)
+    assert any("onbekend predicaat" in f for f in fouten), fouten
+    assert any("onbekend UI-ID" in f for f in fouten), fouten
+
+
+@test
+def hoofdstuk_zonder_terugblik_of_eindopdracht_is_fout():
+    def wijzig(r, lessen):
+        lessen[0]["stappen"] = [s for s in lessen[0]["stappen"] if s.get("soort") not in ("terugblik", "eindopdracht")]
+    fouten = _kapot(wijzig)
+    assert any("terugblik" in f for f in fouten) and any("eindopdracht" in f for f in fouten), fouten
+
+
+@test
+def ontbrekende_tekst_en_veld_zijn_fout():
+    def wijzig(r, lessen):
+        lessen[0]["stappen"][0]["tekst"] = "bestaat_niet"
+        del lessen[0]["stappen"][1]["klaar_als"]
+    fouten = _kapot(wijzig)
+    assert any("ontbreekt in teksten" in f for f in fouten) and any("'klaar_als' ontbreekt" in f for f in fouten), fouten
+
+
+@test
+def register_met_onbekend_mechanisme_is_fout():
+    def wijzig(r, lessen):
+        r["toets.raar"] = {"mechanisme": "toverstaf"}
+    assert any("onbekend mechanisme" in f for f in _kapot(wijzig))
+
+
+@test
+def schema_en_predicaten_zijn_gelijk():
+    assert set(schema.PREDICATEN) == set(predicaten.PREDICATEN), set(schema.PREDICATEN) ^ set(predicaten.PREDICATEN)
+
+
+# --- voortgang -----------------------------------------------------------------------------
+
+def _gebruikersmap():
+    map_ = Path(tempfile.mkdtemp(prefix="blenama4d-test-"))
+    (map_ / "blender").mkdir()
+    os.environ["BLENDER_USER_RESOURCES"] = str(map_ / "blender")
+    return map_
+
+
+@test
+def voortgang_opslaan_en_laden():
+    map_ = _gebruikersmap()
+    data = voortgang.nieuw()
+    data["naam"] = "Één Test"
+    voortgang.markeer_stap(data, "h01-ruimte", "welkom")
+    voortgang.ontgrendel(data, ["toets.orbit", "toets.orbit"])
+    voortgang.bewaar(data)
+    geladen, melding = voortgang.laad()
+    assert melding is None and geladen["naam"] == "Één Test", (melding, geladen)
+    assert geladen["ontgrendeld"] == ["toets.orbit"]
+    assert geladen["hoofdstukken"]["h01-ruimte"]["voltooide_stappen"] == ["welkom"]
+    assert not (map_ / "voortgang.json.tmp").exists()
+
+
+@test
+def kapotte_voortgang_valt_terug_op_backup():
+    map_ = _gebruikersmap()
+    data = voortgang.nieuw()
+    data["naam"] = "Eerste"
+    voortgang.bewaar(data)
+    data["naam"] = "Tweede"
+    voortgang.bewaar(data)  # Eerste is nu de back-up
+    (map_ / "voortgang.json").write_text("{kapot", encoding="utf-8")
+    geladen, melding = voortgang.laad()
+    assert geladen["naam"] == "Eerste" and melding, (geladen["naam"], melding)
+
+
+@test
+def alles_kapot_geeft_nieuwe_voortgang_en_bewaart_het_oude():
+    map_ = _gebruikersmap()
+    (map_ / "voortgang.json").write_text("{kapot", encoding="utf-8")
+    (map_ / "voortgang.json.bak").write_text("[]", encoding="utf-8")
+    geladen, melding = voortgang.laad()
+    assert geladen["naam"] == "" and melding
+    assert list(map_.glob("voortgang-kapot-*.json"))
+
+
+@test
+def oud_bestand_zonder_nieuwe_sleutels_wordt_aangevuld():
+    map_ = _gebruikersmap()
+    (map_ / "voortgang.json").write_text(json.dumps({"schema": 1, "naam": "Oud"}), encoding="utf-8")
+    geladen, melding = voortgang.laad()
+    assert geladen["naam"] == "Oud" and geladen["ontgrendeld"] == [] and melding is None
+
+
+# --- predicaten ----------------------------------------------------------------------------
+
+def _omg(rotatie, afstand=15.0, kijkpunt=(0, 0, 0), start=None, **velden):
+    kijk = predicaten.Kijk(rotatie, afstand, Vector(kijkpunt))
+    return predicaten.Omgeving(kijk=kijk, start_kijk=start or kijk, **velden)
+
+
+BOVEN = Quaternion((1, 0, 0, 0))
+VOOR = Euler((math.radians(90), 0, 0)).to_quaternion()
+ZIJ = Euler((math.radians(90), 0, math.radians(90))).to_quaternion()
+SCHUIN = Quaternion((0.7124, 0.4411, 0.2874, 0.4641)).normalized()
+
+
+@test
+def kijkrichtingen():
+    ev = predicaten.evalueer
+    assert ev({"kijkt_van_boven": {}}, _omg(BOVEN))
+    assert not ev({"kijkt_van_boven": {}}, _omg(SCHUIN))
+    assert ev({"as_horizontaal": {"as": "X"}}, _omg(VOOR))
+    assert not ev({"as_horizontaal": {"as": "Y"}}, _omg(VOOR))
+    assert ev({"as_horizontaal": {"as": "Y"}}, _omg(ZIJ))
+    assert not ev({"as_horizontaal": {"as": "X"}}, _omg(SCHUIN))
+    assert ev({"kijkt_langs_as": {"as": "Y"}}, _omg(VOOR))
+    onder = Euler((math.radians(150), 0, 0)).to_quaternion()
+    assert ev({"kijkt_van_onder": {}}, _omg(onder)) and not ev({"kijkt_van_onder": {}}, _omg(SCHUIN))
+
+
+@test
+def veranderingen_tegenover_stapbegin():
+    ev = predicaten.evalueer
+    start = predicaten.Kijk(SCHUIN, 15.0, Vector((0, 0, 0)))
+    assert ev({"kijkrichting_veranderd": {"minimaal": 30}}, _omg(VOOR, start=start))
+    assert not ev({"kijkrichting_veranderd": {"minimaal": 30}}, _omg(SCHUIN, start=start))
+    assert ev({"afstand_veranderd": {"minimaal": 0.4}}, _omg(SCHUIN, afstand=8.0, start=start))
+    assert not ev({"afstand_veranderd": {"minimaal": 0.4}}, _omg(SCHUIN, afstand=12.0, start=start))
+    assert ev({"kijkpunt_verschoven": {"minimaal": 0.1, "relatief": True}}, _omg(SCHUIN, kijkpunt=(2, 0, 0), start=start))
+    assert not ev({"kijkpunt_verschoven": {"minimaal": 0.1, "relatief": True}}, _omg(SCHUIN, kijkpunt=(1, 0, 0), start=start))
+
+
+class _Obj:
+    def __init__(self, plek, geselecteerd=False):
+        self.location = Vector(plek)
+        self._sel = geselecteerd
+
+    def select_get(self):
+        return self._sel
+
+
+@test
+def objecten_en_combinaties():
+    ev = predicaten.evalueer
+    kubus = _Obj((2.0, 0.0, 0.0), True)
+    omg = _omg(SCHUIN, objecten={"Cube": kubus}, start_plek={"Cube": Vector((0, 0, 0))})
+    assert ev({"geselecteerd": {"object": "Cube"}}, omg)
+    assert ev({"alle": [{"verplaatst": {"object": "Cube", "as": "X", "minimaal": 1}},
+                        {"niet_verplaatst": {"object": "Cube", "assen": ["Y", "Z"]}}]}, omg)
+    assert ev({"verplaatst_langs_een_as": {"object": "Cube", "minimaal": 1}}, omg)
+    assert not ev({"verplaatst_over_assen": {"object": "Cube", "aantal": 2}}, omg)
+    assert ev({"niet": {"bestaat": {"object": "Sphere"}}}, omg)
+    assert ev({"een_van": [{"bestaat": {"object": "Sphere"}}, {"bestaat": {"object": "Cube"}}]}, omg)
+    assert ev({"positie_bij": {"object": "Cube", "punt": [2, 0, 0.1], "afstand": 0.2}}, omg)
+    omg.gebeurtenissen.update({"knop:verder", "undo"})
+    assert ev({"knop": "verder"}, omg) and ev({"ongedaan_gemaakt": True}, omg)
+
+
+@test
+def annuleren_wordt_herkend():
+    kubus = _Obj((0, 0, 0))
+    omg = _omg(SCHUIN, objecten={"Cube": kubus})
+    pred = {"modaal_geannuleerd": {"operator": "transform.translate", "object": "Cube"}}
+    omg.modaal = {"TRANSFORM_OT_translate"}
+    assert not predicaten.evalueer(pred, omg)
+    kubus.location = Vector((1, 0, 0))     # tijdens G beweegt hij mee
+    assert not predicaten.evalueer(pred, omg)
+    kubus.location = Vector((0, 0, 0))     # rechtsklik: terug
+    omg.modaal = set()
+    assert predicaten.evalueer(pred, omg)
+    # Neerzetten (niet annuleren) telt niet.
+    omg2 = _omg(SCHUIN, objecten={"Cube": _Obj((0, 0, 0))})
+    omg2.modaal = {"TRANSFORM_OT_translate"}
+    predicaten.evalueer(pred, omg2)
+    omg2.objecten["Cube"].location = Vector((1, 0, 0))
+    omg2.modaal = set()
+    assert not predicaten.evalueer(pred, omg2)
+
+
+# --- UI-register en whitelist --------------------------------------------------------------
+
+@test
+def tijdelijk_uit_haalt_gizmo_weg():
+    register, _, _ = _echte()
+    ids = {"toets.orbit", "gizmo.verplaats", "overlay.as_x", "leerpadknop.beginbeeld"}
+    vol = ui_register.bereken(register, ids)
+    zonder = ui_register.bereken(register, ids, ["gizmo.verplaats"])
+    assert "show_gizmo_object_translate" in vol.gizmos and not zonder.gizmos
+    assert vol.overlay == {"show_axis_x": True} and vol.knoppen == {"beginbeeld"}
+    assert len(zonder.toetsen) == len(vol.toetsen) - 1
+
+
+def _kmi(idname, type_, value="PRESS", shift=0, ctrl=0, alt=0, any_=False):
+    return SimpleNamespace(idname=idname, type=type_, value=value, shift=shift, ctrl=ctrl, alt=alt, any=any_)
+
+
+@test
+def whitelist_let_op_modifiers():
+    klik = {"keymap": "3D View", "operator": "view3d.select", "toets": "LEFTMOUSE", "waarde": "CLICK"}
+    assert sneltoetsen.toegestaan("3D View", _kmi("view3d.select", "LEFTMOUSE", "CLICK"), [klik])
+    assert not sneltoetsen.toegestaan("3D View", _kmi("view3d.select", "LEFTMOUSE", "CLICK", shift=1), [klik])
+    assert not sneltoetsen.toegestaan("Object Mode", _kmi("view3d.select", "LEFTMOUSE", "CLICK"), [klik])
+    g = {"keymap": "Object Mode", "operator": "transform.translate", "toets": "G"}
+    assert not sneltoetsen.toegestaan("Object Mode", _kmi("transform.translate", "LEFTMOUSE", "CLICK_DRAG"), [g])
+    gizmo = {"keymap": ["Generic Gizmo"], "operator": "gizmogroup.gizmo_tweak", "toets": "LEFTMOUSE", "elke_modifier": True}
+    assert sneltoetsen.toegestaan("Generic Gizmo", _kmi("gizmogroup.gizmo_tweak", "LEFTMOUSE", any_=True, shift=-1), [gizmo])
+
+
+def main():
+    mislukt = 0
+    for functie in TESTS:
+        try:
+            functie()
+            print(f"OK   {functie.__name__}")
+        except Exception:
+            mislukt += 1
+            print(f"FOUT {functie.__name__}")
+            traceback.print_exc()
+    print(f"\n{len(TESTS) - mislukt} geslaagd, {mislukt} mislukt")
+    if mislukt:
+        sys.exit(1)
+
+
+main()

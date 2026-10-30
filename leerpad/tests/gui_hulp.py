@@ -1,0 +1,172 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Hulp voor GUI-tests: gesimuleerde invoer, wachten, controles en het rapport.
+
+Een test is een generator: `yield seconden` wacht zo lang (Blender blijft tekenen), daarna
+gaat de test verder. Zo kan de test zien wat de motor doet na echte gebeurtenissen.
+"""
+
+import json
+import os
+import time
+import traceback
+from pathlib import Path
+
+import bpy
+
+UITVOER = Path(os.environ["LEERPAD_TEST_UITVOER"])
+
+controles = []
+
+
+def check(naam, ok, detail=""):
+    controles.append({"naam": naam, "ok": bool(ok), "detail": str(detail)[:300]})
+    print(("OK   " if ok else "FOUT ") + naam + (f"  [{detail}]" if detail else ""), flush=True)
+    return ok
+
+
+def venster():
+    return bpy.context.window_manager.windows[0]
+
+
+def viewport():
+    from leerpad.engine.onthulling import viewport as vp
+    return vp(venster())
+
+
+def motor():
+    from leerpad.engine.motor import M
+    return M
+
+
+def schermafdruk(naam):
+    window = venster()
+    with bpy.context.temp_override(window=window, screen=window.screen):
+        bpy.ops.screen.screenshot(filepath=str(UITVOER / f"{naam}.png"), check_existing=False)
+
+
+# --- invoer (coördinaten in het venster, onderaan = 0) -------------------------------------
+
+_laatste = [0, 0]
+
+
+def _event(type_, value, x, y, shift=False, ctrl=False, alt=False, unicode=None):
+    kwargs = dict(shift=shift, ctrl=ctrl, alt=alt)
+    if unicode is not None:
+        kwargs["unicode"] = unicode
+    _laatste[:] = [int(x), int(y)]
+    venster().event_simulate(type=type_, value=value, x=int(x), y=int(y), **kwargs)
+
+
+def druk(type_, shift=False, ctrl=False, alt=False):
+    """Toets indrukken en loslaten waar de muis nu staat (zonder muisbeweging, bijv. tijdens G)."""
+    x, y = _laatste
+    _event(type_, 'PRESS', x, y, shift, ctrl, alt)
+    _event(type_, 'RELEASE', x, y, shift, ctrl, alt)
+
+
+_CIJFERS = {"-": "MINUS", ".": "PERIOD", **{str(i): n for i, n in enumerate(
+    ("ZERO", "ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT", "NINE"))}}
+
+
+def typ(tekst):
+    """Een getal intypen (bijv. tijdens G: '-1.5'): `yield from h.typ(...)`, in typtempo."""
+    # Blender leest cijfers tijdens G uit het getypte teken (unicode), niet uit de toetscode (gemeten).
+    for teken in tekst:
+        x, y = _laatste
+        _event(_CIJFERS[teken], 'PRESS', x, y, unicode=teken)
+        _event(_CIJFERS[teken], 'RELEASE', x, y)
+        yield 0.05
+
+
+def midden():
+    _, region, _ = viewport()
+    return region.x + region.width // 2, region.y + region.height // 2
+
+
+def toets(type_, shift=False, ctrl=False, alt=False, plek=None):
+    x, y = plek or midden()
+    _event('MOUSEMOVE', 'NOTHING', x, y)
+    _event(type_, 'PRESS', x, y, shift, ctrl, alt)
+    _event(type_, 'RELEASE', x, y, shift, ctrl, alt)
+
+
+def muis(x, y):
+    _event('MOUSEMOVE', 'NOTHING', x, y)
+
+
+def klik(x, y, knop='LEFTMOUSE'):
+    _event('MOUSEMOVE', 'NOTHING', x, y)
+    _event(knop, 'PRESS', x, y)
+    _event(knop, 'RELEASE', x, y)
+
+
+def sleep(van, naar, knop='MIDDLEMOUSE', shift=False, stappen=12):
+    """Slepen in kleine stukjes en in een menselijk tempo: `yield from h.sleep(...)`.
+
+    Alle gebeurtenissen tegelijk versturen werkt niet voor elke operator: pannen
+    (Shift + middelste muisknop) bewoog dan niet (gemeten).
+    """
+    (x0, y0), (x1, y1) = van, naar
+    _event('MOUSEMOVE', 'NOTHING', x0, y0, shift)
+    _event(knop, 'PRESS', x0, y0, shift)
+    yield 0.05
+    for i in range(1, stappen + 1):
+        f = i / stappen
+        _event('MOUSEMOVE', 'NOTHING', x0 + (x1 - x0) * f, y0 + (y1 - y0) * f, shift)
+        yield 0.02
+    _event(knop, 'RELEASE', x1, y1, shift)
+    yield 0.05
+
+
+def wiel(omhoog=True, keer=1):
+    x, y = midden()
+    _event('MOUSEMOVE', 'NOTHING', x, y)
+    for _ in range(keer):
+        _event('WHEELUPMOUSE' if omhoog else 'WHEELDOWNMOUSE', 'PRESS', x, y)
+
+
+def scherm(punt):
+    """3D-punt → venstercoördinaten."""
+    from bpy_extras import view3d_utils
+    _, region, space = viewport()
+    p = view3d_utils.location_3d_to_region_2d(region, space.region_3d, punt)
+    return (region.x + p.x, region.y + p.y) if p is not None else None
+
+
+# --- verloop -------------------------------------------------------------------------------
+
+def wacht_tot(voorwaarde, max_seconden=10.0, stap=0.1):
+    """In een generator: `yield from wacht_tot(lambda: ..., 5)`. Geeft True/False terug."""
+    begin = time.monotonic()
+    while time.monotonic() - begin < max_seconden:
+        if voorwaarde():
+            return True
+        yield stap
+    return voorwaarde()
+
+
+def rapporteer(fout=None):
+    geslaagd = sum(c["ok"] for c in controles)
+    data = {"samenvatting": {"geslaagd": geslaagd, "mislukt": len(controles) - geslaagd},
+            "controles": controles, "fout": fout}
+    (UITVOER / "rapport.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def draai(generator_functie, start_vertraging=2.0):
+    """Start de test als timer-generator; sluit Blender af als de test klaar is."""
+    gen = generator_functie()
+
+    def stap():
+        try:
+            wacht = next(gen)
+            return max(0.01, float(wacht or 0.05))
+        except StopIteration:
+            rapporteer()
+        except Exception:
+            traceback.print_exc()
+            rapporteer(traceback.format_exc())
+        bpy.ops.wm.quit_blender()
+        return None
+
+    # persistent: anders verdwijnt de test-timer zodra de motor een bestand laadt (Reset stap).
+    bpy.app.timers.register(stap, first_interval=start_vertraging, persistent=True)

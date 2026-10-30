@@ -1,0 +1,82 @@
+# UI-register: elk stuk interface dat een les kan ontgrendelen (PLAN §2.4, D-08).
+#
+# Een les noemt alleen de ID (links). Hier staat hoe de motor hem aanzet:
+#   mechanisme   toets, overlay, gizmo of leerpadknop
+#   naam         de Engelse naam, zoals Blender hem gebruikt
+#   toetsen      keymap-items die open moeten (keymap + operator, eventueel toets, waarde,
+#                shift/ctrl/alt). Niet genoemde modifiers moeten uit staan.
+#
+# Keymap-namen en operators komen uit Blender 5.2.3 (gecontroleerd met een probe).
+
+# --- Rondkijken (H01) ---------------------------------------------------------------------
+
+toets.orbit:
+  mechanisme: toets
+  naam: Orbit
+  toetsen:
+    - {keymap: 3D View, operator: view3d.rotate, toets: MIDDLEMOUSE}
+
+toets.zoom:
+  mechanisme: toets
+  naam: Zoom
+  toetsen:
+    - {keymap: 3D View, operator: view3d.zoom, toets: WHEELINMOUSE}
+    - {keymap: 3D View, operator: view3d.zoom, toets: WHEELOUTMOUSE}
+
+toets.pan:
+  mechanisme: toets
+  naam: Pan
+  toetsen:
+    - {keymap: 3D View, operator: view3d.move, toets: MIDDLEMOUSE, shift: true}
+
+leerpadknop.beginbeeld:
+  mechanisme: leerpadknop
+  naam: Beginbeeld
+  knop: beginbeeld
+
+overlay.as_x:
+  mechanisme: overlay
+  naam: X axis
+  eigenschap: show_axis_x
+
+overlay.as_y:
+  mechanisme: overlay
+  naam: Y axis
+  eigenschap: show_axis_y
+
+overlay.as_z:
+  mechanisme: overlay
+  naam: Z axis
+  eigenschap: show_axis_z
+
+# --- Objecten selecteren en verplaatsen (H02) -----------------------------------------------
+
+toets.selecteer_klik:
+  mechanisme: toets
+  naam: Select
+  toetsen:
+    - {keymap: 3D View, operator: view3d.select, toets: LEFTMOUSE, waarde: CLICK}
+
+gizmo.verplaats:
+  mechanisme: gizmo
+  naam: Move gizmo
+  eigenschap: show_gizmo_object_translate
+  toetsen:
+    # Slepen aan een gizmo gaat via deze generieke keymaps (alleen actief boven een zichtbare gizmo).
+    # Ze staan in Blender op "elke modifier" (Shift = fijner, Ctrl = snappen).
+    - keymap: [Generic Gizmo, Generic Gizmo Drag, Generic Gizmo Maybe Drag, Generic Gizmo Click Drag, Generic Gizmo Select]
+      operator: gizmogroup.gizmo_tweak
+      toets: LEFTMOUSE
+      elke_modifier: true
+
+toets.undo:
+  mechanisme: toets
+  naam: Undo
+  toetsen:
+    - {keymap: Screen, operator: ed.undo, toets: Z, ctrl: true}
+
+toets.verplaats_G:
+  mechanisme: toets
+  naam: Move (G)
+  toetsen:
+    - {keymap: Object Mode, operator: transform.translate, toets: G}

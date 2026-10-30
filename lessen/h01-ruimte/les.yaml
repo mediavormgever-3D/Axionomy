@@ -1,0 +1,83 @@
+id: h01-ruimte
+nummer: 1
+titel: De ruimte
+leerdoel: Je weet dat 3D drie richtingen heeft (X, Y en Z), dat het grid de vloer is en waar de oorsprong is. Je kunt rondkijken met draaien, zoomen en schuiven.
+vereist: []
+demo: demo.py
+beginscene: []
+
+stappen:
+  - id: welkom
+    tekst: welkom
+    klaar_als: {knop: verder}
+
+  - id: draaien
+    tekst: draaien
+    nieuw: toets.orbit
+    klaar_als: {kijkrichting_veranderd: {minimaal: 30}}
+    hint: {na_seconden: 20, tekst: draaien_hint}
+
+  - id: onderkant
+    tekst: onderkant
+    klaar_als: {kijkt_van_onder: {}}
+    hint: {na_seconden: 25, tekst: onderkant_hint}
+
+  - id: zoomen
+    tekst: zoomen
+    nieuw: toets.zoom
+    klaar_als: {afstand_veranderd: {minimaal: 0.4}}
+    hint: {na_seconden: 20, tekst: zoomen_hint}
+
+  - id: schuiven
+    tekst: schuiven
+    nieuw: toets.pan
+    klaar_als: {kijkpunt_verschoven: {minimaal: 0.1, relatief: true}}
+    hint: {na_seconden: 25, tekst: schuiven_hint}
+
+  - id: beginbeeld
+    tekst: beginbeeld
+    nieuw: leerpadknop.beginbeeld
+    klaar_als: {leerpadknop_gebruikt: beginbeeld}
+
+  - id: x-as
+    tekst: x_as
+    nieuw: overlay.as_x
+    klaar_als: {as_horizontaal: {as: X}}
+    hint: {na_seconden: 30, tekst: x_as_hint}
+
+  - id: y-as
+    tekst: y_as
+    nieuw: overlay.as_y
+    klaar_als: {as_horizontaal: {as: Y}}
+    hint: {na_seconden: 30, tekst: y_as_hint}
+
+  - id: z-as
+    tekst: z_as
+    nieuw: overlay.as_z
+    klaar_als: {kijkt_van_boven: {}}
+    hint: {na_seconden: 30, tekst: z_as_hint}
+
+  - id: oorsprong
+    tekst: oorsprong
+    aanwijzen: {punt: [0, 0, 0]}
+    klaar_als: {punt_dichtbij: {punt: [0, 0, 0], afstand: 6, midden: 0.4}}
+    hint: {na_seconden: 30, tekst: oorsprong_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    beginbeeld: true
+    aanwijzen: {punten: [[4, 3, 2], [-5, 2, 3], [2, -4, 1]]}
+    klaar_als: {punten_bekeken: {punten: [[4, 3, 2], [-5, 2, 3], [2, -4, 1]], afstand: 6}}
+    hint: {na_seconden: 60, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: de drie assen", hoofdstuk: h01-ruimte, stap: x-as}
+      - {titel: "Nog eens: Spot de stippen", hoofdstuk: h01-ruimte, stap: eindopdracht}
+    verdieping:
+      - {titel: "Blender Manual: navigeren in de 3D-viewport", url: "https://docs.blender.org/manual/en/5.2/editors/3dview/navigate/navigation.html"}
+      - {titel: "Blender Manual: overlays (o.a. de assen)", url: "https://docs.blender.org/manual/en/5.2/editors/3dview/display/overlays.html"}

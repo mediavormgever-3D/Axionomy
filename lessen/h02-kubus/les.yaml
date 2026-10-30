@@ -1,0 +1,88 @@
+id: h02-kubus
+nummer: 2
+titel: De kubus
+leerdoel: Je weet wat een object is (een ding met een eigen plek in de ruimte). Je kunt het selecteren en verplaatsen, ook precies langs één as.
+vereist: [h01-ruimte]
+demo: demo.py
+beginscene:
+  - {soort: kubus, naam: Cube}
+
+stappen:
+  - id: object
+    tekst: object
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {kijkrichting_veranderd: {minimaal: 45}}
+    hint: {na_seconden: 25, tekst: object_hint}
+
+  - id: selecteren
+    tekst: selecteren
+    nieuw: toets.selecteer_klik
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {geselecteerd: {object: Cube}}
+    hint: {na_seconden: 20, tekst: selecteren_hint}
+
+  - id: rode-pijl
+    tekst: rode_pijl
+    nieuw: gizmo.verplaats
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als:
+      alle:
+        - {verplaatst: {object: Cube, as: X, minimaal: 1.0}}
+        - {niet_verplaatst: {object: Cube, assen: [Y, Z]}}
+    hint: {na_seconden: 25, tekst: rode_pijl_hint}
+
+  - id: omhoog
+    tekst: omhoog
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als:
+      alle:
+        - {verplaatst: {object: Cube, as: Z, minimaal: 1.0}}
+        - {niet_verplaatst: {object: Cube, assen: [X, Y]}}
+    hint: {na_seconden: 25, tekst: omhoog_hint}
+
+  - id: ongedaan-maken
+    tekst: ongedaan_maken
+    nieuw: toets.undo
+    klaar_als: {ongedaan_gemaakt: true}
+
+  - id: g-vrij
+    tekst: g_vrij
+    nieuw: toets.verplaats_G
+    tijdelijk_uit: [gizmo.verplaats]
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {verplaatst_over_assen: {object: Cube, aantal: 2, per_as: 0.3}}
+    hint: {na_seconden: 25, tekst: g_vrij_hint}
+
+  - id: annuleren
+    tekst: annuleren
+    tijdelijk_uit: [gizmo.verplaats]
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {modaal_geannuleerd: {operator: transform.translate, object: Cube}}
+    hint: {na_seconden: 25, tekst: annuleren_hint}
+
+  - id: g-as
+    tekst: g_as
+    tijdelijk_uit: [gizmo.verplaats]
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {verplaatst_langs_een_as: {object: Cube, minimaal: 1.0}}
+    hint: {na_seconden: 30, tekst: g_as_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    vereist_scene: {bestaat: {object: Cube}}
+    aanwijzen: {doos: {midden: [3, 2, 1], grootte: [1, 1, 1]}}
+    klaar_als: {positie_bij: {object: Cube, punt: [3, 2, 1], afstand: 0.2}}
+    hint: {na_seconden: 60, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: verplaatsen met G", hoofdstuk: h02-kubus, stap: g-vrij}
+      - {titel: "Nog eens: rondkijken (H01)", hoofdstuk: h01-ruimte, stap: draaien}
+    verdieping:
+      - {titel: "Blender Manual: objecten selecteren", url: "https://docs.blender.org/manual/en/5.2/scene_layout/object/selecting.html"}
+      - {titel: "Blender Manual: Move (G)", url: "https://docs.blender.org/manual/en/5.2/scene_layout/object/editing/transform/move.html"}
+      - {titel: "Blender Manual: Undo", url: "https://docs.blender.org/manual/en/5.2/interface/undo_redo.html"}
