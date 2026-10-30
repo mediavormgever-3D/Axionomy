@@ -1,0 +1,62 @@
+id: h14-mesh
+nummer: 14
+titel: Waar bestaat een model uit?
+leerdoel: Je weet dat een 3D-model bestaat uit punten (vertices), lijnen (edges) en vlakken (faces), en je kunt in Edit Mode punten selecteren.
+vereist: [h13-groeperen]
+demo: demo.py
+beginscene:
+  - {soort: kubus, naam: Cube}
+
+stappen:
+  - id: editmode
+    tekst: editmode
+    nieuw: toets.editmode
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {modus_is: EDIT}
+    hint: {na_seconden: 25, tekst: editmode_hint}
+
+  - id: vertices
+    tekst: vertices
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {mesh_selectie: {object: Cube, soort: VERT, minimaal: 1, maximaal: 1}}
+    hint: {na_seconden: 25, tekst: vertices_hint}
+
+  - id: edges
+    tekst: edges
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {mesh_selectie: {object: Cube, soort: EDGE, minimaal: 1}}
+    hint: {na_seconden: 30, tekst: edges_hint}
+
+  - id: faces
+    tekst: faces
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {mesh_selectie: {object: Cube, soort: FACE, minimaal: 1}}
+    hint: {na_seconden: 30, tekst: faces_hint}
+
+  - id: terug
+    tekst: terug
+    klaar_als: {modus_is: OBJECT}
+    hint: {na_seconden: 20, tekst: terug_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    nieuwe_scene: true
+    beginbeeld: true
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als:
+      alle:
+        - {modus_is: EDIT}
+        - {mesh_selectie: {object: Cube, soort: VERT, minimaal: 4, maximaal: 4, alle_boven: 0}}
+    hint: {na_seconden: 60, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: vertices, edges en faces", hoofdstuk: h14-mesh, stap: vertices}
+      - {titel: "Nog eens: Shift-klik (H12)", hoofdstuk: h12-ouders-en-kinderen, stap: meerdere}
+    verdieping:
+      - {titel: "Blender Manual: mesh-structuur", url: "https://docs.blender.org/manual/en/5.2/modeling/meshes/structure.html"}
+      - {titel: "Blender Manual: Edit Mode", url: "https://docs.blender.org/manual/en/5.2/modeling/meshes/introduction.html"}

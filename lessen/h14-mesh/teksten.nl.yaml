@@ -1,0 +1,61 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Tot nu toe verplaatste je hele objecten. Maar waar bestaat zo'n object eigenlijk uit?"
+  - "Uit punten, lijnen en vlakken. Die kun je allemaal los veranderen: zo maak je elke vorm."
+
+editmode:
+  waarom:
+    - "Tot nu toe werkte je in Object Mode: je verplaatst hele objecten. Om de vorm zelf te veranderen, ga je naar Edit Mode."
+  hoe:
+    - "Klik op de kubus en druk op Tab. Je ziet nu punten en lijnen. Bovenin staan ook knoppen voor Object Mode en Edit Mode."
+editmode_hint:
+  - "Is de kubus oranje? Wijs dan in het beeld en druk één keer op Tab, links op je toetsenbord."
+
+vertices:
+  waarom:
+    - "De hoekpunten heten vertices. Eén hoekpunt heet een vertex. Een model is in de basis een verzameling punten in de ruimte."
+  hoe:
+    - "Klik op één hoekpunt van de kubus. Het wordt oranje."
+vertices_hint:
+  - "Wijs precies op een hoekpunt en klik één keer. Alleen dat ene punt hoort oranje te zijn."
+
+edges:
+  waarom:
+    - "Tussen twee vertices loopt een lijn: een edge."
+  hoe:
+    - "Houd Shift ingedrukt en klik op een hoekpunt ernaast. De lijn ertussen wordt ook oranje: een edge is geselecteerd."
+edges_hint:
+  - "Kies een hoekpunt dat met een rechte lijn aan het eerste vastzit, en klik er met Shift op."
+
+faces:
+  waarom:
+    - "Een gesloten rand van edges vormt een vlak: een face. Een kubus heeft zes faces."
+  hoe:
+    - "Selecteer met Shift-klik alle vier de hoekpunten van één zijde. Het vlak ertussen kleurt mee."
+faces_hint:
+  - "Je hebt er al twee. Shift-klik nog op de andere twee hoekpunten van dezelfde zijde."
+
+terug:
+  waarom:
+    - "In Edit Mode verander je de vorm; in Object Mode werk je met het hele object. Je wisselt vaak heen en weer."
+  hoe:
+    - "Druk op Tab om terug te gaan naar Object Mode."
+terug_hint:
+  - "Wijs in het beeld en druk één keer op Tab. Of klik bovenin op Object Mode."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Een kubus heeft acht vertices, twaalf edges en zes faces."
+  hoe:
+    - "Ga naar Edit Mode en selecteer precies de vier vertices van de bovenkant, en niets anders."
+eindopdracht_hint:
+  - "Klik op de nieuwe kubus en druk op Tab. Klik op één hoekpunt boven en Shift-klik op de andere drie bovenste hoekpunten. Draai het beeld om ze allemaal te zien."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! Een model bestaat uit vertices (punten), edges (lijnen) en faces (vlakken)."
+    - "Met Tab wissel je tussen Object Mode, voor hele objecten, en Edit Mode, voor de vorm zelf."
+  hoe:
+    - "Klik op Verder voor het volgende hoofdstuk."

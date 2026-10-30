@@ -1,0 +1,51 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Vier hoekpunten aanklikken om één vlak te kiezen is veel werk."
+  - "Daarom kun je in Edit Mode kiezen: klik je op punten, op lijnen of op vlakken?"
+
+naar_edit:
+  waarom:
+    - "Je werkt weer met de vorm zelf, dus in Edit Mode."
+  hoe:
+    - "Klik op de kubus en druk op Tab."
+
+face_select:
+  waarom:
+    - "In Edit Mode kies je wat je met een klik selecteert: vertices, edges of faces. Dat heet Select Mode."
+  hoe:
+    - "Druk op 3, of klik bovenin op het knopje met het vlak: Face select. Klik daarna op één vlak van de kubus."
+face_select_hint:
+  - "De cijfertoets 3 staat boven de letters, niet op het numpad. Of klik op het derde van de drie knopjes bovenin."
+
+edge_select:
+  waarom:
+    - "Met 2 kies je Edge select: dan klik je op lijnen."
+  hoe:
+    - "Druk op 2 en klik op één rand van de kubus."
+edge_select_hint:
+  - "Druk op de cijfertoets 2 en klik precies op een lijn. Met 1 kom je weer bij Vertex select."
+
+xray:
+  waarom:
+    - "Je kunt alleen aanklikken wat je ziet. De achterkant van de kubus zit verstopt. Met X-Ray wordt het model doorzichtig."
+  hoe:
+    - "Klik rechtsboven in de header op het knopje X-Ray, of druk op Alt en Z."
+xray_hint:
+  - "Het knopje X-Ray staat helemaal rechts in de balk bovenin de viewport: twee vierkantjes over elkaar."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Selecteer de onderkant van de kubus: het vlak dat op de grond ligt."
+  hoe:
+    - "Gebruik Face select en X-Ray, of draai het beeld zodat je van onderen kijkt. Selecteer alleen dat ene vlak."
+eindopdracht_hint:
+  - "Zet X-Ray aan en druk op 3. Klik in het midden van de kubus, maar iets onder het midden, of kijk van onderen en klik op het vlak."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! Met 1, 2 en 3 kies je of je vertices, edges of faces selecteert. Dat staat ook bovenin als knopjes."
+    - "Met X-Ray, of Alt en Z, kijk je door een model heen, zodat je ook de achterkant kunt aanklikken."
+  hoe:
+    - "Klik op Verder voor het volgende hoofdstuk."

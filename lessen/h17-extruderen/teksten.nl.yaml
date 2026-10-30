@@ -1,0 +1,37 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Met vervormen alleen kom je niet ver: een kubus blijft acht punten houden."
+  - "Met Extrude trek je nieuwe vorm uit een vlak, zoals een uitschuifbare telescoop."
+
+extrude:
+  waarom:
+    - "Extrude maakt een kopie van het geselecteerde vlak, verbonden met nieuwe zijkanten. Zo groeit je model."
+  hoe:
+    - "Selecteer in Edit Mode het bovenvlak, druk op E en beweeg de muis omhoog. Klik om te bevestigen."
+extrude_hint:
+  - "Tab, 3, klik op de bovenkant. Druk dan op E (niet vasthouden) en beweeg de muis omhoog, en klik."
+
+extrude_getal:
+  waarom:
+    - "Net als bij G kun je ook bij E een getal typen: dan wordt het precies zo lang."
+  hoe:
+    - "Druk nog een keer op E, typ 1 en druk op Enter. De vorm groeit precies één meter."
+extrude_getal_hint:
+  - "Het bovenvlak is na de vorige stap nog geselecteerd. Typ E, 1 en Enter."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Maak van een nieuwe kubus een toren met een uitbouw: hoog en breed."
+  hoe:
+    - "Extrudeer de bovenkant omhoog tot de toren minstens vier meter hoog is. Extrudeer daarna een zijvlak opzij, tot het model minstens vier meter breed is langs X."
+eindopdracht_hint:
+  - "Bovenvlak: E, 3, Enter. Klik dan op het zijvlak dat naar de rode X-as wijst (draai of gebruik X-Ray) en typ E, 2, Enter."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! Met E extrudeer je: je trekt nieuwe vorm uit een vlak. Met een getal erachter precies zoveel meter."
+    - "Extrude is een van de meest gebruikte handelingen bij modelleren."
+  hoe:
+    - "Klik op Verder voor het volgende hoofdstuk."

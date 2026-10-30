@@ -1,0 +1,37 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Soms heb je meer punten nodig om een vorm te kunnen buigen of uit te trekken."
+  - "Met een loop cut leg je in één keer een nieuwe lijn rondom je model, als een elastiekje."
+
+loopcut:
+  waarom:
+    - "Een rij edges die rondom een model loopt, heet een edge loop. Met Loop Cut maak je er een bij."
+  hoe:
+    - "Ga naar Edit Mode, druk op Ctrl en R, en wijs met de muis op een rand van de kubus: je ziet een gele lijn rondom. Klik om de lijn te maken en klik nog een keer om hem in het midden te laten."
+loopcut_hint:
+  - "Na Ctrl+R gebeurt er pas iets als je muis boven een rand van de kubus staat. Klik dan twee keer: één keer om te snijden, en één keer om de plek te bevestigen. Rechtsklikken zet hem precies in het midden."
+
+meerdere:
+  waarom:
+    - "Je kunt ook meerdere lijnen tegelijk maken, netjes verdeeld."
+  hoe:
+    - "Druk op Ctrl en R, wijs op een rand, en draai aan het scrollwiel voor meer lijnen. Klik, en klik nog een keer."
+meerdere_hint:
+  - "Draai aan het scrollwiel terwijl de gele lijnen te zien zijn, vóór je klikt. Twee lijnen is genoeg."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Verdeel een nieuwe kubus in een raster, als een Rubiks kubus van voren."
+  hoe:
+    - "Maak twee loop cuts die van boven naar beneden lopen, en twee die van links naar rechts lopen. De voorkant bestaat dan uit negen vakjes."
+eindopdracht_hint:
+  - "Ctrl+R, wijs op een bovenrand, scrollwiel één tik voor twee lijnen, klik, rechtsklik. Doe hetzelfde op een zijrand, zodat de lijnen de andere kant op lopen."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! Een edge loop is een ring van edges rondom een model. Met Ctrl+R maak je er een of meer bij."
+    - "Meer edge loops betekent meer punten: daarmee kun je een vorm buigen, ronden of verder uittrekken."
+  hoe:
+    - "Klik op Verder voor het volgende hoofdstuk."

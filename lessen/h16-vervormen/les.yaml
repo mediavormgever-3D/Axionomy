@@ -1,0 +1,47 @@
+id: h16-vervormen
+nummer: 16
+titel: Vervormen
+leerdoel: Je kunt in Edit Mode vertices, edges en faces verplaatsen, draaien en schalen met G, R en S, en zo de vorm van een object veranderen.
+vereist: [h15-selecteren-edit]
+demo: demo.py
+beginscene:
+  - {soort: kubus, naam: Cube, plek: [0, 0, 1]}
+
+stappen:
+  - id: g-vlak
+    tekst: g_vlak
+    nieuw: toets.mesh_grs
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {mesh_vervormd: {object: Cube, minimaal: 0.5}}
+    hint: {na_seconden: 30, tekst: g_vlak_hint}
+
+  - id: s-vlak
+    tekst: s_vlak
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {mesh_vervormd: {object: Cube, minimaal: 0.3}}
+    hint: {na_seconden: 30, tekst: s_vlak_hint}
+
+  - id: r-vlak
+    tekst: r_vlak
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {mesh_vervormd: {object: Cube, minimaal: 0.3}}
+    hint: {na_seconden: 30, tekst: r_vlak_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    nieuwe_scene: true
+    beginbeeld: true
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {punt_boven: {object: Cube, hoogte: 3, breedte: 0.1}}
+    hint: {na_seconden: 60, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: vervormen met G", hoofdstuk: h16-vervormen, stap: g-vlak}
+      - {titel: "Nog eens: Face select (H15)", hoofdstuk: h15-selecteren-edit, stap: face-select}
+    verdieping:
+      - {titel: "Blender Manual: Transform in Edit Mode", url: "https://docs.blender.org/manual/en/5.2/modeling/meshes/editing/mesh/transform/index.html"}

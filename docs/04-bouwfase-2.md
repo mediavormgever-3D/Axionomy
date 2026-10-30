@@ -1,6 +1,6 @@
 # 04 – Bouwfase 2: het fundament (H03 en verder)
 
-*30-10-2026. Status: **bezig**. Gebouwd en automatisch getest: H03–H13 (leerfasen 1 en 2). Volgt: H14–H23 (mesh), H24–H27b (kijken, licht, render, animatie).*
+*30-10-2026. Status: **bezig**. Gebouwd en automatisch getest: H03–H18 (leerfasen 1 en 2, leerfase 3 tot en met loop cuts). Volgt: H19–H23 (mesh), H24–H27b (kijken, licht, render, animatie).*
 
 Zekerheidslabels: **[Zeker]** = gemeten of getest. **[Waarschijnlijk]** = afgeleid. **[Giswerk]** = niet getest.
 
@@ -19,6 +19,11 @@ Zekerheidslabels: **[Zeker]** = gemeten of getest. **[Waarschijnlijk]** = afgele
 | 11 | Exacte getallen | Properties-editor (Object-tab, Transform) | drie objecten op exacte plek, schaal en draaiing |
 | 12 | Ouders en kinderen | Shift-klik; Ctrl+P; Alt+P | zonnestelsel: maan ▸ planeet ▸ zon, en meedraaien |
 | 13 | Groeperen | M (Move to Collection); oogje van een collection | **fase-project:** sneeuwpop in een collection |
+| 14 | Waar bestaat een model uit? | Edit Mode (Tab, knoppen in de header); vertices, edges, faces als begrip | de vier bovenste vertices selecteren |
+| 15 | Selecteren in Edit Mode | Select Mode (1/2/3); X-Ray (Alt+Z) | de onderkant selecteren door X-Ray heen |
+| 16 | Vervormen | G, R, S in Edit Mode | piramide met een scherpe punt |
+| 17 | Extruderen | E (ook met getal) | toren met een uitbouw |
+| 18 | Loop cuts | Ctrl+R (scrollwiel voor meer) | raster van 3 × 3 op de voorkant |
 
 Elk hoofdstuk heeft een demo, hints, een eindopdracht met voortgangskaart en een terugblik met herhaling en verdieping (Blender Manual 5.2; alle links gecontroleerd).
 
@@ -31,7 +36,8 @@ Elk hoofdstuk heeft een demo, hints, een eindopdracht met voortgangskaart en een
 | Scenario H01–H02 | 85/85 [Zeker] |
 | Scenario H03–H05 | 36/36 [Zeker] |
 | Scenario H06–H10 | 47/47 [Zeker] |
-| Scenario H11–H13 | 34/34 [Zeker] |
+| Scenario H11–H13 | 34/34 [Zeker], ook vanuit de zip 0.2.0 |
+| Scenario H14–H18 | 39/39 [Zeker] |
 
 De scenariotests spelen elk hoofdstuk van demo tot terugblik met gesimuleerde muis en toetsen, en controleren na stappen dat de sneltoetsen precies de whitelist zijn. Waar een klik niet betrouwbaar te simuleren is, zet de test de instelling direct; dat staat dan in de naam van de controle:
 - Pivot Point en Transform Orientation kiezen in de header (dropdown).

@@ -26,12 +26,31 @@ def _header_draw(self, context):
     elementen = _interface().header
     layout = self.layout
     tool_settings = context.tool_settings
+    obj = context.active_object
+    if "modus" in elementen:
+        # Twee knoppen in plaats van Blenders modusmenu: dat menu toont ook Sculpt, Paint enz.
+        rij = layout.row(align=True)
+        if obj is not None and obj.type == 'MESH':
+            modus = obj.mode
+            rij.operator("object.mode_set", text="Object Mode", icon='OBJECT_DATAMODE', depress=modus == 'OBJECT').mode = 'OBJECT'
+            rij.operator("object.mode_set", text="Edit Mode", icon='EDITMODE_HLT', depress=modus == 'EDIT').mode = 'EDIT'
+        else:
+            # Zonder actieve mesh kent object.mode_set alleen OBJECT; dan tonen we de knoppen grijs.
+            rij.enabled = False
+            rij.label(text="Object Mode", icon='OBJECT_DATAMODE')
+            rij.label(text="Edit Mode", icon='EDITMODE_HLT')
+    if "selectiemodus" in elementen and context.mode == 'EDIT_MESH':
+        rij = layout.row(align=True)
+        for i, (soort, icoon) in enumerate((('VERT', 'VERTEXSEL'), ('EDGE', 'EDGESEL'), ('FACE', 'FACESEL'))):
+            rij.operator("mesh.select_mode", text="", icon=icoon, depress=tool_settings.mesh_select_mode[i]).type = soort
     if "orientatie" in elementen:
         slot = context.scene.transform_orientation_slots[0]
         layout.row(align=True).prop_with_popover(slot, "type", text="", panel="VIEW3D_PT_transform_orientations")
     if "pivot" in elementen:
         layout.prop(tool_settings, "transform_pivot_point", text="", icon_only=True)
     layout.separator_spacer()
+    if "xray" in elementen:
+        layout.prop(context.space_data.shading, "show_xray", text="", icon='XRAY')
 
 
 def _tools_gefilterd(context, mode=None):

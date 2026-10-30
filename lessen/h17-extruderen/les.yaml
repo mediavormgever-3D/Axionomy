@@ -1,0 +1,44 @@
+id: h17-extruderen
+nummer: 17
+titel: Extruderen
+leerdoel: Je kunt nieuwe vorm uit een bestaand vlak trekken met Extrude (E), ook precies een aantal meters.
+vereist: [h16-vervormen]
+demo: demo.py
+beginscene:
+  - {soort: kubus, naam: Cube, plek: [0, 0, 1]}
+
+stappen:
+  - id: extrude
+    tekst: extrude
+    nieuw: toets.extrude
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {mesh_gegroeid: {object: Cube, soort: FACE, minimaal: 4}}
+    hint: {na_seconden: 30, tekst: extrude_hint}
+
+  - id: extrude-getal
+    tekst: extrude_getal
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {mesh_gegroeid: {object: Cube, soort: FACE, minimaal: 4}}
+    hint: {na_seconden: 30, tekst: extrude_getal_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    nieuwe_scene: true
+    beginbeeld: true
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als:
+      alle:
+        - {hoogste_vertex: {object: Cube, minimaal: 4}}
+        - {mesh_breedte: {object: Cube, as: X, minimaal: 4}}
+    hint: {na_seconden: 90, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: Extrude", hoofdstuk: h17-extruderen, stap: extrude}
+      - {titel: "Nog eens: vervormen (H16)", hoofdstuk: h16-vervormen, stap: g-vlak}
+    verdieping:
+      - {titel: "Blender Manual: Extrude Region", url: "https://docs.blender.org/manual/en/5.2/modeling/meshes/editing/mesh/extrude.html"}

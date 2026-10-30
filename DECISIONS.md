@@ -236,3 +236,14 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 **Status:** Genomen
 **Keuze:** Een stap met `nieuwe_scene: leeg` maakt de scene leeg zonder de beginscene terug te zetten. Het fase-project van H13 (sneeuwpop) gebruikt dit.
 **Reden:** Bij een eigen ontwerp horen geen restanten uit de oefenstappen in beeld; die maakten de voortgangskaart rommelig.
+
+### D-44 Edit Mode: eigen knoppen in de header, geen modusmenu
+**Status:** Genomen (Bouwfase 2, blok D)
+**Keuze:** Edit Mode gaat open met Tab én twee knoppen in de header (*Object Mode*, *Edit Mode*). Blenders modusmenu (met Sculpt, Vertex Paint, Weight Paint enz.) blijft dicht. In Edit Mode tonen drie knopjes de Select Mode; X-Ray krijgt een eigen knop en Alt+Z.
+**Reden:** Het modusmenu zou in één klik zes modi openzetten die pas veel later aan bod komen. Zonder actieve mesh kent `object.mode_set` alleen *Object Mode*; dan zijn de knoppen grijs.
+**Ook:** voordat de motor objecten vervangt (nieuw hoofdstuk, verse scene, vrij spelen), zet hij de student terug in Object Mode. Een object weggooien terwijl het in Edit Mode is, is riskant.
+
+### D-45 Mesh-controles lezen de editor-mesh
+**Status:** Genomen
+**Keuze:** Predicaten over vertices, edges en faces lezen in Edit Mode de bmesh van de editor (`bmesh.from_edit_mesh`), in Object Mode de mesh zelf. Meshes boven 50.000 vertices worden niet per tik gemeten.
+**Reden:** In Edit Mode staat de echte toestand niet in `obj.data` tot je Edit Mode verlaat; de student moet niet eerst Tab hoeven drukken om een stap te halen.

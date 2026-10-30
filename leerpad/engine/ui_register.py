@@ -52,6 +52,7 @@ def bereken(register, ontgrendeld, tijdelijk_uit=()):
             interface.editors.add(item["soort"])
         interface.toetsen.extend(item.get("toetsen", []) or [])
         interface.tabs.update(item.get("tabs", []) or [])
+        interface.header.update(item.get("header_elementen", []) or [])  # bijv. Edit Mode: Tab én knoppen
         interface.panels.update(item.get("panels", []) or [])
     return interface
 

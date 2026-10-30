@@ -1,0 +1,41 @@
+id: h18-loop-cuts
+nummer: 18
+titel: Loop cuts
+leerdoel: Je weet wat een edge loop is, en je kunt met Loop Cut (Ctrl+R) extra lijnen rond een model maken, ook meerdere tegelijk.
+vereist: [h17-extruderen]
+demo: demo.py
+beginscene:
+  - {soort: kubus, naam: Cube, plek: [0, 0, 1]}
+
+stappen:
+  - id: loopcut
+    tekst: loopcut
+    nieuw: toets.loopcut
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {mesh_gegroeid: {object: Cube, soort: VERT, minimaal: 4}}
+    hint: {na_seconden: 30, tekst: loopcut_hint}
+
+  - id: meerdere
+    tekst: meerdere
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {mesh_gegroeid: {object: Cube, soort: VERT, minimaal: 8}}
+    hint: {na_seconden: 40, tekst: meerdere_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    nieuwe_scene: true
+    beginbeeld: true
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {mesh_aantal: {object: Cube, soort: FACE, minimaal: 30}}
+    hint: {na_seconden: 90, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: Loop Cut", hoofdstuk: h18-loop-cuts, stap: loopcut}
+      - {titel: "Nog eens: Extrude (H17)", hoofdstuk: h17-extruderen, stap: extrude}
+    verdieping:
+      - {titel: "Blender Manual: Loop Cut and Slide", url: "https://docs.blender.org/manual/en/5.2/modeling/meshes/tools/loop.html"}

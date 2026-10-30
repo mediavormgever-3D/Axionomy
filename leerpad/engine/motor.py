@@ -126,9 +126,18 @@ class Motor:
         if not self.voortgang.get("naam"):
             leerpadbalk.vraag_naam(window)
 
+    def naar_object_mode(self, window):
+        """Terug naar Object Mode, vóór de motor objecten weggooit of vervangt (in Edit Mode is dat riskant)."""
+        actief = window.view_layer.objects.active if window else None
+        if actief is not None and actief.mode != 'OBJECT':
+            area, region, _ = onthulling.viewport(window)
+            with bpy.context.temp_override(window=window, screen=window.screen, area=area, region=region):
+                bpy.ops.object.mode_set(mode='OBJECT')
+
     def start_hoofdstuk(self, i, stap=0, met_demo=True):
         window = venster()
         self.stop_demo()
+        self.naar_object_mode(window)
         self.les_i = i
         self.stap_i = stap
         les = self.les
@@ -160,6 +169,7 @@ class Motor:
             voortgang.ontgrendel(self.voortgang, [stap["nieuw"]])
         self.bewaar()
         if stap.get("nieuwe_scene") and window is not None and momentopname:
+            self.naar_object_mode(window)
             # Bijv. een eindopdracht met een verse kubus; niet na Reset stap (dan komt de momentopname).
             with bpy.context.temp_override(window=window, screen=window.screen):
                 if stap["nieuwe_scene"] == "leeg":  # bijv. een fase-project: vanaf een lege wereld
@@ -288,6 +298,11 @@ class Motor:
         omg.objecten = {obj.name: obj for obj in window.scene.objects}
         omg.modaal = {op.bl_idname for op in window.modal_operators if not op.bl_idname.startswith("LEERPAD_OT")}
         omg.scene = window.scene
+        omg.space = space
+        omg._mesh = {}
+        actief_obj = window.view_layer.objects.active
+        omg.modus = actief_obj.mode if actief_obj is not None else "OBJECT"
+        omg.selectiemodus = tuple(window.scene.tool_settings.mesh_select_mode)
         omg.view_layer = window.view_layer
         omg.actief = window.view_layer.objects.active.name if window.view_layer.objects.active else ""
         tool = window.workspace.tools.from_space_view3d_mode('OBJECT', create=False)
@@ -301,6 +316,11 @@ class Motor:
             omg.start_schaal = {naam: obj.scale.copy() for naam, obj in omg.objecten.items()}
             # Alleen naam en type bewaren: na Ctrl+Z of Reset stap bestaan de objecten zelf niet meer.
             omg.start_objecten = {naam: SimpleNamespace(name=naam, type=obj.type) for naam, obj in omg.objecten.items()}
+            for naam, obj in omg.objecten.items():
+                gegevens = predicaten.mesh_gegevens(obj)
+                if gegevens is not None:
+                    omg.start_vertices[naam] = gegevens["co"]
+                    omg.start_mesh_aantal[naam] = gegevens["aantal"]
         return True
 
     def gebeurtenis(self, naam):
@@ -434,6 +454,7 @@ class Motor:
         if self.modus not in ("stap", "goed"):
             return
         pad = vangnet.momentopname_pad().with_name("vrij-terug.blend")
+        self.naar_object_mode(window)
         with bpy.context.temp_override(window=window, screen=window.screen):
             bpy.ops.wm.save_as_mainfile(filepath=str(pad), copy=True, check_existing=False)
             scene.bouw_beginscene(self.les)

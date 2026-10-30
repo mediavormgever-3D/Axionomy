@@ -1,0 +1,45 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Met G, R en S verplaatste, draaide en schaalde je hele objecten."
+  - "In Edit Mode werken ze precies zo, maar dan op punten, lijnen en vlakken. Zo verander je de vorm."
+
+g_vlak:
+  waarom:
+    - "G, R en S werken ook in Edit Mode. Dan beweeg je alleen wat geselecteerd is, en de rest van het model rekt mee."
+  hoe:
+    - "Ga naar Edit Mode, selecteer het bovenvlak met Face select, en verplaats het met G en Z omhoog."
+g_vlak_hint:
+  - "Klik op de kubus, Tab, druk op 3 en klik op de bovenkant. Typ dan G, Z, 1 en Enter."
+
+s_vlak:
+  waarom:
+    - "Met S maak je een vlak groter of kleiner. Zo maak je bijvoorbeeld de bovenkant smaller dan de onderkant."
+  hoe:
+    - "Schaal het geselecteerde bovenvlak kleiner met S. Je krijgt een afgeknotte piramide."
+s_vlak_hint:
+  - "Is het bovenvlak nog geselecteerd? Druk op S en beweeg de muis naar het midden, of typ S, 0.5 en Enter."
+
+r_vlak:
+  waarom:
+    - "Met R draai je een vlak. De zijkanten draaien dan mee, als een gedraaide taart."
+  hoe:
+    - "Draai het bovenvlak met R en Z."
+r_vlak_hint:
+  - "Typ R, Z, 45 en Enter met het bovenvlak geselecteerd."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Maak van een nieuwe kubus een piramide met een scherpe punt, minstens drie meter hoog."
+  hoe:
+    - "Trek het bovenvlak omhoog en schaal het tot een punt: een schaal van 0 maakt alle punten één punt."
+eindopdracht_hint:
+  - "Tab, 3, klik op de bovenkant. Typ G, Z, 1.5 en Enter. Typ dan S, 0 en Enter: de vier hoekpunten komen samen."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! In Edit Mode werken G, R en S op wat geselecteerd is: punten, lijnen of vlakken."
+    - "De rest van het model rekt vanzelf mee. Zo maak je van een kubus elke vorm."
+  hoe:
+    - "Klik op Verder voor het volgende hoofdstuk."

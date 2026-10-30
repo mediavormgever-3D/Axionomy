@@ -1,0 +1,61 @@
+id: h15-selecteren-edit
+nummer: 15
+titel: Selecteren in Edit Mode
+leerdoel: Je kunt in Edit Mode kiezen of je vertices, edges of faces selecteert, en je kunt met X-Ray door een model heen kijken.
+vereist: [h14-mesh]
+demo: demo.py
+beginscene:
+  - {soort: kubus, naam: Cube}
+
+stappen:
+  - id: naar-edit
+    tekst: naar_edit
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {modus_is: EDIT}
+
+  - id: face-select
+    tekst: face_select
+    nieuw: toets.selectiemodus
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als:
+      alle:
+        - {selectiemodus: FACE}
+        - {mesh_selectie: {object: Cube, soort: FACE, minimaal: 1, maximaal: 1}}
+    hint: {na_seconden: 30, tekst: face_select_hint}
+
+  - id: edge-select
+    tekst: edge_select
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als:
+      alle:
+        - {selectiemodus: EDGE}
+        - {mesh_selectie: {object: Cube, soort: EDGE, minimaal: 1, maximaal: 1}}
+    hint: {na_seconden: 30, tekst: edge_select_hint}
+
+  - id: xray
+    tekst: xray
+    nieuw: header.xray
+    klaar_als: {eigenschap: {pad: space.shading.show_xray, is: true}}
+    hint: {na_seconden: 25, tekst: xray_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    beginbeeld: true
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als:
+      alle:
+        - {modus_is: EDIT}
+        - {selectiemodus: FACE}
+        - {mesh_selectie: {object: Cube, soort: FACE, minimaal: 1, maximaal: 1, alle_onder: 0}}
+    hint: {na_seconden: 60, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: Face select", hoofdstuk: h15-selecteren-edit, stap: face-select}
+      - {titel: "Nog eens: Edit Mode (H14)", hoofdstuk: h14-mesh, stap: editmode}
+    verdieping:
+      - {titel: "Blender Manual: Select Mode", url: "https://docs.blender.org/manual/en/5.2/modeling/meshes/selecting/introduction.html"}

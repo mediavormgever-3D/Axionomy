@@ -1,0 +1,160 @@
+{
+ "schema": 1,
+ "naam": "Test Student",
+ "aangemaakt": "2026-10-30T12:00:00",
+ "ontgrendeld": [
+  "toets.orbit",
+  "toets.zoom",
+  "toets.pan",
+  "leerpadknop.beginbeeld",
+  "overlay.as_x",
+  "overlay.as_y",
+  "overlay.as_z",
+  "toets.selecteer_klik",
+  "gizmo.verplaats",
+  "toets.undo",
+  "toets.verplaats_G",
+  "gizmo.navigatie",
+  "toets.draai_R",
+  "toets.schaal_S",
+  "gereedschap.verplaats",
+  "gereedschap.draai",
+  "gereedschap.schaal",
+  "cursor.3d",
+  "header.pivot",
+  "header.orientatie",
+  "menu.toevoegen",
+  "toets.dupliceer",
+  "toets.verwijder",
+  "editor.outliner",
+  "toets.outliner_hernoem",
+  "editor.eigenschappen",
+  "toets.selecteer_extra",
+  "toets.ouder",
+  "toets.ouder_weg",
+  "toets.naar_collectie"
+ ],
+ "huidig": {
+  "hoofdstuk": "h14-mesh",
+  "stap": 0
+ },
+ "hoofdstukken": {
+  "h01-ruimte": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  },
+  "h02-kubus": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:05:00",
+   "klaar": "2026-10-30T12:10:00"
+  },
+  "h03-standpunten": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:10:00",
+   "klaar": "2026-10-30T12:15:00"
+  },
+  "h04-draaien": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:15:00",
+   "klaar": "2026-10-30T12:20:00"
+  },
+  "h05-schalen": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:20:00",
+   "klaar": "2026-10-30T12:25:00"
+  },
+  "h06-toolbar": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:20:00",
+   "klaar": "2026-10-30T12:25:00"
+  },
+  "h07-draaipunt": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:20:00",
+   "klaar": "2026-10-30T12:25:00"
+  },
+  "h08-wereld-lokaal": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:20:00",
+   "klaar": "2026-10-30T12:25:00"
+  },
+  "h09-meer-vormen": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:20:00",
+   "klaar": "2026-10-30T12:25:00"
+  },
+  "h10-outliner": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:20:00",
+   "klaar": "2026-10-30T12:25:00"
+  },
+  "h11-exacte-getallen": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:20:00",
+   "klaar": "2026-10-30T12:25:00"
+  },
+  "h12-ouders-en-kinderen": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:20:00",
+   "klaar": "2026-10-30T12:25:00"
+  },
+  "h13-groeperen": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:20:00",
+   "klaar": "2026-10-30T12:25:00"
+  }
+ }
+}

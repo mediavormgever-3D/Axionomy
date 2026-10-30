@@ -4,6 +4,11 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Versies
 
 ## [Onuitgebracht]
 
+### Toegevoegd
+- Bouwfase 2, blok D (leerfase 3, Edit Mode): H14 *Waar bestaat een model uit?* (Tab, vertices/edges/faces), H15 *Selecteren in Edit Mode* (Select Mode 1/2/3, X-Ray), H16 *Vervormen* (G/R/S op onderdelen; piramide), H17 *Extruderen* (E; toren met uitbouw), H18 *Loop cuts* (Ctrl+R, scrollwiel; raster).
+- Motor: header-elementen Object/Edit Mode, Select Mode en X-Ray (D-44); predicaten `modus_is`, `selectiemodus`, `mesh_selectie`, `mesh_aantal`, `mesh_gegroeid`, `mesh_vervormd`, `hoogste_vertex`, `punt_boven`, `mesh_breedte` (D-45); `space.` als begin van een eigenschap-pad; terug naar Object Mode vóór de scene wordt vervangen.
+- Scenariotest H14–H18 (39 controles; loop cuts met de echte muis en het scrollwiel).
+
 ## [0.2.0] – 30-10-2026 – Bouwfase 2: H03–H13
 
 ### Toegevoegd

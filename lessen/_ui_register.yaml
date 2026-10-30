@@ -226,3 +226,48 @@ toets.naar_collectie:
   naam: Move to Collection (M)
   toetsen:
     - {keymap: Object Mode, operator: wm.call_menu, toets: M}
+
+# --- Edit Mode (H14–H18) --------------------------------------------------------------------
+
+toets.editmode:
+  mechanisme: toets
+  naam: Edit Mode (Tab)
+  header_elementen: [modus]   # twee knoppen in de header: Object Mode en Edit Mode
+  toetsen:
+    - {keymap: Object Non-modal, operator: object.mode_set, toets: TAB}
+
+toets.selectiemodus:
+  mechanisme: toets
+  naam: Select Mode (1, 2, 3)
+  header_elementen: [selectiemodus]
+  toetsen:
+    - {keymap: Mesh, operator: mesh.select_mode, toets: ONE}
+    - {keymap: Mesh, operator: mesh.select_mode, toets: TWO}
+    - {keymap: Mesh, operator: mesh.select_mode, toets: THREE}
+
+header.xray:
+  mechanisme: header
+  naam: X-Ray
+  element: xray
+  toetsen:
+    - {keymap: 3D View, operator: view3d.toggle_xray, toets: Z, alt: true}
+
+toets.mesh_grs:
+  mechanisme: toets
+  naam: G, R and S in Edit Mode
+  toetsen:
+    - {keymap: Mesh, operator: transform.translate, toets: G}
+    - {keymap: Mesh, operator: transform.rotate, toets: R}
+    - {keymap: Mesh, operator: transform.resize, toets: S}
+
+toets.extrude:
+  mechanisme: toets
+  naam: Extrude (E)
+  toetsen:
+    - {keymap: Mesh, operator: view3d.edit_mesh_extrude_move_normal, toets: E}
+
+toets.loopcut:
+  mechanisme: toets
+  naam: Loop Cut (Ctrl+R)
+  toetsen:
+    - {keymap: Mesh, operator: mesh.loopcut_slide, toets: R, ctrl: true}

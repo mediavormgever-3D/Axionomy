@@ -10,6 +10,8 @@ De namen en argumenten staan ook in schema.py; een test bewaakt dat ze gelijk bl
 import math
 from dataclasses import dataclass, field
 
+import bmesh
+
 from mathutils import Quaternion, Vector
 
 AS = {"X": Vector((1.0, 0.0, 0.0)), "Y": Vector((0.0, 1.0, 0.0)), "Z": Vector((0.0, 0.0, 1.0))}
@@ -54,6 +56,12 @@ class Omgeving:
     gereedschap: str = ""                               # actief gereedschap in Object Mode, bijv. builtin.move
     actief: str = ""                                    # naam van het actieve object
     view_layer: object = None
+    space: object = None                                # SpaceView3D (bijv. shading.show_xray)
+    modus: str = "OBJECT"                               # modus van het actieve object: OBJECT, EDIT, ...
+    selectiemodus: tuple = (True, False, False)         # Edit Mode: (vertex, edge, face)
+    start_vertices: dict = field(default_factory=dict)  # naam → [Vector] (lokaal) bij stapbegin
+    start_mesh_aantal: dict = field(default_factory=dict)  # naam → {VERT, EDGE, FACE} bij stapbegin
+    _mesh: dict = field(default_factory=dict)           # cache per meting: naam → mesh-gegevens
 
 
 def operatornaam(naam):
@@ -301,6 +309,8 @@ def _lees_pad(pad, omg, begin=None):
         waarde = begin
     elif delen[0] == "scene" and omg.scene is not None:
         waarde, delen = omg.scene, delen[1:]
+    elif delen[0] == "space" and omg.space is not None:
+        waarde, delen = omg.space, delen[1:]
     else:
         return None
     for deel in delen:
@@ -443,6 +453,127 @@ def verborgen(arg, omg):
     return obj is not None and obj.hide_get()
 
 
+# --- Edit Mode en de mesh zelf ------------------------------------------------------------
+
+MAX_VERTICES = 50000  # grotere meshes meten we niet per tik
+
+
+def mesh_gegevens(obj):
+    """Vertices (lokaal), aantallen en selectie van een mesh, ook in Edit Mode.
+
+    In Edit Mode staat de echte toestand in de bmesh van de editor, niet in obj.data.
+    """
+    if obj is None or obj.type != 'MESH':
+        return None
+    if obj.mode == 'EDIT':
+        bm = bmesh.from_edit_mesh(obj.data)
+        if len(bm.verts) > MAX_VERTICES:
+            return None
+        verts, edges, faces = bm.verts, bm.edges, bm.faces
+    else:
+        me = obj.data
+        if len(me.vertices) > MAX_VERTICES:
+            return None
+        verts, edges, faces = me.vertices, me.edges, me.polygons
+    return {
+        "co": [v.co.copy() for v in verts],
+        "aantal": {"VERT": len(verts), "EDGE": len(edges), "FACE": len(faces)},
+        "geselecteerd": {"VERT": [i for i, v in enumerate(verts) if v.select],
+                         "EDGE": sum(1 for e in edges if e.select),
+                         "FACE": sum(1 for f in faces if f.select)},
+    }
+
+
+def _mesh(arg, omg):
+    naam = arg["object"]
+    if naam not in omg._mesh:
+        omg._mesh[naam] = mesh_gegevens(omg.objecten.get(naam))
+    return omg._mesh[naam]
+
+
+def modus_is(arg, omg):
+    return omg.modus == arg
+
+
+def selectiemodus(arg, omg):
+    return omg.selectiemodus[("VERT", "EDGE", "FACE").index(arg)]
+
+
+def mesh_selectie(arg, omg):
+    """Aantal geselecteerde vertices/edges/faces; met alle_boven/alle_onder ook waar (lokale Z)."""
+    m = _mesh(arg, omg)
+    if m is None:
+        return False
+    sel = m["geselecteerd"][arg["soort"]]
+    n = len(sel) if arg["soort"] == "VERT" else sel
+    if n < arg.get("minimaal", 1) or n > arg.get("maximaal", 10 ** 9):
+        return False
+    gekozen = [m["co"][i] for i in m["geselecteerd"]["VERT"]]
+    if "alle_boven" in arg and not (gekozen and all(c.z > arg["alle_boven"] for c in gekozen)):
+        return False
+    if "alle_onder" in arg and not (gekozen and all(c.z < arg["alle_onder"] for c in gekozen)):
+        return False
+    return True
+
+
+def mesh_aantal(arg, omg):
+    m = _mesh(arg, omg)
+    if m is None:
+        return False
+    n = m["aantal"][arg["soort"]]
+    return arg.get("minimaal", 0) <= n <= arg.get("maximaal", 10 ** 9)
+
+
+def mesh_gegroeid(arg, omg):
+    """Er zijn minstens `minimaal` vertices/edges/faces bijgekomen sinds het stapbegin (extrude, loop cut)."""
+    m = _mesh(arg, omg)
+    begin = omg.start_mesh_aantal.get(arg["object"])
+    return m is not None and begin is not None and m["aantal"][arg["soort"]] - begin[arg["soort"]] >= arg["minimaal"]
+
+
+def mesh_vervormd(arg, omg):
+    """Minstens één vertex is minstens `minimaal` verschoven sinds het stapbegin (zelfde aantal vertices)."""
+    m = _mesh(arg, omg)
+    begin = omg.start_vertices.get(arg["object"])
+    if m is None or begin is None or len(begin) != len(m["co"]):
+        return False
+    return max(((a - b).length for a, b in zip(m["co"], begin)), default=0.0) >= arg["minimaal"]
+
+
+def _wereld_co(arg, omg):
+    m = _mesh(arg, omg)
+    obj = omg.objecten.get(arg["object"])
+    if m is None or obj is None or not m["co"]:
+        return None
+    return [obj.matrix_world @ c for c in m["co"]]
+
+
+def hoogste_vertex(arg, omg):
+    co = _wereld_co(arg, omg)
+    return co is not None and max(c.z for c in co) >= arg["minimaal"]
+
+
+def punt_boven(arg, omg):
+    """Het hoogste deel van de mesh is een punt: minstens `hoogte` hoog en hoogstens `breedte` breed."""
+    co = _wereld_co(arg, omg)
+    if co is None:
+        return False
+    top = max(c.z for c in co)
+    bovenste = [c for c in co if c.z >= top - 0.05]
+    breed = max(max(c.x for c in bovenste) - min(c.x for c in bovenste),
+                max(c.y for c in bovenste) - min(c.y for c in bovenste))
+    return top >= arg["hoogte"] and breed <= arg["breedte"]
+
+
+def mesh_breedte(arg, omg):
+    """Afmeting van de mesh langs een wereld-as (bijv. een uitbouw maakt hem breder)."""
+    co = _wereld_co(arg, omg)
+    if co is None:
+        return False
+    i = "XYZ".index(arg["as"])
+    return max(c[i] for c in co) - min(c[i] for c in co) >= arg["minimaal"]
+
+
 def modaal_geannuleerd(arg, omg):
     """De operator liep (bijv. G) en is gestopt zonder dat het object verplaatst is: geannuleerd."""
     geheugen = omg.geheugen.setdefault("modaal", {"bezig": False, "begin": None, "gelukt": False})
@@ -460,7 +591,8 @@ def modaal_geannuleerd(arg, omg):
 
 PREDICATEN = {naam: functie for naam, functie in globals().items()
               if callable(functie) and not naam.startswith("_") and naam not in
-              {"evalueer", "operatornaam", "Kijk", "Omgeving", "Quaternion", "Vector", "dataclass", "field"}}
+              {"evalueer", "operatornaam", "Kijk", "Omgeving", "Quaternion", "Vector", "dataclass", "field",
+               "mesh_gegevens"}}
 
 
 def evalueer(pred, omg):

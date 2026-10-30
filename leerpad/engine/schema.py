@@ -53,6 +53,16 @@ PREDICATEN = {
     "ouder_is": {"verplicht": {"object", "ouder"}, "optioneel": set()},
     "collectie": {"verplicht": {"naam"}, "optioneel": {"minimaal_objecten"}},
     "collectie_verborgen": {"verplicht": {"naam"}, "optioneel": set()},
+    # Edit Mode en de mesh zelf
+    "modus_is": "tekst",
+    "selectiemodus": "tekst",
+    "mesh_selectie": {"verplicht": {"object", "soort"}, "optioneel": {"minimaal", "maximaal", "alle_boven", "alle_onder"}},
+    "mesh_aantal": {"verplicht": {"object", "soort"}, "optioneel": {"minimaal", "maximaal"}},
+    "mesh_gegroeid": {"verplicht": {"object", "soort", "minimaal"}, "optioneel": set()},
+    "mesh_vervormd": {"verplicht": {"object", "minimaal"}, "optioneel": set()},
+    "hoogste_vertex": {"verplicht": {"object", "minimaal"}, "optioneel": set()},
+    "punt_boven": {"verplicht": {"object", "hoogte", "breedte"}, "optioneel": set()},
+    "mesh_breedte": {"verplicht": {"object", "as", "minimaal"}, "optioneel": set()},
 }
 
 # Mechanisme → verplichte velden in het UI-register (§2.4). Elk item mag ook `toetsen` hebben.
@@ -80,7 +90,7 @@ PROPERTIES_TABS = {
     "PARTICLES": "show_properties_particles", "PHYSICS": "show_properties_physics",
 }
 
-HEADER_ELEMENTEN = {"pivot", "orientatie"}
+HEADER_ELEMENTEN = {"pivot", "orientatie", "modus", "selectiemodus", "xray"}
 EDITORS = {"OUTLINER", "PROPERTIES"}
 
 LEERPADKNOPPEN = {"beginbeeld"}

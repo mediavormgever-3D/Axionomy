@@ -27,6 +27,9 @@ def _valideer_register(register, fouten):
                 fouten.append(f"{plek}: veld {veld!r} ontbreekt")
         if mechanisme == "header" and item.get("element") not in schema.HEADER_ELEMENTEN:
             fouten.append(f"{plek}: onbekend header-element {item.get('element')!r}")
+        for element in item.get("header_elementen", []) or []:
+            if element not in schema.HEADER_ELEMENTEN:
+                fouten.append(f"{plek}: onbekend header-element {element!r}")
         for tab in item.get("tabs", []) or []:
             if tab not in schema.PROPERTIES_TABS:
                 fouten.append(f"{plek}: onbekende Properties-tab {tab!r}")
