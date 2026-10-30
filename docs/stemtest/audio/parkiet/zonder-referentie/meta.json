@@ -1,0 +1,173 @@
+{
+  "s1": {
+    "tekst": "Welkom! Dit is een lege 3D-ruimte. Hier ga je straks van alles in bouwen.",
+    "duur_s": 4.39,
+    "rekentijd_s": 25.82,
+    "realtime_factor": 5.884,
+    "piek_voor_normalisatie": 0.985,
+    "samplerate": 44100,
+    "apparaat": "cuda",
+    "invoer_model": "[S1] welkom! dit is een lege drie-d-ruimte. hier ga je straks van alles in bouwen.",
+    "instellingen": {
+      "max_new_tokens": 1024,
+      "guidance_scale": 3.0,
+      "temperature": 1.8,
+      "top_p": 0.9,
+      "top_k": 50
+    },
+    "zaad": 42,
+    "videogeheugen_piek_gb": 6.58
+  },
+  "s2": {
+    "tekst": "Klik op Edit Mode om de punten van je model te bewerken.",
+    "duur_s": 3.74,
+    "rekentijd_s": 8.09,
+    "realtime_factor": 2.163,
+    "piek_voor_normalisatie": 0.569,
+    "samplerate": 44100,
+    "apparaat": "cuda",
+    "invoer_model": "[S1] klik op edit mode om de punten van je model te bewerken.",
+    "instellingen": {
+      "max_new_tokens": 1024,
+      "guidance_scale": 3.0,
+      "temperature": 1.8,
+      "top_p": 0.9,
+      "top_k": 50
+    },
+    "zaad": 42,
+    "videogeheugen_piek_gb": 6.58
+  },
+  "s2b": {
+    "tekst": "Klik op Eddit Mood om de punten van je model te bewerken.",
+    "duur_s": 2.38,
+    "rekentijd_s": 5.13,
+    "realtime_factor": 2.154,
+    "piek_voor_normalisatie": 0.691,
+    "samplerate": 44100,
+    "apparaat": "cuda",
+    "invoer_model": "[S1] klik op eddit mood om de punten van je model te bewerken.",
+    "instellingen": {
+      "max_new_tokens": 1024,
+      "guidance_scale": 3.0,
+      "temperature": 1.8,
+      "top_p": 0.9,
+      "top_k": 50
+    },
+    "zaad": 42,
+    "videogeheugen_piek_gb": 6.58
+  },
+  "s3": {
+    "tekst": "Druk op G om de kubus te verplaatsen. Druk daarna op X, dan beweegt hij alleen nog langs de X-as.",
+    "duur_s": 4.83,
+    "rekentijd_s": 10.16,
+    "realtime_factor": 2.103,
+    "piek_voor_normalisatie": 0.898,
+    "samplerate": 44100,
+    "apparaat": "cuda",
+    "invoer_model": "[S1] druk op g om de kubus te verplaatsen. druk daarna op x, dan beweegt hij alleen nog langs de x-as.",
+    "instellingen": {
+      "max_new_tokens": 1024,
+      "guidance_scale": 3.0,
+      "temperature": 1.8,
+      "top_p": 0.9,
+      "top_k": 50
+    },
+    "zaad": 42,
+    "videogeheugen_piek_gb": 6.6
+  },
+  "s4": {
+    "tekst": "Een model is eigenlijk niets anders dan punten in de ruimte. In Blender heten die punten vertices.",
+    "duur_s": 3.84,
+    "rekentijd_s": 8.14,
+    "realtime_factor": 2.119,
+    "piek_voor_normalisatie": 0.953,
+    "samplerate": 44100,
+    "apparaat": "cuda",
+    "invoer_model": "[S1] een model is eigenlijk niets anders dan punten in de ruimte. in blender heten die punten vertices.",
+    "instellingen": {
+      "max_new_tokens": 1024,
+      "guidance_scale": 3.0,
+      "temperature": 1.8,
+      "top_p": 0.9,
+      "top_k": 50
+    },
+    "zaad": 42,
+    "videogeheugen_piek_gb": 6.6
+  },
+  "s5": {
+    "tekst": "Open de Properties en kies het tabblad Object. Zet de Location op nul komma vijf meter.",
+    "duur_s": 9.3,
+    "rekentijd_s": 19.59,
+    "realtime_factor": 2.106,
+    "piek_voor_normalisatie": 0.913,
+    "samplerate": 44100,
+    "apparaat": "cuda",
+    "invoer_model": "[S1] open de properties en kies het tabblad object. zet de location op nul komma vijf meter.",
+    "instellingen": {
+      "max_new_tokens": 1024,
+      "guidance_scale": 3.0,
+      "temperature": 1.8,
+      "top_p": 0.9,
+      "top_k": 50
+    },
+    "zaad": 42,
+    "videogeheugen_piek_gb": 6.67
+  },
+  "s6": {
+    "tekst": "Oeps, ging dat mis? Geen probleem. Druk op Control Z en probeer het gewoon nog een keer.",
+    "duur_s": 4.31,
+    "rekentijd_s": 9.25,
+    "realtime_factor": 2.146,
+    "piek_voor_normalisatie": 0.903,
+    "samplerate": 44100,
+    "apparaat": "cuda",
+    "invoer_model": "[S1] oeps, ging dat mis? geen probleem. druk op control z en probeer het gewoon nog een keer.",
+    "instellingen": {
+      "max_new_tokens": 1024,
+      "guidance_scale": 3.0,
+      "temperature": 1.8,
+      "top_p": 0.9,
+      "top_k": 50
+    },
+    "zaad": 42,
+    "videogeheugen_piek_gb": 6.67
+  },
+  "s7": {
+    "tekst": "In Blender wijst de Z-as omhoog. Sommige andere programma's gebruiken daarvoor de Y-as.",
+    "duur_s": 4.03,
+    "rekentijd_s": 8.6,
+    "realtime_factor": 2.134,
+    "piek_voor_normalisatie": 0.71,
+    "samplerate": 44100,
+    "apparaat": "cuda",
+    "invoer_model": "[S1] in blender wijst de z-as omhoog. sommige andere programma's gebruiken daarvoor de y-as.",
+    "instellingen": {
+      "max_new_tokens": 1024,
+      "guidance_scale": 3.0,
+      "temperature": 1.8,
+      "top_p": 0.9,
+      "top_k": 50
+    },
+    "zaad": 42,
+    "videogeheugen_piek_gb": 6.67
+  },
+  "s8": {
+    "tekst": "Later ga je met de Shader Editor en Geometry Nodes echt de diepte in.",
+    "duur_s": 4.82,
+    "rekentijd_s": 10.32,
+    "realtime_factor": 2.143,
+    "piek_voor_normalisatie": 0.64,
+    "samplerate": 44100,
+    "apparaat": "cuda",
+    "invoer_model": "[S1] later ga je met de shader editor en geometry nodes echt de diepte in.",
+    "instellingen": {
+      "max_new_tokens": 1024,
+      "guidance_scale": 3.0,
+      "temperature": 1.8,
+      "top_p": 0.9,
+      "top_k": 50
+    },
+    "zaad": 42,
+    "videogeheugen_piek_gb": 6.67
+  }
+}

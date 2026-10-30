@@ -1,0 +1,83 @@
+{
+  "s1": {
+    "tekst": "Welkom! Dit is een lege 3D-ruimte. Hier ga je straks van alles in bouwen.",
+    "duur_s": 4.24,
+    "rekentijd_s": 1.27,
+    "realtime_factor": 0.3,
+    "piek_voor_normalisatie": 1.0,
+    "samplerate": 22050,
+    "apparaat": "cpu"
+  },
+  "s2": {
+    "tekst": "Klik op Edit Mode om de punten van je model te bewerken.",
+    "duur_s": 2.76,
+    "rekentijd_s": 0.16,
+    "realtime_factor": 0.057,
+    "piek_voor_normalisatie": 1.0,
+    "samplerate": 22050,
+    "apparaat": "cpu"
+  },
+  "s2b": {
+    "tekst": "Klik op Eddit Mood om de punten van je model te bewerken.",
+    "duur_s": 2.69,
+    "rekentijd_s": 0.15,
+    "realtime_factor": 0.055,
+    "piek_voor_normalisatie": 1.0,
+    "samplerate": 22050,
+    "apparaat": "cpu"
+  },
+  "s3": {
+    "tekst": "Druk op G om de kubus te verplaatsen. Druk daarna op X, dan beweegt hij alleen nog langs de X-as.",
+    "duur_s": 5.03,
+    "rekentijd_s": 0.28,
+    "realtime_factor": 0.057,
+    "piek_voor_normalisatie": 1.0,
+    "samplerate": 22050,
+    "apparaat": "cpu"
+  },
+  "s4": {
+    "tekst": "Een model is eigenlijk niets anders dan punten in de ruimte. In Blender heten die punten vertices.",
+    "duur_s": 4.82,
+    "rekentijd_s": 0.28,
+    "realtime_factor": 0.059,
+    "piek_voor_normalisatie": 1.0,
+    "samplerate": 22050,
+    "apparaat": "cpu"
+  },
+  "s5": {
+    "tekst": "Open de Properties en kies het tabblad Object. Zet de Location op nul komma vijf meter.",
+    "duur_s": 4.74,
+    "rekentijd_s": 0.27,
+    "realtime_factor": 0.057,
+    "piek_voor_normalisatie": 1.0,
+    "samplerate": 22050,
+    "apparaat": "cpu"
+  },
+  "s6": {
+    "tekst": "Oeps, ging dat mis? Geen probleem. Druk op Control Z en probeer het gewoon nog een keer.",
+    "duur_s": 4.6,
+    "rekentijd_s": 0.41,
+    "realtime_factor": 0.088,
+    "piek_voor_normalisatie": 1.0,
+    "samplerate": 22050,
+    "apparaat": "cpu"
+  },
+  "s7": {
+    "tekst": "In Blender wijst de Z-as omhoog. Sommige andere programma's gebruiken daarvoor de Y-as.",
+    "duur_s": 4.3,
+    "rekentijd_s": 0.28,
+    "realtime_factor": 0.066,
+    "piek_voor_normalisatie": 1.0,
+    "samplerate": 22050,
+    "apparaat": "cpu"
+  },
+  "s8": {
+    "tekst": "Later ga je met de Shader Editor en Geometry Nodes echt de diepte in.",
+    "duur_s": 3.59,
+    "rekentijd_s": 0.18,
+    "realtime_factor": 0.051,
+    "piek_voor_normalisatie": 1.0,
+    "samplerate": 22050,
+    "apparaat": "cpu"
+  }
+}

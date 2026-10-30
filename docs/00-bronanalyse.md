@@ -170,5 +170,5 @@ Er is **geen** algemene Python-hook "operator is uitgevoerd". **[Zeker]** (niet 
 
 - Blender 5.2.3 is alleen **headless** gestart (§3b), nog niet met een venster. Alles met [Zeker] gaat over het **bestaan** van een mechanisme, niet over hoe het in de praktijk werkt.
 - Of de app-voorkeuren, de keymap-whitelist en het vervangen van de bovenbalk samen echt een "lege viewport" opleveren zonder sluiproutes. Dat is precies de **proof of concept** van Fase 0 (stap 0.3 in `PLAN.md`).
-- Of `aud` `.ogg`-bestanden afspeelt via het geluidsapparaat van een schoolpc.
+- Of `aud` `.ogg`-bestanden ook echt **afspeelt** via de geluidskaart van een studentenlaptop. Inlezen werkt: `aud.Sound()` leest Ogg Vorbis met de juiste samplerate en lengte **[Zeker]**, zie `docs/02-stemtest.md`.
 - Of AppLocker of antivirus op het schooldomein `blender.exe` vanaf de gekozen uitrollocatie toelaat.

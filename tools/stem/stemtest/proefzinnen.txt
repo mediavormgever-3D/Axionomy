@@ -1,0 +1,11 @@
+# Proefzinnen voor de stemtest (Bouwfase 0, stap 0.4). Formaat: id<TAB>tekst.
+# s2b is s2 met een uitspraakhint (zo werkt het lexicon later): "Edit Mode" gespeld zoals een Nederlander het leest.
+s1	Welkom! Dit is een lege 3D-ruimte. Hier ga je straks van alles in bouwen.
+s2	Klik op Edit Mode om de punten van je model te bewerken.
+s2b	Klik op Eddit Mood om de punten van je model te bewerken.
+s3	Druk op G om de kubus te verplaatsen. Druk daarna op X, dan beweegt hij alleen nog langs de X-as.
+s4	Een model is eigenlijk niets anders dan punten in de ruimte. In Blender heten die punten vertices.
+s5	Open de Properties en kies het tabblad Object. Zet de Location op nul komma vijf meter.
+s6	Oeps, ging dat mis? Geen probleem. Druk op Control Z en probeer het gewoon nog een keer.
+s7	In Blender wijst de Z-as omhoog. Sommige andere programma's gebruiken daarvoor de Y-as.
+s8	Later ga je met de Shader Editor en Geometry Nodes echt de diepte in.

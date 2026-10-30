@@ -1,0 +1,146 @@
+{
+  "s1": {
+    "tekst": "Welkom! Dit is een lege 3D-ruimte. Hier ga je straks van alles in bouwen.",
+    "duur_s": 6.9,
+    "rekentijd_s": 6.73,
+    "realtime_factor": 0.976,
+    "piek_voor_normalisatie": 0.91,
+    "samplerate": 24000,
+    "apparaat": "cuda",
+    "instellingen": {
+      "language_id": "nl",
+      "exaggeration": 0.5,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "zaad": 42
+  },
+  "s2": {
+    "tekst": "Klik op Edit Mode om de punten van je model te bewerken.",
+    "duur_s": 5.22,
+    "rekentijd_s": 3.52,
+    "realtime_factor": 0.675,
+    "piek_voor_normalisatie": 0.865,
+    "samplerate": 24000,
+    "apparaat": "cuda",
+    "instellingen": {
+      "language_id": "nl",
+      "exaggeration": 0.5,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "zaad": 42
+  },
+  "s2b": {
+    "tekst": "Klik op Eddit Mood om de punten van je model te bewerken.",
+    "duur_s": 3.34,
+    "rekentijd_s": 2.42,
+    "realtime_factor": 0.724,
+    "piek_voor_normalisatie": 1.055,
+    "samplerate": 24000,
+    "apparaat": "cuda",
+    "instellingen": {
+      "language_id": "nl",
+      "exaggeration": 0.5,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "zaad": 42
+  },
+  "s3": {
+    "tekst": "Druk op G om de kubus te verplaatsen. Druk daarna op X, dan beweegt hij alleen nog langs de X-as.",
+    "duur_s": 5.62,
+    "rekentijd_s": 3.72,
+    "realtime_factor": 0.662,
+    "piek_voor_normalisatie": 0.823,
+    "samplerate": 24000,
+    "apparaat": "cuda",
+    "instellingen": {
+      "language_id": "nl",
+      "exaggeration": 0.5,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "zaad": 42
+  },
+  "s4": {
+    "tekst": "Een model is eigenlijk niets anders dan punten in de ruimte. In Blender heten die punten vertices.",
+    "duur_s": 5.34,
+    "rekentijd_s": 3.6,
+    "realtime_factor": 0.673,
+    "piek_voor_normalisatie": 1.004,
+    "samplerate": 24000,
+    "apparaat": "cuda",
+    "instellingen": {
+      "language_id": "nl",
+      "exaggeration": 0.5,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "zaad": 42
+  },
+  "s5": {
+    "tekst": "Open de Properties en kies het tabblad Object. Zet de Location op nul komma vijf meter.",
+    "duur_s": 5.66,
+    "rekentijd_s": 3.82,
+    "realtime_factor": 0.675,
+    "piek_voor_normalisatie": 0.868,
+    "samplerate": 24000,
+    "apparaat": "cuda",
+    "instellingen": {
+      "language_id": "nl",
+      "exaggeration": 0.5,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "zaad": 42
+  },
+  "s6": {
+    "tekst": "Oeps, ging dat mis? Geen probleem. Druk op Control Z en probeer het gewoon nog een keer.",
+    "duur_s": 5.74,
+    "rekentijd_s": 3.86,
+    "realtime_factor": 0.673,
+    "piek_voor_normalisatie": 0.993,
+    "samplerate": 24000,
+    "apparaat": "cuda",
+    "instellingen": {
+      "language_id": "nl",
+      "exaggeration": 0.5,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "zaad": 42
+  },
+  "s7": {
+    "tekst": "In Blender wijst de Z-as omhoog. Sommige andere programma's gebruiken daarvoor de Y-as.",
+    "duur_s": 5.34,
+    "rekentijd_s": 3.62,
+    "realtime_factor": 0.678,
+    "piek_voor_normalisatie": 1.007,
+    "samplerate": 24000,
+    "apparaat": "cuda",
+    "instellingen": {
+      "language_id": "nl",
+      "exaggeration": 0.5,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "zaad": 42
+  },
+  "s8": {
+    "tekst": "Later ga je met de Shader Editor en Geometry Nodes echt de diepte in.",
+    "duur_s": 4.62,
+    "rekentijd_s": 3.23,
+    "realtime_factor": 0.699,
+    "piek_voor_normalisatie": 1.02,
+    "samplerate": 24000,
+    "apparaat": "cuda",
+    "instellingen": {
+      "language_id": "nl",
+      "exaggeration": 0.5,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "zaad": 42
+  }
+}

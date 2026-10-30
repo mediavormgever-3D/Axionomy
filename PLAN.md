@@ -277,7 +277,7 @@ Didactische kwaliteit, tempo, toon en "gevoel" kan ik **niet** beoordelen; dat b
 | 0.1 | `docs/00-bronanalyse.md` | klaar |
 | 0.2 | `PLAN.md`, `DECISIONS.md`, `CHANGELOG.md` | concept, wacht op jou |
 | 0.3 | **Proof of concept UI-onthulling**: `poc/Start-PoC.bat` + minimale app-template. (a) Alleen viewport + grid, verder niets; (b) één ding ontgrendelen (de X-as en draaien met de middelste muisknop); (c) automatische controle van sneltoetsen en sluiproutes met gesimuleerde toetsaanslagen; (d) screenshots. Verslag in `docs/01-poc-onthulling.md`, met een korte checklist voor jou. | **klaar**: 56/56 controles; checklist voor jou |
-| 0.4 | **Stemtest, alleen lokaal** (er zijn geen cloudaccounts): dezelfde proefzinnen met minimaal drie offline engines, een luisterpagina en een vergelijking (Engelse termen, natuurlijkheid, tempo, licentie voor verspreiding) met advies. Kandidaten staan in §2.10b. Verslag in `docs/02-stemtest.md`. | wacht op toestemming voor downloads (§7, vraag B) |
+| 0.4 | **Stemtest, alleen lokaal** (er zijn geen cloudaccounts): dezelfde proefzinnen met minimaal drie offline engines, een luisterpagina en een vergelijking (Engelse termen, natuurlijkheid, tempo, licentie voor verspreiding) met advies. Kandidaten staan in §2.10b. Verslag in `docs/02-stemtest.md`. | **samples klaar**: luisterpagina `docs/stemtest/index.html`; wacht op jouw luisteroordeel |
 | 0.5 | **Poort:** jouw akkoord op het plan, de PoC en je stemkeuze | |
 
 ### Bouwfase 1 – Motor + vertical slice (H01 en H02)

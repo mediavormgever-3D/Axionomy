@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stemtest Blenama4D</title>
+<style>
+:root { --bg:#f7f7f5; --kaart:#fff; --tekst:#1d1d1b; --zacht:#6b6b66; --rand:#e2e2dc; --accent:#2f6fde; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#1b1b1d; --kaart:#26262a; --tekst:#ececea; --zacht:#a3a39d; --rand:#3a3a40; --accent:#7aa7ff; }
+}
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--tekst); font:16px/1.5 system-ui, "Segoe UI", sans-serif; }
+main { max-width:1100px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:1.6rem; margin:0 0 4px; } h2 { margin-top:40px; font-size:1.2rem; } h3 { margin:0; font-size:1rem; }
+p.lead { color:var(--zacht); margin-top:0; }
+.balk { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin:16px 0; }
+button { font:inherit; padding:6px 14px; border-radius:6px; border:1px solid var(--rand); background:var(--kaart); color:var(--tekst); cursor:pointer; }
+button.hoofd { background:var(--accent); color:#fff; border-color:var(--accent); }
+.zin { background:var(--kaart); border:1px solid var(--rand); border-radius:10px; padding:16px; margin:12px 0; }
+.tekst { margin:4px 0 12px; }
+.tag { font-size:.75rem; background:var(--accent); color:#fff; border-radius:4px; padding:1px 6px; margin-left:6px; }
+.raster { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:10px; }
+.kaart { border:1px solid var(--rand); border-radius:8px; padding:8px; }
+.label { font-size:.85rem; color:var(--zacht); margin-bottom:4px; font-weight:600; }
+audio { width:100%; height:36px; }
+table { width:100%; border-collapse:collapse; background:var(--kaart); border-radius:10px; overflow:hidden; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--rand); vertical-align:top; }
+th { font-size:.85rem; color:var(--zacht); }
+select, textarea { font:inherit; background:var(--bg); color:var(--tekst); border:1px solid var(--rand); border-radius:6px; padding:3px; }
+textarea { width:100%; min-height:38px; }
+.tabelwrap { overflow-x:auto; }
+#melding { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+<h1>Stemtest Blenama4D</h1>
+<p class="lead">Dezelfde negen zinnen, ingesproken door acht lokale stemmen. Alles draait offline; er is niets naar een clouddienst gestuurd.</p>
+
+<div class="balk">
+  <label><input type="checkbox" id="blind" checked> Blind luisteren (namen verborgen, vaste geschudde volgorde)</label>
+  <button class="hoofd" id="kopieer">Kopieer mijn beoordeling</button>
+  <span id="melding"></span>
+</div>
+
+<h2>Zo beoordeel je</h2>
+<p>Luister per zin naar alle stemmen. Geef daarna onderaan elke stem een cijfer van 1 (slecht) tot 5 (uitstekend) op vier punten. Let vooral op <b>Engelse termen</b> (Edit Mode, Properties, Shader Editor, vertices) en of je er <b>een uur naar zou willen luisteren</b>. Zin s2b is s2 met een uitspraakhint (“Eddit Mood”), zo werkt het lexicon later.</p>
+
+<h2>Zinnen</h2>
+<section class="zin"><h3>s1</h3><p class="tekst">“Welkom! Dit is een lege 3D-ruimte. Hier ga je straks van alles in bouwen.”</p><div class="raster"><div class="kaart" data-stem="piper/nl_NL-alex-medium"><div class="label" data-naam="Piper · alex (NL)"></div><audio controls preload="none" src="audio/piper/nl_NL-alex-medium/s1.ogg"></audio></div><div class="kaart" data-stem="piper/nl_NL-pim-medium"><div class="label" data-naam="Piper · pim (NL)"></div><audio controls preload="none" src="audio/piper/nl_NL-pim-medium/s1.ogg"></audio></div><div class="kaart" data-stem="piper/nl_NL-ronnie-medium"><div class="label" data-naam="Piper · ronnie (NL)"></div><audio controls preload="none" src="audio/piper/nl_NL-ronnie-medium/s1.ogg"></audio></div><div class="kaart" data-stem="piper/nl_BE-nathalie-medium"><div class="label" data-naam="Piper · nathalie (BE)"></div><audio controls preload="none" src="audio/piper/nl_BE-nathalie-medium/s1.ogg"></audio></div><div class="kaart" data-stem="piper/nl_BE-rdh-medium"><div class="label" data-naam="Piper · rdh (BE)"></div><audio controls preload="none" src="audio/piper/nl_BE-rdh-medium/s1.ogg"></audio></div><div class="kaart" data-stem="chatterbox/standaardstem"><div class="label" data-naam="Chatterbox · standaardstem"></div><audio controls preload="none" src="audio/chatterbox/standaardstem/s1.ogg"></audio></div><div class="kaart" data-stem="chatterbox/demo-nl-referentie"><div class="label" data-naam="Chatterbox · NL-demostem"></div><audio controls preload="none" src="audio/chatterbox/demo-nl-referentie/s1.ogg"></audio></div><div class="kaart" data-stem="parkiet/zonder-referentie"><div class="label" data-naam="Parkiet · zonder referentie"></div><audio controls preload="none" src="audio/parkiet/zonder-referentie/s1.ogg"></audio></div></div></section><section class="zin"><h3>s2</h3><p class="tekst">“Klik op Edit Mode om de punten van je model te bewerken.”</p><div class="raster"><div class="kaart" data-stem="piper/nl_NL-alex-medium"><div class="label" data-naam="Piper · alex (NL)"></div><audio controls preload="none" src="audio/piper/nl_NL-alex-medium/s2.ogg"></audio></div><div class="kaart" data-stem="piper/nl_NL-pim-medium"><div class="label" data-naam="Piper · pim (NL)"></div><audio controls preload="none" src="audio/piper/nl_NL-pim-medium/s2.ogg"></audio></div><div class="kaart" data-stem="piper/nl_NL-ronnie-medium"><div class="label" data-naam="Piper · ronnie (NL)"></div><audio controls preload="none" src="audio/piper/nl_NL-ronnie-medium/s2.ogg"></audio></div><div class="kaart" data-stem="piper/nl_BE-nathalie-medium"><div class="label" data-naam="Piper · nathalie (BE)"></div><audio controls preload="none" src="audio/piper/nl_BE-nathalie-medium/s2.ogg"></audio></div><div class="kaart" data-stem="piper/nl_BE-rdh-medium"><div class="label" data-naam="Piper · rdh (BE)"></div><audio controls preload="none" src="audio/piper/nl_BE-rdh-medium/s2.ogg"></audio></div><div class="kaart" data-stem="chatterbox/standaardstem"><div class="label" data-naam="Chatterbox · standaardstem"></div><audio controls preload="none" src="audio/chatterbox/standaardstem/s2.ogg"></audio></div><div class="kaart" data-stem="chatterbox/demo-nl-referentie"><div class="label" data-naam="Chatterbox · NL-demostem"></div><audio controls preload="none" src="audio/chatterbox/demo-nl-referentie/s2.ogg"></audio></div><div class="kaart" data-stem="parkiet/zonder-referentie"><div class="label" data-naam="Parkiet · zonder referentie"></div><audio controls preload="none" src="audio/parkiet/zonder-referentie/s2.ogg"></audio></div></div></section><section class="zin"><h3>s2b <span class="tag">uitspraakhint</span></h3><p class="tekst">“Klik op Eddit Mood om de punten van je model te bewerken.”</p><div class="raster"><div class="kaart" data-stem="piper/nl_NL-alex-medium"><div class="label" data-naam="Piper · alex (NL)"></div><audio controls preload="none" src="audio/piper/nl_NL-alex-medium/s2b.ogg"></audio></div><div class="kaart" data-stem="piper/nl_NL-pim-medium"><div class="label" data-naam="Piper · pim (NL)"></div><audio controls preload="none" src="audio/piper/nl_NL-pim-medium/s2b.ogg"></audio></div><div class="kaart" data-stem="piper/nl_NL-ronnie-medium"><div class="label" data-naam="Piper · ronnie (NL)"></div><audio controls preload="none" src="audio/piper/nl_NL-ronnie-medium/s2b.ogg"></audio></div><div class="kaart" data-stem="piper/nl_BE-nathalie-medium"><div class="label" data-naam="Piper · nathalie (BE)"></div><audio controls preload="none" src="audio/piper/nl_BE-nathalie-medium/s2b.ogg"></audio></div><div class="kaart" data-stem="piper/nl_BE-rdh-medium"><div class="label" data-naam="Piper · rdh (BE)"></div><audio controls preload="none" src="audio/piper/nl_BE-rdh-medium/s2b.ogg"></audio></div><div class="kaart" data-stem="chatterbox/standaardstem"><div class="label" data-naam="Chatterbox · standaardstem"></div><audio controls preload="none" src="audio/chatterbox/standaardstem/s2b.ogg"></audio></div><div class="kaart" data-stem="chatterbox/demo-nl-referentie"><div class="label" data-naam="Chatterbox · NL-demostem"></div><audio controls preload="none" src="audio/chatterbox/demo-nl-referentie/s2b.ogg"></audio></div><div class="kaart" data-stem="parkiet/zonder-referentie"><div class="label" data-naam="Parkiet · zonder referentie"></div><audio controls preload="none" src="audio/parkiet/zonder-referentie/s2b.ogg"></audio></div></div></section><section class="zin"><h3>s3</h3><p class="tekst">“Druk op G om de kubus te verplaatsen. Druk daarna op X, dan beweegt hij alleen nog langs de X-as.”</p><div class="raster"><div class="kaart" data-stem="piper/nl_NL-alex-medium"><div class="label" data-naam="Piper · alex (NL)"></div><audio controls preload="none" src="audio/piper/nl_NL-alex-medium/s3.ogg"></audio></div><div class="kaart" data-stem="piper/nl_NL-pim-medium"><div class="label" data-naam="Piper · pim (NL)"></div><audio controls preload="none" src="audio/piper/nl_NL-pim-medium/s3.ogg"></audio></div><div class="kaart" data-stem="piper/nl_NL-ronnie-medium"><div class="label" data-naam="Piper · ronnie (NL)"></div><audio controls preload="none" src="audio/piper/nl_NL-ronnie-medium/s3.ogg"></audio></div><div class="kaart" data-stem="piper/nl_BE-nathalie-medium"><div class="label" data-naam="Piper · nathalie (BE)"></div><audio controls preload="none" src="audio/piper/nl_BE-nathalie-medium/s3.ogg"></audio></div><div class="kaart" data-stem="piper/nl_BE-rdh-medium"><div class="label" data-naam="Piper · rdh (BE)"></div><audio controls preload="none" src="audio/piper/nl_BE-rdh-medium/s3.ogg"></audio></div><div class="kaart" data-stem="chatterbox/standaardstem"><div class="label" data-naam="Chatterbox · standaardstem"></div><audio controls preload="none" src="audio/chatterbox/standaardstem/s3.ogg"></audio></div><div class="kaart" data-stem="chatterbox/demo-nl-referentie"><div class="label" data-naam="Chatterbox · NL-demostem"></div><audio controls preload="none" src="audio/chatterbox/demo-nl-referentie/s3.ogg"></audio></div><div class="kaart" data-stem="parkiet/zonder-referentie"><div class="label" data-naam="Parkiet · zonder referentie"></div><audio controls preload="none" src="audio/parkiet/zonder-referentie/s3.ogg"></audio></div></div></section><section class="zin"><h3>s4</h3><p class="tekst">“Een model is eigenlijk niets anders dan punten in de ruimte. In Blender heten die punten vertices.”</p><div class="raster"><div class="kaart" data-stem="piper/nl_NL-alex-medium"><div class="label" data-naam="Piper · alex (NL)"></div><audio controls preload="none" src="audio/piper/nl_NL-alex-medium/s4.ogg"></audio></div><div class="kaart" data-stem="piper/nl_NL-pim-medium"><div class="label" data-naam="Piper · pim (NL)"></div><audio controls preload="none" src="audio/piper/nl_NL-pim-medium/s4.ogg"></audio></div><div class="kaart" data-stem="piper/nl_NL-ronnie-medium"><div class="label" data-naam="Piper · ronnie (NL)"></div><audio controls preload="none" src="audio/piper/nl_NL-ronnie-medium/s4.ogg"></audio></div><div class="kaart" data-stem="piper/nl_BE-nathalie-medium"><div class="label" data-naam="Piper · nathalie (BE)"></div><audio controls preload="none" src="audio/piper/nl_BE-nathalie-medium/s4.ogg"></audio></div><div class="kaart" data-stem="piper/nl_BE-rdh-medium"><div class="label" data-naam="Piper · rdh (BE)"></div><audio controls preload="none" src="audio/piper/nl_BE-rdh-medium/s4.ogg"></audio></div><div class="kaart" data-stem="chatterbox/standaardstem"><div class="label" data-naam="Chatterbox · standaardstem"></div><audio controls preload="none" src="audio/chatterbox/standaardstem/s4.ogg"></audio></div><div class="kaart" data-stem="chatterbox/demo-nl-referentie"><div class="label" data-naam="Chatterbox · NL-demostem"></div><audio controls preload="none" src="audio/chatterbox/demo-nl-referentie/s4.ogg"></audio></div><div class="kaart" data-stem="parkiet/zonder-referentie"><div class="label" data-naam="Parkiet · zonder referentie"></div><audio controls preload="none" src="audio/parkiet/zonder-referentie/s4.ogg"></audio></div></div></section><section class="zin"><h3>s5</h3><p class="tekst">“Open de Properties en kies het tabblad Object. Zet de Location op nul komma vijf meter.”</p><div class="raster"><div class="kaart" data-stem="piper/nl_NL-alex-medium"><div class="label" data-naam="Piper · alex (NL)"></div><audio controls preload="none" src="audio/piper/nl_NL-alex-medium/s5.ogg"></audio></div><div class="kaart" data-stem="piper/nl_NL-pim-medium"><div class="label" data-naam="Piper · pim (NL)"></div><audio controls preload="none" src="audio/piper/nl_NL-pim-medium/s5.ogg"></audio></div><div class="kaart" data-stem="piper/nl_NL-ronnie-medium"><div class="label" data-naam="Piper · ronnie (NL)"></div><audio controls preload="none" src="audio/piper/nl_NL-ronnie-medium/s5.ogg"></audio></div><div class="kaart" data-stem="piper/nl_BE-nathalie-medium"><div class="label" data-naam="Piper · nathalie (BE)"></div><audio controls preload="none" src="audio/piper/nl_BE-nathalie-medium/s5.ogg"></audio></div><div class="kaart" data-stem="piper/nl_BE-rdh-medium"><div class="label" data-naam="Piper · rdh (BE)"></div><audio controls preload="none" src="audio/piper/nl_BE-rdh-medium/s5.ogg"></audio></div><div class="kaart" data-stem="chatterbox/standaardstem"><div class="label" data-naam="Chatterbox · standaardstem"></div><audio controls preload="none" src="audio/chatterbox/standaardstem/s5.ogg"></audio></div><div class="kaart" data-stem="chatterbox/demo-nl-referentie"><div class="label" data-naam="Chatterbox · NL-demostem"></div><audio controls preload="none" src="audio/chatterbox/demo-nl-referentie/s5.ogg"></audio></div><div class="kaart" data-stem="parkiet/zonder-referentie"><div class="label" data-naam="Parkiet · zonder referentie"></div><audio controls preload="none" src="audio/parkiet/zonder-referentie/s5.ogg"></audio></div></div></section><section class="zin"><h3>s6</h3><p class="tekst">“Oeps, ging dat mis? Geen probleem. Druk op Control Z en probeer het gewoon nog een keer.”</p><div class="raster"><div class="kaart" data-stem="piper/nl_NL-alex-medium"><div class="label" data-naam="Piper · alex (NL)"></div><audio controls preload="none" src="audio/piper/nl_NL-alex-medium/s6.ogg"></audio></div><div class="kaart" data-stem="piper/nl_NL-pim-medium"><div class="label" data-naam="Piper · pim (NL)"></div><audio controls preload="none" src="audio/piper/nl_NL-pim-medium/s6.ogg"></audio></div><div class="kaart" data-stem="piper/nl_NL-ronnie-medium"><div class="label" data-naam="Piper · ronnie (NL)"></div><audio controls preload="none" src="audio/piper/nl_NL-ronnie-medium/s6.ogg"></audio></div><div class="kaart" data-stem="piper/nl_BE-nathalie-medium"><div class="label" data-naam="Piper · nathalie (BE)"></div><audio controls preload="none" src="audio/piper/nl_BE-nathalie-medium/s6.ogg"></audio></div><div class="kaart" data-stem="piper/nl_BE-rdh-medium"><div class="label" data-naam="Piper · rdh (BE)"></div><audio controls preload="none" src="audio/piper/nl_BE-rdh-medium/s6.ogg"></audio></div><div class="kaart" data-stem="chatterbox/standaardstem"><div class="label" data-naam="Chatterbox · standaardstem"></div><audio controls preload="none" src="audio/chatterbox/standaardstem/s6.ogg"></audio></div><div class="kaart" data-stem="chatterbox/demo-nl-referentie"><div class="label" data-naam="Chatterbox · NL-demostem"></div><audio controls preload="none" src="audio/chatterbox/demo-nl-referentie/s6.ogg"></audio></div><div class="kaart" data-stem="parkiet/zonder-referentie"><div class="label" data-naam="Parkiet · zonder referentie"></div><audio controls preload="none" src="audio/parkiet/zonder-referentie/s6.ogg"></audio></div></div></section><section class="zin"><h3>s7</h3><p class="tekst">“In Blender wijst de Z-as omhoog. Sommige andere programma&#x27;s gebruiken daarvoor de Y-as.”</p><div class="raster"><div class="kaart" data-stem="piper/nl_NL-alex-medium"><div class="label" data-naam="Piper · alex (NL)"></div><audio controls preload="none" src="audio/piper/nl_NL-alex-medium/s7.ogg"></audio></div><div class="kaart" data-stem="piper/nl_NL-pim-medium"><div class="label" data-naam="Piper · pim (NL)"></div><audio controls preload="none" src="audio/piper/nl_NL-pim-medium/s7.ogg"></audio></div><div class="kaart" data-stem="piper/nl_NL-ronnie-medium"><div class="label" data-naam="Piper · ronnie (NL)"></div><audio controls preload="none" src="audio/piper/nl_NL-ronnie-medium/s7.ogg"></audio></div><div class="kaart" data-stem="piper/nl_BE-nathalie-medium"><div class="label" data-naam="Piper · nathalie (BE)"></div><audio controls preload="none" src="audio/piper/nl_BE-nathalie-medium/s7.ogg"></audio></div><div class="kaart" data-stem="piper/nl_BE-rdh-medium"><div class="label" data-naam="Piper · rdh (BE)"></div><audio controls preload="none" src="audio/piper/nl_BE-rdh-medium/s7.ogg"></audio></div><div class="kaart" data-stem="chatterbox/standaardstem"><div class="label" data-naam="Chatterbox · standaardstem"></div><audio controls preload="none" src="audio/chatterbox/standaardstem/s7.ogg"></audio></div><div class="kaart" data-stem="chatterbox/demo-nl-referentie"><div class="label" data-naam="Chatterbox · NL-demostem"></div><audio controls preload="none" src="audio/chatterbox/demo-nl-referentie/s7.ogg"></audio></div><div class="kaart" data-stem="parkiet/zonder-referentie"><div class="label" data-naam="Parkiet · zonder referentie"></div><audio controls preload="none" src="audio/parkiet/zonder-referentie/s7.ogg"></audio></div></div></section><section class="zin"><h3>s8</h3><p class="tekst">“Later ga je met de Shader Editor en Geometry Nodes echt de diepte in.”</p><div class="raster"><div class="kaart" data-stem="piper/nl_NL-alex-medium"><div class="label" data-naam="Piper · alex (NL)"></div><audio controls preload="none" src="audio/piper/nl_NL-alex-medium/s8.ogg"></audio></div><div class="kaart" data-stem="piper/nl_NL-pim-medium"><div class="label" data-naam="Piper · pim (NL)"></div><audio controls preload="none" src="audio/piper/nl_NL-pim-medium/s8.ogg"></audio></div><div class="kaart" data-stem="piper/nl_NL-ronnie-medium"><div class="label" data-naam="Piper · ronnie (NL)"></div><audio controls preload="none" src="audio/piper/nl_NL-ronnie-medium/s8.ogg"></audio></div><div class="kaart" data-stem="piper/nl_BE-nathalie-medium"><div class="label" data-naam="Piper · nathalie (BE)"></div><audio controls preload="none" src="audio/piper/nl_BE-nathalie-medium/s8.ogg"></audio></div><div class="kaart" data-stem="piper/nl_BE-rdh-medium"><div class="label" data-naam="Piper · rdh (BE)"></div><audio controls preload="none" src="audio/piper/nl_BE-rdh-medium/s8.ogg"></audio></div><div class="kaart" data-stem="chatterbox/standaardstem"><div class="label" data-naam="Chatterbox · standaardstem"></div><audio controls preload="none" src="audio/chatterbox/standaardstem/s8.ogg"></audio></div><div class="kaart" data-stem="chatterbox/demo-nl-referentie"><div class="label" data-naam="Chatterbox · NL-demostem"></div><audio controls preload="none" src="audio/chatterbox/demo-nl-referentie/s8.ogg"></audio></div><div class="kaart" data-stem="parkiet/zonder-referentie"><div class="label" data-naam="Parkiet · zonder referentie"></div><audio controls preload="none" src="audio/parkiet/zonder-referentie/s8.ogg"></audio></div></div></section>
+
+<h2>Jouw beoordeling</h2>
+<div class="tabelwrap"><table id="beoordeling">
+<thead><tr><th>Stem</th><th>Natuurlijk</th><th>Engelse termen</th><th>Tempo en duidelijkheid</th><th>Een uur naar luisteren</th><th>Opmerking</th></tr></thead>
+<tbody></tbody>
+</table></div>
+
+<h2>Metingen</h2>
+<p id="metingen-verborgen">Verborgen zolang blind luisteren aan staat: de licentie verraadt welke stem het is.</p>
+<div class="tabelwrap" id="metingenblok"><table id="metingen">
+<thead><tr><th>Stem</th><th>Draait op</th><th>Rekensnelheid (mediaan)</th><th>Spreektempo</th><th>Licentie</th></tr></thead>
+<tbody><tr><td data-naam="Piper · alex (NL)" class="naam"></td><td>CPU</td><td>17.5× realtime</td><td>220 woorden/min</td><td>CC0, schone herkomst (op rdh getraind)</td></tr><tr><td data-naam="Piper · pim (NL)" class="naam"></td><td>CPU</td><td>18.5× realtime</td><td>142 woorden/min</td><td>CC0 (basis: Engelse lessac-stem)</td></tr><tr><td data-naam="Piper · ronnie (NL)" class="naam"></td><td>CPU</td><td>26.3× realtime</td><td>129 woorden/min</td><td>CC0 (basis: Engelse lessac-stem)</td></tr><tr><td data-naam="Piper · nathalie (BE)" class="naam"></td><td>CPU</td><td>15.2× realtime</td><td>200 woorden/min</td><td>CC0 (basis: Engelse lessac-stem)</td></tr><tr><td data-naam="Piper · rdh (BE)" class="naam"></td><td>CPU</td><td>13.5× realtime</td><td>207 woorden/min</td><td>CC0, vanaf nul getraind</td></tr><tr><td data-naam="Chatterbox · standaardstem" class="naam"></td><td>GPU</td><td>1.5× realtime</td><td>175 woorden/min</td><td>MIT + watermerk</td></tr><tr><td data-naam="Chatterbox · NL-demostem" class="naam"></td><td>GPU</td><td>1.5× realtime</td><td>170 woorden/min</td><td>MIT; referentiestem alleen voor test</td></tr><tr><td data-naam="Parkiet · zonder referentie" class="naam"></td><td>GPU</td><td>0.5× realtime</td><td>195 woorden/min</td><td>code MIT, gewichten OpenRAIL-M</td></tr></tbody>
+</table></div>
+</main>
+
+<script>
+const STEMMEN = [{"id": "piper/nl_NL-alex-medium", "naam": "Piper · alex (NL)"}, {"id": "piper/nl_NL-pim-medium", "naam": "Piper · pim (NL)"}, {"id": "piper/nl_NL-ronnie-medium", "naam": "Piper · ronnie (NL)"}, {"id": "piper/nl_BE-nathalie-medium", "naam": "Piper · nathalie (BE)"}, {"id": "piper/nl_BE-rdh-medium", "naam": "Piper · rdh (BE)"}, {"id": "chatterbox/standaardstem", "naam": "Chatterbox · standaardstem"}, {"id": "chatterbox/demo-nl-referentie", "naam": "Chatterbox · NL-demostem"}, {"id": "parkiet/zonder-referentie", "naam": "Parkiet · zonder referentie"}];
+const CRITERIA = ["natuurlijk", "engels", "tempo", "uur"];
+const SLEUTEL = "blenama4d-stemtest";
+let opgeslagen = {};
+try { opgeslagen = JSON.parse(localStorage.getItem(SLEUTEL) || "{}"); } catch (e) { opgeslagen = {}; }
+function bewaar() { try { localStorage.setItem(SLEUTEL, JSON.stringify(opgeslagen)); } catch (e) {} }
+
+// Vaste geschudde volgorde, zodat "Stem C" bij elke zin dezelfde stem is.
+const volgorde = STEMMEN.map((s, i) => ({ s, k: Math.sin(i * 12.9898 + 4.1414) })).sort((a, b) => a.k - b.k).map(x => x.s);
+const letter = {}; volgorde.forEach((s, i) => letter[s.id] = "Stem " + String.fromCharCode(65 + i));
+
+function naamVoor(id, echteNaam) { return document.getElementById("blind").checked ? letter[id] : echteNaam; }
+
+function teken() {
+  const blind = document.getElementById("blind").checked;
+  document.querySelectorAll(".raster").forEach(raster => {
+    const kaarten = [...raster.children];
+    const lijst = blind ? volgorde.map(s => kaarten.find(k => k.dataset.stem === s.id)).filter(Boolean)
+                        : STEMMEN.map(s => kaarten.find(k => k.dataset.stem === s.id)).filter(Boolean);
+    lijst.forEach(k => raster.appendChild(k));
+  });
+  document.querySelectorAll(".kaart").forEach(k => {
+    const l = k.querySelector(".label"); l.textContent = naamVoor(k.dataset.stem, l.dataset.naam);
+  });
+  document.querySelectorAll("#metingen td.naam").forEach(td => td.textContent = td.dataset.naam);
+  document.getElementById("metingenblok").hidden = blind;
+  document.getElementById("metingen-verborgen").hidden = !blind;
+
+  const tbody = document.querySelector("#beoordeling tbody"); tbody.innerHTML = "";
+  (blind ? volgorde : STEMMEN).forEach(s => {
+    const rij = document.createElement("tr");
+    const cel = document.createElement("td"); cel.textContent = naamVoor(s.id, s.naam); rij.appendChild(cel);
+    const huidig = opgeslagen[s.id] || {};
+    CRITERIA.forEach(c => {
+      const td = document.createElement("td"); const sel = document.createElement("select");
+      ["–", "1", "2", "3", "4", "5"].forEach(v => { const o = document.createElement("option"); o.textContent = v; sel.appendChild(o); });
+      sel.value = huidig[c] || "–";
+      sel.onchange = () => { (opgeslagen[s.id] ||= {})[c] = sel.value; bewaar(); };
+      td.appendChild(sel); rij.appendChild(td);
+    });
+    const td = document.createElement("td"); const ta = document.createElement("textarea");
+    ta.value = huidig.opmerking || "";
+    ta.oninput = () => { (opgeslagen[s.id] ||= {}).opmerking = ta.value; bewaar(); };
+    td.appendChild(ta); rij.appendChild(td); tbody.appendChild(rij);
+  });
+}
+
+document.getElementById("blind").onchange = teken;
+document.getElementById("kopieer").onclick = async () => {
+  const regels = ["Stemtest Blenama4D, beoordeling (1-5): natuurlijk / Engelse termen / tempo / een uur luisteren"];
+  STEMMEN.forEach(s => {
+    const b = opgeslagen[s.id] || {};
+    regels.push(`${letter[s.id]} = ${s.naam}: ${CRITERIA.map(c => b[c] || "–").join(" / ")}${b.opmerking ? " — " + b.opmerking : ""}`);
+  });
+  const tekst = regels.join("\n");
+  try { await navigator.clipboard.writeText(tekst); document.getElementById("melding").textContent = "Gekopieerd. Plak het in de chat."; }
+  catch (e) { prompt("Kopieer deze tekst:", tekst); }
+};
+teken();
+</script>
+</body>
+</html>
