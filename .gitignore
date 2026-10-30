@@ -1,0 +1,23 @@
+# Blender-bron en -binary (te groot, niet van ons)
+/source files/
+/app/
+/blender-*-windows-x64/
+
+# Bouwresultaten
+/build/
+/dist/
+*.zip
+
+# Stem: cache en geheimen
+/tools/stem/cache/
+.env
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Blender-tijdelijk
+*.blend1
+*.blend@
