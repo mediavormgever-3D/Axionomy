@@ -1,0 +1,46 @@
+id: h25-camera
+nummer: 25
+titel: De camera
+leerdoel: Je weet dat de camera bepaalt wat er in een render komt, je kunt door de camera kijken, de brandpuntsafstand instellen en een object netjes in beeld zetten.
+vereist: [h24-shading]
+demo: demo.py
+beginscene:
+  - {soort: kubus, naam: Cube, plek: [0, 0, 1]}
+  - {soort: licht, naam: Light, plek: [4, -4, 6], energie: 1000}
+  - {soort: camera, naam: Camera, plek: [7, -7, 5], rotatie: [63, 0, 225]}
+
+stappen:
+  - id: camera-object
+    tekst: camera_object
+    klaar_als: {geselecteerd: {object: Camera}}
+    hint: {na_seconden: 25, tekst: camera_object_hint}
+
+  - id: cameraview
+    tekst: cameraview
+    nieuw: voorkeur.camera_knoppen
+    klaar_als: {eigenschap: {pad: space.region_3d.view_perspective, is: CAMERA}}
+    hint: {na_seconden: 30, tekst: cameraview_hint}
+
+  - id: lens
+    tekst: lens
+    nieuw: tab.data
+    vereist_scene: {bestaat: {object: Camera}}
+    klaar_als: {object_eigenschap: {object: Camera, pad: data.lens, bij: 35, marge: 0.5}}
+    hint: {na_seconden: 40, tekst: lens_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    vereist_scene: {bestaat: {object: Camera}}
+    klaar_als: {in_camerabeeld: {object: Cube, marge: 0.05}}
+    hint: {na_seconden: 90, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: door de camera kijken", hoofdstuk: h25-camera, stap: cameraview}
+      - {titel: "Nog eens: draaien met R (H04)", hoofdstuk: h04-draaien, stap: r-as}
+    verdieping:
+      - {titel: "Blender Manual: Camera", url: "https://docs.blender.org/manual/en/5.2/render/cameras.html"}

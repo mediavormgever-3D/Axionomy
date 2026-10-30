@@ -21,6 +21,7 @@ class Interface:
     editors: set = field(default_factory=set)      # extra editors, bijv. OUTLINER
     tabs: set = field(default_factory=set)         # tabs in de Properties-editor, bijv. OBJECT
     panels: set = field(default_factory=set)       # panels in de Properties-editor, bijv. OBJECT_PT_transform
+    voorkeuren: set = field(default_factory=set)   # voorkeuren die aan staan, bijv. view.show_navigate_ui
 
 
 def bereken(register, ontgrendeld, tijdelijk_uit=(), les_id=None):
@@ -56,6 +57,8 @@ def bereken(register, ontgrendeld, tijdelijk_uit=(), les_id=None):
             interface.menu.setdefault(item["menu"], []).extend(item["items"])
         elif mechanisme == "editor":
             interface.editors.add(item["soort"])
+        elif mechanisme == "voorkeur":
+            interface.voorkeuren.add(item["pad"])
         interface.toetsen.extend(item.get("toetsen", []) or [])
         interface.tabs.update(item.get("tabs", []) or [])
         interface.header.update(item.get("header_elementen", []) or [])  # bijv. Edit Mode: Tab én knoppen

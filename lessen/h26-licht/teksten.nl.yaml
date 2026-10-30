@@ -1,0 +1,45 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Zonder licht zie je niets. Met licht bepaal je de sfeer: een zonnige dag, een donkere kelder, een gezellige avond."
+  - "In Blender zet je lampen neer, net als in een fotostudio."
+
+rendered:
+  waarom:
+    - "Licht zie je pas echt in Rendered: dan tekent Blender met de lampen die in je scene staan."
+  hoe:
+    - "Zet de Viewport Shading rechtsboven op Rendered."
+rendered_hint:
+  - "Het vierde van de vier shading-knopjes rechtsboven."
+
+power:
+  waarom:
+    - "Een lamp is een object. Zijn instellingen staan in de groene tab van Properties, net als bij de camera. Power is de sterkte, in watt."
+  hoe:
+    - "Klik op de lamp en zet in de groene tab Power op 2000. Kijk hoe de scene oplicht."
+power_hint:
+  - "De lamp is het kleine bolletje met stralen, rechtsboven de kubus. Klik erop, dan in Properties op de groene lamp-tab, en typ bij Power 2000."
+
+zon:
+  waarom:
+    - "Er zijn vier soorten lampen: Point straalt alle kanten op, Sun is zonlicht van heel ver weg, Spot is een bundel en Area is een lichtgevend vlak."
+  hoe:
+    - "Voeg met Shift+A een Sun toe. De zon geeft overal hetzelfde licht, waar hij ook staat; alleen zijn richting telt."
+zon_hint:
+  - "Shift+A, en kies Sun. Is het te fel? Zet Strength in de groene tab lager, bijvoorbeeld op 2."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Maak een warme avondsfeer."
+  hoe:
+    - "Geef de Point-lamp een warme oranje kleur, en zorg dat er naast de lamp ook een zon is. Kijk in Rendered of het er gezellig uitziet."
+eindopdracht_hint:
+  - "Klik op de lamp, groene tab, klik op het kleurvak bij Color en kies oranje. Minder blauw maakt het warmer."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! Point, Sun, Spot en Area zijn de vier soorten lampen. Met Power of Strength stel je de sterkte in, met Color de kleur."
+    - "Licht zie je in Rendered of in je render."
+  hoe:
+    - "Klik op Verder voor het volgende hoofdstuk."

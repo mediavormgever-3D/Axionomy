@@ -19,6 +19,11 @@ def maak_leeg(instellingen_terug=True):
             bpy.data.meshes.remove(mesh)
     for collection in list(bpy.data.collections):
         bpy.data.collections.remove(collection)
+    for soort in (bpy.data.cameras, bpy.data.lights, bpy.data.actions):
+        for blok in list(soort):
+            if blok.users == 0:
+                soort.remove(blok)
+    bpy.context.scene.frame_set(1)
     if not instellingen_terug:
         return
     scene = bpy.context.scene
@@ -106,6 +111,17 @@ def bouw_beginscene(les, instellingen_terug=True):
             obj = maak_plank(item["naam"], plek, item.get("afmeting", (2.0, 0.5, 0.1)))
         elif item["soort"] == "bol":
             obj = maak_bol(item["naam"], plek)
+        elif item["soort"] == "camera":
+            obj = bpy.data.objects.new(item["naam"], bpy.data.cameras.new(item["naam"]))
+            obj.location = plek
+            bpy.context.scene.collection.objects.link(obj)
+            bpy.context.scene.camera = obj
+        elif item["soort"] == "licht":
+            licht = bpy.data.lights.new(item["naam"], item.get("type", "POINT"))
+            licht.energy = item.get("energie", 1000.0)
+            obj = bpy.data.objects.new(item["naam"], licht)
+            obj.location = plek
+            bpy.context.scene.collection.objects.link(obj)
         else:
             obj = maak_cilinder(item["naam"], plek)
         if "rotatie" in item:
@@ -122,6 +138,30 @@ def bouw_beginscene(les, instellingen_terug=True):
     for obj in bpy.context.scene.objects:
         obj.select_set(False)
     bpy.context.view_layer.objects.active = None
+
+
+def zet_render(scene, instelling):
+    """Render-instellingen van een hoofdstuk. Uitvoer gaat naar Afbeeldingen\\Blenama4D (Canvas, D-19)."""
+    from .. import platform
+    instelling = instelling or {}
+    render = scene.render
+    render.resolution_percentage = instelling.get("procent", 50)
+    scene.frame_start = 1
+    scene.frame_end = instelling.get("eind_frame", 250)
+    render.fps = 24
+    map_ = platform.afbeeldingenmap()
+    map_.mkdir(parents=True, exist_ok=True)
+    # Blender 5: eerst het soort media kiezen; de video-formaten staan niet meer tussen de beeldformaten.
+    if instelling.get("video"):
+        render.image_settings.media_type = 'VIDEO'
+        render.image_settings.file_format = 'FFMPEG'
+        render.ffmpeg.format = 'MPEG4'
+        render.ffmpeg.codec = 'H264'
+        render.filepath = str(map_ / "animatie-")
+    else:
+        render.image_settings.media_type = 'IMAGE'
+        render.image_settings.file_format = 'PNG'
+        render.filepath = str(map_ / "render-")
 
 
 def undo_punt(window, bericht):

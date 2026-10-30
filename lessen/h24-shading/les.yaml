@@ -1,0 +1,51 @@
+id: h24-shading
+nummer: 24
+titel: Viewport Shading
+leerdoel: Je weet dat je de viewport op vier manieren kunt laten tekenen (Wireframe, Solid, Material Preview, Rendered) en wanneer je welke gebruikt.
+vereist: [h23-spiegelen]
+demo: demo.py
+beginscene:
+  - {soort: bol, naam: Sphere, plek: [0, 0, 1]}
+  - {soort: kubus, naam: Kern, plek: [0, 0, 1], schaal: [0.3, 0.3, 0.3]}
+  - {soort: kubus, naam: Cube, plek: [3, 0, 1]}
+  - {soort: licht, naam: Light, plek: [4, -4, 6], energie: 1000}
+
+stappen:
+  - id: wireframe
+    tekst: wireframe
+    nieuw: header.shading
+    klaar_als: {eigenschap: {pad: space.shading.type, is: WIREFRAME}}
+    hint: {na_seconden: 25, tekst: wireframe_hint}
+
+  - id: material
+    tekst: material
+    klaar_als: {eigenschap: {pad: space.shading.type, is: MATERIAL}}
+    hint: {na_seconden: 25, tekst: material_hint}
+
+  - id: rendered
+    tekst: rendered
+    klaar_als: {eigenschap: {pad: space.shading.type, is: RENDERED}}
+    hint: {na_seconden: 25, tekst: rendered_hint}
+
+  - id: solid
+    tekst: solid
+    klaar_als: {eigenschap: {pad: space.shading.type, is: SOLID}}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    beginbeeld: true
+    klaar_als:
+      alle:
+        - {geselecteerd: {object: Kern}}
+        - {niet: {geselecteerd: {object: Sphere}}}
+    hint: {na_seconden: 60, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: de vier soorten shading", hoofdstuk: h24-shading, stap: wireframe}
+    verdieping:
+      - {titel: "Blender Manual: Viewport Shading", url: "https://docs.blender.org/manual/en/5.2/editors/3dview/display/shading.html"}

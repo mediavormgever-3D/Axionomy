@@ -49,6 +49,8 @@ def _header_draw(self, context):
     if "pivot" in elementen:
         layout.prop(tool_settings, "transform_pivot_point", text="", icon_only=True)
     layout.separator_spacer()
+    if "shading" in elementen:
+        layout.prop(context.space_data.shading, "type", text="", expand=True)
     if "xray" in elementen:
         layout.prop(context.space_data.shading, "show_xray", text="", icon='XRAY')
 

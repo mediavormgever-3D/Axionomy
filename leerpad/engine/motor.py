@@ -95,7 +95,10 @@ class Motor:
         tijdelijk_uit = (self.stap or {}).get("tijdelijk_uit", []) if self.modus in ("stap", "goed") else []
         self.interface = ui_register.bereken(self.register, self.ontgrendeld(), tijdelijk_uit,
                                              self.les["id"] if self.les else None)
+        onthulling.zet_voorkeuren_interface(self.interface)
         for w in bpy.context.window_manager.windows:
+            if w.screen.is_temporary:  # bijv. het render-venster (F12): daar valt niets te onthullen
+                continue
             onthulling.zet_editors(w, self.interface)
             onthulling.zet_scherm(w, self.interface)
         sneltoetsen.pas_whitelist_toe(self.interface.toetsen)
@@ -147,6 +150,7 @@ class Motor:
         area, _, space = onthulling.viewport(window)
         with bpy.context.temp_override(window=window, screen=window.screen):
             scene.bouw_beginscene(les)
+        scene.zet_render(window.scene, les.get("render"))
         if area is not None:
             # Elk hoofdstuk begint met het gewone selectiegereedschap: met bijv. Scale actief tekent
             # Blender de Move gizmo niet (de tool heeft dan een eigen gizmo).
@@ -305,6 +309,8 @@ class Motor:
         omg.modus = actief_obj.mode if actief_obj is not None else "OBJECT"
         omg.selectiemodus = tuple(window.scene.tool_settings.mesh_select_mode)
         omg.properties_tab = next((a.spaces.active.context for a in window.screen.areas if a.type == 'PROPERTIES'), "")
+        omg.stap_begin = self.stap_begin
+        omg.speelt = window.screen.is_animation_playing
         omg.view_layer = window.view_layer
         omg.actief = window.view_layer.objects.active.name if window.view_layer.objects.active else ""
         tool = window.workspace.tools.from_space_view3d_mode('OBJECT', create=False)
@@ -568,6 +574,27 @@ def _na_undo(_dummy):
     M.gebeurtenis("undo")
 
 
+_render_frames = []
+
+
+@persistent
+def _render_begin(_scene, _depsgraph=None):
+    _render_frames.clear()
+
+
+@persistent
+def _render_frame(scene, _depsgraph=None):
+    _render_frames.append(scene.frame_current)
+
+
+@persistent
+def _render_klaar(_scene, _depsgraph=None):
+    """Een render is af (F12). Meer dan één frame: een animatie (Ctrl+F12)."""
+    M.gebeurtenis("render")
+    if len(set(_render_frames)) > 1:
+        M.gebeurtenis("render_animatie")
+
+
 def register():
     onthulling.zet_voorkeuren()
     leerpadbalk.register()
@@ -577,6 +604,9 @@ def register():
     aanwijzen.register()
     bpy.app.handlers.load_post.append(_na_laden)
     bpy.app.handlers.undo_post.append(_na_undo)
+    bpy.app.handlers.render_init.append(_render_begin)
+    bpy.app.handlers.render_post.append(_render_frame)
+    bpy.app.handlers.render_complete.append(_render_klaar)
     if not bpy.app.timers.is_registered(_tik):
         bpy.app.timers.register(_tik, first_interval=TIK, persistent=True)
     if not bpy.app.timers.is_registered(_start):
@@ -584,7 +614,9 @@ def register():
 
 
 def unregister():
-    for lijst, functie in ((bpy.app.handlers.load_post, _na_laden), (bpy.app.handlers.undo_post, _na_undo)):
+    for lijst, functie in ((bpy.app.handlers.load_post, _na_laden), (bpy.app.handlers.undo_post, _na_undo),
+                           (bpy.app.handlers.render_init, _render_begin), (bpy.app.handlers.render_post, _render_frame),
+                           (bpy.app.handlers.render_complete, _render_klaar)):
         if functie in lijst:
             lijst.remove(functie)
     for functie in (_tik, _start):

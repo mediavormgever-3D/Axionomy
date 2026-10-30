@@ -63,6 +63,8 @@ class Omgeving:
     start_mesh_aantal: dict = field(default_factory=dict)  # naam → {VERT, EDGE, FACE} bij stapbegin
     _mesh: dict = field(default_factory=dict)           # cache per meting: naam → mesh-gegevens
     properties_tab: str = ""                            # actieve tab van de Properties-editor
+    stap_begin: float = 0.0                             # time.monotonic() bij stapbegin (voor bestanden)
+    speelt: bool = False                                # speelt de animatie af (spatie)?
 
 
 def operatornaam(naam):
@@ -644,6 +646,61 @@ def hol(arg, omg):
     wereld = [((rot @ n).normalized(), obj.matrix_world @ c) for n, c in vlakken]
     top = max(c.z for _, c in wereld)
     return any(n.z > 0.9 and c.z < top - arg["diepte"] for n, c in wereld)
+
+
+def in_camerabeeld(arg, omg):
+    """Het object (zijn hele omhullende doos) staat in beeld van de actieve camera."""
+    from bpy_extras.object_utils import world_to_camera_view
+    obj = omg.objecten.get(arg["object"])
+    if obj is None or omg.scene is None or omg.scene.camera is None:
+        return False
+    marge = arg.get("marge", 0.0)
+    for hoek in obj.bound_box:
+        p = world_to_camera_view(omg.scene, omg.scene.camera, obj.matrix_world @ Vector(hoek))
+        if p.z <= 0 or not (marge <= p.x <= 1 - marge and marge <= p.y <= 1 - marge):
+            return False
+    return True
+
+
+def speelt(arg, omg):
+    return omg.speelt
+
+
+def gerenderd(arg, omg):
+    return "render" in omg.gebeurtenissen
+
+
+def animatie_gerenderd(arg, omg):
+    return "render_animatie" in omg.gebeurtenissen
+
+
+def keyframes(arg, omg):
+    """Minstens `minimaal` verschillende frames met een keyframe op dit object."""
+    obj = omg.objecten.get(arg["object"])
+    anim = obj.animation_data if obj is not None else None
+    if anim is None or anim.action is None:
+        return False
+    frames = set()
+    try:
+        bochten = anim.action.fcurves
+    except AttributeError:  # gelaagde actions (Blender 4.4+): via de kanalen van de slot
+        bochten = [fc for laag in anim.action.layers for strip in laag.strips
+                   for bag in strip.channelbags for fc in bag.fcurves]
+    for fc in bochten:
+        frames.update(round(k.co.x) for k in fc.keyframe_points)
+    return len(frames) >= arg["minimaal"]
+
+
+def bestand_bewaard(arg, omg):
+    """Er staat een nieuw bestand (bijv. .png of .mp4) in Afbeeldingen\Blenama4D, gemaakt na het stapbegin."""
+    import time
+    from .. import platform
+    map_ = platform.afbeeldingenmap()
+    if not map_.exists():
+        return False
+    grens = time.time() - (time.monotonic() - omg.stap_begin) - 1.0
+    return any(p.suffix.lower() in arg["extensies"] and p.stat().st_mtime >= grens
+               for p in map_.iterdir() if p.is_file())
 
 
 def modaal_geannuleerd(arg, omg):

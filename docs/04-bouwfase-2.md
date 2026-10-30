@@ -1,6 +1,6 @@
 # 04 – Bouwfase 2: het fundament (H03 en verder)
 
-*30-10-2026. Status: **bezig**. Gebouwd en automatisch getest: H03–H23 (leerfasen 1–3). Volgt: H24–H27b (kijken, licht, render, animatie).*
+*30-10-2026. Status: **gebouwd en automatisch getest**: H03–H28 (leerfasen 1–4). Jouw speelronde staat nog open (§5).*
 
 Zekerheidslabels: **[Zeker]** = gemeten of getest. **[Waarschijnlijk]** = afgeleid. **[Giswerk]** = niet getest.
 
@@ -29,6 +29,11 @@ Zekerheidslabels: **[Zeker]** = gemeten of getest. **[Waarschijnlijk]** = afgele
 | 21 | Normalen | Face Orientation (alleen in H21); Shift+N | cilinder rechtzetten |
 | 22 | Modifiers | Modifier-tab; Subdivision Surface; Shade Smooth (rechtsklik) | zacht, plat kussen |
 | 23 | Spiegelen | Mirror-modifier | **fase-project:** holle, gladde mok |
+| 24 | Viewport Shading | vier shading-knoppen in de header | de verstopte kubus in een bol selecteren |
+| 25 | De camera | camera-knopje bij de gizmo; Object Data-tab (Focal Length) | camera draaien tot de kubus in beeld is |
+| 26 | Licht | Add ▸ Light (Point, Sun, Spot, Area) | warme avondsfeer |
+| 27 | Eerste render | F12; Image ▸ Save As | eigen render maken en bewaren |
+| 28 | Eerste animatie | Timeline; I (keyframe); spatie; Ctrl+F12 | stuiterbal als video |
 
 Elk hoofdstuk heeft een demo, hints, een eindopdracht met voortgangskaart en een terugblik met herhaling en verdieping (Blender Manual 5.2; alle links gecontroleerd).
 
@@ -44,6 +49,7 @@ Elk hoofdstuk heeft een demo, hints, een eindopdracht met voortgangskaart en een
 | Scenario H11–H13 | 34/34 [Zeker], ook vanuit de zip 0.2.0 |
 | Scenario H14–H18 | 39/39 [Zeker] |
 | Scenario H19–H23 | 35/35 [Zeker] |
+| Scenario H24–H28 | H24–H26 32/32, H27–H28 17/17 (met echte render en MP4-video) [Zeker] |
 
 De scenariotests spelen elk hoofdstuk van demo tot terugblik met gesimuleerde muis en toetsen, en controleren na stappen dat de sneltoetsen precies de whitelist zijn. Waar een klik niet betrouwbaar te simuleren is, zet de test de instelling direct; dat staat dan in de naam van de controle:
 - Pivot Point en Transform Orientation kiezen in de header (dropdown).

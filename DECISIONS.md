@@ -257,3 +257,18 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 **Status:** Genomen
 **Keuze:** *Add Modifier* (`OBJECT_MT_modifier_add`) en het rechtsklikmenu in Object Mode (`VIEW3D_MT_object_context_menu`) tonen alleen ontgrendelde items: Subdivision Surface (H22), Mirror (H23), Shade Smooth/Flat (H22). Menu-items kunnen eigenschappen meekrijgen (bijv. `type: SUBSURF`).
 **Reden:** Het echte menu heeft tientallen modifiers en het rechtsklikmenu tientallen opdrachten. Zoeken door te typen werkt alleen binnen het gefilterde menu [Zeker, getest].
+
+### D-48 Eerste animatie wordt H28 (was H27b)
+**Status:** Genomen (Bouwfase 2, blok F)
+**Keuze:** Het hoofdstuk *Eerste animatie* (D-20) heeft nummer 28. De hoofdstukken van leerfase 5 en verder schuiven één nummer op (materialen begint bij H29).
+**Reden:** Hoofdstuknummers zijn hele getallen (sortering, voortgangskaart "H28"). Een "27b" zou in de motor een uitzondering vragen voor één hoofdstuk.
+
+### D-49 Renders en video's komen vanzelf in Afbeeldingen\Blenama4D
+**Status:** Genomen
+**Keuze:** Een hoofdstuk kan render-instellingen meegeven (`render: {procent, eind_frame, video}`). De uitvoermap staat dan op `Afbeeldingen\Blenama4D`, naast de voortgangskaarten; een video wordt MP4 (H.264). H27 leert zelf bewaren via *Image ▸ Save As*; in H28 bewaart Ctrl+F12 de video vanzelf.
+**Reden:** Studenten leveren in via Canvas (antwoord vraag 4). Eén vaste map maakt dat eenvoudig, en de Output-tab (formaat, codec, map) is te veel voor een eerste animatie. 50% resolutie en 48 frames houden renderen kort op een laptop.
+
+### D-50 Het render-venster is gewoon Blender (restrisico)
+**Status:** Genomen
+**Keuze:** F12 opent Blenders eigen render-venster (Image Editor). Daarin zijn de menu's (View, Image) volledig open; sneltoetsen blijven dicht door de whitelist.
+**Reden:** *Image ▸ Save As* is wat een student in elke tutorial ziet en nodig heeft. Het venster filteren zou veel werk zijn voor weinig risico: het bevat geen modelleer- of scenefuncties.

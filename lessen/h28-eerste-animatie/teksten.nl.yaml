@@ -1,0 +1,61 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Een animatie is een rij afbeeldingen die snel na elkaar komen, net als een flipboekje."
+  - "Jij zegt alleen waar iets op een paar momenten moet zijn. Blender tekent alles daartussen."
+
+timeline:
+  waarom:
+    - "Onderin staat nu de Timeline: de tijd van je animatie. Elk streepje is een frame, één beeldje. Er gaan 24 frames in een seconde."
+  hoe:
+    - "Klik bovenin de Timeline op de getallen bij frame 24, of druk een paar keer op het pijltje naar rechts. De blauwe streep is het huidige frame."
+timeline_hint:
+  - "Klik in de strook met getallen, boven in de Timeline. Of wijs in het beeld en druk een paar keer op het pijltje naar rechts op je toetsenbord."
+
+keyframe:
+  waarom:
+    - "Een keyframe legt vast waar een object op een bepaald frame is. Blender rekent de frames daartussen zelf uit."
+  hoe:
+    - "Ga naar frame 1 (pijltje naar links of klik op 1). Klik op de bal en druk op I. Er verschijnt een ruitje in de Timeline: een keyframe."
+keyframe_hint:
+  - "Zet eerst de blauwe streep op frame 1. Klik op de bal, wijs in het beeld en druk één keer op I."
+
+tweede_keyframe:
+  waarom:
+    - "Voor beweging heb je minstens twee keyframes nodig: een begin en een eind."
+  hoe:
+    - "Ga naar frame 48, verplaats de bal met G, X en 8, en druk weer op I."
+tweede_keyframe_hint:
+  - "Klik in de Timeline op 48 (of druk vaak op het pijltje naar rechts). Typ G, X, 8, Enter, en druk op I."
+
+afspelen:
+  waarom:
+    - "Nu wil je zien of het beweegt."
+  hoe:
+    - "Druk op de spatiebalk: de animatie speelt af. Druk nog een keer om te stoppen."
+afspelen_hint:
+  - "Wijs met je muis in het beeld en druk op de spatiebalk."
+
+video:
+  waarom:
+    - "Een animatie lever je in als video. Renderen gaat net als bij een afbeelding, maar nu voor elk frame."
+  hoe:
+    - "Druk op Ctrl en F12. Blender rendert alle frames en bewaart de video vanzelf in Pictures, Blenama4D. Dat kan een minuutje duren."
+video_hint:
+  - "Ctrl ingedrukt houden en dan F12. Wacht tot de balk in het render-venster vol is, en sluit dan dat venster."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Laat de bal stuiteren."
+  hoe:
+    - "Zet minstens drie keyframes: bijvoorbeeld de bal op de grond, dan hoog in de lucht, dan weer op de grond, verderop. Render je animatie opnieuw met Ctrl+F12."
+eindopdracht_hint:
+  - "Frame 1: bal op de grond, I. Frame 24: G, Z, 3 en G, X, 4, I. Frame 48: G, Z, -3 en G, X, 4, I. Speel af met spatie, en render met Ctrl+F12."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! Je animatie staat als video in Pictures, Blenama4D: klaar om in te leveren."
+    - "Een animatie bestaat uit frames; met I zet je een keyframe, met spatie speel je af en met Ctrl+F12 render je een video. Hiermee is het fundament compleet."
+  hoe:
+    - "Klik op Verder."

@@ -1,0 +1,37 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Je hebt een scene, een camera en licht. Tijd voor je eerste echte afbeelding."
+  - "Dat heet renderen: Blender rekent uit hoe je scene er door de camera uitziet."
+
+f12:
+  waarom:
+    - "Renderen maakt een afbeelding van wat de camera ziet, met het licht en de schaduwen. Het kan even duren: Blender rekent elk pixel uit."
+  hoe:
+    - "Druk op F12. Er opent een nieuw venster met je render."
+f12_hint:
+  - "F12 staat in de bovenste rij van je toetsenbord. Op sommige laptops moet je Fn ingedrukt houden."
+
+opslaan:
+  waarom:
+    - "De render staat nog alleen in Blender. Om hem in te leveren, bewaar je hem als bestand."
+  hoe:
+    - "Kies in het render-venster het menu Image en dan Save As. Klik links op Pictures, open de map Blenama4D en klik op Save As Image."
+opslaan_hint:
+  - "Het menu Image staat linksboven in het render-venster. In het bewaarvenster staan links snelkoppelingen: kies Pictures, en dubbelklik op de map Blenama4D."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Maak je eigen render."
+  hoe:
+    - "Verander de scene: zet er iets bij met Shift+A, verplaats de lamp of geef het licht een kleur. Render met F12 en bewaar de afbeelding weer in Pictures, Blenama4D."
+eindopdracht_hint:
+  - "Sluit eerst het render-venster. Pas iets aan, druk op F12 en kies Image, Save As. Bewaar in Pictures, Blenama4D."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! Met F12 render je een afbeelding van wat de camera ziet. Met Image, Save As bewaar je hem."
+    - "Die afbeelding kun je in Canvas inleveren, net als je voortgangskaart."
+  hoe:
+    - "Klik op Verder voor het volgende hoofdstuk."

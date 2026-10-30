@@ -69,6 +69,13 @@ PREDICATEN = {
     "glad": {"verplicht": {"object"}, "optioneel": set()},
     "properties_tab": "tekst",
     "hol": {"verplicht": {"object", "diepte"}, "optioneel": set()},
+    # Camera, render en animatie
+    "in_camerabeeld": {"verplicht": {"object"}, "optioneel": {"marge"}},
+    "gerenderd": "vlag",
+    "animatie_gerenderd": "vlag",
+    "keyframes": {"verplicht": {"object", "minimaal"}, "optioneel": set()},
+    "bestand_bewaard": {"verplicht": {"extensies"}, "optioneel": set()},
+    "speelt": "vlag",
 }
 
 # Mechanisme → verplichte velden in het UI-register (§2.4). Elk item mag ook `toetsen` hebben.
@@ -83,7 +90,10 @@ MECHANISMEN = {
     "menu": {"menu", "items"},        # items in een menu, bijv. VIEW3D_MT_add
     "editor": {"soort"},              # een extra editor naast de viewport, bijv. OUTLINER
     "panel": {"panels"},              # panels in de Properties-editor (en eventueel `tabs`)
+    "voorkeur": {"pad"},              # een Blender-voorkeur die aan gaat, bijv. view.show_navigate_ui
 }
+
+VOORKEUREN = {"view.show_navigate_ui"}
 
 # Tabs van de Properties-editor → de eigenschap die de tab zichtbaar maakt.
 PROPERTIES_TABS = {
@@ -96,8 +106,8 @@ PROPERTIES_TABS = {
     "PARTICLES": "show_properties_particles", "PHYSICS": "show_properties_physics",
 }
 
-HEADER_ELEMENTEN = {"pivot", "orientatie", "modus", "selectiemodus", "xray"}
-EDITORS = {"OUTLINER", "PROPERTIES"}
+HEADER_ELEMENTEN = {"pivot", "orientatie", "modus", "selectiemodus", "xray", "shading"}
+EDITORS = {"OUTLINER", "PROPERTIES", "TIMELINE"}
 
 LEERPADKNOPPEN = {"beginbeeld"}
 
@@ -110,6 +120,6 @@ STAPVELDEN = {"id", "tekst", "nieuw", "klaar_als", "hint", "soort", "aanwijzen",
 
 AANWIJZEN = {"punt", "punten", "doos", "assen"}
 
-LESVELDEN = {"id", "nummer", "titel", "leerdoel", "vereist", "demo", "beginscene", "beginbeeld", "stappen"}
+LESVELDEN = {"id", "nummer", "titel", "leerdoel", "vereist", "demo", "beginscene", "beginbeeld", "stappen", "render"}
 
-BEGINSCENE_SOORTEN = {"kubus", "pijl", "plank", "bol", "cilinder"}
+BEGINSCENE_SOORTEN = {"kubus", "pijl", "plank", "bol", "cilinder", "camera", "licht"}

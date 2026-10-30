@@ -37,6 +37,12 @@ def zet_voorkeuren():
     prefs.apps.show_regions_visibility_toggle = False
 
 
+def zet_voorkeuren_interface(interface):
+    """Voorkeuren die een les kan aanzetten (bijv. de camera- en perspectiefknoppen bij de gizmo)."""
+    prefs = bpy.context.preferences
+    _zet(prefs.view, "show_navigate_ui", "view.show_navigate_ui" in interface.voorkeuren)
+
+
 def maak_layout(window):
     """Sluit alle editors behalve de 3D-viewport (de fabrieksindeling heeft er vier)."""
     screen = window.screen
@@ -96,6 +102,9 @@ def zet_scherm(window, interface):
             if area.type == 'OUTLINER':
                 # Zonder header: geen weergavemodus (zoals Data API) en geen filter.
                 _zet(area.spaces.active, "show_region_header", False)
+            elif area.ui_type == 'TIMELINE':
+                # Alleen de tijdlijn zelf; zijn header (met Playback-, Keying- en View-menu's) blijft dicht.
+                _zet(area.spaces.active, "show_region_header", False)
             elif area.type == 'PROPERTIES':
                 space = area.spaces.active
                 _zet(space, "show_region_header", False)  # geen zoekveld en geen vastpin-knop
@@ -150,6 +159,15 @@ def zet_editors(window, interface):
             area, _, _ = viewport(window)
             if area is not None:
                 _splits(window, area, 'VERTICAL', 0.75, 'PROPERTIES')
+    if "TIMELINE" in interface.editors and not any(a.ui_type == 'TIMELINE' for a in screen.areas):
+        area, _, _ = viewport(window)
+        if area is not None:
+            # Factor ≤ 0,5: het nieuwe deel (20%) komt onder de viewport, zoals in Blenders standaardindeling.
+            tijdlijn = _splits(window, area, 'HORIZONTAL', 0.2, 'DOPESHEET_EDITOR')
+            with bpy.context.temp_override(window=window, screen=screen):
+                tijdlijn.ui_type = 'TIMELINE'
+    if "TIMELINE" not in interface.editors:
+        _sluit(window, [a for a in screen.areas if a.ui_type == 'TIMELINE'])
     for soort in ("PROPERTIES", "OUTLINER"):
         if soort not in interface.editors:
             _sluit(window, [a for a in screen.areas if a.type == soort])

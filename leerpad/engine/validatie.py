@@ -33,6 +33,8 @@ def _valideer_register(register, fouten):
         for tab in item.get("tabs", []) or []:
             if tab not in schema.PROPERTIES_TABS:
                 fouten.append(f"{plek}: onbekende Properties-tab {tab!r}")
+        if mechanisme == "voorkeur" and item.get("pad") not in schema.VOORKEUREN:
+            fouten.append(f"{plek}: onbekende voorkeur {item.get('pad')!r}")
         if mechanisme == "editor" and item.get("soort") not in schema.EDITORS:
             fouten.append(f"{plek}: onbekende editor {item.get('soort')!r}")
         for les_id in item.get("alleen_in", []) or []:

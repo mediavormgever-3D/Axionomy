@@ -1,0 +1,68 @@
+id: h28-eerste-animatie
+nummer: 28
+titel: Eerste animatie
+leerdoel: Je weet dat een animatie bestaat uit beelden in de tijd (frames), je kunt keyframes zetten, je animatie afspelen en hem als video renderen.
+vereist: [h27-eerste-render]
+demo: demo.py
+render: {procent: 50, eind_frame: 48, video: true}
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [16, 8, 0.1], plek: [0, 0, -0.05]}
+  - {soort: bol, naam: Ball, plek: [-4, 0, 1]}
+  - {soort: licht, naam: Light, plek: [2, -4, 6], energie: 2000}
+  - {soort: camera, naam: Camera, plek: [0, -14, 4], rotatie: [78, 0, 0]}
+
+stappen:
+  - id: timeline
+    tekst: timeline
+    nieuw: editor.timeline
+    klaar_als: {eigenschap: {pad: scene.frame_current, groter_dan: 10}}
+    hint: {na_seconden: 30, tekst: timeline_hint}
+
+  - id: keyframe
+    tekst: keyframe
+    nieuw: toets.keyframe
+    vereist_scene: {bestaat: {object: Ball}}
+    klaar_als: {keyframes: {object: Ball, minimaal: 1}}
+    hint: {na_seconden: 40, tekst: keyframe_hint}
+
+  - id: tweede-keyframe
+    tekst: tweede_keyframe
+    vereist_scene: {bestaat: {object: Ball}}
+    klaar_als: {keyframes: {object: Ball, minimaal: 2}}
+    hint: {na_seconden: 60, tekst: tweede_keyframe_hint}
+
+  - id: afspelen
+    tekst: afspelen
+    nieuw: toets.afspelen
+    klaar_als: {speelt: true}
+    hint: {na_seconden: 25, tekst: afspelen_hint}
+
+  - id: video
+    tekst: video
+    nieuw: toets.render_animatie
+    klaar_als:
+      alle:
+        - {animatie_gerenderd: true}
+        - {bestand_bewaard: {extensies: [.mp4]}}
+    hint: {na_seconden: 60, tekst: video_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    vereist_scene: {bestaat: {object: Ball}}
+    klaar_als:
+      alle:
+        - {keyframes: {object: Ball, minimaal: 3}}
+        - {animatie_gerenderd: true}
+    hint: {na_seconden: 120, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: keyframes zetten", hoofdstuk: h28-eerste-animatie, stap: keyframe}
+      - {titel: "Nog eens: renderen (H27)", hoofdstuk: h27-eerste-render, stap: f12}
+    verdieping:
+      - {titel: "Blender Manual: Keyframes", url: "https://docs.blender.org/manual/en/5.2/animation/keyframes/introduction.html"}
+      - {titel: "Blender Manual: de Timeline", url: "https://docs.blender.org/manual/en/5.2/editors/timeline.html"}

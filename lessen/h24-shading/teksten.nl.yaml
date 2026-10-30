@@ -1,0 +1,51 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Tot nu toe zag je alles in grijs. Maar Blender kan je scene op vier manieren tekenen."
+  - "Van een draadmodel tot een beeld met echt licht en schaduw."
+
+wireframe:
+  waarom:
+    - "Rechtsboven in de header staan nu vier knopjes: Viewport Shading. Daarmee kies je hoe de viewport tekent."
+    - "Wireframe tekent alleen de lijnen. Dan zie je ook wat er achter of ín iets zit."
+  hoe:
+    - "Klik op het eerste knopje: Wireframe."
+wireframe_hint:
+  - "De vier knopjes staan helemaal rechts bovenin de viewport. Het eerste is een bolletje van lijntjes."
+
+material:
+  waarom:
+    - "Material Preview laat zien hoe je materialen eruitzien, met een standaardbelichting. Dat is handig bij kleuren en materialen."
+  hoe:
+    - "Klik op het derde knopje: Material Preview."
+material_hint:
+  - "Het derde van de vier knopjes rechtsboven: een bolletje met een glans."
+
+rendered:
+  waarom:
+    - "Rendered tekent je scene met de echte lampen, zoals de uiteindelijke afbeelding wordt. Dat is mooier, maar zwaarder voor je computer."
+  hoe:
+    - "Klik op het vierde knopje: Rendered. Zie je de schaduwen van de lamp?"
+rendered_hint:
+  - "Het vierde knopje, helemaal rechts."
+
+solid:
+  waarom:
+    - "Solid, het tweede knopje, is de gewone grijze weergave. Die is snel, en daarin werk je het meest."
+  hoe:
+    - "Klik op Solid om terug te gaan."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! In de bol zit een kleine kubus verstopt: de Kern."
+  hoe:
+    - "Selecteer de Kern, en alleen de Kern. Welke shading heb je daarvoor nodig?"
+eindopdracht_hint:
+  - "In Solid kun je alleen de bol aanklikken. Zet de shading op Wireframe: dan zie je de kubus binnenin en kun je hem aanklikken. Je kunt ook de Outliner gebruiken."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! Wireframe voor lijnen en verborgen dingen, Solid om te werken, Material Preview voor materialen en Rendered voor het echte licht."
+  hoe:
+    - "Klik op Verder voor het volgende hoofdstuk."

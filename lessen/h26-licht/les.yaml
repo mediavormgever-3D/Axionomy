@@ -1,0 +1,48 @@
+id: h26-licht
+nummer: 26
+titel: Licht
+leerdoel: Je kent de soorten lampen (Point, Sun, Spot, Area) en je kunt de sterkte en kleur van licht instellen om een sfeer te maken.
+vereist: [h25-camera]
+demo: demo.py
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [12, 12, 0.1], plek: [0, 0, -0.05]}
+  - {soort: kubus, naam: Cube, plek: [0, 0, 1]}
+  - {soort: licht, naam: Light, plek: [3, -3, 4], energie: 500}
+  - {soort: camera, naam: Camera, plek: [7, -7, 5], rotatie: [63, 0, 45]}
+
+stappen:
+  - id: rendered
+    tekst: rendered
+    klaar_als: {eigenschap: {pad: space.shading.type, is: RENDERED}}
+    hint: {na_seconden: 25, tekst: rendered_hint}
+
+  - id: power
+    tekst: power
+    vereist_scene: {bestaat: {object: Light}}
+    klaar_als: {object_eigenschap: {object: Light, pad: data.energy, groter_dan: 1500}}
+    hint: {na_seconden: 40, tekst: power_hint}
+
+  - id: zon
+    tekst: zon
+    nieuw: menu.licht
+    klaar_als: {meer_objecten: {minimaal: 1, soort: LIGHT}}
+    hint: {na_seconden: 30, tekst: zon_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    vereist_scene: {bestaat: {object: Light}}
+    klaar_als:
+      alle:
+        - {object_eigenschap: {object: Light, pad: "data.color[2]", kleiner_dan: 0.6}}
+        - {aantal: {soort: LIGHT, minimaal: 2}}
+    hint: {na_seconden: 60, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: Viewport Shading (H24)", hoofdstuk: h24-shading, stap: rendered}
+    verdieping:
+      - {titel: "Blender Manual: Lights", url: "https://docs.blender.org/manual/en/5.2/render/lights/light_object.html"}

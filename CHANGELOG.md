@@ -11,6 +11,8 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Versies
 - Bouwfase 2, blok E (leerfase 3 af): H19 *Insetten* (I; bak), H20 *Bevelen* (Ctrl+B, segmenten, A; dobbelsteen), H21 *Normalen* (Face Orientation, Shift+N), H22 *Modifiers* (Modifier-tab, Subdivision Surface, Levels, Shade Smooth; kussen), H23 *Spiegelen* (Mirror; **fase-project mok**).
 - Motor: `alleen_in` voor hoofdstukgebonden UI (D-46); gefilterde menu's Add Modifier en rechtsklik in Object Mode, met eigenschappen per item (D-47); predicaten `normalen_buiten`, `modifier`, `modifier_eigenschap`, `glad`, `properties_tab`, `hol`; beginscene met `omgedraaid`; demo-hulp `schuif`.
 - Scenariotest H19–H23 (35 controles; Add Modifier en rechtsklik via de echte menu's).
+- Bouwfase 2, blok F (leerfase 4, Bouwfase 2 af): H24 *Viewport Shading*, H25 *De camera* (camera-view, Focal Length, kadreren), H26 *Licht* (Power, Sun, kleur), H27 *Eerste render* (F12, Image ▸ Save As), H28 *Eerste animatie* (Timeline, keyframes met I, spatie, Ctrl+F12 naar MP4). *Eerste animatie* is H28 in plaats van H27b (D-48).
+- Motor: header-element Viewport Shading; mechanisme `voorkeur` (camera- en perspectiefknoppen bij de gizmo); Timeline als editor onderin; beginscene-soorten camera en licht; render-instellingen per hoofdstuk met uitvoer naar Afbeeldingen\Blenama4D (D-49); handlers voor render en animatie-render; predicaten `in_camerabeeld`, `gerenderd`, `animatie_gerenderd`, `keyframes`, `bestand_bewaard`, `speelt`; het render-venster (tijdelijk scherm) wordt overgeslagen (D-50).
 
 ## [0.2.0] – 30-10-2026 – Bouwfase 2: H03–H13
 

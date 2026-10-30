@@ -1,0 +1,43 @@
+id: h27-eerste-render
+nummer: 27
+titel: Eerste render
+leerdoel: Je kunt een afbeelding van je scene maken (renderen met F12) en die bewaren als bestand, om bijvoorbeeld in Canvas in te leveren.
+vereist: [h26-licht]
+demo: demo.py
+render: {procent: 50}
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [12, 12, 0.1], plek: [0, 0, -0.05]}
+  - {soort: bol, naam: Sphere, plek: [0, 0, 1]}
+  - {soort: licht, naam: Light, plek: [3, -3, 4], energie: 1500}
+  - {soort: camera, naam: Camera, plek: [7, -7, 5], rotatie: [63, 0, 45]}
+
+stappen:
+  - id: f12
+    tekst: f12
+    nieuw: toets.render
+    klaar_als: {gerenderd: true}
+    hint: {na_seconden: 30, tekst: f12_hint}
+
+  - id: opslaan
+    tekst: opslaan
+    klaar_als: {bestand_bewaard: {extensies: [.png, .jpg, .jpeg]}}
+    hint: {na_seconden: 60, tekst: opslaan_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    klaar_als:
+      alle:
+        - {gerenderd: true}
+        - {bestand_bewaard: {extensies: [.png, .jpg, .jpeg]}}
+    hint: {na_seconden: 120, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: de camera (H25)", hoofdstuk: h25-camera, stap: cameraview}
+      - {titel: "Nog eens: licht (H26)", hoofdstuk: h26-licht, stap: power}
+    verdieping:
+      - {titel: "Blender Manual: renderen", url: "https://docs.blender.org/manual/en/5.2/render/output/index.html"}

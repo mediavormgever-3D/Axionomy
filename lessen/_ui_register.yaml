@@ -333,3 +333,64 @@ menu.shade:
     - {operator: object.shade_flat, tekst: Shade Flat}
   toetsen:
     - {keymap: Object Mode, operator: wm.call_menu, toets: RIGHTMOUSE}
+
+# --- Kijken, licht, render en animatie (H24–H28) --------------------------------------------
+
+header.shading:
+  mechanisme: header
+  naam: Viewport Shading
+  element: shading
+
+voorkeur.camera_knoppen:
+  mechanisme: voorkeur
+  naam: Navigation controls (camera, perspective)
+  pad: view.show_navigate_ui    # de knopjes naast de navigatie-gizmo: zoom, pan, camera, ortho/persp
+
+tab.data:
+  mechanisme: panel
+  naam: Object Data Properties (camera, light)
+  tabs: [DATA]
+  panels: []
+
+menu.licht:
+  mechanisme: menu
+  naam: Add ▸ Light
+  menu: VIEW3D_MT_add
+  items:
+    - {operator: object.light_add, tekst: Point Light, icoon: LIGHT_POINT, eigenschappen: {type: POINT}}
+    - {operator: object.light_add, tekst: Sun, icoon: LIGHT_SUN, eigenschappen: {type: SUN}}
+    - {operator: object.light_add, tekst: Spot Light, icoon: LIGHT_SPOT, eigenschappen: {type: SPOT}}
+    - {operator: object.light_add, tekst: Area Light, icoon: LIGHT_AREA, eigenschappen: {type: AREA}}
+
+toets.render:
+  mechanisme: toets
+  naam: Render Image (F12)
+  toetsen:
+    - {keymap: Screen, operator: render.render, toets: F12}
+
+editor.timeline:
+  mechanisme: editor
+  naam: Timeline
+  soort: TIMELINE
+  toetsen:
+    - {keymap: Time Scrub, operator: anim.change_frame, toets: LEFTMOUSE}
+    - {keymap: Frames, operator: screen.frame_offset, toets: LEFT_ARROW}
+    - {keymap: Frames, operator: screen.frame_offset, toets: RIGHT_ARROW}
+
+toets.keyframe:
+  mechanisme: toets
+  naam: Insert Keyframe (I)
+  toetsen:
+    - {keymap: Object Mode, operator: anim.keyframe_insert, toets: I}
+
+toets.afspelen:
+  mechanisme: toets
+  naam: Play Animation (Space)
+  toetsen:
+    - {keymap: Frames, operator: screen.animation_play, toets: SPACE}
+
+toets.render_animatie:
+  mechanisme: toets
+  naam: Render Animation (Ctrl+F12)
+  toetsen:
+    - {keymap: Screen, operator: render.render, toets: F12, ctrl: true}

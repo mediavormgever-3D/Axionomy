@@ -1,0 +1,45 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Een render is een foto van je 3D-wereld. En een foto maak je met een camera."
+  - "Wat de camera ziet, komt in je afbeelding. De rest niet."
+
+camera_object:
+  waarom:
+    - "In de scene staat nu een camera: het object met de vorm van een piramide met een driehoekje erop. Het driehoekje wijst naar boven."
+  hoe:
+    - "Klik op de camera."
+camera_object_hint:
+  - "De camera staat rechtsvoor, schuin omhoog. Zoek de lijnen van een piramide en klik op een van de lijnen."
+
+cameraview:
+  waarom:
+    - "Naast de Navigation gizmo staan nu een paar knopjes. Met het camera-knopje kijk je door de camera: je ziet precies wat er in de render komt."
+  hoe:
+    - "Klik op het knopje met de filmcamera, rechtsboven onder de gizmo."
+cameraview_hint:
+  - "Onder de gekleurde gizmo rechtsboven staan nu vier knopjes. Klik op het knopje met de filmcamera."
+
+lens:
+  waarom:
+    - "In Properties staat een nieuwe tab met een groen camera-icoon: de instellingen van de camera zelf. Focal Length is de brandpuntsafstand: klein is groothoek, groot is ingezoomd."
+  hoe:
+    - "Klik met de camera geselecteerd op de groene camera-tab en zet Focal Length op 35."
+lens_hint:
+  - "Selecteer de camera, klik in Properties op de groene filmcamera en dubbelklik in het vakje Focal Length. Typ 35 en Enter."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Deze camera kijkt nu de verkeerde kant op."
+  hoe:
+    - "Draai en verplaats de camera zo dat de kubus helemaal in beeld is, met wat ruimte eromheen. Controleer het door de camera te kijken."
+eindopdracht_hint:
+  - "Klik op de camera en typ R, Z, 180, Enter: dan kijkt hij weer naar het midden. Kijk door de camera en schuif hem met G of verander Focal Length tot de kubus er helemaal in past."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! De camera bepaalt wat er in je render komt. Met het camera-knopje kijk je erdoorheen."
+    - "Focal Length is de brandpuntsafstand. Een camera verplaats en draai je net als elk ander object."
+  hoe:
+    - "Klik op Verder voor het volgende hoofdstuk."
