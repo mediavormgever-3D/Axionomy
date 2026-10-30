@@ -23,7 +23,7 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 **Wanneer heroverwegen:** als de PoC een gat laat zien dat aantoonbaar niet met Python te dichten is. Dan stop ik en leg ik het aan je voor.
 
 ### D-03 Een app-template als drager, met een dunne schil naar `leerpad/`
-**Status:** Voorstel (wordt getest in de PoC)
+**Status:** Genomen (PoC en Bouwfase 1; zie D-30: zonder startup.blend/userpref.blend)
 **Keuze:** Blender start met `--app-template <Pakketnaam>`. De template (`app_template/<Pakketnaam>/`) bevat `startup.blend` (lege scene en layouts), `userpref.blend` (keymap- en app-voorkeuren) en een `__init__.py` die het pakket `leerpad/` laadt.
 **Reden:** Dit is het officiële Blender-mechanisme om een "eigen Blender" te maken: eigen startscene, eigen voorkeuren en speciale app-vlaggen (hoeken splitsen en randen verslepen uit) [Zeker, bronanalyse §4]. Een losse add-on kan geen eigen startup-bestand meenemen; met alleen `--python` mis je de voorkeuren.
 **Afwijking van de richtlijn:** de extra map `app_template/`. Blender zoekt templates op een vaste plek (`<scripts>/startup/bl_app_templates_system/`); via `BLENDER_SYSTEM_SCRIPTS` wijzen we die plek aan in de pakketmap [Zeker].
@@ -68,10 +68,11 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 **Reden:** Dat is eenvoudig en robuust. Een gewijzigde zin raakt alleen zijn eigen bestand, en er is geen woordtiming van de TTS-dienst nodig.
 
 ### D-11 *Reset stap* via een momentopname bij het begin van de stap
-**Status:** Voorstel (wordt getest in Bouwfase 1)
+**Status:** Genomen (Bouwfase 1: werkt, getest in de scenariotest H02)
 **Keuze:** Bij elke stapstart slaat de motor een kopie van de scene op in de tijdelijke map van de student. Reset laadt die terug zonder de UI te laden en past daarna de onthulling opnieuw toe.
 **Reden:** Dit werkt voor elke toestand, ook voor een bewerkte mesh in latere hoofdstukken, zonder dat elke les zijn scene zelf hoeft te beschrijven.
 **Risico:** laden kost tijd en kan handlers verstoren [Waarschijnlijk oplosbaar met `@persistent`]. Het alternatief is een declaratieve beginscene per stap.
+**Na Bouwfase 1:** werkt [Zeker, getest]. Alles wat het laden moet overleven, is `persistent` (handlers en de tik-timer); niet-persistente timers verdwijnen bij het laden. Het laden gebeurt in de knop-operator zelf, niet in een timer.
 
 ### D-12 Voortgang: JSON met schemaversie, atomisch, met back-up
 **Status:** Genomen
@@ -149,6 +150,37 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 **Reden:** F3 doorzoekt álle menu's van een editor, ook als de header verborgen is [Zeker, PoC B5]. Een vroeg geopende F3 zou in één klap de hele Blender ontsluiten.
 
 ### D-18 H01 en H02 met een tussenpoort
-**Status:** Voorstel
+**Status:** Vervangen door D-28
 **Keuze:** In Bouwfase 1 bouw ik eerst H01. Jij speelt het, en pas daarna bouw ik H02.
 **Reden:** Zo volgt het werk zowel jouw regel "geen hoofdstuk N+1 vóór N is goedgekeurd" als jouw definition of done voor fase 1 (H01 en H02 samen).
+
+### D-28 Doorbouwen zonder tussenpoorten
+**Status:** Kevin (30-10-2026: "Ok, Bouw gewoon alle fases, dit werkt!")
+**Keuze:** Na de PoC geeft Kevin akkoord op Bouwfase 0 en op doorbouwen. Ik bouw de bouwfasen en hoofdstukken achter elkaar, zonder te wachten op een poort per hoofdstuk (vervangt D-18). Elk hoofdstuk krijgt wel automatische tests, een checklist en een eigen commit, zodat Kevin achteraf per hoofdstuk kan spelen en bijsturen.
+**Blijft staan:** de keuze van de stem-engine is aan Kevin. Tot die keuze er is, werken de lessen met ondertitels zonder stem; de stem-pipeline en het afspelen worden wel gebouwd, zodat de audio er later zonder codewijziging bij kan.
+**Risico:** fouten in de didactiek van een vroeg hoofdstuk werken door in latere. Dat vang ik op door teksten in YAML te houden, zodat bijsturen geen codewerk is.
+
+### D-29 Wanneer een stap klaar is
+**Status:** Genomen (Bouwfase 1)
+**Keuze:** Een stap is klaar als het predicaat waar is, er **geen modale operator** loopt, de stap minstens **1,5 s** loopt, en het predicaat niet al waar was bij het begin van de stap (dan moet het eerst onwaar worden). Na "Goed zo!" (1,2 s) volgt de volgende stap.
+**Reden:** Zonder de modale regel gaat een stap open midden in een sleepbeweging; met de regel telt de toestand bij het loslaten. De minimale tijd geeft de student tijd om de eerste zin te lezen. De "al waar"-regel voorkomt dat een stap vanzelf slaagt omdat het beeld toevallig al goed stond. Die beginstand wordt gemeten op het moment dat de stap begint, niet een tik later: een snelle klik op *Beginbeeld* telde anders als "al waar" [Zeker, gemeten].
+
+### D-30 Geen startup.blend en userpref.blend; de motor bouwt alles bij het starten
+**Status:** Genomen (Bouwfase 1; vult D-03 aan)
+**Keuze:** De app-template heeft alleen `__init__.py`. Indeling, scene, voorkeuren en sneltoetsen zet de motor bij elke start zelf, zoals in de PoC. `tools/bouw_startup.py` vervalt.
+**Reden:** Eén bron van waarheid (de code), niets binairs in git, en de PoC bewees dat het betrouwbaar werkt. De fabrieksscene wordt bij het starten leeggemaakt.
+
+### D-31 Objectnamen zoals Blender ze maakt (Cube), uitleg in het Nederlands
+**Status:** Genomen
+**Keuze:** De kubus in H02 heet `Cube`, zoals na *Add ▸ Mesh ▸ Cube*. In de uitleg heet hij "de kubus".
+**Reden:** De interface is Engels (opdracht). Zodra de Outliner verschijnt, ziet de student dezelfde namen als in elke tutorial.
+
+### D-32 H01: Y-as met een kwartslag, niet "langs de Y-as kijken"
+**Status:** Genomen
+**Keuze:** Bij de X-as draait de student tot de rode lijn horizontaal loopt (vooraanzicht); bij de Y-as draait hij een kwartslag tot de groene lijn horizontaal loopt (zijaanzicht).
+**Reden:** Wie de X-as horizontaal heeft, kijkt al langs de Y-as; die stap zou dan vanzelf goed zijn. Een kwartslag laat bovendien zien dat de assen vast liggen en alleen het beeld draait.
+
+### D-33 Pannen: afstand relatief aan het zoomniveau
+**Status:** Genomen
+**Keuze:** `kijkpunt_verschoven` kan relatief werken (`relatief: true`): de stap Schuiven vraagt 10% van de kijkafstand.
+**Reden:** Een vaste meter is na het inzoomen een enorme sleepbeweging en vooraf een heel kleine [Zeker, gemeten in de scenariotest].

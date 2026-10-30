@@ -4,6 +4,23 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Versies
 
 ## [Onuitgebracht]
 
+## [0.1.0] – 30-10-2026 – Bouwfase 1
+
+### Toegevoegd
+- Lesmotor `leerpad/`: lessen inlezen en valideren (eigen validator met de didactische regels), UI-register met de mechanismen toets, overlay, gizmo en leerpadknop, sneltoets-whitelist, onthulling, predicaten (kijken, objecten, gebeurtenissen, combinaties), stappenmotor met de regels uit D-29, vangnet (hint, herhaal, reset stap via momentopname, vorig hoofdstuk, beginbeeld, vrij spelen), voortgang (JSON, atomisch, back-up), voortgangskaart (PNG), demospeler, audio-afspelen per zin.
+- Leerpadbalk, ondertitelkaart en aanwijzen in 3D; naamvraag bij de eerste start.
+- `Start.bat` en app-template `Blenama4D` (zonder startup.blend, D-30).
+- H01 *De ruimte* (12 stappen) en H02 *De kubus* (10 stappen), elk met demo, hints, eindopdracht en terugblik met herhaling en verdieping.
+- PyYAML 6.0.3 (MIT) meegeleverd in `leerpad/vendor/yaml`, zonder C-versnelling.
+- `tools/valideer_lessen.py`; headless tests (20) en een scenariotest voor H01 en H02 (84 controles) met `leerpad/tests/draai_gui.ps1`.
+- `docs/03-bouwfase-1.md` met testresultaten, bevindingen en een speel-checklist.
+- DECISIONS D-28 (doorbouwen zonder tussenpoorten) t/m D-33.
+
+### Gewijzigd
+- De zip bevat nu Blenama4D zelf (`dist/Blenama4D-0.1.0.zip`) in plaats van de PoC; `tools/zip/Start-Blenama4D.bat` vervalt, `Start.bat` staat bovenin.
+
+## [0.0] – 30-10-2026 – Bouwfase 0
+
 ### Gewijzigd
 - Naam: **Blenama4D** (app-template, gebruikersmap, zip); het Python-pakket blijft `leerpad` (D-24).
 - Muis met scrollwiel verplicht; invoerkeuze muis/touchpad vervalt (D-23). Knop-contextmenu geaccepteerd (D-26).

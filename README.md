@@ -6,24 +6,33 @@ Dit is geen officieel product van de Blender Foundation. Het leerpakket gebruikt
 
 ## Status
 
-**Bouwfase 0: onderzoek en plan.** Er is nog geen lesmotor; wel een werkende proof of concept.
+**Bouwfase 1 klaar:** de lesmotor met H01 *De ruimte* en H02 *De kubus*, automatisch getest. Nog zonder gesproken uitleg (de stemkeuze volgt).
 
 | Document | Inhoud |
 |---|---|
-| [PLAN.md](PLAN.md) | architectuur, bouwfasen, curriculum, risico's, open vragen |
+| [PLAN.md](PLAN.md) | architectuur, bouwfasen, curriculum, risico's |
 | [DECISIONS.md](DECISIONS.md) | alle ontwerpkeuzes met reden |
+| [docs/03-bouwfase-1.md](docs/03-bouwfase-1.md) | wat er nu is, testresultaten en een speel-checklist |
 | [docs/00-bronanalyse.md](docs/00-bronanalyse.md) | wat er technisch kan in Blender 5.2 |
-| [docs/01-poc-onthulling.md](docs/01-poc-onthulling.md) | proof of concept: lege viewport en één stap ontgrendelen |
+| [docs/01-poc-onthulling.md](docs/01-poc-onthulling.md) | proof of concept uit Bouwfase 0 |
+| [docs/02-stemtest.md](docs/02-stemtest.md) | stemtest (luisterpagina in `docs/stemtest/`) |
 | [CHANGELOG.md](CHANGELOG.md) | wijzigingen |
 
-## Proof of concept proberen (Windows)
+## Starten (Windows)
 
-1. Zet de officiële portable [Blender 5.2.3](https://download.blender.org/release/Blender5.2/) (Windows x64, zip) uitgepakt in `app/blender/`, zodat het pad `app/blender/blender.exe` bestaat.
-2. Dubbelklik op `poc/Start-PoC.bat`.
+1. Zet de officiële portable [Blender 5.2.3](https://download.blender.org/release/Blender5.2/) (Windows x64, zip) uitgepakt in `app/blender/`, zodat `app/blender/blender.exe` bestaat.
+2. Dubbelklik op `Start.bat`.
 
-Er is geen installatie en er zijn geen adminrechten nodig; alleen `%APPDATA%\LeerpadPoC\` wordt beschreven.
+Er is geen installatie en er zijn geen adminrechten nodig; alleen `%APPDATA%\Blenama4D\` wordt beschreven. Voortgangskaarten komen in `Afbeeldingen\Blenama4D`.
 
-Een portable zip om op een andere laptop te proberen maak je door te dubbelklikken op `tools\zip\Maak-Zip.bat`; die gebruikt de Python die in Blender zit, dus je hoeft zelf geen Python te installeren. De zip komt in `dist/Blenama4D-PoC-0.3.zip` (± 410 MB): Blender plus de PoC, met `Start-Blenama4D.bat` en `LEESMIJ.txt` bovenin. Testen op een uitgepakte zip: `poc\tests\draai_poc_test.ps1 -Pakket <map>`.
+Een portable zip voor studenten maak je met een dubbelklik op `tools\zip\Maak-Zip.bat` (gebruikt de Python in Blender). De zip komt in `dist\` (± 410 MB).
+
+## Lessen en tests
+
+- Lessen zijn alleen data: `lessen/<hoofdstuk>/les.yaml`, `teksten.nl.yaml`, `demo.py`; het UI-register staat in `lessen/_ui_register.yaml`.
+- Controleren: `app\blender\5.2\python\bin\python.exe tools\valideer_lessen.py`
+- Headless tests: `app\blender\blender.exe -b --factory-startup --python-exit-code 1 --python leerpad\tests\run.py`
+- Scenariotest (opent een Blender-venster): `leerpad\tests\draai_gui.ps1 -Script gui_h01_h02.py -Voortgang leerpad\tests\voortgang_nieuw.json`
 
 ## Licentie
 

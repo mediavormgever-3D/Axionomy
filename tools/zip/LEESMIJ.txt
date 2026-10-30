@@ -1,41 +1,49 @@
-Blenama4D - proof of concept 0.3
-================================
+Blenama4D
+=========
 
 WAT IS DIT?
-Een eerste technische proef van Blenama4D: Blender 5.2.3 met een interface
-die stap voor stap verschijnt. Er zit nog geen lesinhoud en geen stem in.
+Blenama4D leert je Blender, stap voor stap. Je werkt in de echte Blender 5.2.3,
+maar je ziet alleen wat je al hebt geleerd. Bij elke stap komt er één nieuw
+ding bij. De uitleg staat onderin beeld; Blender zelf blijft Engels.
 
-Je ziet een lege viewport met grid en bovenin een balk met twee knoppen:
-- "Ontgrendel volgende stap": draaien met de middelste muisknop werkt nu,
-  en de rode X-as verschijnt.
-- "Terug": alles gaat weer dicht.
-Alle andere sneltoetsen en menu's zijn uitgeschakeld.
+Bovenin staat de leerpadbalk met o.a. Hint, Herhaal uitleg, Reset stap,
+Vorig hoofdstuk en Voortgangskaart.
 
 STARTEN
 1. Pak de hele zip uit (rechtsklik op de zip - Alles uitpakken).
    Kies een kort pad, bijvoorbeeld C:\Blenama4D of je Bureaublad.
-2. Dubbelklik op Start-Blenama4D.bat.
+2. Dubbelklik op Start.bat.
+3. De eerste keer vraagt Blenama4D je naam (voor je voortgangskaart).
 
 NODIG
 - Windows 10 of 11, 64-bit. Geen adminrechten nodig, er wordt niets geinstalleerd.
-- Een muis met scrollwiel.
+- Een muis met scrollwiel. Dat is verplicht: een touchpad werkt niet goed.
 - Ongeveer 1 GB vrije schijfruimte.
 
+INLEVEREN
+Na elk hoofdstuk maakt Blenama4D een voortgangskaart (een afbeelding) in de
+map Afbeeldingen\Blenama4D. Die map gaat vanzelf open. Sleep de afbeelding
+in je Canvas-opdracht. Met de knop Voortgangskaart maak je er altijd een.
+
 WAAR KOMT WAT?
-- Het programma staat helemaal in deze map.
-- Instellingen en tijdelijke bestanden komen in %APPDATA%\LeerpadPoC.
-  Een eventuele eigen Blender-installatie en de instellingen daarvan worden
-  niet aangeraakt.
-- Verwijderen: gooi deze map en %APPDATA%\LeerpadPoC weg.
+- Het programma staat helemaal in deze map. Er wordt niets in deze map geschreven.
+- Je voortgang en de instellingen staan in %APPDATA%\Blenama4D. Daardoor
+  ben je je voortgang niet kwijt als je een nieuwe versie van Blenama4D
+  uitpakt. Een eigen Blender-installatie wordt niet aangeraakt.
+- Verwijderen: gooi deze map weg, en %APPDATA%\Blenama4D als je ook je
+  voortgang kwijt wilt.
 
 BEKEND
 - Rechtsklik op een knop in de balk opent een klein Blender-menu. Dat is
-  bekend en geaccepteerd.
+  bekend en kan geen kwaad.
 - Komt de zip van internet of Canvas, dan kan Windows bij het starten een
-  waarschuwing tonen, omdat het startbestand niet digitaal ondertekend is.
+  waarschuwing tonen, omdat Start.bat niet digitaal ondertekend is.
+- Er is nog geen gesproken uitleg; alleen tekst.
 
-LICENTIE
+LICENTIES
 Blender is vrije software onder de GNU GPL, (c) Blender Foundation. De
 licenties staan in app\blender\license. De broncode staat op
 https://www.blender.org/download/source/
+De lesmotor (leerpad) is GPL-3.0-or-later. Meegeleverd: PyYAML (MIT, zie
+leerpad\vendor\yaml\LICENSE).
 Blenama4D is geen product van de Blender Foundation.

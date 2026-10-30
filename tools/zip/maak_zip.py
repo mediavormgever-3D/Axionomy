@@ -1,25 +1,26 @@
-"""Maakt dist/Blenama4D-PoC-<versie>.zip: portable Blender 5.2.3 plus de PoC.
+"""Maakt dist/Blenama4D-<versie>.zip: portable Blender 5.2.3 plus de lesmotor en de lessen.
 
-Zonder tests, testresultaten en Python-caches. Gebruik vanuit de projectmap:
+Zonder tests en Python-caches. Gebruik vanuit de projectmap (of dubbelklik Maak-Zip.bat):
     python tools/zip/maak_zip.py
 """
+import re
 import sys
 import zipfile
 from pathlib import Path
 
-VERSIE = "0.3"
 HIER = Path(__file__).resolve().parent
 ROOT = HIER.parents[1]
-NAAM = f"Blenama4D-PoC-{VERSIE}"
+VERSIE = re.search(r'VERSIE = "([^"]+)"', (ROOT / "leerpad" / "__init__.py").read_text(encoding="utf-8")).group(1)
+NAAM = f"Blenama4D-{VERSIE}"
 DOEL = ROOT / "dist" / f"{NAAM}.zip"
 
 # (bron, pad in de zip, onder de map NAAM)
 ONDERDELEN = [
-    (HIER / "Start-Blenama4D.bat", "Start-Blenama4D.bat"),
+    (ROOT / "Start.bat", "Start.bat"),
     (HIER / "LEESMIJ.txt", "LEESMIJ.txt"),
-    (ROOT / "poc" / "Start-PoC.bat", "poc/Start-PoC.bat"),
-    (ROOT / "poc" / "app_template_scripts", "poc/app_template_scripts"),
-    (ROOT / "poc" / "poc_leerpad", "poc/poc_leerpad"),
+    (ROOT / "app_template_scripts", "app_template_scripts"),
+    (ROOT / "leerpad", "leerpad"),
+    (ROOT / "lessen", "lessen"),
     (ROOT / "app" / "blender", "app/blender"),
 ]
 
@@ -30,8 +31,11 @@ def bestanden(bron, doel):
         return
     for pad in sorted(bron.rglob("*")):
         relatief = pad.relative_to(bron)
-        if pad.is_file() and "__pycache__" not in relatief.parts and pad.suffix != ".pyc":
-            yield pad, f"{doel}/{relatief.as_posix()}"
+        if not pad.is_file() or "__pycache__" in relatief.parts or pad.suffix == ".pyc":
+            continue
+        if doel == "leerpad" and relatief.parts[0] == "tests":
+            continue
+        yield pad, f"{doel}/{relatief.as_posix()}"
 
 
 def inhoud(pad, doel):

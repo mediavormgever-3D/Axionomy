@@ -1,6 +1,6 @@
 # PLAN – Blender Leerpakket
 
-*Versie 0.2, 30-10-2026. Antwoorden van Kevin op de eerste tien vragen zijn verwerkt (§7). Status: proof of concept (0.3) loopt; de poort van Bouwfase 0 is nog niet gepasseerd.*
+*Versie 0.3, 30-10-2026. Antwoorden van Kevin op de eerste tien vragen zijn verwerkt (§7). Status: Bouwfase 0 afgerond (Kevin: "Bouw gewoon alle fases", D-28); Bouwfase 1 gebouwd en getest (docs/03-bouwfase-1.md). De stemkeuze staat nog open.*
 
 **Belangrijkste wijziging in 0.2:** studenten gebruiken het pakket op hun **eigen laptops** (net als hun portable Blender), niet op schoolpc's. Voortgang leveren ze in via **Canvas, als afbeelding**. Er zijn **geen cloudaccounts** voor de stemtest.
 
@@ -270,7 +270,7 @@ Didactische kwaliteit, tempo, toon en "gevoel" kan ik **niet** beoordelen; dat b
 
 ## 4. Bouwfasen en poorten
 
-### Bouwfase 0 – Onderzoek en plan (nu)
+### Bouwfase 0 – Onderzoek en plan (afgerond)
 
 | Stap | Oplevering | Status |
 |---|---|---|
@@ -278,9 +278,9 @@ Didactische kwaliteit, tempo, toon en "gevoel" kan ik **niet** beoordelen; dat b
 | 0.2 | `PLAN.md`, `DECISIONS.md`, `CHANGELOG.md` | concept, wacht op jou |
 | 0.3 | **Proof of concept UI-onthulling**: `poc/Start-PoC.bat` + minimale app-template. (a) Alleen viewport + grid, verder niets; (b) één ding ontgrendelen (de X-as en draaien met de middelste muisknop); (c) automatische controle van sneltoetsen en sluiproutes met gesimuleerde toetsaanslagen; (d) screenshots. Verslag in `docs/01-poc-onthulling.md`, met een korte checklist voor jou. | **klaar**: 56/56 controles; checklist voor jou |
 | 0.4 | **Stemtest, alleen lokaal** (er zijn geen cloudaccounts): dezelfde proefzinnen met minimaal drie offline engines, een luisterpagina en een vergelijking (Engelse termen, natuurlijkheid, tempo, licentie voor verspreiding) met advies. Kandidaten staan in §2.10b. Verslag in `docs/02-stemtest.md`. | **samples klaar**: luisterpagina `docs/stemtest/index.html`; wacht op jouw luisteroordeel |
-| 0.5 | **Poort:** jouw akkoord op het plan, de PoC en je stemkeuze | |
+| 0.5 | **Poort:** jouw akkoord op het plan, de PoC en je stemkeuze | akkoord op plan en PoC, doorbouwen (D-28); stemkeuze volgt |
 
-### Bouwfase 1 – Motor + vertical slice (H01 en H02)
+### Bouwfase 1 – Motor + vertical slice (H01 en H02) — gebouwd, zie docs/03-bouwfase-1.md
 
 1. Skelet, `Start.bat`, app-template, `bouw_startup.py`
 2. UI-register, onthulling, keymap-whitelist
