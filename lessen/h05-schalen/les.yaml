@@ -1,0 +1,53 @@
+id: h05-schalen
+nummer: 5
+titel: Schalen
+leerdoel: Je kunt een object groter en kleiner maken met S, langs één as met S en X, Y of Z, en met een exacte factor.
+vereist: [h04-draaien]
+demo: demo.py
+beginscene:
+  - {soort: kubus, naam: Cube}
+
+stappen:
+  - id: selecteren
+    tekst: selecteren
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {geselecteerd: {object: Cube}}
+
+  - id: s-vrij
+    tekst: s_vrij
+    nieuw: toets.schaal_S
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {geschaald: {object: Cube, verschil: 0.25}}
+    hint: {na_seconden: 25, tekst: s_vrij_hint}
+
+  - id: s-as
+    tekst: s_as
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {geschaald: {object: Cube, as: Z, verschil: 0.3}}
+    hint: {na_seconden: 25, tekst: s_as_hint}
+
+  - id: s-getal
+    tekst: s_getal
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {geschaald: {object: Cube, factor: 2, marge: 0.02}}
+    hint: {na_seconden: 30, tekst: s_getal_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    nieuwe_scene: true
+    beginbeeld: true
+    vereist_scene: {bestaat: {object: Cube}}
+    aanwijzen: {doos: {object: Cube, grootte: [2, 0.5, 0.1]}}
+    klaar_als: {schaal_bij: {object: Cube, schaal: [2, 0.5, 0.1], marge: 0.08}}
+    hint: {na_seconden: 60, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: schalen langs één as", hoofdstuk: h05-schalen, stap: s-as}
+      - {titel: "Nog eens: draaien (H04)", hoofdstuk: h04-draaien, stap: r-vrij}
+    verdieping:
+      - {titel: "Blender Manual: Scale (S)", url: "https://docs.blender.org/manual/en/5.2/scene_layout/object/editing/transform/scale.html"}

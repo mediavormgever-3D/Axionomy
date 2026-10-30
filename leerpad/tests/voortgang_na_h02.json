@@ -1,0 +1,12 @@
+{
+ "schema": 1,
+ "naam": "Test Student",
+ "aangemaakt": "2026-10-30T12:00:00",
+ "ontgrendeld": ["toets.orbit", "toets.zoom", "toets.pan", "leerpadknop.beginbeeld", "overlay.as_x", "overlay.as_y",
+                 "overlay.as_z", "toets.selecteer_klik", "gizmo.verplaats", "toets.undo", "toets.verplaats_G"],
+ "huidig": {"hoofdstuk": "h03-standpunten", "stap": 0},
+ "hoofdstukken": {
+  "h01-ruimte": {"status": "klaar", "voltooide_stappen": [], "hints": 0, "resets": 0, "seconden": 300, "gestart": "2026-10-30T12:00:00", "klaar": "2026-10-30T12:05:00"},
+  "h02-kubus": {"status": "klaar", "voltooide_stappen": [], "hints": 1, "resets": 0, "seconden": 400, "gestart": "2026-10-30T12:05:00", "klaar": "2026-10-30T12:12:00"}
+ }
+}

@@ -170,3 +170,73 @@ def draai(generator_functie, start_vertraging=2.0):
 
     # persistent: anders verdwijnt de test-timer zodra de motor een bestand laadt (Reset stap).
     bpy.app.timers.register(stap, first_interval=start_vertraging, persistent=True)
+
+
+# --- gedeeld door de scenariotests ---------------------------------------------------------
+
+def stap_id():
+    m = motor()
+    return m.stap["id"] if m.stap else None
+
+
+def wacht_op_stap(sid, les=None, max_s=10):
+    """`ok = yield from h.wacht_op_stap("selecteren", "h04-draaien")`"""
+    m = motor()
+    ok = yield from wacht_tot(lambda: m.modus == "stap" and stap_id() == sid
+                              and (les is None or m.les["id"] == les), max_s)
+    return ok
+
+
+def op(naam, **kwargs):
+    """Een knop van de leerpadbalk 'indrukken' (de operator, met het venster als context)."""
+    window = venster()
+    with bpy.context.temp_override(window=window, screen=window.screen):
+        getattr(bpy.ops.leerpad, naam)(**kwargs)
+
+
+def audit(naam):
+    """De actieve sneltoetsen moeten precies de whitelist van de huidige stap zijn."""
+    from leerpad.engine import sneltoetsen
+    actief = sneltoetsen.actieve_items()
+    toetsen = motor().interface.toetsen
+
+    def past(item, t):
+        kms = t["keymap"] if isinstance(t["keymap"], list) else [t["keymap"]]
+        return (item["keymap"] in kms and item["operator"] == t["operator"]
+                and ("toets" not in t or item["toets"] == t["toets"])
+                and ("waarde" not in t or item["waarde"] == t["waarde"])
+                and (t.get("elke_modifier")
+                     or all(item[mod] == (1 if t.get(mod) else 0) for mod in ("shift", "ctrl", "alt"))))
+
+    teveel = [a for a in actief if not any(past(a, t) for t in toetsen)]
+    ontbreekt = [t for t in toetsen if not any(past(a, t) for a in actief)]
+    return check(f"{naam}: sneltoetsen precies volgens whitelist ({len(actief)} actief)",
+                 not teveel and not ontbreekt, f"teveel={teveel[:3]} ontbreekt={ontbreekt[:3]}")
+
+
+def navigatie_bol(as_, positief=True, straal=0.8):
+    """Venstercoördinaten van een as-bol van de Navigation gizmo (view3d_gizmo_navigate.cc)."""
+    from mathutils import Vector
+    _, region, space = viewport()
+    prefs = bpy.context.preferences
+    schaal = prefs.system.dpi / 72
+    grootte = prefs.view.gizmo_size_navigate_v3d
+    afstand = schaal * (10 + grootte / 2)
+    cx, cy = region.x + region.width - afstand, region.y + region.height - afstand
+    richting = {"X": Vector((1, 0, 0)), "Y": Vector((0, 1, 0)), "Z": Vector((0, 0, 1))}[as_]
+    v = space.region_3d.view_rotation.inverted() @ (richting if positief else -richting)
+    r = grootte / 2 * schaal * straal
+    return cx + v.x * r, cy + v.y * r
+
+
+def g_typ(sneltoets, as_, getal):
+    """Bijv. G, X, '2', Enter: met de muis in het midden en in typtempo."""
+    muis(*midden())
+    druk(sneltoets)
+    yield 0.1
+    if as_:
+        druk(as_)
+        yield 0.1
+    yield from typ(getal)
+    druk('RET')
+    yield 0.3

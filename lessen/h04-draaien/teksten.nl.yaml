@@ -1,0 +1,54 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Een pijl wijst ergens naartoe. Door hem te draaien, kies je waarheen."
+  - "Draaien gaat net zo als verplaatsen: met een sneltoets en eventueel een as."
+
+selecteren:
+  waarom:
+    - "Dit is een pijl. Je wilt hem straks draaien, dus eerst moet Blender weten welk object je bedoelt."
+  hoe:
+    - "Klik op de pijl om hem te selecteren."
+selecteren_hint:
+  - "Wijs precies op de pijl en klik één keer met de linkermuisknop. Hij krijgt dan een oranje rand."
+
+r_vrij:
+  waarom:
+    - "Draaien heet in Blender Rotate. De sneltoets is R."
+  hoe:
+    - "Wijs in het beeld, druk op R en beweeg de muis in een rondje om de pijl heen. Klik om te bevestigen."
+r_vrij_hint:
+  - "Druk op R (niet vasthouden) en maak met de muis een grote boog om de pijl. Klik dan met de linkermuisknop."
+
+r_as:
+  waarom:
+    - "Vrij draaien gaat alle kanten op. Net als bij G kun je één as kiezen."
+  hoe:
+    - "Druk op R en daarna op Z. Nu draait de pijl rond de blauwe as, als de wijzer van een klok die op tafel ligt."
+r_as_hint:
+  - "Eerst R, dan Z, dan de muis in een boog bewegen en klikken. Draai minstens een achtste slag."
+
+r_getal:
+  waarom:
+    - "Soms wil je precies draaien, bijvoorbeeld een kwartslag. Een kwartslag is 90 graden."
+  hoe:
+    - "Druk op R, dan op Z, typ 90 en druk op Enter."
+r_getal_hint:
+  - "R, Z, dan de cijfers 9 en 0, en dan Enter. Beweeg de muis niet tussendoor."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Je hebt een nieuwe pijl. Hij moet naar de oranje stip wijzen, schuin omhoog."
+  hoe:
+    - "Klik eerst op de nieuwe pijl. Draai hem dan met R en een as, tot hij precies naar de stip wijst. Daar heb je twee draaiingen voor nodig."
+    - "Kijk vanuit verschillende aanzichten of hij echt goed wijst."
+eindopdracht_hint:
+  - "Kijk eerst van boven en draai met R en Z tot de pijl naar de stip wijst. Kijk dan van voren en draai met R en Y tot hij omhoog naar de stip wijst."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! Met R draai je een object. Met R en X, Y of Z draai je rond één as."
+    - "Typ je er een getal achter, dan draai je precies zoveel graden. Een kwartslag is 90."
+  hoe:
+    - "Klik op Verder voor het volgende hoofdstuk."

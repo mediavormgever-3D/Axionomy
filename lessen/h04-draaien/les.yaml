@@ -1,0 +1,54 @@
+id: h04-draaien
+nummer: 4
+titel: Draaien
+leerdoel: Je kunt een object draaien met R, rond één as met R en X, Y of Z, en precies een aantal graden door het getal te typen.
+vereist: [h03-standpunten]
+demo: demo.py
+beginscene:
+  - {soort: pijl, naam: Arrow, plek: [0, 0, 1]}
+
+stappen:
+  - id: selecteren
+    tekst: selecteren
+    vereist_scene: {bestaat: {object: Arrow}}
+    klaar_als: {geselecteerd: {object: Arrow}}
+    hint: {na_seconden: 20, tekst: selecteren_hint}
+
+  - id: r-vrij
+    tekst: r_vrij
+    nieuw: toets.draai_R
+    vereist_scene: {bestaat: {object: Arrow}}
+    klaar_als: {gedraaid: {object: Arrow, minimaal: 20}}
+    hint: {na_seconden: 25, tekst: r_vrij_hint}
+
+  - id: r-as
+    tekst: r_as
+    vereist_scene: {bestaat: {object: Arrow}}
+    klaar_als: {gedraaid: {object: Arrow, as: Z, minimaal: 30}}
+    hint: {na_seconden: 25, tekst: r_as_hint}
+
+  - id: r-getal
+    tekst: r_getal
+    vereist_scene: {bestaat: {object: Arrow}}
+    klaar_als: {gedraaid: {object: Arrow, as: Z, minimaal: 89, maximaal: 91}}
+    hint: {na_seconden: 30, tekst: r_getal_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    nieuwe_scene: true
+    beginbeeld: true
+    vereist_scene: {bestaat: {object: Arrow}}
+    aanwijzen: {punt: [-3, 0, 4]}
+    klaar_als: {wijst_naar: {object: Arrow, punt: [-3, 0, 4], marge: 8}}
+    hint: {na_seconden: 60, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: draaien rond één as", hoofdstuk: h04-draaien, stap: r-as}
+      - {titel: "Nog eens: de aanzichten (H03)", hoofdstuk: h03-standpunten, stap: zijkant}
+    verdieping:
+      - {titel: "Blender Manual: Rotate (R)", url: "https://docs.blender.org/manual/en/5.2/scene_layout/object/editing/transform/rotate.html"}

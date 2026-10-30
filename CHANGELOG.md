@@ -4,6 +4,15 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Versies
 
 ## [Onuitgebracht]
 
+### Toegevoegd
+- Bouwfase 2, blok A: H03 *Standpunten* (Navigation gizmo, Orthographic/Perspective), H04 *Draaien* (R, R + as, graden typen; pijl naar een doel), H05 *Schalen* (S, S + as, factor typen; van kubus naar plank).
+- Motor: navigatie-gizmo als ontgrendelbare gizmo; predicaten `perspectief`, `gedraaid`, `geschaald`, `schaal_bij`, `wijst_naar`; stapoptie `nieuwe_scene` (D-35); een doelvak kan een object volgen; demo-hulpen `aanzicht`, `rek`, `kantel`, `pijl`.
+- Scenariotest H03–H05 (36 controles, met echte klikken op de Navigation gizmo); headless tests 22.
+
+### Gewijzigd
+- Doelvakken worden altijd bovenop getekend (ook als ze in een object liggen).
+- `punt_dichtbij`/`punten_bekeken` meten met kijkrichting en afstand in plaats van de schermprojectie (D-36).
+
 ## [0.1.0] – 30-10-2026 – Bouwfase 1
 
 ### Toegevoegd

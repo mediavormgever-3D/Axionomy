@@ -184,3 +184,18 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 **Status:** Genomen
 **Keuze:** `kijkpunt_verschoven` kan relatief werken (`relatief: true`): de stap Schuiven vraagt 10% van de kijkafstand.
 **Reden:** Een vaste meter is na het inzoomen een enorme sleepbeweging en vooraf een heel kleine [Zeker, gemeten in de scenariotest].
+
+### D-34 H03: aanzichten via de navigatie-gizmo, niet via het numpad
+**Status:** Genomen (Bouwfase 2)
+**Keuze:** H03 leert voor-, zij- en bovenaanzicht met de klikbare *Navigation gizmo* rechtsboven. Het numpad komt niet in de lessen; de extra knoppen naast de gizmo (zoom, pan, camera) blijven uit.
+**Reden:** Veel laptops hebben geen numpad. De gizmo heeft de kleuren van de assen uit H01, dus het sluit aan. Met *Auto Perspective* (aan) wordt een aanzicht vanzelf *Orthographic*; zo komt het verschil tussen perspectief en orthografisch er vanzelf bij.
+
+### D-35 Eindopdrachten mogen met een verse scene beginnen
+**Status:** Genomen
+**Keuze:** Een stap met `nieuwe_scene: true` bouwt de beginscene van het hoofdstuk opnieuw (bijv. een kubus met schaal 1). Na *Reset stap* niet: dan geldt de momentopname.
+**Reden:** Na drie oefenstappen staat een object vaak scheef of geschaald. Een eindopdracht als "maak een plank van 4 × 1 × 0,2 m" is anders rekenwerk in plaats van oefenen.
+
+### D-36 "Dichtbij en midden in beeld" gemeten aan kijkrichting, niet aan het scherm
+**Status:** Genomen
+**Keuze:** `punt_dichtbij` en `punten_bekeken` rekenen met de kijkrichting en de afstand (binnen ± 10° bij `midden: 0.5`), niet met de projectie op het scherm.
+**Reden:** Blender werkt de projectiematrix pas bij met de volgende tekenbeurt. Wordt het venster even niet getekend (bedekt), dan telden stippen niet [Zeker, gemeten]. De nieuwe meting is ook onafhankelijk van venstergrootte en beeldverhouding.

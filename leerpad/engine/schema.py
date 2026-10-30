@@ -33,6 +33,11 @@ PREDICATEN = {
     "verplaatst_langs_een_as": {"verplicht": {"object", "minimaal"}, "optioneel": {"marge"}},
     "positie_bij": {"verplicht": {"object", "punt", "afstand"}, "optioneel": set()},
     "modaal_geannuleerd": {"verplicht": {"operator", "object"}, "optioneel": set()},
+    "perspectief": {"verplicht": {"is"}, "optioneel": set()},
+    "gedraaid": {"verplicht": {"object", "minimaal"}, "optioneel": {"maximaal", "as"}},
+    "geschaald": {"verplicht": {"object"}, "optioneel": {"as", "factor", "verschil", "marge"}},
+    "schaal_bij": {"verplicht": {"object", "schaal"}, "optioneel": {"marge"}},
+    "wijst_naar": {"verplicht": {"object", "punt"}, "optioneel": {"as", "marge"}},
 }
 
 # Mechanisme → verplichte velden in het UI-register (§2.4). Elk item mag ook `toetsen` hebben.
@@ -50,10 +55,10 @@ TOETSVELDEN = {"keymap", "operator", "toets", "waarde", "shift", "ctrl", "alt", 
 STAPSOORTEN = {"gewoon", "eindopdracht", "terugblik"}
 
 STAPVELDEN = {"id", "tekst", "nieuw", "klaar_als", "hint", "soort", "aanwijzen", "vereist_scene",
-              "tijdelijk_uit", "herhaling", "verdieping", "mag_al_waar", "beginbeeld"}
+              "tijdelijk_uit", "herhaling", "verdieping", "mag_al_waar", "beginbeeld", "nieuwe_scene"}
 
 AANWIJZEN = {"punt", "punten", "doos", "assen"}
 
 LESVELDEN = {"id", "nummer", "titel", "leerdoel", "vereist", "demo", "beginscene", "beginbeeld", "stappen"}
 
-BEGINSCENE_SOORTEN = {"kubus"}
+BEGINSCENE_SOORTEN = {"kubus", "pijl"}

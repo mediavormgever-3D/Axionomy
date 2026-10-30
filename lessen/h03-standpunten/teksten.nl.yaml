@@ -1,0 +1,62 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Ontwerpers kijken vaak recht van voren, van opzij en van boven."
+  - "Zo zie je precies waar alles staat. Dat leer je nu."
+
+schuin:
+  waarom:
+    - "Tot nu toe keek je altijd een beetje schuin. Dan is het lastig te zien of iets echt recht boven of naast iets anders staat."
+    - "Daarom kijk je soms recht van voren, recht van opzij of recht van boven. Dat heten aanzichten."
+  hoe:
+    - "Klik op Verder."
+
+zijkant:
+  waarom:
+    - "Rechtsboven in beeld staat nu een rondje met gekleurde bolletjes: de Navigation gizmo. Het zijn dezelfde kleuren als de assen."
+  hoe:
+    - "Klik op het rode bolletje met de X. Je kijkt dan recht van opzij, langs de X-as."
+zijkant_hint:
+  - "Kijk rechtsboven in het beeld. Klik één keer op het rode bolletje waar een X in staat."
+
+voorkant:
+  waarom:
+    - "Elk bolletje geeft een ander aanzicht."
+  hoe:
+    - "Klik op een groen bolletje: dan kijk je langs de Y-as, van voren of van achteren."
+voorkant_hint:
+  - "Het groene bolletje met de Y staat rechtsboven in de Navigation gizmo. Het groene bolletje zonder letter werkt ook."
+
+bovenkant:
+  waarom:
+    - "Van bovenaf zie je de plattegrond, net als een kaart."
+  hoe:
+    - "Klik op het blauwe bolletje met de Z. Dan kijk je recht van boven."
+bovenkant_hint:
+  - "Het blauwe bolletje is de Z-as. Zie je het niet? Draai het beeld een klein stukje; dan schuift het in beeld."
+
+orthografisch:
+  waarom:
+    - "Zie je dat de lijnen van het grid nu allemaal evenwijdig lopen? Dingen die verder weg zijn, worden niet kleiner. Dat heet Orthographic."
+    - "Gewoon kijken, waarbij verre dingen kleiner worden, heet Perspective. Een aanzicht via de gizmo zet Blender vanzelf op Orthographic."
+  hoe:
+    - "Draai het beeld een klein stukje met de middelste muisknop. Dan wordt het weer Perspective."
+orthografisch_hint:
+  - "Houd de middelste muisknop vast en schuif de muis een klein stukje. Het grid wordt dan weer schuin en verloopt naar achteren."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Er zweeft een blauw spookvak boven het grid, en je hebt een nieuwe kubus."
+  hoe:
+    - "Klik eerst op de nieuwe kubus. Zet hem dan precies in het spookvak met G en X, Y of Z."
+    - "Controleer het van voren, van opzij en van boven. Pas als het in alle drie de aanzichten klopt, past hij echt."
+eindopdracht_hint:
+  - "Kijk van boven en zet hem goed met G en X, en met G en Y. Kijk dan van voren of opzij en zet hem op hoogte met G en Z."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! Met de Navigation gizmo kijk je recht van voren, van opzij of van boven."
+    - "In zo'n aanzicht staat Blender op Orthographic: alles even groot, hoe ver het ook is. Draai je het beeld, dan wordt het weer Perspective."
+  hoe:
+    - "Klik op Verder voor het volgende hoofdstuk."

@@ -390,8 +390,8 @@ def test():
     yield 1.0
     h.schermafdruk("h02_terugblik")
     op("verder")
-    ok = yield from h.wacht_tot(lambda: m.modus == "einde", 15)
-    h.check("Terugblik ▸ einde (alle hoofdstukken gedaan)", ok, m.modus)
+    ok = yield from h.wacht_tot(lambda: m.les["id"] == "h03-standpunten", 15)
+    h.check("Terugblik ▸ H03", ok, m.modus)
     kaarten = sorted((h.UITVOER / "afbeeldingen").glob("*H02*.png"))
     h.check("Voortgangskaart H02 gemaakt", len(kaarten) == 1, [k.name for k in kaarten])
 
@@ -402,10 +402,12 @@ def test():
     h.check("Alles ontgrendeld wat H01 en H02 leren", len(data["ontgrendeld"]) == 11, data["ontgrendeld"])
     h.check("Hints en tijd bijgehouden", data["hoofdstukken"]["h01-ruimte"]["seconden"] > 10)
 
+    h.toets('ESC')  # demo van H03 overslaan
+    yield from wacht_op_stap("schuin", "h03-standpunten")
     op("vorig_hoofdstuk")
-    ok = yield from wacht_op_stap("welkom", "h01-ruimte")
-    h.check("Vorig hoofdstuk ▸ H01, zonder demo", ok, m.modus)
-    audit("H01 opnieuw (alles blijft open)")
+    ok = yield from wacht_op_stap("object", "h02-kubus")
+    h.check("Vorig hoofdstuk ▸ H02, zonder demo", ok, m.modus)
+    audit("H02 opnieuw (alles blijft open)")
     h.check("Bij herhalen blijven de assen zichtbaar", space.overlay.show_axis_z)
 
 

@@ -77,13 +77,10 @@ def _teken():
     for m in markeringen:
         if m["soort"] == "lijn":
             _lijn(m)
-    gpu.state.depth_test_set('LESS_EQUAL')
-    gpu.state.depth_mask_set(False)
+    # Een doelvak altijd bovenop tekenen: ligt het (deels) in een object, dan moet je het toch zien (H05).
     for m in markeringen:
         if m["soort"] == "doos":
             _doos(m, puls)
-    gpu.state.depth_mask_set(True)
-    gpu.state.depth_test_set('NONE')
     gpu.state.blend_set('NONE')
     gpu.state.point_size_set(1.0)
 

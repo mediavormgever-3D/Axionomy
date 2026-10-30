@@ -11,9 +11,10 @@ Bevindingen uit de PoC (docs/01-poc-onthulling.md):
 
 import bpy
 
-# Alle object-gizmo's die een les kan ontgrendelen; de rest blijft altijd uit.
-GIZMOS = ("show_gizmo_object_translate", "show_gizmo_object_rotate", "show_gizmo_object_scale")
-_ALTIJD_UIT_GIZMOS = ("show_gizmo_navigate", "show_gizmo_tool",
+# Gizmo's die een les kan ontgrendelen; de rest blijft altijd uit.
+OBJECT_GIZMOS = ("show_gizmo_object_translate", "show_gizmo_object_rotate", "show_gizmo_object_scale")
+GIZMOS = OBJECT_GIZMOS + ("show_gizmo_navigate",)
+_ALTIJD_UIT_GIZMOS = ("show_gizmo_tool",
                       "show_gizmo_camera_lens", "show_gizmo_camera_dof_distance",
                       "show_gizmo_light_size", "show_gizmo_light_look_at",
                       "show_gizmo_empty_image", "show_gizmo_empty_force_field", "show_gizmo_modifier")
@@ -27,7 +28,8 @@ def zet_voorkeuren():
     prefs.use_preferences_save = False
     prefs.view.show_splash = False
     prefs.view.use_save_prompt = False
-    prefs.view.show_navigate_ui = False
+    prefs.view.show_navigate_ui = False   # alleen de assen van de navigatie-gizmo, geen extra knoppen
+    prefs.inputs.use_auto_perspective = True  # aanzicht via de gizmo = orthografisch (H03)
     prefs.apps.show_corner_split = False
     prefs.apps.show_edge_resize = False
     prefs.apps.show_regions_visibility_toggle = False
@@ -76,7 +78,7 @@ def zet_scherm(window, interface):
                 _zet(space, naam, False)
             # De object-pijlen zijn een "context"-gizmo: zonder deze vlag tekent Blender ze niet
             # (transform_gizmo_3d.cc, WIDGETGROUP_gizmo_poll_context).
-            _zet(space, "show_gizmo_context", bool(interface.gizmos))
+            _zet(space, "show_gizmo_context", bool(interface.gizmos & set(OBJECT_GIZMOS)))
             _zet(space, "show_gizmo", bool(interface.gizmos))
 
             ov = space.overlay

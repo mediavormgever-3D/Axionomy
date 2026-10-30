@@ -212,6 +212,20 @@ def veranderingen_tegenover_stapbegin():
     assert not ev({"kijkpunt_verschoven": {"minimaal": 0.1, "relatief": True}}, _omg(SCHUIN, kijkpunt=(1, 0, 0), start=start))
 
 
+@test
+def stippen_dichtbij_en_midden_in_beeld():
+    ev = predicaten.evalueer
+    stip = [4, 3, 2]
+    dichtbij = _omg(SCHUIN, afstand=4.0, kijkpunt=stip)
+    assert ev({"punt_dichtbij": {"punt": stip, "afstand": 6}}, dichtbij)
+    assert not ev({"punt_dichtbij": {"punt": stip, "afstand": 6}}, _omg(SCHUIN, afstand=15.0, kijkpunt=stip))
+    assert not ev({"punt_dichtbij": {"punt": stip, "afstand": 6}}, _omg(SCHUIN, afstand=4.0, kijkpunt=(4, 6, 2)))
+    pred = {"punten_bekeken": {"punten": [stip, [-5, 2, 3]], "afstand": 6}}
+    assert not ev(pred, dichtbij)
+    dichtbij.kijk = predicaten.Kijk(SCHUIN, 4.0, Vector((-5, 2, 3)))
+    assert ev(pred, dichtbij)  # de eerste stip is onthouden
+
+
 class _Obj:
     def __init__(self, plek, geselecteerd=False):
         self.location = Vector(plek)
@@ -257,6 +271,45 @@ def annuleren_wordt_herkend():
     omg2.objecten["Cube"].location = Vector((1, 0, 0))
     omg2.modaal = set()
     assert not predicaten.evalueer(pred, omg2)
+
+
+class _Draaibaar(_Obj):
+    """Nep-object met rotatie en schaal, zoals predicaten ze lezen."""
+
+    def __init__(self, plek=(0, 0, 0), rotatie=(0, 0, 0), schaal=(1, 1, 1)):
+        super().__init__(plek)
+        self.rotation_euler = Euler(rotatie)
+        self.scale = Vector(schaal)
+
+    @property
+    def matrix_world(self):
+        from mathutils import Matrix
+        return (Matrix.Translation(self.location) @ self.rotation_euler.to_matrix().to_4x4()
+                @ Matrix.Diagonal((*self.scale, 1.0)))
+
+
+@test
+def draaien_schalen_en_wijzen():
+    ev = predicaten.evalueer
+    pijl = _Draaibaar()
+    omg = _omg(SCHUIN, objecten={"Arrow": pijl}, start_rotatie={"Arrow": Quaternion()},
+               start_schaal={"Arrow": Vector((1, 1, 1))})
+    pijl.rotation_euler = Euler((0, 0, math.radians(90)))
+    assert ev({"gedraaid": {"object": "Arrow", "as": "Z", "minimaal": 89, "maximaal": 91}}, omg)
+    assert not ev({"gedraaid": {"object": "Arrow", "as": "X", "minimaal": 30}}, omg)
+    assert ev({"wijst_naar": {"object": "Arrow", "punt": [-5, 0, 0]}}, omg)      # +Y na 90° rond Z → -X
+    pijl.rotation_euler = (Euler((0, math.radians(45), 0)).to_matrix() @ Euler((0, 0, math.radians(90))).to_matrix()).to_euler()
+    assert ev({"wijst_naar": {"object": "Arrow", "punt": [-4, 0, 4]}}, omg)
+    pijl.scale = Vector((2, 2, 2))
+    assert ev({"geschaald": {"object": "Arrow", "factor": 2}}, omg)
+    assert not ev({"geschaald": {"object": "Arrow", "as": "Z", "verschil": 0.3}}, omg)
+    pijl.scale = Vector((1, 1, 1.5))
+    assert ev({"geschaald": {"object": "Arrow", "as": "Z", "verschil": 0.3}}, omg)
+    assert not ev({"geschaald": {"object": "Arrow", "verschil": 0.25}}, omg)     # niet uniform
+    pijl.scale = Vector((2, 0.5, 0.1))
+    assert ev({"schaal_bij": {"object": "Arrow", "schaal": [2, 0.5, 0.1]}}, omg)
+    omg.kijk.perspectief = 'ORTHO'
+    assert ev({"perspectief": {"is": "ORTHO"}}, omg)
 
 
 # --- UI-register en whitelist --------------------------------------------------------------

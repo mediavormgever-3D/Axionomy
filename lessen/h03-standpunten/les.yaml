@@ -1,0 +1,54 @@
+id: h03-standpunten
+nummer: 3
+titel: Standpunten
+leerdoel: Je kunt een object recht van voren, van opzij en van boven bekijken met de navigatie-gizmo, en je weet het verschil tussen perspectief en orthografisch.
+vereist: [h02-kubus]
+demo: demo.py
+beginscene:
+  - {soort: kubus, naam: Cube}
+
+stappen:
+  - id: schuin
+    tekst: schuin
+    klaar_als: {knop: verder}
+
+  - id: zijkant
+    tekst: zijkant
+    nieuw: gizmo.navigatie
+    klaar_als: {kijkt_langs_as: {as: X, marge: 2}}
+    hint: {na_seconden: 25, tekst: zijkant_hint}
+
+  - id: voorkant
+    tekst: voorkant
+    klaar_als: {kijkt_langs_as: {as: Y, marge: 2}}
+    hint: {na_seconden: 25, tekst: voorkant_hint}
+
+  - id: bovenkant
+    tekst: bovenkant
+    klaar_als: {kijkt_van_boven: {marge: 2}}
+    hint: {na_seconden: 25, tekst: bovenkant_hint}
+
+  - id: orthografisch
+    tekst: orthografisch
+    klaar_als: {perspectief: {is: PERSP}}
+    hint: {na_seconden: 25, tekst: orthografisch_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    nieuwe_scene: true
+    beginbeeld: true
+    vereist_scene: {bestaat: {object: Cube}}
+    aanwijzen: {doos: {midden: [2, -3, 1.5], grootte: [1, 1, 1]}}
+    klaar_als: {positie_bij: {object: Cube, punt: [2, -3, 1.5], afstand: 0.1}}
+    hint: {na_seconden: 60, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: de aanzichten", hoofdstuk: h03-standpunten, stap: zijkant}
+      - {titel: "Nog eens: verplaatsen met G (H02)", hoofdstuk: h02-kubus, stap: g-as}
+    verdieping:
+      - {titel: "Blender Manual: navigeren (o.a. de navigatie-gizmo)", url: "https://docs.blender.org/manual/en/5.2/editors/3dview/navigate/navigation.html"}

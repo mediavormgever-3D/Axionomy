@@ -20,6 +20,7 @@ class Kijk:
     rotatie: Quaternion
     afstand: float
     kijkpunt: Vector
+    perspectief: str = 'PERSP'
 
     @property
     def richting(self):
@@ -32,7 +33,7 @@ class Kijk:
 
     @classmethod
     def van(cls, rv3d):
-        return cls(rv3d.view_rotation.copy(), rv3d.view_distance, rv3d.view_location.copy())
+        return cls(rv3d.view_rotation.copy(), rv3d.view_distance, rv3d.view_location.copy(), rv3d.view_perspective)
 
 
 @dataclass
@@ -41,6 +42,8 @@ class Omgeving:
     start_kijk: Kijk = None
     objecten: dict = field(default_factory=dict)        # naam → bpy.types.Object
     start_plek: dict = field(default_factory=dict)      # naam → Vector bij stapbegin
+    start_rotatie: dict = field(default_factory=dict)   # naam → Quaternion (wereld) bij stapbegin
+    start_schaal: dict = field(default_factory=dict)    # naam → Vector bij stapbegin
     gebeurtenissen: set = field(default_factory=set)
     geheugen: dict = field(default_factory=dict)
     modaal: set = field(default_factory=set)            # namen van lopende modale operators
@@ -110,6 +113,11 @@ def as_horizontaal(arg, omg):
     return abs(in_beeld.x) >= math.cos(math.radians(arg.get("marge", 15)))
 
 
+def perspectief(arg, omg):
+    """PERSP of ORTHO (orthografisch: na een klik op de navigatie-gizmo)."""
+    return omg.kijk.perspectief == arg["is"]
+
+
 def afstand_veranderd(arg, omg):
     return abs(omg.kijk.afstand / omg.start_kijk.afstand - 1.0) >= arg["minimaal"]
 
@@ -121,14 +129,22 @@ def kijkpunt_verschoven(arg, omg):
 
 
 def _dichtbij(punt, afstand, midden, omg):
+    """Dichtbij en (bijna) midden in beeld.
+
+    Gemeten aan kijkrichting en afstand, niet aan de projectie in de viewport: die werkt
+    Blender pas bij met de volgende tekenbeurt, en dan telt een punt soms niet (gemeten).
+    `midden` is het deel van het beeld rond het midden: 0,5 ≈ binnen 10° van de kijkrichting.
+    """
     punt = Vector(punt)
-    if (omg.kijk.oog - punt).length > afstand:
+    naar_punt = punt - omg.kijk.oog
+    if naar_punt.length > afstand:
         return False
-    plek = omg.projecteer(punt) if omg.projecteer else None
-    if plek is None:
-        return False
-    breed, hoog = omg.regiogrootte
-    return abs(plek[0] / breed - 0.5) <= midden / 2 and abs(plek[1] / hoog - 0.5) <= midden / 2
+    if omg.kijk.perspectief == 'ORTHO':
+        zijwaarts = naar_punt - naar_punt.project(omg.kijk.richting)
+        return zijwaarts.length <= midden * 0.4 * omg.kijk.afstand
+    if naar_punt.length < 1e-6:
+        return True
+    return math.degrees(omg.kijk.richting.angle(naar_punt)) <= midden * 20
 
 
 def punt_dichtbij(arg, omg):
@@ -193,6 +209,77 @@ def verplaatst_langs_een_as(arg, omg):
 def positie_bij(arg, omg):
     obj = omg.objecten.get(arg["object"])
     return obj is not None and (obj.location - Vector(arg["punt"])).length <= arg["afstand"]
+
+
+def _draaiing(arg, omg):
+    """(hoek in graden, as) van de draaiing sinds het stapbegin, in wereldcoördinaten."""
+    obj = omg.objecten.get(arg["object"])
+    begin = omg.start_rotatie.get(arg["object"])
+    if obj is None or begin is None:
+        return None, None
+    verschil = obj.matrix_world.to_quaternion() @ begin.inverted()
+    as_, hoek = verschil.to_axis_angle()
+    hoek = math.degrees(hoek)
+    if hoek > 180:
+        hoek, as_ = 360 - hoek, -as_
+    return hoek, as_
+
+
+def gedraaid(arg, omg):
+    """Minstens `minimaal` graden gedraaid (en hoogstens `maximaal`), eventueel rond één as."""
+    hoek, as_ = _draaiing(arg, omg)
+    if hoek is None or hoek < arg["minimaal"] or hoek > arg.get("maximaal", 180):
+        return False
+    return "as" not in arg or abs(as_.dot(AS[arg["as"]])) >= 0.97
+
+
+def _verhouding(arg, omg):
+    obj = omg.objecten.get(arg["object"])
+    begin = omg.start_schaal.get(arg["object"])
+    if obj is None or begin is None or min(abs(v) for v in begin) < 1e-6:
+        return None
+    return [obj.scale[i] / begin[i] for i in range(3)]
+
+
+def geschaald(arg, omg):
+    """Geschaald sinds het stapbegin: uniform, of langs één as (de andere blijven gelijk).
+
+    Met `factor` moet de verhouding (bijna) precies dat zijn; anders minstens `verschil` (25%).
+    """
+    r = _verhouding(arg, omg)
+    if r is None:
+        return False
+    marge = arg.get("marge", 0.03)
+    if "as" in arg:
+        i = "XYZ".index(arg["as"])
+        if any(abs(r[j] - 1) > marge for j in range(3) if j != i):
+            return False
+        waarde = r[i]
+    else:
+        if max(r) - min(r) > marge * max(r):
+            return False
+        waarde = sum(r) / 3
+    if "factor" in arg:
+        return abs(waarde - arg["factor"]) <= marge * arg["factor"]
+    return abs(waarde - 1) >= arg.get("verschil", 0.25)
+
+
+def schaal_bij(arg, omg):
+    obj = omg.objecten.get(arg["object"])
+    marge = arg.get("marge", 0.1)
+    return obj is not None and all(abs(obj.scale[i] - s) <= marge * abs(s) for i, s in enumerate(arg["schaal"]))
+
+
+def wijst_naar(arg, omg):
+    """De lokale as (standaard Y) van het object wijst naar `punt`, binnen `marge` graden."""
+    obj = omg.objecten.get(arg["object"])
+    if obj is None:
+        return False
+    richting = obj.matrix_world.to_3x3() @ AS[arg.get("as", "Y")]
+    doel = Vector(arg["punt"]) - obj.matrix_world.translation
+    if richting.length < 1e-6 or doel.length < 1e-6:
+        return False
+    return math.degrees(richting.angle(doel)) <= arg.get("marge", 8)
 
 
 def modaal_geannuleerd(arg, omg):

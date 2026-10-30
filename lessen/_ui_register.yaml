@@ -80,3 +80,28 @@ toets.verplaats_G:
   naam: Move (G)
   toetsen:
     - {keymap: Object Mode, operator: transform.translate, toets: G}
+
+# --- Standpunten, draaien en schalen (H03–H05) ----------------------------------------------
+
+gizmo.navigatie:
+  mechanisme: gizmo
+  naam: Navigation gizmo
+  eigenschap: show_gizmo_navigate
+  toetsen:
+    # Klikken op een as-bol gaat via dezelfde generieke gizmo-keymaps als de Move gizmo.
+    - keymap: [Generic Gizmo, Generic Gizmo Drag, Generic Gizmo Maybe Drag, Generic Gizmo Click Drag, Generic Gizmo Select]
+      operator: gizmogroup.gizmo_tweak
+      toets: LEFTMOUSE
+      elke_modifier: true
+
+toets.draai_R:
+  mechanisme: toets
+  naam: Rotate (R)
+  toetsen:
+    - {keymap: Object Mode, operator: transform.rotate, toets: R}
+
+toets.schaal_S:
+  mechanisme: toets
+  naam: Scale (S)
+  toetsen:
+    - {keymap: Object Mode, operator: transform.resize, toets: S}

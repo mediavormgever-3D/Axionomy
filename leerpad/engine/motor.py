@@ -152,6 +152,11 @@ class Motor:
         if stap.get("nieuw"):
             voortgang.ontgrendel(self.voortgang, [stap["nieuw"]])
         self.bewaar()
+        if stap.get("nieuwe_scene") and window is not None and momentopname:
+            # Bijv. een eindopdracht met een verse kubus; niet na Reset stap (dan komt de momentopname).
+            with bpy.context.temp_override(window=window, screen=window.screen):
+                scene.bouw_beginscene(self.les)
+            scene.undo_punt(window, f"{NAAM}: nieuwe scene")
         self.pas_ui_toe()
         if stap.get("beginbeeld") and window is not None:  # bijv. een eindopdracht begint met overzicht
             _, _, space = onthulling.viewport(window)
@@ -277,6 +282,8 @@ class Motor:
         if begin:
             omg.start_kijk = omg.kijk
             omg.start_plek = {naam: obj.location.copy() for naam, obj in omg.objecten.items()}
+            omg.start_rotatie = {naam: obj.matrix_world.to_quaternion() for naam, obj in omg.objecten.items()}
+            omg.start_schaal = {naam: obj.scale.copy() for naam, obj in omg.objecten.items()}
         return True
 
     def gebeurtenis(self, naam):
@@ -476,7 +483,11 @@ class Motor:
         for i, punt in enumerate(wijs.get("punten", []) or []):
             uit.append({"soort": "punt", "plek": punt, "bekeken": i in bekeken})
         if "doos" in wijs:
-            uit.append({"soort": "doos", **wijs["doos"]})
+            doos = {"soort": "doos", **wijs["doos"]}
+            obj = self.omg.objecten.get(doos.get("object", ""))
+            if obj is not None:  # de doos volgt het object (bijv. de plank in H05)
+                doos["midden"] = tuple(obj.location)
+            uit.append(doos)
         return uit
 
 

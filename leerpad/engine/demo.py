@@ -18,9 +18,17 @@ import importlib.util
 import math
 
 import bpy
-from mathutils import Quaternion, Vector
+from mathutils import Euler, Quaternion, Vector
 
 from . import scene
+
+
+AANZICHTEN = {
+    "voor": Euler((math.radians(90), 0, 0)),
+    "zij": Euler((math.radians(90), 0, math.radians(90))),
+    "boven": Euler((0, 0, 0)),
+    "schuin": Euler((math.radians(65), 0, math.radians(35))),
+}
 
 
 def _zacht(f):
@@ -46,6 +54,12 @@ class Demo:
         obj = scene.maak_kubus("Demo-kubus", plek, grootte, onderverdeling)
         obj.scale = (0.0, 0.0, 0.0)
         obj["_leerpad_demo"] = True
+        self.objecten.append(obj.name)
+        return obj.name
+
+    def pijl(self, plek=(0.0, 0.0, 1.0)):
+        obj = scene.maak_pijl("Demo-pijl", plek)
+        obj.scale = (0.0, 0.0, 0.0)
         self.objecten.append(obj.name)
         return obj.name
 
@@ -85,6 +99,28 @@ class Demo:
                 obj.scale = (s, s, s)
         self._actie(begin, duur, zet)
 
+    def rek(self, naam, begin, duur=1.2, as_="Z", factor=2.0):
+        """Uitrekken langs één as en weer terug."""
+        i = "XYZ".index(as_)
+
+        def zet(f):
+            obj = self._obj(naam)
+            if obj:
+                s = [1.0, 1.0, 1.0]
+                s[i] = 1.0 + (factor - 1.0) * math.sin(math.pi * min(1.0, f))
+                obj.scale = s
+        self._actie(begin, duur, zet)
+
+    def kantel(self, naam, begin, duur=1.2, graden=45.0, as_="X"):
+        """Draaien rond X of Y (draai() draait rond Z)."""
+        i = "XYZ".index(as_)
+
+        def zet(f):
+            obj = self._obj(naam)
+            if obj:
+                obj.rotation_euler[i] = math.radians(graden) * _zacht(f)
+        self._actie(begin, duur, zet)
+
     def buig(self, naam, begin, duur=1.5, graden=90.0):
         def zet(f):
             obj = self._obj(naam)
@@ -114,6 +150,17 @@ class Demo:
             basis.setdefault("rot", rv3d.view_rotation.copy())
             draai = Quaternion((0.0, 0.0, 1.0), math.radians(graden) * _zacht(f))
             rv3d.view_rotation = draai @ basis["rot"]
+        self._actie(begin, duur, zet)
+
+    def aanzicht(self, begin, duur, naam):
+        """Draai het beeld vloeiend naar een aanzicht: voor, zij, boven of schuin."""
+        doel = AANZICHTEN[naam].to_quaternion()
+        basis = {}
+
+        def zet(f):
+            rv3d = self.space.region_3d
+            basis.setdefault("rot", rv3d.view_rotation.copy())
+            rv3d.view_rotation = basis["rot"].slerp(doel, _zacht(f))
         self._actie(begin, duur, zet)
 
     def wacht(self, tot):

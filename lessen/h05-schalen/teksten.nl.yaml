@@ -1,0 +1,52 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Met schalen maak je iets groter, kleiner, hoger of platter."
+  - "Zo wordt een kubus een plank, een paal of een tafelblad."
+
+selecteren:
+  waarom:
+    - "Je gaat de kubus van grootte veranderen. Eerst selecteren, net als altijd."
+  hoe:
+    - "Klik op de kubus."
+
+s_vrij:
+  waarom:
+    - "Groter of kleiner maken heet in Blender Scale. De sneltoets is S."
+  hoe:
+    - "Wijs in het beeld, druk op S en beweeg de muis van de kubus af om hem groter te maken, of ernaartoe om hem kleiner te maken. Klik om te bevestigen."
+s_vrij_hint:
+  - "Begin met je muis een eind van de kubus af. Druk op S en schuif de muis nog verder weg. Klik dan."
+
+s_as:
+  waarom:
+    - "Net als bij G en R kun je één as kiezen. Dan verandert alleen die richting."
+  hoe:
+    - "Druk op S en daarna op Z, en beweeg de muis. De kubus wordt hoger of lager, maar niet breder."
+s_as_hint:
+  - "Eerst S, dan Z, dan de muis bewegen en klikken. Maak hem een flink stuk hoger of lager."
+
+s_getal:
+  waarom:
+    - "Een getal is hier geen afstand, maar een factor: 2 is twee keer zo groot, 0.5 is half zo groot."
+  hoe:
+    - "Druk op S, typ 2 en druk op Enter. De kubus wordt precies twee keer zo groot."
+s_getal_hint:
+  - "S, dan het cijfer 2, dan Enter. Beweeg de muis niet tussendoor."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Maak van een nieuwe kubus een plank: lang, smal en dun. Het blauwe vak laat zien hoe groot."
+  hoe:
+    - "Klik eerst op de nieuwe kubus. Schaal dan per as: langs X twee keer zo lang, langs Y half zo breed, en langs Z heel dun: een tiende."
+    - "Met de muis mag ook, als hij maar precies in het vak past."
+eindopdracht_hint:
+  - "Typ de factoren: S, X, 2, Enter. Dan S, Y, 0.5, Enter. Dan S, Z, 0.1, Enter. Gebruik voor de punt de punttoets."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! Met S schaal je een object. Met S en X, Y of Z schaal je langs één as."
+    - "Een getal is een factor: 2 is twee keer zo groot, 0.5 is half zo groot."
+  hoe:
+    - "Klik op Verder voor het volgende hoofdstuk."
