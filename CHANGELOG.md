@@ -4,11 +4,14 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Versies
 
 ## [Onuitgebracht]
 
+## [0.4.0] – 31-10-2026 – Bouwfase 3, blok A: H29–H33
+
 ### Toegevoegd
 - Bouwfase 3, blok A (leerfase 5, materialen): H29 *Wat is een materiaal* (Material-tab, New, Material Preview, Base Color), H30 *Glans en metaal* (Roughness, Metallic; goud), H31 *De Shader Editor* (nodes kiezen, verslepen, rondkijken, verbinden, Shift+A ▸ Emission; gloeiende bol), H32 *Image Texture* (Open, verbinden; houten kist en tegelvloer), H33 *Procedurele textures* (Noise Texture, Color Ramp; lava of marmer).
 - Motor: Material-tab met eigen panels en mechanisme `invoer` (D-51); Shader Editor als editor onder de viewport met gefilterd Add-menu (D-57); predicaten `materiaal`, `shader_invoer`, `kleuren_verschillend`, `node_bestaat`, `node_verbonden`, `node_geselecteerd`, `node_verplaatst`, `node_beeld_veranderd`, `kleurverloop_gekleurd`; beginscene met `materiaal`; hoofdstukveld `weergave` (D-56); textures per hoofdstuk naar Afbeeldingen\Blenama4D\Textures (D-54); demo-hulpen voor materialen en textures.
 - `tools/textures/maak_textures.py`: zelf gemaakte textures `hout.png` en `tegels.png`.
 - Headless tests voor materialen en nodes en voor timer-items (24 tests); scenariotest H29–H33 (65 controles) met echte Shift+A, node-klikken, slepen en verbinden; testhulp voor de Shader Editor in `gui_hulp.py`. Volledige regressie H01–H33: 384/384.
+- Zip `dist/Blenama4D-0.4.0.zip` met H01–H33. Scenariotests H24–H28 (42/42) en H29–H33 (65/65) ook vanuit de uitgepakte zip.
 - `docs/05-bouwfase-3.md` met testresultaten, bevindingen en een speel-checklist.
 
 ### Gewijzigd
