@@ -1,0 +1,45 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Hoe meer objecten, hoe lastiger het wordt om het overzicht te houden."
+  - "Daarvoor heeft Blender een lijst van alles in je scene."
+
+outliner:
+  waarom:
+    - "Rechts staat nu de Outliner: een lijst van alle objecten in je scene, met hun namen."
+    - "In een grote scene is klikken in de lijst vaak makkelijker dan klikken in het beeld."
+  hoe:
+    - "Klik in de Outliner op Cylinder. Kijk wat er in het beeld gebeurt."
+outliner_hint:
+  - "De Outliner is de lijst rechts. Klik op het woord Cylinder."
+
+hernoemen:
+  waarom:
+    - "Namen als Cube en Sphere zeggen weinig. Goede namen helpen jou en anderen in grote projecten."
+  hoe:
+    - "Dubbelklik in de Outliner op Cube, typ Doos en druk op Enter. Dit heet Rename."
+hernoemen_hint:
+  - "Twee keer snel klikken op het woord Cube. Het wordt een tekstvak: haal de oude naam weg, typ Doos en druk op Enter."
+
+verbergen:
+  waarom:
+    - "Achter elke naam staat een oogje. Daarmee maak je een object even onzichtbaar, zonder het weg te gooien."
+  hoe:
+    - "Klik op het oogje achter Sphere. De bol verdwijnt uit beeld, maar staat nog in de lijst."
+verbergen_hint:
+  - "Het oogje staat helemaal rechts in de regel van Sphere. Klik er één keer op."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht: maak de scene netjes."
+  hoe:
+    - "Noem de bol Bal en de cilinder Paal. Maak de bal weer zichtbaar en verberg de doos."
+eindopdracht_hint:
+  - "Dubbelklik op Sphere en typ Bal, dubbelklik op Cylinder en typ Paal. Klik op het oogje achter Bal om hem terug te halen, en op het oogje achter Doos om die te verbergen."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! De Outliner is de lijst van alles in je scene. Je selecteert er objecten met een klik, hernoemt ze met een dubbelklik en verbergt ze met het oogje."
+  hoe:
+    - "Klik op Verder voor het volgende hoofdstuk."

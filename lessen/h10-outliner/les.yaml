@@ -1,0 +1,49 @@
+id: h10-outliner
+nummer: 10
+titel: De Outliner
+leerdoel: Je weet dat de Outliner alles in je scene als lijst laat zien. Je kunt daarin objecten selecteren, hernoemen en verbergen.
+vereist: [h09-meer-vormen]
+demo: demo.py
+beginscene:
+  - {soort: kubus, naam: Cube, plek: [-3, 0, 1]}
+  - {soort: bol, naam: Sphere, plek: [0, 0, 1]}
+  - {soort: cilinder, naam: Cylinder, plek: [3, 0, 1]}
+
+stappen:
+  - id: outliner
+    tekst: outliner
+    nieuw: editor.outliner
+    klaar_als: {geselecteerd: {object: Cylinder}}
+    hint: {na_seconden: 25, tekst: outliner_hint}
+
+  - id: hernoemen
+    tekst: hernoemen
+    nieuw: toets.outliner_hernoem
+    klaar_als: {bestaat: {object: Doos}}
+    hint: {na_seconden: 30, tekst: hernoemen_hint}
+
+  - id: verbergen
+    tekst: verbergen
+    klaar_als: {verborgen: {object: Sphere}}
+    hint: {na_seconden: 25, tekst: verbergen_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    klaar_als:
+      alle:
+        - {bestaat: {object: Bal}}
+        - {bestaat: {object: Paal}}
+        - {niet: {verborgen: {object: Bal}}}
+        - {verborgen: {object: Doos}}
+    hint: {na_seconden: 60, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: hernoemen", hoofdstuk: h10-outliner, stap: hernoemen}
+      - {titel: "Nog eens: het Add-menu (H09)", hoofdstuk: h09-meer-vormen, stap: add-menu}
+    verdieping:
+      - {titel: "Blender Manual: de Outliner", url: "https://docs.blender.org/manual/en/5.2/editors/outliner/introduction.html"}

@@ -1,0 +1,16 @@
+{
+ "schema": 1,
+ "naam": "Test Student",
+ "aangemaakt": "2026-10-30T12:00:00",
+ "ontgrendeld": ["toets.orbit", "toets.zoom", "toets.pan", "leerpadknop.beginbeeld", "overlay.as_x", "overlay.as_y",
+                 "overlay.as_z", "toets.selecteer_klik", "gizmo.verplaats", "toets.undo", "toets.verplaats_G",
+                 "gizmo.navigatie", "toets.draai_R", "toets.schaal_S"],
+ "huidig": {"hoofdstuk": "h06-toolbar", "stap": 0},
+ "hoofdstukken": {
+  "h01-ruimte": {"status": "klaar", "voltooide_stappen": [], "hints": 0, "resets": 0, "seconden": 300, "gestart": "2026-10-30T12:00:00", "klaar": "2026-10-30T12:05:00"},
+  "h02-kubus": {"status": "klaar", "voltooide_stappen": [], "hints": 0, "resets": 0, "seconden": 300, "gestart": "2026-10-30T12:05:00", "klaar": "2026-10-30T12:10:00"},
+  "h03-standpunten": {"status": "klaar", "voltooide_stappen": [], "hints": 0, "resets": 0, "seconden": 300, "gestart": "2026-10-30T12:10:00", "klaar": "2026-10-30T12:15:00"},
+  "h04-draaien": {"status": "klaar", "voltooide_stappen": [], "hints": 0, "resets": 0, "seconden": 300, "gestart": "2026-10-30T12:15:00", "klaar": "2026-10-30T12:20:00"},
+  "h05-schalen": {"status": "klaar", "voltooide_stappen": [], "hints": 0, "resets": 0, "seconden": 300, "gestart": "2026-10-30T12:20:00", "klaar": "2026-10-30T12:25:00"}
+ }
+}

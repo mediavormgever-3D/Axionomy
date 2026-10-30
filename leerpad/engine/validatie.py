@@ -25,6 +25,13 @@ def _valideer_register(register, fouten):
         for veld in schema.MECHANISMEN[mechanisme]:
             if veld not in item:
                 fouten.append(f"{plek}: veld {veld!r} ontbreekt")
+        if mechanisme == "header" and item.get("element") not in schema.HEADER_ELEMENTEN:
+            fouten.append(f"{plek}: onbekend header-element {item.get('element')!r}")
+        if mechanisme == "editor" and item.get("soort") not in schema.EDITORS:
+            fouten.append(f"{plek}: onbekende editor {item.get('soort')!r}")
+        if mechanisme == "menu" and not all(isinstance(i, dict) and i.get("operator") and i.get("tekst")
+                                            for i in item.get("items", []) or []):
+            fouten.append(f"{plek}: elk menu-item heeft operator en tekst")
         if mechanisme == "leerpadknop" and item.get("knop") not in schema.LEERPADKNOPPEN:
             fouten.append(f"{plek}: onbekende leerpadknop {item.get('knop')!r}")
         for i, toets in enumerate(item.get("toetsen", []) or []):

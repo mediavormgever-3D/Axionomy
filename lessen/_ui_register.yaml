@@ -105,3 +105,90 @@ toets.schaal_S:
   naam: Scale (S)
   toetsen:
     - {keymap: Object Mode, operator: transform.resize, toets: S}
+
+# --- Toolbar, draaipunt, oriëntatie, Add-menu en Outliner (H06–H10) -------------------------
+
+gereedschap.verplaats:
+  mechanisme: gereedschap
+  naam: Move tool
+  tools: [builtin.select_box, builtin.move]
+  toetsen:
+    - {keymap: "3D View Tool: Move", operator: transform.translate, toets: LEFTMOUSE, waarde: CLICK_DRAG}
+    - keymap: [Generic Gizmo, Generic Gizmo Drag, Generic Gizmo Maybe Drag, Generic Gizmo Click Drag, Generic Gizmo Select]
+      operator: gizmogroup.gizmo_tweak
+      toets: LEFTMOUSE
+      elke_modifier: true
+
+gereedschap.draai:
+  mechanisme: gereedschap
+  naam: Rotate tool
+  tools: [builtin.rotate]
+  toetsen:
+    - {keymap: "3D View Tool: Rotate", operator: transform.rotate, toets: LEFTMOUSE, waarde: CLICK_DRAG}
+
+gereedschap.schaal:
+  mechanisme: gereedschap
+  naam: Scale tool
+  tools: [builtin.scale]
+  toetsen:
+    - {keymap: "3D View Tool: Scale", operator: transform.resize, toets: LEFTMOUSE, waarde: CLICK_DRAG}
+
+cursor.3d:
+  mechanisme: overlay
+  naam: 3D Cursor
+  eigenschap: show_cursor
+  toetsen:
+    - {keymap: 3D View, operator: view3d.cursor3d, toets: RIGHTMOUSE, shift: true}
+
+header.pivot:
+  mechanisme: header
+  naam: Pivot Point
+  element: pivot
+
+header.orientatie:
+  mechanisme: header
+  naam: Transform Orientation
+  element: orientatie
+
+menu.toevoegen:
+  mechanisme: menu
+  naam: Add menu
+  menu: VIEW3D_MT_add
+  items:
+    - {operator: mesh.primitive_cube_add, tekst: Cube, icoon: MESH_CUBE}
+    - {operator: mesh.primitive_uv_sphere_add, tekst: UV Sphere, icoon: MESH_UVSPHERE}
+    - {operator: mesh.primitive_cylinder_add, tekst: Cylinder, icoon: MESH_CYLINDER}
+    - {operator: mesh.primitive_cone_add, tekst: Cone, icoon: MESH_CONE}
+    - {operator: mesh.primitive_plane_add, tekst: Plane, icoon: MESH_PLANE}
+    - {operator: mesh.primitive_torus_add, tekst: Torus, icoon: MESH_TORUS}
+  toetsen:
+    - {keymap: Object Mode, operator: wm.call_menu, toets: A, shift: true}
+
+toets.dupliceer:
+  mechanisme: toets
+  naam: Duplicate
+  toetsen:
+    - {keymap: Object Mode, operator: object.duplicate_move, toets: D, shift: true}
+
+toets.verwijder:
+  mechanisme: toets
+  naam: Delete
+  toetsen:
+    - {keymap: Object Mode, operator: object.delete, toets: X}
+    - {keymap: Object Mode, operator: object.delete, toets: DEL}
+
+editor.outliner:
+  mechanisme: editor
+  naam: Outliner
+  soort: OUTLINER
+  toetsen:
+    # Alleen aanwijzen, klikken en uitklappen. Slepen (ouder maken), rechtsklik en Delete blijven dicht.
+    - {keymap: Outliner, operator: outliner.highlight_update, toets: MOUSEMOVE, elke_modifier: true}
+    - {keymap: Outliner, operator: outliner.item_activate, toets: LEFTMOUSE, waarde: CLICK}
+    - {keymap: Outliner, operator: outliner.item_openclose, toets: LEFTMOUSE, waarde: CLICK}
+
+toets.outliner_hernoem:
+  mechanisme: toets
+  naam: Rename
+  toetsen:
+    - {keymap: Outliner, operator: outliner.item_rename, toets: LEFTMOUSE, waarde: DOUBLE_CLICK}

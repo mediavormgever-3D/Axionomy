@@ -14,6 +14,11 @@ class Interface:
     gizmos: set = field(default_factory=set)       # eigenschap van SpaceView3D, bijv. show_gizmo_object_translate
     toetsen: list = field(default_factory=list)    # toets-beschrijvingen voor de whitelist
     knoppen: set = field(default_factory=set)      # leerpadknoppen, bijv. beginbeeld
+    regio: set = field(default_factory=set)        # eigenschap van SpaceView3D, bijv. show_region_toolbar
+    gereedschappen: set = field(default_factory=set)  # tool-ID's die de Toolbar toont
+    header: set = field(default_factory=set)       # elementen in de header van de viewport
+    menu: dict = field(default_factory=dict)       # menunaam → lijst items
+    editors: set = field(default_factory=set)      # extra editors, bijv. OUTLINER
 
 
 def bereken(register, ontgrendeld, tijdelijk_uit=()):
@@ -32,6 +37,17 @@ def bereken(register, ontgrendeld, tijdelijk_uit=()):
             interface.gizmos.add(item["eigenschap"])
         elif mechanisme == "leerpadknop":
             interface.knoppen.add(item["knop"])
+        elif mechanisme == "regio":
+            interface.regio.add(item["eigenschap"])
+        elif mechanisme == "gereedschap":
+            interface.gereedschappen.update(item["tools"])
+            interface.regio.add("show_region_toolbar")  # gereedschap staat in de Toolbar
+        elif mechanisme == "header":
+            interface.header.add(item["element"])
+        elif mechanisme == "menu":
+            interface.menu.setdefault(item["menu"], []).extend(item["items"])
+        elif mechanisme == "editor":
+            interface.editors.add(item["soort"])
         interface.toetsen.extend(item.get("toetsen", []) or [])
     return interface
 

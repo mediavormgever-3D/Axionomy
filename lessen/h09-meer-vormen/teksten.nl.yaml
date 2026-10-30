@@ -1,0 +1,52 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Met een kubus alleen kom je niet ver. Blender heeft meer basisvormen: een bol, een cilinder, een kegel."
+  - "Daarmee bouw je al veel: een sneeuwpop, een tafel, een raket."
+
+add_menu:
+  waarom:
+    - "Nieuwe objecten maak je met het Add-menu. Het opent met Shift en A."
+  hoe:
+    - "Wijs in het beeld, druk op Shift en A, en kies UV Sphere: een bol."
+add_menu_hint:
+  - "Houd Shift vast en druk op A, met je muis in het beeld. Er opent een lijstje; klik daar op UV Sphere."
+
+op_de_cursor:
+  waarom:
+    - "Een nieuw object verschijnt altijd op de 3D Cursor. Wil je het ergens anders, zet dan eerst de 3D Cursor daar neer."
+  hoe:
+    - "Zet de 3D Cursor met Shift en de rechtermuisknop op de bovenkant van de kubus, en voeg daar een Cone toe: een kegel."
+op_de_cursor_hint:
+  - "Shift en de rechtermuisknop precies op de bovenkant van de kubus. Daarna Shift en A, en kies Cone. Klik je naast een object, dan komt de 3D Cursor op een onverwachte diepte te staan."
+
+dupliceren:
+  waarom:
+    - "Heb je iets nodig dat er al is? Dan maak je een kopie. Dat heet Duplicate."
+  hoe:
+    - "Klik op een object, druk op Shift en D, beweeg de muis en klik om de kopie neer te zetten."
+dupliceren_hint:
+  - "Shift en D maakt een kopie die meteen aan je muis hangt, net als bij G. Klik om hem neer te zetten."
+
+verwijderen:
+  waarom:
+    - "Te veel gemaakt? Weggooien heet Delete."
+  hoe:
+    - "Klik op een object en druk op X. Bevestig met Delete. De Delete-toets werkt ook, zonder vraag."
+verwijderen_hint:
+  - "Klik op het object dat weg moet, druk op X en klik op Delete in het lijstje dat verschijnt."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Bouw een toren van minstens drie vormen, zo hoog dat hij de oranje stip raakt: vijf meter."
+  hoe:
+    - "Voeg vormen toe met Shift en A, kopieer met Shift en D, en stapel ze met G en Z. Draaien en schalen mag ook."
+eindopdracht_hint:
+  - "Een kubus is twee meter hoog. Zet drie kubussen op elkaar: de eerste met G, Z, 1, de tweede met G, Z, 3, de derde met G, Z, 5. Of maak ze hoger met S en Z."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! Met Shift en A voeg je vormen toe, op de plek van de 3D Cursor. Shift en D maakt een kopie, X gooit weg."
+  hoe:
+    - "Klik op Verder voor het volgende hoofdstuk."

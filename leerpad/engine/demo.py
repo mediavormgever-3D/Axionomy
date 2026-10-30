@@ -63,6 +63,12 @@ class Demo:
         self.objecten.append(obj.name)
         return obj.name
 
+    def plank(self, plek=(0.0, 0.0, 1.0), afmeting=(1.0, 0.1, 2.0)):
+        obj = scene.maak_plank("Demo-plank", plek, afmeting)
+        obj.scale = (0.0, 0.0, 0.0)
+        self.objecten.append(obj.name)
+        return obj.name
+
     def _obj(self, naam):
         return bpy.data.objects.get(naam)
 
@@ -97,6 +103,22 @@ class Demo:
             if obj:
                 s = 1.0 - (1.0 - factor) * math.sin(math.pi * min(1.0, f))
                 obj.scale = (s, s, s)
+        self._actie(begin, duur, zet)
+
+    def draai_om(self, naam, begin, duur, graden, punt):
+        """Draai rond een verticale as door `punt`, zoals een deur om zijn scharnier."""
+        basis = {}
+
+        def zet(f):
+            obj = self._obj(naam)
+            if obj is None:
+                return
+            basis.setdefault("plek", obj.location.copy())
+            basis.setdefault("hoek", obj.rotation_euler.z)
+            hoek = math.radians(graden) * _zacht(f)
+            draai = Quaternion((0.0, 0.0, 1.0), hoek)
+            obj.location = Vector(punt) + draai @ (basis["plek"] - Vector(punt))
+            obj.rotation_euler.z = basis["hoek"] + hoek
         self._actie(begin, duur, zet)
 
     def rek(self, naam, begin, duur=1.2, as_="Z", factor=2.0):

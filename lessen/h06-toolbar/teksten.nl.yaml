@@ -1,0 +1,54 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Alles wat je met G, R en S deed, kan ook met de muis, via gereedschap in de Toolbar."
+  - "Sneltoetsen zijn sneller, gereedschap is makkelijker te zien. Je kiest zelf."
+
+move_tool:
+  waarom:
+    - "Links in beeld staat nu de Toolbar: een rij gereedschap. Het bovenste is selecteren; daarmee klik je objecten aan."
+  hoe:
+    - "Klik in de Toolbar op het gereedschap met de vier pijlen. Dat heet Move."
+move_tool_hint:
+  - "De Toolbar is de smalle rij knoppen helemaal links. Het Move-gereedschap is de tweede knop: vier pijlen in een kruis."
+
+move_slepen:
+  waarom:
+    - "Met het Move-gereedschap verschijnen de pijlen vanzelf bij een geselecteerd object, ook als je verder niets indrukt."
+  hoe:
+    - "Klik op de kubus en sleep aan een pijl. Je kunt ook ergens anders in het beeld slepen: dan gaat de kubus vrij mee."
+move_slepen_hint:
+  - "Is de kubus niet oranje? Klik er eerst op. Houd dan de linkermuisknop vast op een pijl en sleep minstens één meter."
+
+rotate_tool:
+  waarom:
+    - "Onder Move staat Rotate: hetzelfde als R, maar met ringen om aan te draaien."
+  hoe:
+    - "Klik op Rotate in de Toolbar en sleep aan een gekleurde ring om de kubus te draaien."
+rotate_tool_hint:
+  - "Rotate is de knop met de ronde pijl. Pak dan een rode, groene of blauwe ring en sleep langs de ring."
+
+scale_tool:
+  waarom:
+    - "Daaronder staat Scale: hetzelfde als S, met handvatten om aan te trekken."
+  hoe:
+    - "Klik op Scale in de Toolbar en sleep aan een handvat om de kubus groter of kleiner te maken."
+scale_tool_hint:
+  - "Scale is de knop met het vierkantje en de pijl. Sleep aan een gekleurd blokje voor één as, of aan de witte ring voor alle kanten."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Maak van een nieuwe kubus een blok dat precies in het blauwe vak past: verplaatsen én schalen."
+  hoe:
+    - "Gebruik het gereedschap in de Toolbar, of de sneltoetsen. Allebei mag."
+    - "Controleer van voren, van opzij en van boven."
+eindopdracht_hint:
+  - "Het vak is anderhalve meter lang, en een halve meter breed en hoog. Schaal eerst met S en de as en een getal, en zet het blok dan op zijn plek met G."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! In de Toolbar staan Move, Rotate en Scale: dezelfde handelingen als G, R en S, maar met de muis."
+    - "Professionals gebruiken vaak sneltoetsen omdat dat sneller gaat. Kies wat voor jou werkt."
+  hoe:
+    - "Klik op Verder voor het volgende hoofdstuk."

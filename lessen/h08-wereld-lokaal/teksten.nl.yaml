@@ -1,0 +1,45 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "De wereld heeft assen, maar elk object heeft ook zijn eigen assen."
+  - "Staat een object schuin, dan wijzen zijn assen een andere kant op dan die van de wereld."
+
+globaal:
+  waarom:
+    - "Deze plank staat schuin. Als je hem met G en X verplaatst, gaat hij langs de rode as van de wereld, niet langs zijn eigen lengte."
+  hoe:
+    - "Klik op de plank en verplaats hem met G en X minstens een meter. Kijk hoe hij scheef wegschuift."
+globaal_hint:
+  - "Klik op de plank, druk op G en dan op X, beweeg de muis en klik. Of typ G, X, 1 en Enter."
+
+orientatie:
+  waarom:
+    - "Bovenin de viewport staat nu de knop Transform Orientation. Global zijn de assen van de wereld. Local zijn de eigen assen van het object."
+  hoe:
+    - "Klik op de knop en kies Local."
+orientatie_hint:
+  - "De knop staat bovenin, links van Pivot Point. Er staat nu Global op. Klik erop en kies Local."
+
+lokaal:
+  waarom:
+    - "Kijk naar de pijlen van de plank: die wijzen nu langs de plank zelf. Zo verschuif je iets langs zijn eigen lengte."
+  hoe:
+    - "Sleep aan de rode pijl en verschuif de plank minstens een meter in de lengte."
+lokaal_hint:
+  - "Is de plank niet oranje? Klik er eerst op. Pak de punt van de rode pijl en sleep. De plank glijdt nu recht in zijn eigen richting."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Schuif een nieuwe plank in zijn eigen lengte naar de oranje stip, zonder dat hij scheef wegschuift."
+  hoe:
+    - "Klik op de plank en verschuif hem met de rode pijl, in Local. De stip ligt precies vier meter verderop."
+eindopdracht_hint:
+  - "Staat Transform Orientation op Local? Sleep dan aan de rode pijl tot het midden van de plank op de stip ligt. Bekijk het van boven."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! Global zijn de assen van de wereld; Local zijn de eigen assen van het object."
+    - "Bij een schuin object kies je Local om het langs zijn eigen richting te verschuiven, te draaien of te schalen."
+  hoe:
+    - "Klik op Verder voor het volgende hoofdstuk."

@@ -1,0 +1,54 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Een deur draait niet om zijn midden, maar om de scharnieren aan de zijkant."
+  - "Waar iets omheen draait, kun je in Blender zelf kiezen."
+
+origin:
+  waarom:
+    - "Dit is een deur. Elk object heeft een eigen middelpunt: de Origin. Dat is het kleine oranje stipje dat je ziet als het object geselecteerd is."
+  hoe:
+    - "Klik op de deur en zoek het oranje stipje in het midden."
+origin_hint:
+  - "Klik één keer op de deur. Het stipje zit precies in het midden van de deur."
+
+draaien_om_origin:
+  waarom:
+    - "Draaien gaat altijd rond een punt. Zonder iets in te stellen is dat de Origin."
+  hoe:
+    - "Draai de deur met R en Z. Zie je dat hij om zijn midden draait, als een draaideur?"
+draaien_om_origin_hint:
+  - "R, dan Z, dan de muis in een boog bewegen en klikken. Of typ R, Z, 45 en Enter."
+
+cursor:
+  waarom:
+    - "In het midden van de wereld staat nu een rood-wit rondje: de 3D Cursor. Het is een markeerpunt dat je zelf neerzet."
+  hoe:
+    - "Houd Shift ingedrukt en klik met de rechtermuisknop op de deur. De 3D Cursor springt naar die plek op de deur."
+cursor_hint:
+  - "Eerst Shift vasthouden, dan met de rechtermuisknop op de deur klikken, niet met de linker. Klik je naast een object, dan komt de 3D Cursor op een onverwachte diepte te staan."
+
+pivot:
+  waarom:
+    - "Bovenin de viewport staat nu een knop: Pivot Point. Daar kies je rond welk punt Blender draait en schaalt."
+  hoe:
+    - "Klik op de knop Pivot Point en kies 3D Cursor."
+pivot_hint:
+  - "De knop staat bovenin de viewport, in de nieuwe balk. Klik erop; er opent een lijstje. Kies daar 3D Cursor."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Laat de deur scharnieren: hij moet een kwartslag opendraaien om zijn linkerrand, waar de oranje stip staat."
+  hoe:
+    - "Zet de 3D Cursor met Shift en de rechtermuisknop op de linkerrand van de deur, bij de stip. Zorg dat Pivot Point op 3D Cursor staat."
+    - "Klik op de deur en draai hem met R, Z en 90."
+eindopdracht_hint:
+  - "Kijk van boven en zoom in, dan raak je de rand beter. Klik met Shift en de rechtermuisknop zo dicht mogelijk bij de stip. Draai dan met R, Z, 90, Enter."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! Elk object heeft een Origin. De 3D Cursor zet je met Shift en de rechtermuisknop."
+    - "Met Pivot Point kies je waar Blender omheen draait en schaalt: de Origin, of bijvoorbeeld de 3D Cursor. Zo maak je scharnieren."
+  hoe:
+    - "Klik op Verder voor het volgende hoofdstuk."

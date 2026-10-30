@@ -8,6 +8,9 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Versies
 - Bouwfase 2, blok A: H03 *Standpunten* (Navigation gizmo, Orthographic/Perspective), H04 *Draaien* (R, R + as, graden typen; pijl naar een doel), H05 *Schalen* (S, S + as, factor typen; van kubus naar plank).
 - Motor: navigatie-gizmo als ontgrendelbare gizmo; predicaten `perspectief`, `gedraaid`, `geschaald`, `schaal_bij`, `wijst_naar`; stapoptie `nieuwe_scene` (D-35); een doelvak kan een object volgen; demo-hulpen `aanzicht`, `rek`, `kantel`, `pijl`.
 - Scenariotest H03–H05 (36 controles, met echte klikken op de Navigation gizmo); headless tests 22.
+- Bouwfase 2, blok B: H06 *De Toolbar* (Move, Rotate, Scale), H07 *Het draaipunt* (Origin, 3D Cursor, Pivot Point; deur laten scharnieren), H08 *Wereld en lokaal* (Transform Orientation), H09 *Meer vormen* (Add-menu, Shift+D, X; toren bouwen), H10 *De Outliner* (selecteren, hernoemen, verbergen).
+- Motor: mechanismen `regio`, `gereedschap` (Toolbar met filter), `header` (Pivot Point, Transform Orientation), `menu` (gefilterd Add-menu) en `editor` (Outliner rechts); predicaten `gereedschap_actief`, `eigenschap` (veilig pad lezen), `cursor_bij`, `punt_van_object_bij`, `verplaatst_lokaal`, `aantal`, `meer_objecten`, `minder_objecten`, `hoogste_punt`, `verborgen`; beginscene-soorten plank, bol en cilinder; demo-hulpen `plank` en `draai_om`.
+- Scenariotest H06–H10 (43 controles), ook vanaf elk hoofdstuk te starten.
 
 ### Gewijzigd
 - Doelvakken worden altijd bovenop getekend (ook als ze in een object liggen).

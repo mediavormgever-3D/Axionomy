@@ -8,13 +8,24 @@ import bpy
 from mathutils import Matrix
 
 
-def maak_leeg():
-    """Alle objecten en hun losse meshes weg; de fabrieksscene heeft een kubus, camera en lamp."""
+def maak_leeg(instellingen_terug=True):
+    """Alle objecten, losse meshes en collections weg; de fabrieksscene heeft een kubus, camera,
+    lamp en een collection "Collection". Instellingen die een vorig hoofdstuk kan hebben veranderd
+    (3D Cursor, pivot, oriëntatie) gaan terug naar de fabrieksstand."""
     for obj in list(bpy.data.objects):
         bpy.data.objects.remove(obj)
     for mesh in list(bpy.data.meshes):
         if mesh.users == 0:
             bpy.data.meshes.remove(mesh)
+    for collection in list(bpy.data.collections):
+        bpy.data.collections.remove(collection)
+    if not instellingen_terug:
+        return
+    scene = bpy.context.scene
+    scene.cursor.location = (0.0, 0.0, 0.0)
+    scene.cursor.rotation_euler = (0.0, 0.0, 0.0)
+    scene.tool_settings.transform_pivot_point = "MEDIAN_POINT"
+    scene.transform_orientation_slots[0].type = "GLOBAL"
 
 
 def maak_kubus(naam, plek=(0.0, 0.0, 0.0), grootte=2.0, onderverdeling=0):
@@ -52,13 +63,53 @@ def maak_pijl(naam, plek=(0.0, 0.0, 0.0)):
     return obj
 
 
-def bouw_beginscene(les):
-    maak_leeg()
+def _maak_mesh(naam, plek, vul):
+    mesh = bpy.data.meshes.new(naam)
+    bm = bmesh.new()
+    vul(bm)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(naam, mesh)
+    obj.location = plek
+    bpy.context.scene.collection.objects.link(obj)
+    return obj
+
+
+def maak_plank(naam, plek=(0.0, 0.0, 0.0), afmeting=(2.0, 0.5, 0.1)):
+    """Een balk met de gegeven afmetingen (X, Y, Z in meters), origin in het midden."""
+    return _maak_mesh(naam, plek, lambda bm: bmesh.ops.create_cube(
+        bm, size=1.0, matrix=Matrix.Diagonal((*afmeting, 1.0))))
+
+
+def maak_bol(naam, plek=(0.0, 0.0, 0.0)):
+    """Zoals Add ▸ Mesh ▸ UV Sphere (straal 1 m)."""
+    return _maak_mesh(naam, plek, lambda bm: bmesh.ops.create_uvsphere(bm, u_segments=32, v_segments=16, radius=1.0))
+
+
+def maak_cilinder(naam, plek=(0.0, 0.0, 0.0)):
+    """Zoals Add ▸ Mesh ▸ Cylinder (straal 1 m, hoogte 2 m)."""
+    return _maak_mesh(naam, plek, lambda bm: bmesh.ops.create_cone(
+        bm, cap_ends=True, segments=32, radius1=1.0, radius2=1.0, depth=2.0))
+
+
+def bouw_beginscene(les, instellingen_terug=True):
+    """De beginscene van een hoofdstuk. Met `instellingen_terug=False` (een verse scene binnen een
+    hoofdstuk) blijven 3D Cursor, Pivot Point en oriëntatie zoals de student ze net zette."""
+    maak_leeg(instellingen_terug)
     for item in les.get("beginscene", []) or []:
+        plek = item.get("plek", (0.0, 0.0, 0.0))
         if item["soort"] == "kubus":
-            maak_kubus(item["naam"], item.get("plek", (0.0, 0.0, 0.0)))
+            obj = maak_kubus(item["naam"], plek)
         elif item["soort"] == "pijl":
-            maak_pijl(item["naam"], item.get("plek", (0.0, 0.0, 0.0)))
+            obj = maak_pijl(item["naam"], plek)
+        elif item["soort"] == "plank":
+            obj = maak_plank(item["naam"], plek, item.get("afmeting", (2.0, 0.5, 0.1)))
+        elif item["soort"] == "bol":
+            obj = maak_bol(item["naam"], plek)
+        else:
+            obj = maak_cilinder(item["naam"], plek)
+        if "rotatie" in item:
+            obj.rotation_euler = [math.radians(g) for g in item["rotatie"]]
     for obj in bpy.context.scene.objects:
         obj.select_set(False)
     bpy.context.view_layer.objects.active = None

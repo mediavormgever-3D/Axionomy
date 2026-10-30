@@ -14,12 +14,11 @@ import bpy
 # Gizmo's die een les kan ontgrendelen; de rest blijft altijd uit.
 OBJECT_GIZMOS = ("show_gizmo_object_translate", "show_gizmo_object_rotate", "show_gizmo_object_scale")
 GIZMOS = OBJECT_GIZMOS + ("show_gizmo_navigate",)
-_ALTIJD_UIT_GIZMOS = ("show_gizmo_tool",
-                      "show_gizmo_camera_lens", "show_gizmo_camera_dof_distance",
+_ALTIJD_UIT_GIZMOS = ("show_gizmo_camera_lens", "show_gizmo_camera_dof_distance",
                       "show_gizmo_light_size", "show_gizmo_light_look_at",
                       "show_gizmo_empty_image", "show_gizmo_empty_force_field", "show_gizmo_modifier")
-_OVERLAY_ONTGRENDELBAAR = ("show_axis_x", "show_axis_y", "show_axis_z")
-_OVERLAY_UIT = ("show_cursor", "show_text", "show_stats")
+# Overlays die standaard uit staan; een les kan ze aanzetten (bijv. de 3D Cursor in H07).
+_OVERLAY_BASIS_UIT = ("show_axis_x", "show_axis_y", "show_axis_z", "show_cursor", "show_text", "show_stats")
 
 
 def zet_voorkeuren():
@@ -68,9 +67,10 @@ def zet_scherm(window, interface):
                 continue
             _zet(area, "show_menus", False)
             space = area.spaces.active
-            for naam in ("show_region_header", "show_region_toolbar", "show_region_ui",
-                         "show_region_tool_header", "show_region_hud"):
-                _zet(space, naam, False)
+            _zet(space, "show_region_header", bool(interface.header))
+            _zet(space, "show_region_toolbar", "show_region_toolbar" in interface.regio)
+            for naam in ("show_region_ui", "show_region_tool_header", "show_region_hud"):
+                _zet(space, naam, naam in interface.regio)
 
             for naam in GIZMOS:
                 _zet(space, naam, naam in interface.gizmos)
@@ -79,16 +79,43 @@ def zet_scherm(window, interface):
             # De object-pijlen zijn een "context"-gizmo: zonder deze vlag tekent Blender ze niet
             # (transform_gizmo_3d.cc, WIDGETGROUP_gizmo_poll_context).
             _zet(space, "show_gizmo_context", bool(interface.gizmos & set(OBJECT_GIZMOS)))
-            _zet(space, "show_gizmo", bool(interface.gizmos))
+            # Gereedschap in de Toolbar (Move, Rotate, Scale) heeft zijn eigen gizmo.
+            _zet(space, "show_gizmo_tool", bool(interface.gereedschappen))
+            _zet(space, "show_gizmo", bool(interface.gizmos or interface.gereedschappen))
 
             ov = space.overlay
             _zet(ov, "show_overlays", True)
             _zet(ov, "show_floor", True)
-            for naam in _OVERLAY_ONTGRENDELBAAR:
+            for naam in _OVERLAY_BASIS_UIT:
                 _zet(ov, naam, bool(interface.overlay.get(naam, False)))
-            for naam in _OVERLAY_UIT:
-                _zet(ov, naam, False)
             area.tag_redraw()
+        for area in screen.areas:
+            if area.type == 'OUTLINER':
+                # Zonder header: geen weergavemodus (zoals Data API) en geen filter.
+                _zet(area.spaces.active, "show_region_header", False)
+
+
+def zet_editors(window, interface):
+    """Maak of sluit extra editors naast de viewport (nu: de Outliner rechts)."""
+    screen = window.screen
+    outliners = [area for area in screen.areas if area.type == 'OUTLINER']
+    if "OUTLINER" in interface.editors and not outliners:
+        area, _, _ = viewport(window)
+        if area is None:
+            return
+        bestaand = {a.as_pointer() for a in screen.areas}
+        with bpy.context.temp_override(window=window, screen=screen, area=area):
+            bpy.ops.screen.area_split(direction='VERTICAL', factor=0.78)
+        # Het nieuwe gebied herkennen we aan zijn pointer: direct na het splitsen kloppen de
+        # posities (x, width) nog niet, dus "het rechtse gebied" kiezen ging mis (gemeten).
+        nieuw = next(a for a in screen.areas if a.as_pointer() not in bestaand)
+        with bpy.context.temp_override(window=window, screen=screen):
+            nieuw.type = 'OUTLINER'
+    elif "OUTLINER" not in interface.editors and outliners:
+        for area in outliners:
+            with bpy.context.temp_override(window=window, screen=screen, area=area):
+                if bpy.ops.screen.area_close.poll():
+                    bpy.ops.screen.area_close()
 
 
 def viewport(window):

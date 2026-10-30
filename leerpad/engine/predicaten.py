@@ -44,11 +44,14 @@ class Omgeving:
     start_plek: dict = field(default_factory=dict)      # naam → Vector bij stapbegin
     start_rotatie: dict = field(default_factory=dict)   # naam → Quaternion (wereld) bij stapbegin
     start_schaal: dict = field(default_factory=dict)    # naam → Vector bij stapbegin
+    start_objecten: dict = field(default_factory=dict)  # naam → SimpleNamespace(name, type) bij stapbegin
     gebeurtenissen: set = field(default_factory=set)
     geheugen: dict = field(default_factory=dict)
     modaal: set = field(default_factory=set)            # namen van lopende modale operators
     projecteer: object = None                           # punt → (x, y) in de viewport, of None
     regiogrootte: tuple = (1, 1)
+    scene: object = None                                # bpy.types.Scene (voor eigenschap en 3D Cursor)
+    gereedschap: str = ""                               # actief gereedschap in Object Mode, bijv. builtin.move
 
 
 def operatornaam(naam):
@@ -280,6 +283,103 @@ def wijst_naar(arg, omg):
     if richting.length < 1e-6 or doel.length < 1e-6:
         return False
     return math.degrees(richting.angle(doel)) <= arg.get("marge", 8)
+
+
+def gereedschap_actief(arg, omg):
+    return omg.gereedschap == arg
+
+
+def _lees_pad(pad, omg):
+    """'scene.tool_settings.transform_pivot_point' veilig uitlezen: alleen attributen, geen eval."""
+    delen = pad.split(".")
+    if delen[0] != "scene" or omg.scene is None:
+        return None
+    waarde = omg.scene
+    for deel in delen[1:]:
+        index = None
+        if deel.endswith("]") and "[" in deel:  # bijv. transform_orientation_slots[0]
+            deel, index = deel[:-1].split("[", 1)
+        if deel.startswith("_") or not hasattr(waarde, deel):
+            return None
+        waarde = getattr(waarde, deel)
+        if index is not None:
+            if not index.isdigit() or int(index) >= len(waarde):
+                return None
+            waarde = waarde[int(index)]
+    return waarde
+
+
+def eigenschap(arg, omg):
+    waarde = _lees_pad(arg["pad"], omg)
+    if waarde is None:
+        return False
+    if "is" in arg and waarde != arg["is"]:
+        return False
+    if "groter_dan" in arg and not waarde > arg["groter_dan"]:
+        return False
+    if "kleiner_dan" in arg and not waarde < arg["kleiner_dan"]:
+        return False
+    return True
+
+
+def cursor_bij(arg, omg):
+    return omg.scene is not None and (omg.scene.cursor.location - Vector(arg["punt"])).length <= arg["afstand"]
+
+
+def punt_van_object_bij(arg, omg):
+    """Een punt van het object (in zijn eigen coördinaten) ligt op een plek in de wereld (bijv. een scharnier)."""
+    obj = omg.objecten.get(arg["object"])
+    if obj is None:
+        return False
+    return (obj.matrix_world @ Vector(arg["lokaal"]) - Vector(arg["punt"])).length <= arg["afstand"]
+
+
+def verplaatst_lokaal(arg, omg):
+    """Verplaatst langs de eigen (lokale) as van het object, niet schuin daarop."""
+    verschil = _verschil(arg, omg)
+    if verschil is None:
+        return False
+    obj = omg.objecten[arg["object"]]
+    as_ = (obj.matrix_world.to_3x3() @ AS[arg["as"]]).normalized()
+    langs = verschil.dot(as_)
+    dwars = (verschil - as_ * langs).length
+    return abs(langs) >= arg["minimaal"] and dwars <= arg.get("marge", 0.05)
+
+
+def _past(obj, arg):
+    if "soort" in arg and obj.type != arg["soort"]:
+        return False
+    return "naam_begint" not in arg or obj.name.startswith(arg["naam_begint"])
+
+
+def aantal(arg, omg):
+    n = sum(_past(obj, arg) for obj in omg.objecten.values())
+    return n >= arg.get("minimaal", 0) and n <= arg.get("maximaal", 10 ** 9)
+
+
+def meer_objecten(arg, omg):
+    """Er zijn minstens `minimaal` objecten bijgekomen sinds het stapbegin (bijv. Shift+D)."""
+    nu = sum(_past(obj, arg) for obj in omg.objecten.values())
+    begin = sum(_past(obj, arg) for obj in omg.start_objecten.values())
+    return nu - begin >= arg["minimaal"]
+
+
+def minder_objecten(arg, omg):
+    return len(omg.start_objecten) - len(omg.objecten) >= arg["minimaal"]
+
+
+def hoogste_punt(arg, omg):
+    """Het hoogste punt van alle zichtbare meshes (bijv. een toren van blokken)."""
+    hoogste = -1e9
+    for obj in omg.objecten.values():
+        if obj.type == 'MESH' and not obj.hide_get():
+            hoogste = max([hoogste] + [(obj.matrix_world @ Vector(hoek)).z for hoek in obj.bound_box])
+    return hoogste >= arg["minimaal"]
+
+
+def verborgen(arg, omg):
+    obj = omg.objecten.get(arg["object"])
+    return obj is not None and obj.hide_get()
 
 
 def modaal_geannuleerd(arg, omg):

@@ -12,13 +12,14 @@ stap en schuift hij de ondertitels door. Een stap is klaar als (D-07, D-29):
 """
 
 import time
+from types import SimpleNamespace
 
 import bpy
 from bpy.app.handlers import persistent
 from bpy_extras import view3d_utils
 
 from .. import NAAM
-from ..ui import aanwijzen, leerpadbalk, ondertitels
+from ..ui import aanwijzen, leerpadbalk, ondertitels, viewport
 from . import (audio, demo as demomodule, kaart, lesloader, onthulling, predicaten, scene,
                sneltoetsen, ui_register, vangnet, voortgang)
 
@@ -94,6 +95,7 @@ class Motor:
         tijdelijk_uit = (self.stap or {}).get("tijdelijk_uit", []) if self.modus in ("stap", "goed") else []
         self.interface = ui_register.bereken(self.register, self.ontgrendeld(), tijdelijk_uit)
         for w in bpy.context.window_manager.windows:
+            onthulling.zet_editors(w, self.interface)
             onthulling.zet_scherm(w, self.interface)
         sneltoetsen.pas_whitelist_toe(self.interface.toetsen)
         leerpadbalk.ververs()
@@ -132,9 +134,14 @@ class Motor:
         les = self.les
         voortgang.hoofdstuk(self.voortgang, les["id"])
         self.voortgang["huidig"] = {"hoofdstuk": les["id"], "stap": stap}
-        _, _, space = onthulling.viewport(window)
+        area, _, space = onthulling.viewport(window)
         with bpy.context.temp_override(window=window, screen=window.screen):
             scene.bouw_beginscene(les)
+        if area is not None:
+            # Elk hoofdstuk begint met het gewone selectiegereedschap: met bijv. Scale actief tekent
+            # Blender de Move gizmo niet (de tool heeft dan een eigen gizmo).
+            with bpy.context.temp_override(window=window, screen=window.screen, area=area):
+                bpy.ops.wm.tool_set_by_id(name="builtin.select_box", space_type='VIEW_3D')
         if space is not None:
             vangnet.zet_beginbeeld(space, les)
         scene.undo_punt(window, f"{NAAM}: begin {les['id']}")
@@ -155,7 +162,7 @@ class Motor:
         if stap.get("nieuwe_scene") and window is not None and momentopname:
             # Bijv. een eindopdracht met een verse kubus; niet na Reset stap (dan komt de momentopname).
             with bpy.context.temp_override(window=window, screen=window.screen):
-                scene.bouw_beginscene(self.les)
+                scene.bouw_beginscene(self.les, instellingen_terug=False)
             scene.undo_punt(window, f"{NAAM}: nieuwe scene")
         self.pas_ui_toe()
         if stap.get("beginbeeld") and window is not None:  # bijv. een eindopdracht begint met overzicht
@@ -277,6 +284,9 @@ class Motor:
         omg.kijk = predicaten.Kijk.van(rv3d)
         omg.objecten = {obj.name: obj for obj in window.scene.objects}
         omg.modaal = {op.bl_idname for op in window.modal_operators if not op.bl_idname.startswith("LEERPAD_OT")}
+        omg.scene = window.scene
+        tool = window.workspace.tools.from_space_view3d_mode('OBJECT', create=False)
+        omg.gereedschap = tool.idname if tool else ""
         omg.projecteer = lambda punt: view3d_utils.location_3d_to_region_2d(region, rv3d, punt)
         omg.regiogrootte = (max(1, region.width), max(1, region.height))
         if begin:
@@ -284,6 +294,8 @@ class Motor:
             omg.start_plek = {naam: obj.location.copy() for naam, obj in omg.objecten.items()}
             omg.start_rotatie = {naam: obj.matrix_world.to_quaternion() for naam, obj in omg.objecten.items()}
             omg.start_schaal = {naam: obj.scale.copy() for naam, obj in omg.objecten.items()}
+            # Alleen naam en type bewaren: na Ctrl+Z of Reset stap bestaan de objecten zelf niet meer.
+            omg.start_objecten = {naam: SimpleNamespace(name=naam, type=obj.type) for naam, obj in omg.objecten.items()}
         return True
 
     def gebeurtenis(self, naam):
@@ -531,6 +543,7 @@ def _na_undo(_dummy):
 def register():
     onthulling.zet_voorkeuren()
     leerpadbalk.register()
+    viewport.register()
     ondertitels.register()
     aanwijzen.register()
     bpy.app.handlers.load_post.append(_na_laden)
@@ -552,4 +565,5 @@ def unregister():
     sneltoetsen.herstel()
     aanwijzen.unregister()
     ondertitels.unregister()
+    viewport.unregister()
     leerpadbalk.unregister()

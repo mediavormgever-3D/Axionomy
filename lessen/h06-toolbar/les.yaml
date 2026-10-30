@@ -1,0 +1,67 @@
+id: h06-toolbar
+nummer: 6
+titel: De Toolbar
+leerdoel: Je kunt verplaatsen, draaien en schalen met het gereedschap in de Toolbar, als alternatief voor G, R en S.
+vereist: [h05-schalen]
+demo: demo.py
+beginscene:
+  - {soort: kubus, naam: Cube}
+
+stappen:
+  - id: move-tool
+    tekst: move_tool
+    nieuw: gereedschap.verplaats
+    klaar_als: {gereedschap_actief: builtin.move}
+    hint: {na_seconden: 20, tekst: move_tool_hint}
+
+  - id: move-slepen
+    tekst: move_slepen
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als:
+      een_van:
+        - {verplaatst: {object: Cube, as: X, minimaal: 1.0}}
+        - {verplaatst: {object: Cube, as: Y, minimaal: 1.0}}
+        - {verplaatst: {object: Cube, as: Z, minimaal: 1.0}}
+    hint: {na_seconden: 25, tekst: move_slepen_hint}
+
+  - id: rotate-tool
+    tekst: rotate_tool
+    nieuw: gereedschap.draai
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {gedraaid: {object: Cube, minimaal: 30}}
+    hint: {na_seconden: 25, tekst: rotate_tool_hint}
+
+  - id: scale-tool
+    tekst: scale_tool
+    nieuw: gereedschap.schaal
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als:
+      een_van:
+        - {geschaald: {object: Cube, verschil: 0.3}}
+        - {geschaald: {object: Cube, as: X, verschil: 0.3}}
+        - {geschaald: {object: Cube, as: Y, verschil: 0.3}}
+        - {geschaald: {object: Cube, as: Z, verschil: 0.3}}
+    hint: {na_seconden: 25, tekst: scale_tool_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    nieuwe_scene: true
+    beginbeeld: true
+    vereist_scene: {bestaat: {object: Cube}}
+    aanwijzen: {doos: {midden: [3, 1, 0.5], grootte: [1.5, 0.5, 0.5]}}
+    klaar_als:
+      alle:
+        - {positie_bij: {object: Cube, punt: [3, 1, 0.5], afstand: 0.15}}
+        - {schaal_bij: {object: Cube, schaal: [1.5, 0.5, 0.5], marge: 0.1}}
+    hint: {na_seconden: 60, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: het gereedschap", hoofdstuk: h06-toolbar, stap: move-tool}
+      - {titel: "Nog eens: schalen met S (H05)", hoofdstuk: h05-schalen, stap: s-as}
+    verdieping:
+      - {titel: "Blender Manual: de Toolbar", url: "https://docs.blender.org/manual/en/5.2/editors/3dview/toolbar/index.html"}

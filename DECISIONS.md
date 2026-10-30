@@ -199,3 +199,23 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 **Status:** Genomen
 **Keuze:** `punt_dichtbij` en `punten_bekeken` rekenen met de kijkrichting en de afstand (binnen ± 10° bij `midden: 0.5`), niet met de projectie op het scherm.
 **Reden:** Blender werkt de projectiematrix pas bij met de volgende tekenbeurt. Wordt het venster even niet getekend (bedekt), dan telden stippen niet [Zeker, gemeten]. De nieuwe meting is ook onafhankelijk van venstergrootte en beeldverhouding.
+
+### D-37 Header van de viewport: alleen draw() vervangen, de klasse blijft
+**Status:** Genomen (Bouwfase 2, blok B)
+**Keuze:** Voor de header van de 3D-viewport vervangt de motor alleen `VIEW3D_HT_header.draw`; de klasse blijft geregistreerd. Ook de Toolbar (`tools_from_context`) en het Add-menu (`VIEW3D_MT_add.draw`) krijgen een filter in plaats van een vervanging.
+**Reden:** Add-ons hangen bij het starten iets aan de header (Cycles: `VIEW3D_HT_header.append`). Met de klasse weg mislukte het registreren van Cycles [Zeker, gemeten]; dan zou renderen in H27 niet werken. Bij de Topbar speelt dit niet.
+
+### D-38 Outliner: alleen kijken, klikken, hernoemen en het oogje
+**Status:** Genomen
+**Keuze:** De Outliner verschijnt rechts (22%), zonder header. Open: aanwijzen, klikken (selecteren), uitklappen, dubbelklik (hernoemen) en de knoppen in de regel (oogje). Dicht: slepen (ouder maken, verplaatsen naar een collection), rechtsklik, Delete/X, A, H, C en de weergavemodus.
+**Reden:** Slepen in de Outliner maakt ouder-kindrelaties; dat komt pas in H12. De weergavemodus *Data API* zou alles openzetten. Het oogje is een knop en dus niet via de whitelist dicht te zetten; dat is ook de bedoeling, want het hoort bij H10.
+
+### D-39 De 3D Cursor zet je op een object, niet op een leeg stuk grid
+**Status:** Genomen (didactiek H07, H09)
+**Keuze:** De teksten laten de student de 3D Cursor met Shift + rechtsklik op een object zetten.
+**Reden:** Op een leeg stuk grid zet Blender de cursor op dezelfde kijkdiepte als ervoor, niet op de vloer. In de test kwam een kegel zo 2,7 m onder het grid terecht [Zeker, gemeten]. Op een object landt de cursor precies op het oppervlak.
+
+### D-40 Wat elk hoofdstuk terugzet
+**Status:** Genomen
+**Keuze:** Bij het begin van een hoofdstuk zet de motor terug: alle objecten en collections weg, 3D Cursor naar de oorsprong, Pivot Point *Median Point*, oriëntatie *Global*, en het gereedschap *Select Box*. Een verse scene binnen een hoofdstuk (`nieuwe_scene`) zet alleen de objecten terug.
+**Reden:** Met bijv. Scale actief tekent Blender de Move gizmo niet, en een Pivot Point op *3D Cursor* uit H07 zou H08 verwarrend maken. Binnen een hoofdstuk moet een instelling die de student net koos (Pivot Point in de eindopdracht van H07) juist blijven staan.

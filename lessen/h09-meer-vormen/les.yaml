@@ -1,0 +1,54 @@
+id: h09-meer-vormen
+nummer: 9
+titel: Meer vormen
+leerdoel: Je kunt nieuwe objecten toevoegen met het Add-menu (Shift+A), ze dupliceren met Shift+D en verwijderen met X.
+vereist: [h08-wereld-lokaal]
+demo: demo.py
+beginscene:
+  - {soort: kubus, naam: Cube}
+
+stappen:
+  - id: add-menu
+    tekst: add_menu
+    nieuw: menu.toevoegen
+    klaar_als: {meer_objecten: {minimaal: 1, naam_begint: Sphere}}
+    hint: {na_seconden: 25, tekst: add_menu_hint}
+
+  - id: op-de-cursor
+    tekst: op_de_cursor
+    klaar_als: {meer_objecten: {minimaal: 1, naam_begint: Cone}}
+    hint: {na_seconden: 30, tekst: op_de_cursor_hint}
+
+  - id: dupliceren
+    tekst: dupliceren
+    nieuw: toets.dupliceer
+    klaar_als: {meer_objecten: {minimaal: 1, soort: MESH}}
+    hint: {na_seconden: 25, tekst: dupliceren_hint}
+
+  - id: verwijderen
+    tekst: verwijderen
+    nieuw: toets.verwijder
+    klaar_als: {minder_objecten: {minimaal: 1}}
+    hint: {na_seconden: 25, tekst: verwijderen_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    beginbeeld: true
+    aanwijzen: {punt: [0, 0, 5]}
+    klaar_als:
+      alle:
+        - {aantal: {soort: MESH, minimaal: 3}}
+        - {hoogste_punt: {minimaal: 5}}
+    hint: {na_seconden: 60, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: het Add-menu", hoofdstuk: h09-meer-vormen, stap: add-menu}
+      - {titel: "Nog eens: de 3D Cursor (H07)", hoofdstuk: h07-draaipunt, stap: cursor}
+    verdieping:
+      - {titel: "Blender Manual: primitieven (Add ▸ Mesh)", url: "https://docs.blender.org/manual/en/5.2/modeling/meshes/primitives.html"}
+      - {titel: "Blender Manual: Duplicate", url: "https://docs.blender.org/manual/en/5.2/scene_layout/object/editing/duplicate.html"}

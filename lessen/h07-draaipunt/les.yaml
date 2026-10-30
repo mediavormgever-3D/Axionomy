@@ -1,0 +1,57 @@
+id: h07-draaipunt
+nummer: 7
+titel: Het draaipunt
+leerdoel: Je weet wat de origin van een object is, je kunt de 3D Cursor plaatsen en je kunt kiezen rond welk punt Blender draait (Pivot Point).
+vereist: [h06-toolbar]
+demo: demo.py
+beginscene:
+  - {soort: plank, naam: Door, afmeting: [1, 0.1, 2], plek: [0, 0, 1]}
+
+stappen:
+  - id: origin
+    tekst: origin
+    vereist_scene: {bestaat: {object: Door}}
+    klaar_als: {geselecteerd: {object: Door}}
+    hint: {na_seconden: 20, tekst: origin_hint}
+
+  - id: draaien-om-origin
+    tekst: draaien_om_origin
+    vereist_scene: {bestaat: {object: Door}}
+    klaar_als: {gedraaid: {object: Door, as: Z, minimaal: 30}}
+    hint: {na_seconden: 25, tekst: draaien_om_origin_hint}
+
+  - id: cursor
+    tekst: cursor
+    nieuw: cursor.3d
+    klaar_als: {niet: {cursor_bij: {punt: [0, 0, 0], afstand: 0.2}}}
+    hint: {na_seconden: 25, tekst: cursor_hint}
+
+  - id: pivot
+    tekst: pivot
+    nieuw: header.pivot
+    klaar_als: {eigenschap: {pad: scene.tool_settings.transform_pivot_point, is: CURSOR}}
+    hint: {na_seconden: 25, tekst: pivot_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    nieuwe_scene: true
+    beginbeeld: true
+    vereist_scene: {bestaat: {object: Door}}
+    aanwijzen: {punt: [-0.5, 0, 1]}
+    klaar_als:
+      alle:
+        - {gedraaid: {object: Door, as: Z, minimaal: 80, maximaal: 100}}
+        - {punt_van_object_bij: {object: Door, lokaal: [-0.5, 0, 0], punt: [-0.5, 0, 1], afstand: 0.15}}
+    hint: {na_seconden: 60, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: de 3D Cursor", hoofdstuk: h07-draaipunt, stap: cursor}
+      - {titel: "Nog eens: draaien met R (H04)", hoofdstuk: h04-draaien, stap: r-as}
+    verdieping:
+      - {titel: "Blender Manual: Pivot Point", url: "https://docs.blender.org/manual/en/5.2/editors/3dview/controls/pivot_point/index.html"}
+      - {titel: "Blender Manual: 3D Cursor", url: "https://docs.blender.org/manual/en/5.2/editors/3dview/3d_cursor.html"}

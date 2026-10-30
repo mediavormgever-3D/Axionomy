@@ -1,0 +1,47 @@
+id: h08-wereld-lokaal
+nummer: 8
+titel: Wereld en lokaal
+leerdoel: Je weet dat een object eigen (lokale) assen heeft, en je kunt kiezen of je verplaatst langs de assen van de wereld (Global) of van het object (Local).
+vereist: [h07-draaipunt]
+demo: demo.py
+beginscene:
+  - {soort: plank, naam: Plank, afmeting: [3, 0.5, 0.2], plek: [0, 0, 0.1], rotatie: [0, 0, 30]}
+
+stappen:
+  - id: globaal
+    tekst: globaal
+    vereist_scene: {bestaat: {object: Plank}}
+    klaar_als: {verplaatst: {object: Plank, as: X, minimaal: 1.0}}
+    hint: {na_seconden: 25, tekst: globaal_hint}
+
+  - id: orientatie
+    tekst: orientatie
+    nieuw: header.orientatie
+    klaar_als: {eigenschap: {pad: "scene.transform_orientation_slots[0].type", is: LOCAL}}
+    hint: {na_seconden: 25, tekst: orientatie_hint}
+
+  - id: lokaal
+    tekst: lokaal
+    vereist_scene: {bestaat: {object: Plank}}
+    klaar_als: {verplaatst_lokaal: {object: Plank, as: X, minimaal: 1.0, marge: 0.1}}
+    hint: {na_seconden: 30, tekst: lokaal_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    nieuwe_scene: true
+    beginbeeld: true
+    vereist_scene: {bestaat: {object: Plank}}
+    aanwijzen: {punt: [3.464, 2.0, 0.1]}
+    klaar_als: {positie_bij: {object: Plank, punt: [3.464, 2.0, 0.1], afstand: 0.2}}
+    hint: {na_seconden: 60, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: Local", hoofdstuk: h08-wereld-lokaal, stap: orientatie}
+      - {titel: "Nog eens: de Pivot Point (H07)", hoofdstuk: h07-draaipunt, stap: pivot}
+    verdieping:
+      - {titel: "Blender Manual: Transform Orientation", url: "https://docs.blender.org/manual/en/5.2/editors/3dview/controls/orientation.html"}

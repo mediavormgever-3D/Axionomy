@@ -38,6 +38,16 @@ PREDICATEN = {
     "geschaald": {"verplicht": {"object"}, "optioneel": {"as", "factor", "verschil", "marge"}},
     "schaal_bij": {"verplicht": {"object", "schaal"}, "optioneel": {"marge"}},
     "wijst_naar": {"verplicht": {"object", "punt"}, "optioneel": {"as", "marge"}},
+    "gereedschap_actief": "tekst",
+    "eigenschap": {"verplicht": {"pad"}, "optioneel": {"is", "groter_dan", "kleiner_dan"}},
+    "cursor_bij": {"verplicht": {"punt", "afstand"}, "optioneel": set()},
+    "punt_van_object_bij": {"verplicht": {"object", "lokaal", "punt", "afstand"}, "optioneel": set()},
+    "verplaatst_lokaal": {"verplicht": {"object", "as", "minimaal"}, "optioneel": {"marge"}},
+    "aantal": {"verplicht": set(), "optioneel": {"minimaal", "maximaal", "naam_begint", "soort"}},
+    "hoogste_punt": {"verplicht": {"minimaal"}, "optioneel": set()},
+    "verborgen": {"verplicht": {"object"}, "optioneel": set()},
+    "meer_objecten": {"verplicht": {"minimaal"}, "optioneel": {"naam_begint", "soort"}},
+    "minder_objecten": {"verplicht": {"minimaal"}, "optioneel": set()},
 }
 
 # Mechanisme → verplichte velden in het UI-register (§2.4). Elk item mag ook `toetsen` hebben.
@@ -46,7 +56,15 @@ MECHANISMEN = {
     "overlay": {"eigenschap"},
     "gizmo": {"eigenschap"},
     "leerpadknop": {"knop"},
+    "regio": {"eigenschap"},          # bijv. show_region_toolbar van de 3D-viewport
+    "gereedschap": {"tools"},         # tool-ID's in de Toolbar, bijv. builtin.move
+    "header": {"element"},            # element in de header van de 3D-viewport
+    "menu": {"menu", "items"},        # items in een menu, bijv. VIEW3D_MT_add
+    "editor": {"soort"},              # een extra editor naast de viewport, bijv. OUTLINER
 }
+
+HEADER_ELEMENTEN = {"pivot", "orientatie"}
+EDITORS = {"OUTLINER"}
 
 LEERPADKNOPPEN = {"beginbeeld"}
 
@@ -61,4 +79,4 @@ AANWIJZEN = {"punt", "punten", "doos", "assen"}
 
 LESVELDEN = {"id", "nummer", "titel", "leerdoel", "vereist", "demo", "beginscene", "beginbeeld", "stappen"}
 
-BEGINSCENE_SOORTEN = {"kubus", "pijl"}
+BEGINSCENE_SOORTEN = {"kubus", "pijl", "plank", "bol", "cilinder"}
