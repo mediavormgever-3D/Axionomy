@@ -35,6 +35,9 @@ def _valideer_register(register, fouten):
                 fouten.append(f"{plek}: onbekende Properties-tab {tab!r}")
         if mechanisme == "editor" and item.get("soort") not in schema.EDITORS:
             fouten.append(f"{plek}: onbekende editor {item.get('soort')!r}")
+        for les_id in item.get("alleen_in", []) or []:
+            if not isinstance(les_id, str) or "-" not in les_id:
+                fouten.append(f"{plek}: alleen_in bevat hoofdstuk-ID's, bijv. h21-normalen")
         if mechanisme == "menu" and not all(isinstance(i, dict) and i.get("operator") and i.get("tekst")
                                             for i in item.get("items", []) or []):
             fouten.append(f"{plek}: elk menu-item heeft operator en tekst")

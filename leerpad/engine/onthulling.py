@@ -20,7 +20,8 @@ _ALTIJD_UIT_GIZMOS = ("show_gizmo_camera_lens", "show_gizmo_camera_dof_distance"
                       "show_gizmo_light_size", "show_gizmo_light_look_at",
                       "show_gizmo_empty_image", "show_gizmo_empty_force_field", "show_gizmo_modifier")
 # Overlays die standaard uit staan; een les kan ze aanzetten (bijv. de 3D Cursor in H07).
-_OVERLAY_BASIS_UIT = ("show_axis_x", "show_axis_y", "show_axis_z", "show_cursor", "show_text", "show_stats")
+_OVERLAY_BASIS_UIT = ("show_axis_x", "show_axis_y", "show_axis_z", "show_cursor", "show_text", "show_stats",
+                      "show_face_orientation")
 
 
 def zet_voorkeuren():

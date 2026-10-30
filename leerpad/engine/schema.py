@@ -56,13 +56,19 @@ PREDICATEN = {
     # Edit Mode en de mesh zelf
     "modus_is": "tekst",
     "selectiemodus": "tekst",
-    "mesh_selectie": {"verplicht": {"object", "soort"}, "optioneel": {"minimaal", "maximaal", "alle_boven", "alle_onder"}},
+    "mesh_selectie": {"verplicht": {"object", "soort"}, "optioneel": {"minimaal", "maximaal", "alle_boven", "alle_onder", "alles"}},
     "mesh_aantal": {"verplicht": {"object", "soort"}, "optioneel": {"minimaal", "maximaal"}},
     "mesh_gegroeid": {"verplicht": {"object", "soort", "minimaal"}, "optioneel": set()},
     "mesh_vervormd": {"verplicht": {"object", "minimaal"}, "optioneel": set()},
     "hoogste_vertex": {"verplicht": {"object", "minimaal"}, "optioneel": set()},
     "punt_boven": {"verplicht": {"object", "hoogte", "breedte"}, "optioneel": set()},
     "mesh_breedte": {"verplicht": {"object", "as", "minimaal"}, "optioneel": set()},
+    "normalen_buiten": {"verplicht": {"object"}, "optioneel": set()},
+    "modifier": {"verplicht": {"object", "soort"}, "optioneel": set()},
+    "modifier_eigenschap": {"verplicht": {"object", "soort", "pad"}, "optioneel": {"is", "bij", "groter_dan", "kleiner_dan"}},
+    "glad": {"verplicht": {"object"}, "optioneel": set()},
+    "properties_tab": "tekst",
+    "hol": {"verplicht": {"object", "diepte"}, "optioneel": set()},
 }
 
 # Mechanisme → verplichte velden in het UI-register (§2.4). Elk item mag ook `toetsen` hebben.

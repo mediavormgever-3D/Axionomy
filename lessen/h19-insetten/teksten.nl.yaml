@@ -1,0 +1,36 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Een bak, een mok of een raam: allemaal vormen met een rand en een holte."
+  - "Die maak je met Inset: een kleiner vlak binnen een vlak, met een rand eromheen."
+
+inset:
+  waarom:
+    - "Inset maakt een kleiner vlak binnen het geselecteerde vlak, met een rand eromheen. Zo krijg je bijvoorbeeld de rand van een bak."
+  hoe:
+    - "Selecteer in Edit Mode het bovenvlak, druk op I en beweeg de muis naar het midden. Klik om te bevestigen."
+inset_hint:
+  - "Tab, 3, klik op de bovenkant. Wijs met de muis een eind van de kubus af, druk op I en beweeg naar het midden. Of typ I, 0.2 en Enter."
+
+naar_binnen:
+  waarom:
+    - "Het binnenvlak is nog geselecteerd. Als je dat naar beneden extrudeert, ontstaat een holte."
+  hoe:
+    - "Druk op E en beweeg de muis naar beneden, of typ E, min 1 en Enter. Kijk er schuin in."
+naar_binnen_hint:
+  - "Typ E, dan -1 (de mintoets en de 1), dan Enter. Draai het beeld om in de bak te kijken."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Maak van een nieuwe kubus een diepe bak met dunne wanden."
+  hoe:
+    - "Inset de bovenkant met een smalle rand, en extrudeer het binnenvlak bijna tot de bodem: minstens 1,6 meter diep."
+eindopdracht_hint:
+  - "Tab, 3, klik op de bovenkant. Typ I, 0.1, Enter. Typ dan E, -1.8, Enter."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! Met I maak je een rand binnen een vlak. Met inset en extrude naar binnen maak je een holte: een bak, een mok of een raamkozijn."
+  hoe:
+    - "Klik op Verder voor het volgende hoofdstuk."

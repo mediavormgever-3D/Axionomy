@@ -271,3 +271,65 @@ toets.loopcut:
   naam: Loop Cut (Ctrl+R)
   toetsen:
     - {keymap: Mesh, operator: mesh.loopcut_slide, toets: R, ctrl: true}
+
+# --- Insetten, bevelen, normalen, modifiers en spiegelen (H19–H23) ---------------------------
+
+toets.inset:
+  mechanisme: toets
+  naam: Inset Faces (I)
+  toetsen:
+    - {keymap: Mesh, operator: mesh.inset, toets: I}
+
+toets.bevel:
+  mechanisme: toets
+  naam: Bevel (Ctrl+B)
+  toetsen:
+    - {keymap: Mesh, operator: mesh.bevel, toets: B, ctrl: true}
+
+toets.alles:
+  mechanisme: toets
+  naam: Select All (A)
+  toetsen:
+    - {keymap: Mesh, operator: mesh.select_all, toets: A}
+
+overlay.face_orientation:
+  mechanisme: overlay
+  naam: Face Orientation
+  eigenschap: show_face_orientation
+  alleen_in: [h21-normalen]   # rood/blauw alleen in dit hoofdstuk; anders kleurt het elk model
+
+toets.normalen:
+  mechanisme: toets
+  naam: Recalculate Outside (Shift+N)
+  toetsen:
+    - {keymap: Mesh, operator: mesh.normals_make_consistent, toets: N, shift: true}
+
+tab.modifiers:
+  mechanisme: panel
+  naam: Modifier Properties
+  tabs: [MODIFIER]
+  panels: []          # de panels van deze tab worden (nog) niet gefilterd
+
+menu.modifier_subsurf:
+  mechanisme: menu
+  naam: Add Modifier ▸ Subdivision Surface
+  menu: OBJECT_MT_modifier_add
+  items:
+    - {operator: object.modifier_add, tekst: Subdivision Surface, icoon: MOD_SUBSURF, eigenschappen: {type: SUBSURF}}
+
+menu.modifier_mirror:
+  mechanisme: menu
+  naam: Add Modifier ▸ Mirror
+  menu: OBJECT_MT_modifier_add
+  items:
+    - {operator: object.modifier_add, tekst: Mirror, icoon: MOD_MIRROR, eigenschappen: {type: MIRROR}}
+
+menu.shade:
+  mechanisme: menu
+  naam: Shade Smooth / Shade Flat (rechtsklik)
+  menu: VIEW3D_MT_object_context_menu
+  items:
+    - {operator: object.shade_smooth, tekst: Shade Smooth}
+    - {operator: object.shade_flat, tekst: Shade Flat}
+  toetsen:
+    - {keymap: Object Mode, operator: wm.call_menu, toets: RIGHTMOUSE}

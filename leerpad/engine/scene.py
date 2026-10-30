@@ -112,6 +112,13 @@ def bouw_beginscene(les, instellingen_terug=True):
             obj.rotation_euler = [math.radians(g) for g in item["rotatie"]]
         if "schaal" in item:
             obj.scale = item["schaal"]
+        if item.get("omgedraaid"):  # een paar vlakken binnenstebuiten, om normalen te oefenen (H21)
+            bm = bmesh.new()
+            bm.from_mesh(obj.data)
+            bm.faces.ensure_lookup_table()
+            bmesh.ops.reverse_faces(bm, faces=bm.faces[:item["omgedraaid"]])
+            bm.to_mesh(obj.data)
+            bm.free()
     for obj in bpy.context.scene.objects:
         obj.select_set(False)
     bpy.context.view_layer.objects.active = None

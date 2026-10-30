@@ -62,6 +62,7 @@ class Omgeving:
     start_vertices: dict = field(default_factory=dict)  # naam → [Vector] (lokaal) bij stapbegin
     start_mesh_aantal: dict = field(default_factory=dict)  # naam → {VERT, EDGE, FACE} bij stapbegin
     _mesh: dict = field(default_factory=dict)           # cache per meting: naam → mesh-gegevens
+    properties_tab: str = ""                            # actieve tab van de Properties-editor
 
 
 def operatornaam(naam):
@@ -508,6 +509,8 @@ def mesh_selectie(arg, omg):
     n = len(sel) if arg["soort"] == "VERT" else sel
     if n < arg.get("minimaal", 1) or n > arg.get("maximaal", 10 ** 9):
         return False
+    if arg.get("alles") and n != m["aantal"][arg["soort"]]:
+        return False
     gekozen = [m["co"][i] for i in m["geselecteerd"]["VERT"]]
     if "alle_boven" in arg and not (gekozen and all(c.z > arg["alle_boven"] for c in gekozen)):
         return False
@@ -572,6 +575,75 @@ def mesh_breedte(arg, omg):
         return False
     i = "XYZ".index(arg["as"])
     return max(c[i] for c in co) - min(c[i] for c in co) >= arg["minimaal"]
+
+
+def _vlakken(obj):
+    """[(normaal, middelpunt)] in lokale coördinaten, ook in Edit Mode."""
+    if obj is None or obj.type != 'MESH':
+        return None
+    if obj.mode == 'EDIT':
+        bm = bmesh.from_edit_mesh(obj.data)
+        bm.normal_update()
+        return [(f.normal.copy(), f.calc_center_median()) for f in bm.faces]
+    return [(p.normal.copy(), p.center.copy()) for p in obj.data.polygons]
+
+
+def normalen_buiten(arg, omg):
+    """Alle normalen wijzen naar buiten (van het midden af). Klopt voor bolle vormen zoals een kubus of cilinder."""
+    vlakken = _vlakken(omg.objecten.get(arg["object"]))
+    if not vlakken:
+        return False
+    midden = sum((c for _, c in vlakken), Vector()) / len(vlakken)
+    return all(n.dot(c - midden) > 0 for n, c in vlakken)
+
+
+def _modifier(arg, omg):
+    obj = omg.objecten.get(arg["object"])
+    if obj is None:
+        return None
+    return next((m for m in obj.modifiers if m.type == arg["soort"]), None)
+
+
+def modifier(arg, omg):
+    return _modifier(arg, omg) is not None
+
+
+def modifier_eigenschap(arg, omg):
+    mod = _modifier(arg, omg)
+    waarde = _lees_pad(arg["pad"], omg, begin=mod) if mod is not None else None
+    if waarde is None:
+        return False
+    if "is" in arg and waarde != arg["is"]:
+        return False
+    if "bij" in arg and abs(waarde - arg["bij"]) > 1e-3:
+        return False
+    if "groter_dan" in arg and not waarde > arg["groter_dan"]:
+        return False
+    return "kleiner_dan" not in arg or waarde < arg["kleiner_dan"]
+
+
+def glad(arg, omg):
+    """Shade Smooth: alle vlakken glad getekend."""
+    obj = omg.objecten.get(arg["object"])
+    if obj is None or obj.type != 'MESH' or obj.mode == 'EDIT' or not obj.data.polygons:
+        return False
+    return all(p.use_smooth for p in obj.data.polygons)
+
+
+def properties_tab(arg, omg):
+    return omg.properties_tab == arg
+
+
+def hol(arg, omg):
+    """Er is een vlak dat omhoog wijst en minstens `diepte` onder de bovenkant ligt: een bak of mok."""
+    obj = omg.objecten.get(arg["object"])
+    vlakken = _vlakken(obj)
+    if not vlakken:
+        return False
+    rot = obj.matrix_world.to_3x3()
+    wereld = [((rot @ n).normalized(), obj.matrix_world @ c) for n, c in vlakken]
+    top = max(c.z for _, c in wereld)
+    return any(n.z > 0.9 and c.z < top - arg["diepte"] for n, c in wereld)
 
 
 def modaal_geannuleerd(arg, omg):

@@ -247,3 +247,13 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 **Status:** Genomen
 **Keuze:** Predicaten over vertices, edges en faces lezen in Edit Mode de bmesh van de editor (`bmesh.from_edit_mesh`), in Object Mode de mesh zelf. Meshes boven 50.000 vertices worden niet per tik gemeten.
 **Reden:** In Edit Mode staat de echte toestand niet in `obj.data` tot je Edit Mode verlaat; de student moet niet eerst Tab hoeven drukken om een stap te halen.
+
+### D-46 Interface-elementen die alleen in één hoofdstuk gelden
+**Status:** Genomen (Bouwfase 2, blok E)
+**Keuze:** Een item in het UI-register mag `alleen_in: [hoofdstuk-ID]` hebben. De rood-blauwe *Face Orientation*-overlay staat alleen in H21 aan.
+**Reden:** Een ontgrendeld element blijft normaal open. Face Orientation zou dan elk later model rood en blauw kleuren, ook bij materialen en renderen.
+
+### D-47 Modifiers en het rechtsklikmenu: gefilterde Blender-menu's
+**Status:** Genomen
+**Keuze:** *Add Modifier* (`OBJECT_MT_modifier_add`) en het rechtsklikmenu in Object Mode (`VIEW3D_MT_object_context_menu`) tonen alleen ontgrendelde items: Subdivision Surface (H22), Mirror (H23), Shade Smooth/Flat (H22). Menu-items kunnen eigenschappen meekrijgen (bijv. `type: SUBSURF`).
+**Reden:** Het echte menu heeft tientallen modifiers en het rechtsklikmenu tientallen opdrachten. Zoeken door te typen werkt alleen binnen het gefilterde menu [Zeker, getest].

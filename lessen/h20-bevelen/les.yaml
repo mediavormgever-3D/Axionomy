@@ -1,0 +1,48 @@
+id: h20-bevelen
+nummer: 20
+titel: Bevelen
+leerdoel: Je weet dat echte randen nooit messcherp zijn, en je kunt randen afronden met Bevel (Ctrl+B), met meer segmenten voor een rondere rand.
+vereist: [h19-insetten]
+demo: demo.py
+beginscene:
+  - {soort: kubus, naam: Cube, plek: [0, 0, 1]}
+
+stappen:
+  - id: bevel
+    tekst: bevel
+    nieuw: toets.bevel
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {mesh_gegroeid: {object: Cube, soort: FACE, minimaal: 1}}
+    hint: {na_seconden: 30, tekst: bevel_hint}
+
+  - id: segmenten
+    tekst: segmenten
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {mesh_gegroeid: {object: Cube, soort: FACE, minimaal: 3}}
+    hint: {na_seconden: 40, tekst: segmenten_hint}
+
+  - id: alles
+    tekst: alles
+    nieuw: toets.alles
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {mesh_selectie: {object: Cube, soort: VERT, alles: true}}
+    hint: {na_seconden: 25, tekst: alles_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    nieuwe_scene: true
+    beginbeeld: true
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {mesh_aantal: {object: Cube, soort: FACE, minimaal: 50}}
+    hint: {na_seconden: 60, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: Bevel", hoofdstuk: h20-bevelen, stap: bevel}
+      - {titel: "Nog eens: Edge select (H15)", hoofdstuk: h15-selecteren-edit, stap: edge-select}
+    verdieping:
+      - {titel: "Blender Manual: Bevel", url: "https://docs.blender.org/manual/en/5.2/modeling/meshes/editing/edge/bevel.html"}

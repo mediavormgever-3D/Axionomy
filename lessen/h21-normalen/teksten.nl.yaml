@@ -1,0 +1,37 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Een vlak heeft twee kanten: een buitenkant en een binnenkant. Dat zie je meestal niet."
+  - "Maar zit een vlak binnenstebuiten, dan gaat het mis bij licht, materialen en 3D-printen."
+
+kleuren:
+  waarom:
+    - "De richting waarin een vlak naar buiten wijst, heet de normaal. Blender kleurt nu elk vlak: blauw is de buitenkant, rood de binnenkant. Dit heet Face Orientation."
+  hoe:
+    - "Draai rond de kubus en de cilinder. Zie je rode vlakken? Die zitten binnenstebuiten."
+kleuren_hint:
+  - "Draai met de middelste muisknop een flink stuk rond, ook naar onderen. Blauw is goed, rood is fout."
+
+rechtzetten:
+  waarom:
+    - "Blender kan alle normalen in één keer naar buiten laten wijzen. Dat heet Recalculate Outside."
+  hoe:
+    - "Klik op de kubus, ga naar Edit Mode, selecteer alles met A en druk op Shift en N. Alle vlakken worden blauw."
+rechtzetten_hint:
+  - "Klik op de kubus, Tab, A, en dan Shift+N. Blijft er rood over? Kijk of echt alles geselecteerd was."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! De cilinder heeft ook vlakken die binnenstebuiten zitten."
+  hoe:
+    - "Zet de normalen van de cilinder recht, zodat hij helemaal blauw is."
+eindopdracht_hint:
+  - "Ga eerst met Tab terug naar Object Mode. Klik op de cilinder, Tab, A, Shift+N."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! Elk vlak heeft een normaal: de richting van zijn buitenkant. Met Face Orientation zie je blauw voor buiten en rood voor binnen."
+    - "Met Shift+N zet je alle geselecteerde normalen naar buiten. De kleuren gaan na dit hoofdstuk weer uit."
+  hoe:
+    - "Klik op Verder voor het volgende hoofdstuk."

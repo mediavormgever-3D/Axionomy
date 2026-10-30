@@ -1,0 +1,53 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Van een hoekige kubus een gladde bal maken, zonder één punt te verplaatsen. Hoe kan dat?"
+  - "Met een modifier: een bewerking die je model niet echt verandert, en die je altijd kunt aanpassen of weghalen."
+
+tab:
+  waarom:
+    - "Een modifier is een bewerking die over je model heen ligt. Het model zelf blijft hetzelfde, dus je kunt alles later nog aanpassen. Dat heet niet-destructief werken."
+  hoe:
+    - "Klik op de kubus, en klik in Properties op de nieuwe tab met de blauwe moersleutel: Modifiers."
+tab_hint:
+  - "In de Properties-editor, rechtsonder, staan links verticale tabjes. Klik op het tabje met de blauwe moersleutel."
+
+subsurf:
+  waarom:
+    - "De bekendste modifier is Subdivision Surface: hij verdeelt elk vlak in kleinere vlakken en rondt alles af."
+  hoe:
+    - "Klik op Add Modifier en kies Subdivision Surface. De kubus wordt een ronde vorm."
+subsurf_hint:
+  - "Add Modifier staat bovenaan in de Modifiers-tab. Klik erop en dan op Subdivision Surface."
+
+levels:
+  waarom:
+    - "Met Levels Viewport kies je hoe vaak er wordt verdeeld. Hoger is gladder, maar ook zwaarder voor je computer."
+  hoe:
+    - "Zet Levels Viewport op 3. Dubbelklik in het vakje en typ 3, of klik op het pijltje ernaast."
+levels_hint:
+  - "In de modifier staat Levels Viewport met een getal. Klik twee keer op het pijltje rechts, of dubbelklik en typ 3."
+
+glad:
+  waarom:
+    - "De vorm is rond, maar je ziet nog facetten, als een discobal. Met Shade Smooth tekent Blender de vlakken vloeiend in elkaar over."
+  hoe:
+    - "Klik in Object Mode met de rechtermuisknop in het beeld en kies Shade Smooth."
+glad_hint:
+  - "Ga eerst met Tab naar Object Mode. Wijs op de kubus, klik met de rechtermuisknop en kies Shade Smooth."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Maak van een nieuwe kubus een zacht, plat kussen."
+  hoe:
+    - "Geef de kubus een Subdivision Surface met minstens Levels 2, laat hem glad tekenen, en maak hem in Edit Mode plat: lager dan 1,2 meter."
+eindopdracht_hint:
+  - "Add Modifier, Subdivision Surface, Levels op 2 of meer. Rechtsklik, Shade Smooth. Dan Tab, A, S, Z, 0.4, Enter, en Tab terug."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! Een modifier bewerkt je model zonder het echt te veranderen. Subdivision Surface maakt vormen rond en glad; met Levels kies je hoe glad."
+    - "Shade Smooth tekent de vlakken vloeiend; Shade Flat zet dat terug. Beide vind je onder de rechtermuisknop."
+  hoe:
+    - "Klik op Verder voor het volgende hoofdstuk."

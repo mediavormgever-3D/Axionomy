@@ -1,0 +1,61 @@
+id: h22-modifiers
+nummer: 22
+titel: Modifiers
+leerdoel: Je weet wat een modifier is (een bewerking die je model niet echt verandert en die je altijd kunt aanpassen), je kunt een Subdivision Surface toevoegen en instellen, en je kunt een model glad laten tekenen (Shade Smooth).
+vereist: [h21-normalen]
+demo: demo.py
+beginscene:
+  - {soort: kubus, naam: Cube, plek: [0, 0, 1]}
+
+stappen:
+  - id: tab
+    tekst: tab
+    nieuw: tab.modifiers
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {properties_tab: MODIFIER}
+    hint: {na_seconden: 30, tekst: tab_hint}
+
+  - id: subsurf
+    tekst: subsurf
+    nieuw: menu.modifier_subsurf
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {modifier: {object: Cube, soort: SUBSURF}}
+    hint: {na_seconden: 30, tekst: subsurf_hint}
+
+  - id: levels
+    tekst: levels
+    vereist_scene: {modifier: {object: Cube, soort: SUBSURF}}
+    klaar_als: {modifier_eigenschap: {object: Cube, soort: SUBSURF, pad: levels, bij: 3}}
+    hint: {na_seconden: 30, tekst: levels_hint}
+
+  - id: glad
+    tekst: glad
+    nieuw: menu.shade
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {glad: {object: Cube}}
+    hint: {na_seconden: 30, tekst: glad_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    nieuwe_scene: true
+    beginbeeld: true
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als:
+      alle:
+        - {modifier_eigenschap: {object: Cube, soort: SUBSURF, pad: levels, groter_dan: 1}}
+        - {glad: {object: Cube}}
+        - {mesh_breedte: {object: Cube, as: Z, minimaal: 0.1}}
+        - {niet: {mesh_breedte: {object: Cube, as: Z, minimaal: 1.2}}}
+    hint: {na_seconden: 90, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: Subdivision Surface", hoofdstuk: h22-modifiers, stap: subsurf}
+      - {titel: "Nog eens: Loop cuts (H18)", hoofdstuk: h18-loop-cuts, stap: loopcut}
+    verdieping:
+      - {titel: "Blender Manual: Modifiers", url: "https://docs.blender.org/manual/en/5.2/modeling/modifiers/introduction.html"}
+      - {titel: "Blender Manual: Subdivision Surface", url: "https://docs.blender.org/manual/en/5.2/modeling/modifiers/generate/subdivision_surface.html"}

@@ -23,14 +23,20 @@ class Interface:
     panels: set = field(default_factory=set)       # panels in de Properties-editor, bijv. OBJECT_PT_transform
 
 
-def bereken(register, ontgrendeld, tijdelijk_uit=()):
-    """Interface voor alle ontgrendelde ID's, min wat een stap tijdelijk uitzet."""
+def bereken(register, ontgrendeld, tijdelijk_uit=(), les_id=None):
+    """Interface voor alle ontgrendelde ID's, min wat een stap tijdelijk uitzet.
+
+    Een item met `alleen_in` geldt alleen in die hoofdstukken (bijv. de rood-blauwe
+    Face Orientation-overlay alleen in H21; anders kleurt hij elk later model).
+    """
     interface = Interface()
     for ui_id in ontgrendeld:
         if ui_id in tijdelijk_uit:
             continue
         item = register.get(ui_id)
         if item is None:
+            continue
+        if item.get("alleen_in") and les_id not in item["alleen_in"]:
             continue
         mechanisme = item["mechanisme"]
         if mechanisme == "overlay":

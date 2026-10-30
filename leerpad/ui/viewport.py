@@ -81,11 +81,13 @@ def _maak_menu_draw(menunaam):
         if not items:
             layout.label(text="(nog leeg)")
         for item in items:
-            layout.operator(item["operator"], text=item["tekst"], icon=item.get("icoon", 'NONE'))
+            op = layout.operator(item["operator"], text=item["tekst"], icon=item.get("icoon", 'NONE'))
+            for naam, waarde in (item.get("eigenschappen") or {}).items():  # bijv. type: SUBSURF
+                setattr(op, naam, waarde)
     return draw
 
 
-GEFILTERDE_MENUS = ("VIEW3D_MT_add",)
+GEFILTERDE_MENUS = ("VIEW3D_MT_add", "OBJECT_MT_modifier_add", "VIEW3D_MT_object_context_menu")
 
 
 def register():

@@ -1,0 +1,40 @@
+id: h21-normalen
+nummer: 21
+titel: Normalen
+leerdoel: Je weet dat elk vlak een binnen- en een buitenkant heeft (de normaal), je kunt zien welke kant buiten is, en je kunt verkeerde vlakken rechtzetten.
+vereist: [h20-bevelen]
+demo: demo.py
+beginscene:
+  - {soort: kubus, naam: Cube, plek: [-2, 0, 1], omgedraaid: 2}
+  - {soort: cilinder, naam: Cylinder, plek: [2.5, 0, 1], omgedraaid: 5}
+
+stappen:
+  - id: kleuren
+    tekst: kleuren
+    nieuw: overlay.face_orientation
+    klaar_als: {kijkrichting_veranderd: {minimaal: 60}}
+    hint: {na_seconden: 30, tekst: kleuren_hint}
+
+  - id: rechtzetten
+    tekst: rechtzetten
+    nieuw: toets.normalen
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {normalen_buiten: {object: Cube}}
+    hint: {na_seconden: 40, tekst: rechtzetten_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    vereist_scene: {bestaat: {object: Cylinder}}
+    klaar_als: {normalen_buiten: {object: Cylinder}}
+    hint: {na_seconden: 60, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: normalen rechtzetten", hoofdstuk: h21-normalen, stap: rechtzetten}
+      - {titel: "Nog eens: Select All (H20)", hoofdstuk: h20-bevelen, stap: alles}
+    verdieping:
+      - {titel: "Blender Manual: Normals", url: "https://docs.blender.org/manual/en/5.2/modeling/meshes/editing/mesh/normals.html"}

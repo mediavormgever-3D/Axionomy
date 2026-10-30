@@ -1,0 +1,45 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Kijk eens goed naar een tafel, een telefoon of een dobbelsteen: de randen zijn nooit messcherp."
+  - "Een klein afgerond randje vangt licht en maakt een model meteen echter."
+
+bevel:
+  waarom:
+    - "Een afgeschuinde of afgeronde rand heet een bevel. Zonder bevels ziet een 3D-model er nep uit."
+  hoe:
+    - "Ga naar Edit Mode, kies Edge select met 2, en klik op één rand. Druk op Ctrl en B en beweeg de muis van de rand af. Klik om te bevestigen."
+bevel_hint:
+  - "Tab, 2, klik op een rand. Wijs met de muis een eind van de kubus af, druk Ctrl+B en beweeg de muis nog verder weg. Klik dan."
+
+segmenten:
+  waarom:
+    - "Met één segment krijg je een schuine kant. Met meer segmenten wordt de rand rond."
+  hoe:
+    - "Klik op een andere rand, druk op Ctrl en B, beweeg de muis, en draai aan het scrollwiel voor meer segmenten. Klik om te bevestigen."
+segmenten_hint:
+  - "Draai aan het scrollwiel terwijl je aan het bevelen bent, vóór je klikt. Drie of vier segmenten geeft een mooie ronding."
+
+alles:
+  waarom:
+    - "Vaak wil je alle randen tegelijk bevelen. Dan selecteer je eerst alles."
+  hoe:
+    - "Druk in Edit Mode op A. Alles wordt oranje: dit heet Select All."
+alles_hint:
+  - "Wijs met je muis in het beeld en druk één keer op A."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Maak van een nieuwe kubus een dobbelsteen met ronde randen."
+  hoe:
+    - "Selecteer in Edit Mode alles, en bevel alle randen tegelijk met minstens drie segmenten."
+eindopdracht_hint:
+  - "Klik op de kubus, Tab, A. Druk dan Ctrl+B, beweeg de muis een klein stukje en draai twee tikken aan het scrollwiel. Klik."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! Met Ctrl+B bevel je randen. Met het scrollwiel kies je het aantal segmenten: meer segmenten is ronder."
+    - "Met A selecteer je in Edit Mode alles. Kleine bevels maken modellen veel echter."
+  hoe:
+    - "Klik op Verder voor het volgende hoofdstuk."

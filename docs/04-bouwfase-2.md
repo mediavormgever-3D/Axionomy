@@ -1,6 +1,6 @@
 # 04 – Bouwfase 2: het fundament (H03 en verder)
 
-*30-10-2026. Status: **bezig**. Gebouwd en automatisch getest: H03–H18 (leerfasen 1 en 2, leerfase 3 tot en met loop cuts). Volgt: H19–H23 (mesh), H24–H27b (kijken, licht, render, animatie).*
+*30-10-2026. Status: **bezig**. Gebouwd en automatisch getest: H03–H23 (leerfasen 1–3). Volgt: H24–H27b (kijken, licht, render, animatie).*
 
 Zekerheidslabels: **[Zeker]** = gemeten of getest. **[Waarschijnlijk]** = afgeleid. **[Giswerk]** = niet getest.
 
@@ -24,6 +24,11 @@ Zekerheidslabels: **[Zeker]** = gemeten of getest. **[Waarschijnlijk]** = afgele
 | 16 | Vervormen | G, R, S in Edit Mode | piramide met een scherpe punt |
 | 17 | Extruderen | E (ook met getal) | toren met een uitbouw |
 | 18 | Loop cuts | Ctrl+R (scrollwiel voor meer) | raster van 3 × 3 op de voorkant |
+| 19 | Insetten | I | diepe bak met dunne wanden |
+| 20 | Bevelen | Ctrl+B (scrollwiel = segmenten); A | dobbelsteen met ronde randen |
+| 21 | Normalen | Face Orientation (alleen in H21); Shift+N | cilinder rechtzetten |
+| 22 | Modifiers | Modifier-tab; Subdivision Surface; Shade Smooth (rechtsklik) | zacht, plat kussen |
+| 23 | Spiegelen | Mirror-modifier | **fase-project:** holle, gladde mok |
 
 Elk hoofdstuk heeft een demo, hints, een eindopdracht met voortgangskaart en een terugblik met herhaling en verdieping (Blender Manual 5.2; alle links gecontroleerd).
 
@@ -38,6 +43,7 @@ Elk hoofdstuk heeft een demo, hints, een eindopdracht met voortgangskaart en een
 | Scenario H06–H10 | 47/47 [Zeker] |
 | Scenario H11–H13 | 34/34 [Zeker], ook vanuit de zip 0.2.0 |
 | Scenario H14–H18 | 39/39 [Zeker] |
+| Scenario H19–H23 | 35/35 [Zeker] |
 
 De scenariotests spelen elk hoofdstuk van demo tot terugblik met gesimuleerde muis en toetsen, en controleren na stappen dat de sneltoetsen precies de whitelist zijn. Waar een klik niet betrouwbaar te simuleren is, zet de test de instelling direct; dat staat dan in de naam van de controle:
 - Pivot Point en Transform Orientation kiezen in de header (dropdown).

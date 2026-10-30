@@ -1,0 +1,41 @@
+id: h19-insetten
+nummer: 19
+titel: Insetten
+leerdoel: Je kunt met Inset (I) een rand binnen een vlak maken, en met inset en extrude een holte maken, zoals een bak.
+vereist: [h18-loop-cuts]
+demo: demo.py
+beginscene:
+  - {soort: kubus, naam: Cube, plek: [0, 0, 1]}
+
+stappen:
+  - id: inset
+    tekst: inset
+    nieuw: toets.inset
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {mesh_gegroeid: {object: Cube, soort: FACE, minimaal: 4}}
+    hint: {na_seconden: 30, tekst: inset_hint}
+
+  - id: naar-binnen
+    tekst: naar_binnen
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {hol: {object: Cube, diepte: 0.5}}
+    hint: {na_seconden: 40, tekst: naar_binnen_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    nieuwe_scene: true
+    beginbeeld: true
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {hol: {object: Cube, diepte: 1.6}}
+    hint: {na_seconden: 90, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: Inset", hoofdstuk: h19-insetten, stap: inset}
+      - {titel: "Nog eens: Extrude (H17)", hoofdstuk: h17-extruderen, stap: extrude}
+    verdieping:
+      - {titel: "Blender Manual: Inset Faces", url: "https://docs.blender.org/manual/en/5.2/modeling/meshes/editing/face/inset_faces.html"}

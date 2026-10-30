@@ -1,0 +1,38 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Een gezicht, een auto, een stoel: veel dingen zijn links en rechts hetzelfde."
+  - "Dan hoef je maar de helft te modelleren. De andere helft spiegelt Blender."
+
+mirror:
+  waarom:
+    - "De Mirror-modifier maakt een spiegelbeeld van je model, gespiegeld in de origin. Wat je aan de ene kant doet, gebeurt ook aan de andere."
+  hoe:
+    - "Klik op de kubus en kies in de Modifiers-tab Add Modifier en dan Mirror."
+mirror_hint:
+  - "Klik op de kubus, ga in Properties naar de moersleutel, klik op Add Modifier en kies Mirror."
+
+symmetrie:
+  waarom:
+    - "Je ziet nog niets, want de kubus ligt precies op de spiegel. Verschuif je het model in Edit Mode, dan beweegt het spiegelbeeld de andere kant op."
+  hoe:
+    - "Ga naar Edit Mode, selecteer alles met A en verschuif het met G, X en 1.5."
+symmetrie_hint:
+  - "Klik op de kubus, Tab, A, en typ G, X, 1.5, Enter. Je ziet nu twee kubussen: het model en zijn spiegelbeeld."
+
+eindopdracht:
+  waarom:
+    - "Fase-project! Maak van de cilinder rechts een mok. Je hebt alles al geleerd wat daarvoor nodig is."
+  hoe:
+    - "Maak de cilinder hol met Inset en Extrude naar binnen, minstens 1,2 meter diep. Geef hem een Subdivision Surface en laat hem glad tekenen."
+    - "Wil je meer? Maak met loop cuts en Extrude een oor aan de zijkant. Een loop cut vlak boven de bodem houdt de onderkant strak."
+eindopdracht_hint:
+  - "Klik op Mug, Tab, 3, klik op de bovenkant, I, 0.15, Enter, E, -1.6, Enter. Tab. Dan Add Modifier, Subdivision Surface, en rechtsklik, Shade Smooth."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! Met de Mirror-modifier modelleer je symmetrisch: de helft maken, de rest wordt gespiegeld."
+    - "Je kunt nu modelleren in Edit Mode: vervormen, extruderen, loop cuts, inset, bevel, normalen en modifiers. Hierna leer je kijken naar licht en materiaal."
+  hoe:
+    - "Klik op Verder."

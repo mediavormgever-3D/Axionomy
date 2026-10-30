@@ -93,7 +93,8 @@ class Motor:
         if window is None:
             return
         tijdelijk_uit = (self.stap or {}).get("tijdelijk_uit", []) if self.modus in ("stap", "goed") else []
-        self.interface = ui_register.bereken(self.register, self.ontgrendeld(), tijdelijk_uit)
+        self.interface = ui_register.bereken(self.register, self.ontgrendeld(), tijdelijk_uit,
+                                             self.les["id"] if self.les else None)
         for w in bpy.context.window_manager.windows:
             onthulling.zet_editors(w, self.interface)
             onthulling.zet_scherm(w, self.interface)
@@ -303,6 +304,7 @@ class Motor:
         actief_obj = window.view_layer.objects.active
         omg.modus = actief_obj.mode if actief_obj is not None else "OBJECT"
         omg.selectiemodus = tuple(window.scene.tool_settings.mesh_select_mode)
+        omg.properties_tab = next((a.spaces.active.context for a in window.screen.areas if a.type == 'PROPERTIES'), "")
         omg.view_layer = window.view_layer
         omg.actief = window.view_layer.objects.active.name if window.view_layer.objects.active else ""
         tool = window.workspace.tools.from_space_view3d_mode('OBJECT', create=False)

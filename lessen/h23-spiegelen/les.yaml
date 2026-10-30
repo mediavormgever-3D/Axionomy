@@ -1,0 +1,44 @@
+id: h23-spiegelen
+nummer: 23
+titel: Spiegelen
+leerdoel: Je kunt symmetrisch modelleren met de Mirror-modifier, en je maakt als fase-project een mok met alles wat je in Edit Mode hebt geleerd.
+vereist: [h22-modifiers]
+demo: demo.py
+beginscene:
+  - {soort: kubus, naam: Cube, plek: [0, 0, 1]}
+  - {soort: cilinder, naam: Mug, plek: [5, 0, 1]}
+
+stappen:
+  - id: mirror
+    tekst: mirror
+    nieuw: menu.modifier_mirror
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {modifier: {object: Cube, soort: MIRROR}}
+    hint: {na_seconden: 30, tekst: mirror_hint}
+
+  - id: symmetrie
+    tekst: symmetrie
+    vereist_scene: {modifier: {object: Cube, soort: MIRROR}}
+    klaar_als: {mesh_vervormd: {object: Cube, minimaal: 1.0}}
+    hint: {na_seconden: 40, tekst: symmetrie_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    vereist_scene: {bestaat: {object: Mug}}
+    klaar_als:
+      alle:
+        - {hol: {object: Mug, diepte: 1.2}}
+        - {modifier: {object: Mug, soort: SUBSURF}}
+        - {glad: {object: Mug}}
+    hint: {na_seconden: 120, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: Inset en Extrude (H19)", hoofdstuk: h19-insetten, stap: inset}
+      - {titel: "Nog eens: Modifiers (H22)", hoofdstuk: h22-modifiers, stap: subsurf}
+    verdieping:
+      - {titel: "Blender Manual: Mirror-modifier", url: "https://docs.blender.org/manual/en/5.2/modeling/modifiers/generate/mirror.html"}
