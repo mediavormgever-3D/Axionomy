@@ -1,0 +1,41 @@
+Blenama4D - proof of concept 0.3
+================================
+
+WAT IS DIT?
+Een eerste technische proef van Blenama4D: Blender 5.2.3 met een interface
+die stap voor stap verschijnt. Er zit nog geen lesinhoud en geen stem in.
+
+Je ziet een lege viewport met grid en bovenin een balk met twee knoppen:
+- "Ontgrendel volgende stap": draaien met de middelste muisknop werkt nu,
+  en de rode X-as verschijnt.
+- "Terug": alles gaat weer dicht.
+Alle andere sneltoetsen en menu's zijn uitgeschakeld.
+
+STARTEN
+1. Pak de hele zip uit (rechtsklik op de zip - Alles uitpakken).
+   Kies een kort pad, bijvoorbeeld C:\Blenama4D of je Bureaublad.
+2. Dubbelklik op Start-Blenama4D.bat.
+
+NODIG
+- Windows 10 of 11, 64-bit. Geen adminrechten nodig, er wordt niets geinstalleerd.
+- Een muis met scrollwiel.
+- Ongeveer 1 GB vrije schijfruimte.
+
+WAAR KOMT WAT?
+- Het programma staat helemaal in deze map.
+- Instellingen en tijdelijke bestanden komen in %APPDATA%\LeerpadPoC.
+  Een eventuele eigen Blender-installatie en de instellingen daarvan worden
+  niet aangeraakt.
+- Verwijderen: gooi deze map en %APPDATA%\LeerpadPoC weg.
+
+BEKEND
+- Rechtsklik op een knop in de balk opent een klein Blender-menu. Dat is
+  bekend en geaccepteerd.
+- Komt de zip van internet of Canvas, dan kan Windows bij het starten een
+  waarschuwing tonen, omdat het startbestand niet digitaal ondertekend is.
+
+LICENTIE
+Blender is vrije software onder de GNU GPL, (c) Blender Foundation. De
+licenties staan in app\blender\license. De broncode staat op
+https://www.blender.org/download/source/
+Blenama4D is geen product van de Blender Foundation.

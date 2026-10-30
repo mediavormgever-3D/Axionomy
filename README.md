@@ -23,6 +23,8 @@ Dit is geen officieel product van de Blender Foundation. Het leerpakket gebruikt
 
 Er is geen installatie en er zijn geen adminrechten nodig; alleen `%APPDATA%\LeerpadPoC\` wordt beschreven.
 
+Een portable zip om op een andere laptop te proberen maak je met `python tools/zip/maak_zip.py`. Die komt in `dist/Blenama4D-PoC-0.3.zip` (± 410 MB): Blender plus de PoC, met `Start-Blenama4D.bat` en `LEESMIJ.txt` bovenin. Testen op een uitgepakte zip: `poc\tests\draai_poc_test.ps1 -Pakket <map>`.
+
 ## Licentie
 
 Nog te bepalen (zie D-13 in `DECISIONS.md`). Voorstel: code GPL-3.0-or-later, lesinhoud met een eigen licentie. Blender zelf valt onder de GPL-3.0; zie de map `license/` in de Blender-download.

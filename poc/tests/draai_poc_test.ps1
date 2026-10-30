@@ -1,10 +1,14 @@
 # Draait de GUI-test van de PoC met een geisoleerde gebruikersmap in poc\testresultaten.
 # Er verschijnt kort een Blender-venster; echte muis en toetsenbord worden genegeerd.
+param(
+    # Optioneel: map van een uitgepakte zip; dan worden de Blender en PoC-code daaruit getest.
+    [string]$Pakket
+)
 $ErrorActionPreference = 'Stop'
 
 $tests = $PSScriptRoot
 $poc = Split-Path -Parent $tests
-$root = Split-Path -Parent $poc
+if ($Pakket) { $root = (Resolve-Path $Pakket).Path } else { $root = Split-Path -Parent $poc }
 $uitvoer = Join-Path $poc 'testresultaten'
 $gebruiker = Join-Path $uitvoer 'gebruikersmap'
 
@@ -16,7 +20,7 @@ New-Item -ItemType Directory -Force (Join-Path $gebruiker 'tmp') | Out-Null
 $env:TEMP = Join-Path $gebruiker 'tmp'
 $env:TMP = Join-Path $gebruiker 'tmp'
 $env:BLENDER_USER_RESOURCES = Join-Path $gebruiker 'blender'
-$env:BLENDER_SYSTEM_SCRIPTS = Join-Path $poc 'app_template_scripts'
+$env:BLENDER_SYSTEM_SCRIPTS = Join-Path $root 'poc\app_template_scripts'
 $env:LEERPAD_POC_UITVOER = $uitvoer
 
 $blender = Join-Path $root 'app\blender\blender.exe'
