@@ -32,7 +32,8 @@ Een portable zip voor studenten maak je met een dubbelklik op `tools\zip\Maak-Zi
 - Lessen zijn alleen data: `lessen/<hoofdstuk>/les.yaml`, `teksten.nl.yaml`, `demo.py`; het UI-register staat in `lessen/_ui_register.yaml`.
 - Controleren: `app\blender\5.2\python\bin\python.exe tools\valideer_lessen.py`
 - Headless tests: `app\blender\blender.exe -b --factory-startup --python-exit-code 1 --python leerpad\tests\run.py`
-- Scenariotest (opent een Blender-venster): `leerpad\tests\draai_gui.ps1 -Script gui_h01_h02.py -Voortgang leerpad\tests\voortgang_nieuw.json`
+- Scenariotests openen een Blender-venster; laat dat zichtbaar tijdens de test. Bedekt Windows het venster, dan zijn schermafdrukken zwart en werkt het aanwijzen van gizmo's niet.
+- Scenariotest: `leerpad\tests\draai_gui.ps1 -Script gui_h01_h02.py -Voortgang leerpad\tests\voortgang_nieuw.json`
 
 ## Licentie
 

@@ -305,3 +305,15 @@ def operator_in(soort, operator, *args, **kwargs):
     window = venster()
     with bpy.context.temp_override(window=window, screen=window.screen, area=area, region=region):
         return operator(*args, **kwargs)
+
+
+def venster_zichtbaar(naam="zichtbaarheid"):
+    """Is het venster echt getekend? Een bedekt venster geeft zwarte (of verschoven) schermafdrukken,
+    en dan werkt ook het aanwijzen van gizmo's niet (gemeten). Tests melden dat apart."""
+    import numpy as np
+    schermafdruk(naam)
+    beeld = bpy.data.images.load(str(UITVOER / f"{naam}.png"), check_existing=False)
+    data = np.empty(len(beeld.pixels), np.float32)
+    beeld.pixels.foreach_get(data)
+    bpy.data.images.remove(beeld)
+    return float(data.std()) > 0.01

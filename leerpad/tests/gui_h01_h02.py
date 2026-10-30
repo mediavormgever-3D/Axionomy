@@ -309,6 +309,9 @@ def test():
 
     op("beginbeeld")  # na het rondkijken overlappen de pijlen soms op het scherm
     yield 0.3
+    if not h.check("Venster zichtbaar bij de pijl-stap (anders werkt gizmo-aanwijzen niet)", h.venster_zichtbaar("h02_na_reset"),
+                   "Het testvenster was bedekt; laat het zichtbaar tijdens de test."):
+        return
     f = yield from sleep_pijl("X", 2.0)
     h.check("Rode pijl slepen verplaatst langs X", f is not None, f"op {f} × gizmo-grootte")
     ok = yield from wacht_op_stap("omhoog")

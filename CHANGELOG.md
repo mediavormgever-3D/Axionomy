@@ -4,6 +4,8 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Versies
 
 ## [Onuitgebracht]
 
+## [0.2.0] – 30-10-2026 – Bouwfase 2: H03–H13
+
 ### Toegevoegd
 - Bouwfase 2, blok A: H03 *Standpunten* (Navigation gizmo, Orthographic/Perspective), H04 *Draaien* (R, R + as, graden typen; pijl naar een doel), H05 *Schalen* (S, S + as, factor typen; van kubus naar plank).
 - Motor: navigatie-gizmo als ontgrendelbare gizmo; predicaten `perspectief`, `gedraaid`, `geschaald`, `schaal_bij`, `wijst_naar`; stapoptie `nieuwe_scene` (D-35); een doelvak kan een object volgen; demo-hulpen `aanzicht`, `rek`, `kantel`, `pijl`.
@@ -14,6 +16,8 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Versies
 - Bouwfase 2, blok C: H11 *Exacte getallen* (Properties-editor: Location, Rotation, Scale), H12 *Ouders en kinderen* (Shift-klik, Ctrl+P, Alt+P; zonnestelsel), H13 *Groeperen* (Collections met M; fase-project sneeuwpop).
 - Motor: Properties-editor onder de Outliner met tab- en panelfilter (D-41); mechanisme `panel`; predicaten `object_eigenschap`, `actief`, `ouder_is`, `collectie`, `collectie_verborgen`; beginscene met `schaal`; `nieuwe_scene: leeg` (D-43).
 - Scenariotest H11–H13 (34 controles); gedeelde testhulp (Outliner-regels, typen, menu zoeken) in `gui_hulp.py`.
+- Zip `dist/Blenama4D-0.2.0.zip` met H01–H13; scenariotest H11–H13 vanuit de uitgepakte zip 34/34.
+- Scenariotests melden apart als het testvenster bedekt was (dan werken schermafdrukken en gizmo-aanwijzen niet).
 
 ### Gewijzigd
 - Doelvakken worden altijd bovenop getekend (ook als ze in een object liggen).
