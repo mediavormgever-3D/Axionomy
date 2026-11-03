@@ -1,0 +1,14 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: leeg
+controles:
+- id: vormen
+  scene:
+    objecten:
+      soort: MESH
+      minimaal: 2
+- id: boolean
+  scene:
+    modifiers:
+      soort: BOOLEAN
+- id: gat
+  beeld: Is there a hole or cut-out in the object?

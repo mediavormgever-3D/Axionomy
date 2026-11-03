@@ -1,0 +1,16 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: begin
+weergave: SOLID
+controles:
+- id: extrude
+  scene:
+    bewerkt:
+      minimaal_vertices: 12
+- id: kleur
+  scene:
+    eigenschap:
+      pad: space.overlay.show_face_orientation
+      is: true
+- id: normalen
+  scene:
+    normalen_goed: {}

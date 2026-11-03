@@ -81,3 +81,23 @@ terugblik:
     - "Geometry Nodes is a modifier with a diagram. The shape flows from Group Input to Group Output, and each node along the way changes it. You can always adjust the numbers."
   hoe:
     - "Click Next."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: make a mushroom, a pillow or a soft tower, using only nodes. This does not count, it is for practice."
+  hoe:
+    - "Do not change a single point yourself. Let the nodes do all the work, then try out the numbers."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_modifier:
+  - "Your shape has no Geometry Nodes modifier yet. Choose it in the Modifiers tab and click New."
+creatief_nodes:
+  - "There is no Transform Geometry connected yet. Add it between Group Input and Group Output, and change Scale."
+creatief_zacht:
+  - "Your shape has no Subdivision Surface yet. Add that node after Transform Geometry."
+creatief_vorm:
+  - "I mostly still see a cube. Is that right? Change Scale on Transform Geometry and raise Level on Subdivision Surface."
+creatief_zelf:
+  - "Check it yourself: does it look like what you wanted? Change a number in a node: your shape responds at once."
+creatief_af:
+  - "Nice. The schema always stays editable: change a number and you have a whole different thing."

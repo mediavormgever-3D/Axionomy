@@ -68,3 +68,21 @@ terugblik:
     - "Type a number for precision, or drag in a field to slide it. With G, R and S you do the same in the view."
   hoe:
     - "Click Next for the next chapter."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: build a staircase with four steps. This does not count, it is for practice."
+  hoe:
+    - "Type the location of each step as a number in the Properties editor, so they are exactly evenly spaced."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_vormen:
+  - "You have fewer than four steps. Make a block with Shift+A and copy it with Shift+D."
+creatief_hoog:
+  - "The stairs do not really go up yet. For each step, make the number at Location Z a bit higher."
+creatief_trap:
+  - "I do not see stairs yet. Is that right? Each step should be further along and higher than the one before."
+creatief_zelf:
+  - "Check it yourself from the side: does each step go equally far forward and equally far up?"
+creatief_af:
+  - "That is a staircase. Now make it wider: type the same Scale X for each step."

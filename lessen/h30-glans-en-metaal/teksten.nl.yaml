@@ -51,3 +51,23 @@ terugblik:
     - "Roughness bepaalt of iets glimt of dof is. Metallic maakt er metaal van. Samen met Base Color maak je hiermee bijna elk materiaal."
   hoe:
     - "Klik op Verder."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: maak goud, plastic en rubber. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Maak drie vormen. Geef ze elk een eigen materiaal: glimmend goud, glanzend plastic en dof rubber."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_vormen:
+  - "Je hebt nog minder dan drie vormen. Voeg er meer toe met Shift+A."
+creatief_metaal:
+  - "Er is nog geen metaal. Zet bij één vorm Metallic op 1."
+creatief_glans:
+  - "Alles heeft bijna dezelfde glans. Zet Roughness laag voor plastic en hoog voor rubber."
+creatief_goud:
+  - "Ik zie nog geen goud. Klopt dat? Kies bij het metaal een warme gele Base Color en een lage Roughness."
+creatief_zelf:
+  - "Kijk zelf in Material Preview: herken je goud, plastic en rubber zonder te weten welke welke is?"
+creatief_af:
+  - "Goed uit elkaar te houden. Probeer er nog een vierde bij, zoals chroom of ijs."

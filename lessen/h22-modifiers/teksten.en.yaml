@@ -59,3 +59,21 @@ terugblik:
     - "Shade Smooth draws the faces flowing together; Shade Flat puts that back. You can find both under the right mouse button."
   hoe:
     - "Click Next for the next chapter."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: make a smooth stone or pear. This does not count, it is for practice."
+  hoe:
+    - "Change the cube a little in Edit Mode, then make it soft with a Subdivision Surface and Shade Smooth."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_sub:
+  - "There is no modifier on your model yet. Open the Modifiers tab and choose Subdivision Surface."
+creatief_glad:
+  - "Your model is still drawn with corners. Right-click it in Object Mode and choose Shade Smooth."
+creatief_rond:
+  - "It does not look smooth yet. Is that right? Set Levels Viewport on the modifier to 2 or 3."
+creatief_zelf:
+  - "Check it yourself: is the surface smooth everywhere, and does it look like what you wanted?"
+creatief_af:
+  - "Nice and soft. Turn the modifier off for a moment: your old shape is still there."

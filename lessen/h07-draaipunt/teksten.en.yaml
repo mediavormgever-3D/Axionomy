@@ -60,3 +60,17 @@ terugblik:
     - "With Pivot Point you choose what Blender rotates and scales around: the Origin, or for instance the 3D Cursor. That's how you make hinges."
   hoe:
     - "Click Next for the next chapter."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: make a barrier arm. This does not count, it is for practice."
+  hoe:
+    - "Make the plank swing up around one end, like the barrier at a level crossing."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_pivot:
+  - "The plank is turning around its centre now. Put the 3D Cursor on one end with Shift and the right mouse button, and choose 3D Cursor under Pivot Point."
+creatief_draai:
+  - "The plank is still flat. Click it, press R and then the axis it should swing around."
+creatief_af:
+  - "That is how a hinge works. Look: the end at the 3D Cursor stays in its place."

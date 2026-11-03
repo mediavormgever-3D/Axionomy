@@ -52,3 +52,17 @@ terugblik:
     - "Met Pivot Point kies je waar Blender omheen draait en schaalt: de Origin, of bijvoorbeeld de 3D Cursor. Zo maak je scharnieren."
   hoe:
     - "Klik op Verder voor het volgende hoofdstuk."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: maak een slagboom. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Laat de plank omhoog klappen om één uiteinde, net als de boom bij een overweg."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_pivot:
+  - "De plank draait nu om zijn midden. Zet de 3D Cursor met Shift en de rechtermuisknop op een uiteinde, en kies bij Pivot Point de 3D Cursor."
+creatief_draai:
+  - "De plank staat nog plat. Klik erop, druk op R en dan op de as waar hij omheen moet klappen."
+creatief_af:
+  - "Zo werkt een scharnier. Kijk maar: het uiteinde bij de 3D Cursor blijft op zijn plek."

@@ -1,0 +1,9 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: begin
+controles:
+- id: mirror
+  scene:
+    modifiers:
+      soort: MIRROR
+- id: gelijk
+  beeld: Is the object symmetrical, with the left and right side mirrored?

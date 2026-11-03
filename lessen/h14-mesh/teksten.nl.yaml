@@ -59,3 +59,17 @@ terugblik:
     - "Met Tab wissel je tussen Object Mode, voor hele objecten, en Edit Mode, voor de vorm zelf."
   hoe:
     - "Klik op Verder voor het volgende hoofdstuk."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: een kleine puzzel. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Selecteer in Edit Mode precies de vier bovenste punten van de kubus. Draai eromheen om te controleren of je geen punt aan de achterkant mist."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_edit:
+  - "Je bent nog niet in Edit Mode. Klik op de kubus en druk op Tab."
+creatief_vier:
+  - "Je hebt nog niet precies vier punten. Klik op een punt, en houd Shift ingedrukt voor de volgende."
+creatief_af:
+  - "Precies vier. Die vier punten samen vormen de bovenkant van de kubus."

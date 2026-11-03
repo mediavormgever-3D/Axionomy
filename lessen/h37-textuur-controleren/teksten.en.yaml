@@ -61,3 +61,21 @@ terugblik:
     - "You recognize a good UV map by its square squares. Then your texture doesn't stretch anywhere, and that's the core of this whole learning phase."
   hoe:
     - "Click Next."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: make a piece of parquet or a wall. This does not count, it is for practice."
+  hoe:
+    - "First check your model with the grid image. Are the squares the same size everywhere? Then put on your real texture."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_afbeelding:
+  - "Your model has no image yet. Add an Image Texture and connect it to Base Color."
+creatief_uv:
+  - "Your model has not been unfolded again yet. Select everything, press U and choose a way to unfold."
+creatief_netjes:
+  - "The image looks stretched. Is that right? Check with the grid image and straighten the UV shape."
+creatief_zelf:
+  - "Check it yourself: are the squares or planks the same width everywhere, on all sides of your model?"
+creatief_af:
+  - "Neat, nothing stretched. This is the check professionals always do too."

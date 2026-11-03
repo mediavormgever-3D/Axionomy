@@ -65,3 +65,17 @@ terugblik:
     - "Timing and squash and stretch: the ball speeds up until it hits the ground, and goes flat there for a moment. These two principles apply to almost everything that moves."
   hoe:
     - "Click Next."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: what kind of ball is yours? This does not count, it is for practice."
+  hoe:
+    - "A bowling ball bounces differently from a beach ball. Choose one and make it bounce at least twice, with squash and stretch."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_stuiter:
+  - "Your ball has too few keyframes for two bounces: high, low, less high, low. Add more with I."
+creatief_plet:
+  - "Your ball stays equally round everywhere. Make it flatter near the ground with S and set a keyframe there too."
+creatief_af:
+  - "Show it to someone without saying what kind of ball it is. Can they guess?"

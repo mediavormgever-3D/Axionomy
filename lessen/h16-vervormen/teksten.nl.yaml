@@ -43,3 +43,19 @@ terugblik:
     - "De rest van het model rekt vanzelf mee. Zo maak je van een kubus elke vorm."
   hoe:
     - "Klik op Verder voor het volgende hoofdstuk."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: maak van de kubus iets nieuws, zonder iets toe te voegen. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Jij kiest: een huisje met een puntdak, een diamant of een taartpunt. Verplaats, draai en schaal punten, lijnen en vlakken."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_vervorm:
+  - "De kubus heeft nog zijn oude vorm. Ga met Tab naar Edit Mode, selecteer een lijn of vlak en verplaats die met G."
+creatief_vorm:
+  - "Ik zie nog vooral een kubus. Klopt dat? Probeer het bovenste vlak met S kleiner te maken."
+creatief_zelf:
+  - "Kijk zelf: zou iemand die de kubus niet kent, zien wat het voorstelt?"
+creatief_af:
+  - "Knap: dit was een kubus. Probeer nu nog een tweede idee met dezelfde kubus."

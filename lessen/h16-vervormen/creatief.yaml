@@ -1,0 +1,9 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: begin
+controles:
+- id: vervorm
+  scene:
+    vervormd:
+      minimaal: 0.3
+- id: vorm
+  beeld: Is the shape clearly different from a plain cube, for example with a pointed top or slanted sides?

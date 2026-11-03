@@ -35,3 +35,19 @@ terugblik:
     - "Die afbeelding kun je in Canvas inleveren, net als je voortgangskaart."
   hoe:
     - "Klik op Verder voor het volgende hoofdstuk."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: maak je eerste eigen afbeelding. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Zet er iets van jezelf bij, render met F12 en bewaar de afbeelding."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_toegevoegd:
+  - "Dit is nog de scene van het hoofdstuk. Voeg iets toe met Shift+A."
+creatief_render:
+  - "Je hebt nog niet gerenderd. Druk op F12."
+creatief_bewaard:
+  - "Je afbeelding is nog niet bewaard. Kies in het rendervenster Image en dan Save As."
+creatief_af:
+  - "Dit is jouw eerste eigen beeld. Laat het aan iemand zien en vraag wat diegene ziet."

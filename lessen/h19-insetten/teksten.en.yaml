@@ -41,3 +41,19 @@ terugblik:
     - "Well done! With I you make a border inside a face. With inset and extrude inward you make a hollow: a tub, a mug or a window frame."
   hoe:
     - "Click Next for the next chapter."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: make a flower pot or open box. This does not count, it is for practice."
+  hoe:
+    - "Choose the top face, make a rim with I and push that face into the shape with E."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_inset:
+  - "Your model is still fully closed. Go to Edit Mode, choose the top face and press I."
+creatief_hol:
+  - "I do not see a hollow yet. Is that right? Press E and move the face down, into the shape."
+creatief_zelf:
+  - "Check it yourself from above at an angle: can you look into the hollow, and are the walls equally thick all round?"
+creatief_af:
+  - "Something fits in there. Now put a plant in it, or make the top rim wider."

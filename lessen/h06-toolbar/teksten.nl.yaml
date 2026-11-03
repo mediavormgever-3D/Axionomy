@@ -52,3 +52,19 @@ terugblik:
     - "Professionals gebruiken vaak sneltoetsen omdat dat sneller gaat. Kies wat voor jou werkt."
   hoe:
     - "Klik op Verder voor het volgende hoofdstuk."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: maak een scheef plankje dat ergens zweeft. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Gebruik alleen het gereedschap in de Toolbar links: verplaatsen, draaien en schalen."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_weg:
+  - "Het blok staat nog op zijn plek. Kies Move in de Toolbar en sleep aan een pijl."
+creatief_draai:
+  - "Het blok staat nog recht. Kies Rotate in de Toolbar en sleep aan een van de ringen."
+creatief_schaal:
+  - "Het blok heeft nog zijn oude maat. Kies Scale in de Toolbar en sleep aan een van de blokjes."
+creatief_af:
+  - "Goed gedaan. Merk je wat jij fijner vindt: de Toolbar of de sneltoetsen G, R en S? Allebei is goed."

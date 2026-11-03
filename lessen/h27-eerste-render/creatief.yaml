@@ -1,0 +1,18 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: begin
+weergave: RENDERED
+controles:
+- id: toegevoegd
+  scene:
+    nieuwe_objecten:
+      minimaal: 1
+- id: render
+  scene:
+    gerenderd: true
+- id: bewaard
+  scene:
+    bestand_bewaard:
+      extensies:
+      - .png
+      - .jpg
+      - .jpeg

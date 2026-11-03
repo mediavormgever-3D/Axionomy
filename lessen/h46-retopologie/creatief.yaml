@@ -1,0 +1,12 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: begin
+controles:
+- id: lichter
+  scene:
+    een_van:
+    - modifiers:
+        soort: DECIMATE
+    - modifiers:
+        soort: REMESH
+- id: vorm
+  beeld: Does the object still look like a recognisable shape, not broken or collapsed?

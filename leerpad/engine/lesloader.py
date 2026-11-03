@@ -72,6 +72,9 @@ def laad_lessen(map_=LESSENMAP, taal="nl"):
             _leg_taal_over(les, d, taal)
         index = d / "audio" / f"index.{taal}.json"
         les["_audio"] = json.loads(index.read_text(encoding="utf-8")) if index.exists() else {}
+        creatief = d / "creatief.yaml"
+        if creatief.exists():  # D-70
+            les["_creatief"] = laad_yaml(creatief)
         lessen.append(les)
     lessen.sort(key=lambda les: les.get("nummer", 0))
     return lessen

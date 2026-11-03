@@ -1,0 +1,17 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: leeg
+controles:
+- id: vormen
+  scene:
+    objecten:
+      soort: MESH
+      minimaal: 3
+- id: metaal
+  scene:
+    metaal: {}
+- id: glans
+  scene:
+    glans_verschilt:
+      minimaal: 0.4
+- id: goud
+  beeld: Is one of the objects shiny gold metal?

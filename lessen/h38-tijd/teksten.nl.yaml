@@ -51,3 +51,17 @@ terugblik:
     - "Seconden keer frame rate is het aantal frames. Film gebruikt meestal 24 frames per seconde, en dat houden we ook aan."
   hoe:
     - "Klik op Verder."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: reken als een animator. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Je maakt een filmpje van precies vijf seconden, op 30 frames per seconde. Stel dat zelf in."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_fps:
+  - "De Frame Rate is nog geen 30. Stel die in op de Output-tab."
+creatief_eind:
+  - "Het aantal frames klopt nog niet. Vijf seconden keer 30 frames per seconde: hoeveel is dat? Vul dat in bij End."
+creatief_af:
+  - "Klopt: 150 frames. Hoeveel frames zijn er nodig voor een filmpje van een halve minuut?"

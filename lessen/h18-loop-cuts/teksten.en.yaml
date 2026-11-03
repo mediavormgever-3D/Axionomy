@@ -42,3 +42,19 @@ terugblik:
     - "More edge loops mean more points: that lets you bend, round or pull out a shape further."
   hoe:
     - "Click Next for the next chapter."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: build a tower that gets narrower towards the top. This does not count, it is for practice."
+  hoe:
+    - "Stretch the cube upwards, add rings with Ctrl+R and make each ring a bit smaller than the one below with S."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_cuts:
+  - "Your tower has no extra rings yet. Go to Edit Mode and press Ctrl+R, point at an edge, scroll for more rings and click twice."
+creatief_smal:
+  - "I do not see a tower getting narrower yet. Is that right? Select a ring with Alt and click, and make it smaller with S."
+creatief_zelf:
+  - "Check it yourself from the side: does the tower get narrower step by step towards the top?"
+creatief_af:
+  - "That is a nice tower. Now make one ring wider instead: that gives it a balcony."

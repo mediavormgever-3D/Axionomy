@@ -49,3 +49,17 @@ terugblik:
     - "Goed gedaan! Wireframe voor lijnen en verborgen dingen, Solid om te werken, Material Preview voor materialen en Rendered voor het echte licht."
   hoe:
     - "Klik op Verder voor het volgende hoofdstuk."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: speel met het licht. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Verplaats iets in de scene, bijvoorbeeld de lamp, en bekijk het resultaat in Rendered."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_lamp:
+  - "Er is nog niets verplaatst. Klik op de lamp en verplaats hem met G."
+creatief_rendered:
+  - "Je beeld staat nog niet op Rendered. Kies het laatste bolletje rechtsboven in de viewport."
+creatief_af:
+  - "Nu zie je wat het licht doet. Rendered rekent het meest, dus gebruik het als je iets wilt beoordelen, niet de hele tijd."

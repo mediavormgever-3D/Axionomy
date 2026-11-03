@@ -67,3 +67,17 @@ terugblik:
     - "With Tab you switch between Object Mode, for whole objects, and Edit Mode, for the shape itself."
   hoe:
     - "Click Next for the next chapter."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: a small puzzle. This does not count, it is for practice."
+  hoe:
+    - "In Edit Mode, select exactly the four top points of the cube. Turn around it to check you are not missing a point at the back."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_edit:
+  - "You are not in Edit Mode yet. Click the cube and press Tab."
+creatief_vier:
+  - "You do not have exactly four points yet. Click a point, and hold Shift for the next one."
+creatief_af:
+  - "Exactly four. Together those four points form the top of the cube."

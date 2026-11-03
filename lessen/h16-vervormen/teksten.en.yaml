@@ -50,3 +50,19 @@ terugblik:
     - "The rest of the model stretches along by itself. That's how you turn a cube into any shape."
   hoe:
     - "Click Next for the next chapter."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: turn the cube into something new, without adding anything. This does not count, it is for practice."
+  hoe:
+    - "You choose: a little house with a pointed roof, a diamond or a slice of cake. Move, rotate and scale points, edges and faces."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_vervorm:
+  - "The cube still has its old shape. Press Tab for Edit Mode, select an edge or face and move it with G."
+creatief_vorm:
+  - "I mostly still see a cube. Is that right? Try making the top face smaller with S."
+creatief_zelf:
+  - "Check it yourself: would someone who has never seen the cube understand what it is?"
+creatief_af:
+  - "Impressive: this used to be a cube. Now try a second idea with the same cube."

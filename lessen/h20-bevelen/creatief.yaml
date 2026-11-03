@@ -1,0 +1,9 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: begin
+controles:
+- id: bevel
+  scene:
+    bewerkt:
+      minimaal_vertices: 20
+- id: rond
+  beeld: Are the edges of the object rounded rather than sharp?

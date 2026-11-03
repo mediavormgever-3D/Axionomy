@@ -59,3 +59,15 @@ terugblik:
     - "Een animatie bestaat uit frames; met I zet je een keyframe, met spatie speel je af en met Ctrl+F12 render je een video. Hiermee is het fundament compleet."
   hoe:
     - "Klik op Verder."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: laat de bal iets doen. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Jij kiest: de bal rolt weg, springt over iets heen of komt van boven vallen. Gebruik minstens drie keyframes."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_beweging:
+  - "Je animatie heeft nog geen drie keyframes. Klik op de bal, ga naar een ander frame, verplaats de bal en druk op I."
+creatief_af:
+  - "Hij beweegt. Speel het af met de spatiebalk: past de snelheid bij wat je wilde laten zien?"

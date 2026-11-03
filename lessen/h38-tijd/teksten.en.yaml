@@ -57,3 +57,17 @@ terugblik:
     - "Seconds times frame rate is the number of frames. Film usually uses 24 frames per second, and that's what we'll stick to."
   hoe:
     - "Click Next."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: calculate like an animator. This does not count, it is for practice."
+  hoe:
+    - "You are making a clip of exactly five seconds, at 30 frames per second. Set that up yourself."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_fps:
+  - "The Frame Rate is not 30 yet. Set it on the Output tab."
+creatief_eind:
+  - "The number of frames is not right yet. Five seconds times 30 frames per second: how much is that? Enter it at End."
+creatief_af:
+  - "Correct: 150 frames. How many frames do you need for a clip of half a minute?"

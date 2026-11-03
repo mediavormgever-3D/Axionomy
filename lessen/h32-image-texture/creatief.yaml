@@ -1,0 +1,14 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: leeg
+controles:
+- id: vormen
+  scene:
+    objecten:
+      soort: MESH
+      minimaal: 2
+- id: texturen
+  scene:
+    afbeelding_op_object:
+      minimaal: 2
+- id: hout
+  beeld: Does at least one object have a visible image texture, such as wood or tiles?

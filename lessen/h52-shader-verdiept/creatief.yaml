@@ -1,0 +1,12 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: begin
+controles:
+- id: relief
+  scene:
+    een_van:
+    - nodes:
+        soort: ShaderNodeBump
+    - nodes:
+        soort: ShaderNodeNormalMap
+- id: zichtbaar
+  beeld: Does the surface of the object have visible bumps or relief?

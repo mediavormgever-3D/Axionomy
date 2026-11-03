@@ -1,0 +1,15 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: begin
+weergave: SOLID
+controles:
+- id: botten
+  scene:
+    botten_ergens:
+      minimaal: 3
+- id: koppel
+  scene:
+    kinderen:
+      minimaal: 1
+- id: pose
+  scene:
+    pose_veranderd: {}

@@ -1,0 +1,14 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: leeg
+controles:
+- id: vormen
+  scene:
+    objecten:
+      soort: MESH
+      minimaal: 5
+- id: koppel
+  scene:
+    kinderen:
+      minimaal: 4
+- id: wielen
+  beeld: Does the image show a vehicle with wheels?

@@ -42,3 +42,19 @@ terugblik:
     - "You can hand that image in on Canvas, just like your progress card."
   hoe:
     - "Click Next for the next chapter."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: make your first own image. This does not count, it is for practice."
+  hoe:
+    - "Add something of your own, render with F12 and save the image."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_toegevoegd:
+  - "This is still the scene from the chapter. Add something with Shift+A."
+creatief_render:
+  - "You have not rendered yet. Press F12."
+creatief_bewaard:
+  - "Your image is not saved yet. In the render window, choose Image and then Save As."
+creatief_af:
+  - "This is your first own image. Show it to someone and ask what they see."

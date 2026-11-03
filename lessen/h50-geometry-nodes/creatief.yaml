@@ -1,0 +1,17 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: begin
+controles:
+- id: modifier
+  scene:
+    modifiers:
+      soort: NODES
+- id: nodes
+  scene:
+    geo_node:
+      soort: GeometryNodeTransform
+- id: zacht
+  scene:
+    geo_node:
+      soort: GeometryNodeSubdivisionSurface
+- id: vorm
+  beeld: Is the object clearly different from a plain cube, for example rounded or stretched?

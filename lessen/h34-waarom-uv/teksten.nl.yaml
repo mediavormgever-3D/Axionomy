@@ -51,3 +51,19 @@ terugblik:
     - "Een UV-map is het opengevouwen model op de platte afbeelding. Elk vlak heeft daar zijn eigen stukje, en de UV Editor laat zien wat je selecteert."
   hoe:
     - "Klik op Verder."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: speel detective met een afbeelding. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Geef de kubus een afbeelding. Selecteer in Edit Mode een vlak en zoek in de UV Editor op welk stukje van de afbeelding dat vlak ligt."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_afbeelding:
+  - "De kubus heeft nog geen afbeelding. Voeg een Image Texture toe en verbind die met Base Color."
+creatief_edit:
+  - "Je bent nog niet in Edit Mode. Klik op de kubus en druk op Tab."
+creatief_vlak:
+  - "Er is nog geen vlak geselecteerd. Druk op 3 en klik op een vlak."
+creatief_af:
+  - "Nu zie je hoe het vlak en de afbeelding bij elkaar horen. Kies een ander vlak: het stukje in de UV Editor verspringt mee."

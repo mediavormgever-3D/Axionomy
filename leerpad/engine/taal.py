@@ -65,6 +65,25 @@ EN = {
     "Vrij spelen: probeer alles uit wat je tot nu toe hebt geleerd.": "Free play: try out everything you have learned so far.",
     "Klik op Terug naar leerpad als je verder wilt.": "Click Back to Path when you want to continue.",
     "Interne fout: {}": "Internal error: {}",
+    # Creatieve opdracht
+    "creatieve opdracht": "creative task",
+    "Geef me een tip": "Give Me a Tip",
+    "Herhaal opdracht": "Repeat Task",
+    "Volgend hoofdstuk": "Next Chapter",
+    "Kijk wat er al staat en krijg een tip. Dit telt niet mee voor je voortgang":
+        "Check what is already there and get a tip. This does not count towards your progress",
+    "Ga verder met het volgende hoofdstuk. Je werk wordt bewaard in Afbeeldingen, map Eigen werk":
+        "Go on to the next chapter. Your work is saved in Pictures, folder Eigen werk",
+    "Tip: ": "Tip: ",
+    "De computer kan het mis hebben. Jij beslist.": "The computer can be wrong. You decide.",
+    "Maak eerst af waar je mee bezig bent; druk dan nog een keer.": "Finish what you are doing first, then press again.",
+    "Er is nu te weinig geheugen vrij om naar je werk te kijken. Kijk daarom zelf:":
+        "There is too little free memory right now to look at your work. So check it yourself:",
+    "Kijken naar je werk lukte nu niet. Kijk daarom zelf:": "Looking at your work did not work this time. So check it yourself:",
+    "Ik maak me klaar om naar je werk te kijken. Je kunt gewoon doorwerken.":
+        "Getting ready to look at your work. You can keep working.",
+    "Ik kijk naar je werk vanuit jouw kijkrichting ({} van {}). Je kunt gewoon doorwerken.":
+        "Looking at your work from your viewing direction ({} of {}). You can keep working.",
     "Je voortgang was beschadigd; de vorige versie is teruggezet.": "Your progress was damaged; the previous version has been restored.",
     "Je voortgang kon niet worden gelezen; je begint opnieuw. Het oude bestand is bewaard.":
         "Your progress could not be read; you are starting over. The old file has been kept.",

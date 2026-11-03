@@ -43,3 +43,23 @@ terugblik:
     - "Licht zie je in Rendered of in je render."
   hoe:
     - "Klik op Verder voor het volgende hoofdstuk."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: maak een warme avondsfeer. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Gebruik minstens twee lampen met warme kleuren, niet te fel. Bekijk het in Rendered."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_warm:
+  - "Je licht is nog niet warm. Klik op de lamp en kies in de Data-tab bij Color een oranje of gele kleur."
+creatief_twee:
+  - "Je hebt nog maar één lamp. Voeg er een toe met Shift+A, onder Light."
+creatief_warmbeeld:
+  - "Het licht ziet er nog niet warm uit. Klopt dat? Kies bij Color meer oranje."
+creatief_donker:
+  - "Het ziet er nog niet uit als de avond. Klopt dat? Zet Power bij de lampen lager."
+creatief_zelf:
+  - "Kijk zelf in Rendered: voelt dit als een warme avond? Is het licht zacht en niet te fel?"
+creatief_af:
+  - "Mooie sfeer. Zet er nog één klein lampje bij, als een kaars of lantaarn."

@@ -10,6 +10,7 @@
 # Bouwresultaten
 /build/
 /dist/
+/ai/
 *.zip
 
 # Stem: cache, omgevingen, modellen en geheimen

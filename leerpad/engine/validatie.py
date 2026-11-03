@@ -4,7 +4,7 @@
 Geeft een lijst foutmeldingen terug; een lege lijst betekent: alles in orde.
 """
 
-from . import schema
+from . import creatief_data, schema
 
 
 def _valideer_register(register, fouten):
@@ -137,7 +137,7 @@ def _valideer_les(les, register, alle_ids, fouten):
     for veld in ("id", "nummer", "titel", "leerdoel", "stappen"):
         if not les.get(veld):
             fouten.append(f"{plek}: veld {veld!r} ontbreekt")
-    for veld in set(les) - schema.LESVELDEN - {"_map", "_teksten", "_audio", "_namen_vertaald"}:
+    for veld in set(les) - schema.LESVELDEN - {"_map", "_teksten", "_audio", "_namen_vertaald", "_creatief"}:
         fouten.append(f"{plek}: onbekend veld {veld!r}")
     for nodig in les.get("vereist", []) or []:
         if nodig not in alle_ids:
@@ -229,6 +229,7 @@ def valideer(register, lessen):
         fouten.append("lessen: hoofdstuknummers zijn niet uniek")
     for les in lessen:
         _valideer_les(les, register if isinstance(register, dict) else {}, alle_ids, fouten)
+        creatief_data.valideer_les(les, fouten)
     return fouten
 
 

@@ -60,3 +60,15 @@ terugblik:
     - "Movements run in arcs, and loose parts move on. Together with timing and anticipation, that makes an animation come alive."
   hoe:
     - "Click Next."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: make something swing away and something loose trail behind. This does not count, it is for practice."
+  hoe:
+    - "For example a dog with a tail, or a ball with a ribbon. Move one part in an arc, and let the other stop a little later."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_twee:
+  - "Two parts with three keyframes each are not moving yet. Animate the second part too, and make it stop a few frames later."
+creatief_af:
+  - "See: what is loose settles later. Shift the keyframes of that part a few more frames."

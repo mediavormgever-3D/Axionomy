@@ -1,0 +1,9 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: begin
+controles:
+- id: extrude
+  scene:
+    bewerkt:
+      minimaal_vertices: 12
+- id: delen
+  beeld: Does the object have parts sticking out, like a table with legs or a chair?

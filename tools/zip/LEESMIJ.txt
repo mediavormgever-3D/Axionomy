@@ -18,6 +18,12 @@ STARTEN
 2. Dubbelklik op Start.bat.
 3. De eerste keer vraagt Blenama4D je naam (voor je voortgangskaart).
 
+CREATIEVE OPDRACHT
+Aan het eind van een hoofdstuk kun je zelf iets maken en om een tip vragen. Dit telt niet
+mee voor je voortgang; je kunt altijd meteen door naar het volgende hoofdstuk. Je werk komt
+in Afbeeldingen\Blenama4D\Eigen werk. Met het losse AI-pakket kijkt er ook een klein model
+mee. Dat blijft op je eigen laptop en heeft geen internet nodig; lees ai\LEESMIJ.txt.
+
 NODIG
 - Windows 10 of 11, 64-bit. Geen adminrechten nodig, er wordt niets geinstalleerd.
 - Een muis met scrollwiel. Dat is verplicht: een touchpad werkt niet goed.

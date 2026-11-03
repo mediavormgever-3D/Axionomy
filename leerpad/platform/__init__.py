@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Alles wat per besturingssysteem verschilt (D-14). Nu alleen Windows; macOS volgt later."""
 
-from .windows import afbeeldingenmap, gebruikersmap, open_map  # noqa: F401
+from .windows import afbeeldingenmap, gebruikersmap, open_map, stop_mee_met_blender, vrij_geheugen_gb  # noqa: F401
 
 
 def texturemap():

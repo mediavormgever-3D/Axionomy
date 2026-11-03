@@ -67,3 +67,19 @@ terugblik:
     - "In such a view Blender is set to Orthographic: everything is the same size, however far away it is. If you orbit the view, it goes back to Perspective."
   hoe:
     - "Click Next for the next chapter."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: make your own blueprint. This does not count, it is for practice."
+  hoe:
+    - "Put the cube somewhere else, then look at it straight from above, without perspective, like on a floor plan."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_weg:
+  - "The cube is still at the centre. Click it and move it with G and X, Y or Z."
+creatief_boven:
+  - "You are not looking straight down yet. Click the Z on the navigation gizmo at the top right."
+creatief_ortho:
+  - "You still see perspective. A click on the Z of the navigation gizmo also makes your view orthographic."
+creatief_af:
+  - "This is what a blueprint looks like. Now also look at your cube straight from the front and from the side."

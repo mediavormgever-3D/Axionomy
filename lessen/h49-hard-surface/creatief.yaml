@@ -1,0 +1,13 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: leeg
+controles:
+- id: bevel
+  scene:
+    modifiers:
+      soort: BEVEL
+- id: normaal
+  scene:
+    modifiers:
+      soort: WEIGHTED_NORMAL
+- id: strak
+  beeld: Does the object look like a manufactured product with clean flat surfaces and soft edges?

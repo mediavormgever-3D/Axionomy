@@ -50,3 +50,21 @@ terugblik:
     - "Goed gedaan! Met Shift en A voeg je vormen toe, op de plek van de 3D Cursor. Shift en D maakt een kopie, X gooit weg."
   hoe:
     - "Klik op Verder voor het volgende hoofdstuk."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: bouw je eigen huisje. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Begin met een leeg veld. Gebruik Shift+A voor vormen, en G, R en S om ze goed te zetten."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_vormen:
+  - "Je hebt nog niet genoeg vormen. Druk op Shift+A en kies Cube voor de muren en Cone voor het dak."
+creatief_huis:
+  - "Ik zie nog geen huis. Klopt dat? Begin met een blok als muren en zet er een kegel bovenop."
+creatief_dak:
+  - "Ik zie nog geen dak. Klopt dat? Voeg met Shift+A een Cone toe en schuif hem met G boven de muren."
+creatief_zelf:
+  - "Kijk zelf: zie je duidelijk muren, en een dak dat er goed bovenop staat?"
+creatief_af:
+  - "Dat lijkt op een huis. Maak het echt van jou: een schoorsteen, een deur of een boom ernaast."

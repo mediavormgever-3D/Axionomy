@@ -34,3 +34,19 @@ terugblik:
     - "Goed gedaan! Met I maak je een rand binnen een vlak. Met inset en extrude naar binnen maak je een holte: een bak, een mok of een raamkozijn."
   hoe:
     - "Klik op Verder voor het volgende hoofdstuk."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: maak een bloempot of open doos. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Kies het bovenste vlak, maak er een rand in met I en druk dat vlak met E de vorm in."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_inset:
+  - "Je model is nog helemaal dicht. Ga naar Edit Mode, kies het bovenste vlak en druk op I."
+creatief_hol:
+  - "Ik zie nog geen holte. Klopt dat? Druk op E en beweeg het vlak omlaag, de vorm in."
+creatief_zelf:
+  - "Kijk zelf van schuin boven: kun je in de holte kijken, en zijn de wanden overal even dik?"
+creatief_af:
+  - "Daar past iets in. Zet er nu een plant in, of maak de bovenrand breder."

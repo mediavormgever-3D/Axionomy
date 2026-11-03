@@ -77,3 +77,19 @@ terugblik:
     - "The statistics show the number of faces. Decimate removes faces, Remesh rebuilds the surface, and Apply makes a modifier permanent."
   hoe:
     - "Click Next."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: how light can it get? This does not count, it is for practice."
+  hoe:
+    - "Make your model as light as possible with Decimate or Remesh, without anyone seeing it has fewer faces."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_lichter:
+  - "Your model has no Decimate or Remesh yet. Choose one in the Modifiers tab and check the statistics to see how many faces remain."
+creatief_vorm:
+  - "It looks like your model is breaking. Is that right? Raise Ratio on Decimate a bit."
+creatief_zelf:
+  - "Check it yourself: at what number of faces does it start to look worse? Your good choice is just above that."
+creatief_af:
+  - "Good choice. A lighter model is nicer to work with and renders faster."

@@ -49,3 +49,21 @@ terugblik:
     - "An Image Texture puts an image on your object. This also works with your own photos: put them in Pictures, Blenama4D, Textures."
   hoe:
     - "Click Next."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: make a wooden crate on a tiled floor. This does not count, it is for practice."
+  hoe:
+    - "Make a cube and a flat floor. Give each an Image Texture, and choose the images from the Textures folder."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_vormen:
+  - "You do not have both a crate and a floor yet. Add them with Shift+A."
+creatief_texturen:
+  - "Not everything has an image yet. Add an Image Texture in the Shader Editor, choose Open and connect Color to Base Color."
+creatief_hout:
+  - "I do not see a texture yet. Is that right? Set your view to Material Preview: Solid does not show images."
+creatief_zelf:
+  - "Check it yourself in Material Preview: do you recognise the wood and the tiles? Are they not stretched?"
+creatief_af:
+  - "That looks like real material. Now try an image you photographed yourself."

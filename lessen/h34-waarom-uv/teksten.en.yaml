@@ -57,3 +57,19 @@ terugblik:
     - "A UV map is the unfolded model on the flat image. Each face has its own piece there, and the UV Editor shows what you select."
   hoe:
     - "Click Next."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: play detective with an image. This does not count, it is for practice."
+  hoe:
+    - "Give the cube an image. In Edit Mode, select a face and find which part of the image it sits on in the UV Editor."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_afbeelding:
+  - "The cube has no image yet. Add an Image Texture and connect it to Base Color."
+creatief_edit:
+  - "You are not in Edit Mode yet. Click the cube and press Tab."
+creatief_vlak:
+  - "No face is selected yet. Press 3 and click a face."
+creatief_af:
+  - "Now you can see how the face and the image belong together. Choose another face: the patch in the UV Editor jumps with it."

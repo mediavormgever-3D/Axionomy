@@ -59,3 +59,19 @@ terugblik:
     - "Professionals often use shortcuts because that's faster. Pick what works for you."
   hoe:
     - "Click Next for the next chapter."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: make a crooked little plank floating somewhere. This does not count, it is for practice."
+  hoe:
+    - "Use only the tools in the Toolbar on the left: move, rotate and scale."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_weg:
+  - "The block is still in its place. Choose Move in the Toolbar and drag an arrow."
+creatief_draai:
+  - "The block is still straight. Choose Rotate in the Toolbar and drag one of the rings."
+creatief_schaal:
+  - "The block still has its old size. Choose Scale in the Toolbar and drag one of the handles."
+creatief_af:
+  - "Well done. Do you notice what you prefer: the Toolbar or the shortcuts G, R and S? Both are fine."

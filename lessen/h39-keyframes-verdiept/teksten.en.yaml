@@ -65,3 +65,17 @@ terugblik:
     - "I records everything, Alt+I removes a keyframe, and in the Timeline you drag a keyframe to a different moment."
   hoe:
     - "Click Next."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: make a ball pulse and spin, like a living heart. This does not count, it is for practice."
+  hoe:
+    - "Animate the size and the rotation, not just the location."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_schaal:
+  - "The size is not animated yet. Go to a frame, change the size with S, and set a keyframe with I."
+creatief_draai:
+  - "The rotation is not animated yet. Go to a frame, turn with R, and set a keyframe with I."
+creatief_af:
+  - "That is alive. Drag a keyframe in the Timeline and see how the rhythm changes."

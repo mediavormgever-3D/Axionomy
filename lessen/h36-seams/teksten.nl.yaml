@@ -67,3 +67,17 @@ terugblik:
     - "Seams zijn de naden waarlangs het model openknipt. Alt-klik selecteert een hele ring, U en Mark Seam maakt er een naad van, en Unwrap vouwt langs die naden open."
   hoe:
     - "Klik op Verder."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: knip de doos open op jouw manier. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Kies zelf waar de naden komen, zodat je ze later niet goed ziet, en vouw de doos uit."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_naden:
+  - "Er zijn nog te weinig naden. Selecteer randen in Edit Mode, druk op U en kies Mark Seam."
+creatief_uv:
+  - "Je model is nog niet uitgevouwen. Selecteer alles, druk op U en kies Unwrap."
+creatief_af:
+  - "Goed. Waar zou je op een echt kartonnen doos de naden zetten? Precies daar kun je ze hier ook kwijt."

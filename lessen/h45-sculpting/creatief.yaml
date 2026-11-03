@@ -1,0 +1,9 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: begin
+controles:
+- id: klei
+  scene:
+    vervormd:
+      minimaal: 0.15
+- id: vorm
+  beeld: Does the object have clear sculpted bumps and dents, like a face, a rock or a creature?

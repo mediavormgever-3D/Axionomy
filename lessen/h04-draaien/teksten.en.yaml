@@ -59,3 +59,17 @@ terugblik:
     - "If you type a number, you rotate exactly that many degrees. A quarter turn is 90."
   hoe:
     - "Click Next for the next chapter."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: let the arrow show the way. This does not count, it is for practice."
+  hoe:
+    - "Turn the arrow so it points up at an angle, to a place you choose. You need two axes for that."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_draai:
+  - "The arrow is still straight. Click it, press R and then X, Y or Z, and move the mouse."
+creatief_schuin:
+  - "The arrow has turned around one axis. Press R again with a different axis to point it up at an angle as well."
+creatief_af:
+  - "The arrow points its own way. Try typing an exact number after R and an axis, for example 45."

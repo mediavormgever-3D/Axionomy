@@ -65,3 +65,21 @@ terugblik:
     - "A curve runs through points with handles. In Edit Mode you move them with G and extend with E. Bevel Depth turns it into a tube."
   hoe:
     - "Click Next."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: write your name or draw a rollercoaster with one line. This does not count, it is for practice."
+  hoe:
+    - "Use a Bezier curve, extend it and move its points. Then give it thickness with Bevel."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_curve:
+  - "There is no curve yet. Add a Bezier with Shift+A, under Curve."
+creatief_dik:
+  - "Your curve has no thickness yet. Raise Depth under Bevel in the Data tab."
+creatief_buis:
+  - "I do not see a tube following a bend yet. Is that right? In Edit Mode, move the points and pull out more with E."
+creatief_zelf:
+  - "Check it yourself from different sides: does the line flow smoothly, without kinks?"
+creatief_af:
+  - "Nice line. Raise or lower Resolution and see what happens to the bends."

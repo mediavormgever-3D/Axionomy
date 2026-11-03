@@ -18,6 +18,7 @@ from mathutils import Vector
 
 DOEL = Path(sys.argv[sys.argv.index("--") + 1])
 DOEL.mkdir(parents=True, exist_ok=True)
+BLENDS = "--blend" in sys.argv
 
 GRIJS = (0.8, 0.8, 0.8)
 KENT_BASIS = "G, R en S (verplaatsen, draaien, schalen), Shift+A (vorm toevoegen), Shift+D (kopiëren), X (weggooien)"
@@ -277,6 +278,8 @@ for g in GEVALLEN:
     regels = feiten()
     pad = DOEL / f"{g['id']}.png"
     render(pad, (0, 0, 2.3))
+    if BLENDS:  # voor gui_creatief_meting: dezelfde scene, maar dan bekeken zoals de student hem ziet
+        bpy.ops.wm.save_as_mainfile(filepath=str(pad.with_suffix(".blend")), copy=True, check_existing=False)
     uit.append({k: g[k] for k in ("id", "opdracht", "criteria", "kent", "verwacht", "uitleg")} | {"feiten": regels, "render": pad.name})
     print("GEMAAKT", g["id"], len(regels), "feiten", flush=True)
 (DOEL / "testset.json").write_text(json.dumps(uit, ensure_ascii=False, indent=1), encoding="utf-8")

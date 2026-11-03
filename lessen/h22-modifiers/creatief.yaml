@@ -1,0 +1,12 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: begin
+controles:
+- id: sub
+  scene:
+    modifiers:
+      soort: SUBSURF
+- id: glad
+  scene:
+    gladde_objecten: {}
+- id: rond
+  beeld: Is the object smooth and rounded?

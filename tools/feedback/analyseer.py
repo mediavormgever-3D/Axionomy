@@ -9,6 +9,9 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).parent))
+from regels import kies_tip  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2] / "testresultaten" / "feedback"
 testset = {g["id"]: g for g in json.loads((ROOT / "testset" / "testset.json").read_text(encoding="utf-8"))}
 TIPS = json.loads((Path(__file__).parent / "tips.json").read_text(encoding="utf-8"))
@@ -24,7 +27,7 @@ def analyseer_jev(naam, d):
     ja_kans, nee_kans = [], []
     tip_rot, tip_rot_n, tip_samen, tip_n, wissel = 0, 0, 0, 0, 0
     past_goed, past_n, swap = 0, 0, 0
-    fout_tip = []
+    regel_goed = 0
     per = defaultdict(list)
     for a in d["antwoorden"]:
         per[a["id"]].append(a)
@@ -37,7 +40,7 @@ def analyseer_jev(naam, d):
                 continue
             k = a["kansen"]
             antwoord = k.index(max(k))
-            if a["nummer"] < VRAGEN[soort]["criteria"] and antwoord == 0:
+            if a["nummer"] < VRAGEN[soort]["criteria"] and k[0] > k[1]:
                 eisen_ja += 1
             w = waar[a["nummer"]]
             if w is None:
@@ -45,7 +48,7 @@ def analyseer_jev(naam, d):
             vraag_totaal += 1
             altijd_ja += w == 1
             onbekend += antwoord == 2
-            raak = antwoord == (0 if w else 1)
+            raak = (k[0] > k[1]) == bool(w)
             vraag_goed += raak
             per_soort[soort][0] += raak
             per_soort[soort][1] += 1
@@ -58,19 +61,21 @@ def analyseer_jev(naam, d):
         past_n += 1
         t = next(a for a in lijst if a["soort"] == "tip")
         juist = TIPS[soort]["goed"][gid]
+        regel = kies_tip(soort, [a["kansen"][0] > a["kansen"][1] for a in lijst if a["soort"] == "vraag"])
+        regel_goed += regel in juist
         tip_rot += sum(k in juist for k in t["keuzes"])
         tip_rot_n += len(t["keuzes"])
         samen = t["kansen"].index(max(t["kansen"]))
         tip_samen += samen in juist
         tip_n += 1
         wissel += len(set(t["keuzes"])) > 1
-        print(f"{gid:18} eisen ja {eisen_ja}/{c} oordeel {oordeel:5} (verwacht {verwacht:5}) tip {samen} goed {juist} {'OK' if samen in juist else 'FOUT'} kansen {t['kansen']}")
+        print(f"{gid:18} eisen ja {eisen_ja}/{c} oordeel {oordeel:5} (verwacht {verwacht:5}) tip {samen} regel {regel} goed {juist} {'OK' if regel in juist else 'FOUT'}")
     # Rangorde: hoe vaak krijgt een eis die er wel is een hogere ja-kans dan een eis die er niet is?
     paren = sum((j > n) + 0.5 * (j == n) for j in ja_kans for n in nee_kans)
     auc = paren / max(len(ja_kans) * len(nee_kans), 1)
     print(f"vragen goed {vraag_goed}/{vraag_totaal} (altijd ja: {altijd_ja}/{vraag_totaal}), onbekend {onbekend}, rangorde {auc:.2f}; per opdracht {dict(per_soort)}")
     print(f"oordeel uit eisen goed {past_goed}/{past_n}, ja-nee verwisseld {swap}")
-    print(f"tip goed {tip_samen}/{tip_n} samen, {tip_rot}/{tip_rot_n} per volgorde, wisselt {wissel}/{tip_n}")
+    print(f"tip via regels goed {regel_goed}/{tip_n}; tip zelf gekozen goed {tip_samen}/{tip_n} samen, {tip_rot}/{tip_rot_n} per volgorde, wisselt {wissel}/{tip_n}")
     duren = sorted(d.get("per_beeld_s", {}).values())
     passen = sorted(x for a in d["antwoorden"] for x in a["passen_s"])
     if duren:

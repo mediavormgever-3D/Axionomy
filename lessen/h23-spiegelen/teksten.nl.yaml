@@ -36,3 +36,19 @@ terugblik:
     - "Je kunt nu modelleren in Edit Mode: vervormen, extruderen, loop cuts, inset, bevel, normalen en modifiers. Hierna leer je kijken naar licht en materiaal."
   hoe:
     - "Klik op Verder."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: maak iets dat links en rechts gelijk is. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Jij kiest: een vliegtuig, een masker of een vlinder. Modelleer één helft en laat de Mirror-modifier de andere helft maken."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_mirror:
+  - "Er staat nog geen Mirror op je model. Kies die in de Modifiers-tab."
+creatief_gelijk:
+  - "Ik zie nog geen duidelijke linker- en rechterkant. Klopt dat? Trek met E iets uit één kant: de andere kant doet mee."
+creatief_zelf:
+  - "Kijk zelf recht van voren: zijn links en rechts gelijk, en sluit het midden netjes aan?"
+creatief_af:
+  - "Mooi symmetrisch. Zo hoef je maar het halve werk te doen. Waar in je klas zie je nog meer symmetrie?"

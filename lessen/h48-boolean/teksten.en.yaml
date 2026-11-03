@@ -65,3 +65,21 @@ terugblik:
     - "A Boolean uses another object as a knife. Difference cuts out, Union joins and Intersect keeps the overlap. You can hide the knife and always move it later."
   hoe:
     - "Click Next."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: make a piece of Swiss cheese or a window in a wall. This does not count, it is for practice."
+  hoe:
+    - "Cut one shape out of the other with the Boolean modifier."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_vormen:
+  - "You need two shapes: one to cut into and one as the knife. Add one with Shift+A."
+creatief_boolean:
+  - "There is no Boolean on your shape yet. Choose it in the Modifiers tab and point to the knife at Object."
+creatief_gat:
+  - "I do not see a hole yet. Is that right? Hide the knife with the eye icon in the Outliner, and check it goes through your shape."
+creatief_zelf:
+  - "Check it yourself with the knife hidden: is the hole where you wanted it?"
+creatief_af:
+  - "Nicely cut. Move the knife: the hole moves with it, because the modifier does not really change your shape."

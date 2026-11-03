@@ -107,3 +107,17 @@ terugblik:
     - "You know the three axes: X is red, Y is green, and Z is blue and points up. In the middle lies the origin."
   hoe:
     - "Click Next for the next chapter. You can also play freely first, or review something."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: find your own spot in the space. This does not count, it is for practice."
+  hoe:
+    - "Pretend you are an ant: hover low above the grid and look at the horizon."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_draai:
+  - "You are looking almost the same way as at the start. Hold the middle mouse button and move the mouse to turn your view."
+creatief_zoom:
+  - "You are still as far away as at the start. Scroll your mouse wheel to get closer."
+creatief_af:
+  - "Nice, now you are looking at the space like a filmmaker. Also try looking straight up from below."

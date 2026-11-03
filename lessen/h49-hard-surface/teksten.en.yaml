@@ -67,3 +67,21 @@ terugblik:
     - "Boolean cuts, Bevel rounds the edges, Shade Smooth makes it smooth and Weighted Normal keeps the faces tight. That's the recipe for hard-surface."
   hoe:
     - "Click Next."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: design a small device, such as a phone, a box or a charger. This does not count, it is for practice."
+  hoe:
+    - "Give it clean surfaces and soft edges with a Bevel modifier and Weighted Normal."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_bevel:
+  - "Your model has no Bevel modifier yet. Choose it in the Modifiers tab."
+creatief_normaal:
+  - "Your model has no Weighted Normal yet. Choose it as the last modifier, and turn on Shade Smooth."
+creatief_strak:
+  - "It does not look clean yet. Is that right? Set Segments on the Bevel to 2 or 3 and check Shade Smooth."
+creatief_zelf:
+  - "Check it yourself up close: are the surfaces calm and do the edges catch the light?"
+creatief_af:
+  - "That looks factory-made. Add a button or a connector."

@@ -57,3 +57,17 @@ terugblik:
     - "Well done! Wireframe for lines and hidden things, Solid for working, Material Preview for materials and Rendered for the real light."
   hoe:
     - "Click Next for the next chapter."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: play with the light. This does not count, it is for practice."
+  hoe:
+    - "Move something in the scene, for example the lamp, and look at the result in Rendered."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_lamp:
+  - "Nothing has moved yet. Click the lamp and move it with G."
+creatief_rendered:
+  - "Your view is not on Rendered yet. Choose the last little sphere at the top right of the viewport."
+creatief_af:
+  - "Now you can see what the light does. Rendered does the most calculating, so use it when you want to judge something, not all the time."

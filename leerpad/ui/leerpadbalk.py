@@ -52,6 +52,12 @@ class LEERPAD_HT_balk(bpy.types.Header):
             rij.operator("leerpad.demo_overslaan", text=T("Demo overslaan"), icon='FF')
         if m.modus == "vrij":
             rij.operator("leerpad.terug_naar_leerpad", text=T("Terug naar leerpad"), icon='LOOP_BACK')
+        if m.modus == "creatief":
+            sub = rij.row(align=True)
+            sub.enabled = m.creatief.status() is None
+            sub.operator("leerpad.creatieve_tip", text=T("Geef me een tip"), icon='LIGHT')
+            rij.operator("leerpad.herhaal", text=T("Herhaal opdracht"), icon='FILE_REFRESH')
+            rij.operator("leerpad.creatief_verder", text=T("Volgend hoofdstuk"), icon='TRIA_RIGHT')
         if m.modus == "stap" and stap and "knop" in str(stap.get("klaar_als")):
             rij.operator("leerpad.verder", text=T("Verder"), icon='TRIA_RIGHT')
         if "beginbeeld" in m.interface.knoppen:
@@ -184,6 +190,8 @@ _KNOPPEN = [
     _knop("bekijk_demo", "Bekijk demo", "Bekijk de demo van dit hoofdstuk nog een keer", "bekijk_demo"),
     _knop("vrij_spelen", "Vrij spelen", "Probeer vrij uit wat je tot nu toe hebt geleerd, zonder opdrachten", "vrij_spelen"),
     _knop("terug_naar_leerpad", "Terug naar leerpad", "Ga verder waar je was", "terug_naar_leerpad"),
+    _knop("creatieve_tip", "Geef me een tip", "Kijk wat er al staat en krijg een tip. Dit telt niet mee voor je voortgang", "creatieve_tip"),
+    _knop("creatief_verder", "Volgend hoofdstuk", "Ga verder met het volgende hoofdstuk. Je werk wordt bewaard in Afbeeldingen, map Eigen werk", "creatief_verder"),
 ]
 
 

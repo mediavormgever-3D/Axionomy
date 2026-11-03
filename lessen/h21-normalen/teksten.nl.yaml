@@ -35,3 +35,19 @@ terugblik:
     - "Met Shift+N zet je alle geselecteerde normalen naar buiten. De kleuren gaan na dit hoofdstuk weer uit."
   hoe:
     - "Klik op Verder voor het volgende hoofdstuk."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: wees je eigen controleur. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Maak iets met Extrude. Zet Face Orientation aan en zorg dat alles blauw is: blauw is buiten, rood is binnen."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_extrude:
+  - "Je model is nog de gewone kubus. Trek er in Edit Mode iets uit met E."
+creatief_kleur:
+  - "Face Orientation staat nog uit. Zet die aan in het menu Overlays bovenin de viewport."
+creatief_normalen:
+  - "Er staan nog vlakken binnenstebuiten. Druk in Edit Mode op A en dan op Shift+N om ze recht te zetten."
+creatief_af:
+  - "Alles wijst naar buiten. Maak hier een gewoonte van: even controleren voordat je verder gaat."

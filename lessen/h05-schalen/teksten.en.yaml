@@ -57,3 +57,17 @@ terugblik:
     - "A number is a factor: 2 is twice as big, 0.5 is half as big."
   hoe:
     - "Click Next for the next chapter."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: make something new from the cube. This does not count, it is for practice."
+  hoe:
+    - "You choose: a tall thin tower, a long plank or a flat tile."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_schaal:
+  - "The cube still has its old size. Click it and press S."
+creatief_as:
+  - "The cube has the same size in all directions. Press S and then X, Y or Z to make only one side longer."
+creatief_af:
+  - "That is no longer a cube. With one shape and S you can already make a lot."

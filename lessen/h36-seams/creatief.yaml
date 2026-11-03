@@ -1,0 +1,10 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: begin
+controles:
+- id: naden
+  scene:
+    seams_ergens:
+      minimaal: 4
+- id: uv
+  scene:
+    uv_anders: {}

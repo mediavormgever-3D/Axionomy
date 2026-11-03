@@ -75,3 +75,23 @@ terugblik:
     - "Distribute Points on Faces strooit punten, Instance on Points zet er een vorm op, en Join Geometry houdt de grond erbij. Een instance kost bijna niets, en dat maakt grote scenes mogelijk."
   hoe:
     - "Klik op Verder."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: maak je eigen bos, tuin of sterrenhemel. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Maak eerst één mooi ding. Strooi het daarna met nodes over de grond, en kies zelf hoeveel en hoe groot."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_modifier:
+  - "De grond heeft nog geen Geometry Nodes-modifier. Kies die in de Modifiers-tab en klik op New."
+creatief_punten:
+  - "Er worden nog geen punten verdeeld. Voeg Distribute Points on Faces toe na Group Input."
+creatief_kopie:
+  - "Er staat nog niets op de punten. Voeg Instance on Points toe, met Object Info voor je eigen vorm."
+creatief_veel:
+  - "Ik zie nog weinig kopieën. Klopt dat? Zet Density hoger, en vergeet Join Geometry niet als de grond weg is."
+creatief_zelf:
+  - "Kijk zelf: ziet het er natuurlijk uit, of te regelmatig? Verander Seed eens en kijk wat er gebeurt."
+creatief_af:
+  - "Dat is veel werk in een paar nodes. Probeer ook verschillende groottes met Scale."

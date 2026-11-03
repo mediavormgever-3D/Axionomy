@@ -83,3 +83,23 @@ terugblik:
     - "Distribute Points on Faces scatters points, Instance on Points puts a shape on them, and Join Geometry keeps the ground as well. An instance costs almost nothing, and that makes big scenes possible."
   hoe:
     - "Click Next."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: make your own forest, garden or starry sky. This does not count, it is for practice."
+  hoe:
+    - "First make one nice thing. Then scatter it over the ground with nodes, and choose how many and how big."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_modifier:
+  - "The ground has no Geometry Nodes modifier yet. Choose it in the Modifiers tab and click New."
+creatief_punten:
+  - "No points are being distributed yet. Add Distribute Points on Faces after Group Input."
+creatief_kopie:
+  - "There is nothing on the points yet. Add Instance on Points, with Object Info for your own shape."
+creatief_veel:
+  - "I see few copies yet. Is that right? Raise Density, and do not forget Join Geometry if the ground is gone."
+creatief_zelf:
+  - "Check it yourself: does it look natural, or too regular? Change Seed and see what happens."
+creatief_af:
+  - "That is a lot of work in just a few nodes. Also try different sizes with Scale."

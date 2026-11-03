@@ -571,6 +571,61 @@ def timers_blijven_aan():
     assert not sneltoetsen.systeem(_kmi("screen.region_blend", "TIMERREGION", "ANY", any_=True))
 
 
+@test
+def ai_feedback_beslist_voorzichtig():
+    from leerpad.engine import ai_feedback
+    k = ai_feedback.kansen({"A": -3.0, "B": -0.2, "C": -4.0}, 1.0)
+    assert abs(sum(k) - 1) < 1e-9 and k[1] > k[0] > k[2]
+    assert ai_feedback.is_nee(k)
+    assert not ai_feedback.is_nee(ai_feedback.kansen({"A": -0.8, "B": -0.7, "C": -3.0}, 1.0))  # twijfel: geen tip
+    p = ai_feedback.prompt("Is it a house?", "<m>")
+    assert p.startswith("<|im_start|>user\n<m>") and "Question: Is it a house?\nA: yes\nB: no\nC: unknown" in p
+    assert p.endswith("<think>\n\n</think>\n\n")
+
+
+@test
+def ai_pakket_is_optioneel():
+    from leerpad.engine import ai_feedback
+    oud = os.environ.get("LEERPAD_AI_MAP")
+    os.environ["LEERPAD_AI_MAP"] = tempfile.mkdtemp()
+    try:
+        assert ai_feedback.beschikbaar() == (False, "geen_pakket")
+    finally:
+        if oud is None:
+            del os.environ["LEERPAD_AI_MAP"]
+        else:
+            os.environ["LEERPAD_AI_MAP"] = oud
+
+
+@test
+def creatieve_opdracht_wordt_gecontroleerd():
+    from leerpad.engine import creatief_data
+    goed = {"id": "x", "_teksten": {"creatief": ["a"], "creatief_af": ["b"], "creatief_zelf": ["c"], "creatief_een": ["d"], "creatief_twee": ["e"]},
+            "_creatief": {"scene": "leeg", "controles": [{"id": "een", "scene": {"objecten": {"minimaal": 2}}}, {"id": "twee", "beeld": "Is it a house?"}]}}
+    fouten = []
+    creatief_data.valideer_les(goed, fouten)
+    assert not fouten, fouten
+    for fout, deel in [({"id": "een", "scene": {"bestaat": {"object": "Cube"}}}, "eigen namen"),
+                       ({"id": "een", "scene": {"verzonnen": {}}}, "onbekende controle"),
+                       ({"id": "drie", "beeld": "Is it a house?"}, "ontbreekt"),
+                       ({"id": "een", "beeld": "geen vraag"}, "vraagteken"),
+                       ({"id": "een", "scene": {"objecten": {}}, "beeld": "Is it?"}, "precies")]:
+        fouten = []
+        creatief_data.valideer_les({**goed, "_creatief": {"controles": [fout]}}, fouten)
+        assert any(deel in f for f in fouten), (fout, fouten)
+
+
+@test
+def creatieve_opdracht_blijft_formatief():
+    """De tips zijn teksten van een mens zonder cijfer, en de voortgang kent geen veld voor feedback."""
+    assert "tip" not in json.dumps(voortgang.nieuw()) and "creatief" not in json.dumps(voortgang.nieuw())
+    _, lessen, _ = lesloader.laad_alles()
+    for les in lessen:
+        for c in (les.get("_creatief") or {}).get("controles", []):
+            for zin in lesloader.zinnen(les, f"creatief_{c['id']}"):
+                assert not any(w in zin.lower().split() for w in ("cijfer", "voldoende", "onvoldoende")), zin
+
+
 def main():
     mislukt = 0
     for functie in TESTS:

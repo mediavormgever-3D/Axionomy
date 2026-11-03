@@ -42,3 +42,19 @@ terugblik:
     - "Extrude is one of the most used actions in modeling."
   hoe:
     - "Click Next for the next chapter."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: pull a table or chair out of one cube. This does not count, it is for practice."
+  hoe:
+    - "First flatten the cube with S. Then select faces at the bottom and pull legs out with E."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_extrude:
+  - "Your model has no new shape yet. Go to Edit Mode, choose a face and press E."
+creatief_delen:
+  - "I do not see parts sticking out yet. Is that right? Pull again with E, then make the face smaller with S."
+creatief_zelf:
+  - "Check it yourself: is it clearly a table or chair, and do the legs stand on the floor?"
+creatief_af:
+  - "You could sit at that. Now pull out a backrest, or put something on top."

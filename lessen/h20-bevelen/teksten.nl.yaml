@@ -43,3 +43,19 @@ terugblik:
     - "Met A selecteer je in Edit Mode alles. Kleine bevels maken modellen veel echter."
   hoe:
     - "Klik op Verder voor het volgende hoofdstuk."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: maak een zacht speelgoedblok. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Selecteer alle randen van de kubus en rond ze af met Ctrl+B. Scroll voor een rondere rand."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_bevel:
+  - "De randen zijn nog messcherp. Druk in Edit Mode op A voor alles, dan op Ctrl+B, en beweeg de muis."
+creatief_rond:
+  - "De randen zien er nog scherp uit. Klopt dat? Scroll tijdens Ctrl+B voor meer segmenten."
+creatief_zelf:
+  - "Kijk zelf van dichtbij: vangen de randen licht, en zijn ze overal even rond?"
+creatief_af:
+  - "Dat voelt bijna echt. Kijk om je heen: bijna niets in het echt heeft een messcherpe rand."

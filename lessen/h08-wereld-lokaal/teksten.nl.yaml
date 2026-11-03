@@ -43,3 +43,19 @@ terugblik:
     - "Bij een schuin object kies je Local om het langs zijn eigen richting te verschuiven, te draaien of te schalen."
   hoe:
     - "Klik op Verder voor het volgende hoofdstuk."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: maak een glijbaan. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Zet de plank schuin en laat hem dan langs zijn eigen lengte glijden, zonder dat hij zijwaarts wegschuift."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_draai:
+  - "De plank ligt nog plat. Klik erop en draai hem schuin met R en een as."
+creatief_lokaal:
+  - "Je verplaatst nu langs de assen van de wereld. Kies bovenin bij Orientation voor Local."
+creatief_weg:
+  - "De plank is nog niet verschoven. Sleep aan de rode pijl: die loopt nu langs zijn eigen lengte."
+creatief_af:
+  - "Goed gezien: de pijlen draaien mee met de plank. Daarvoor is Local bedoeld."

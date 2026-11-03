@@ -73,3 +73,19 @@ terugblik:
     - "Sculpt Mode works with a brush. Dragging pulls, Ctrl pushes, Shift smooths, F changes the size, and with Shift and the spacebar you choose a different brush."
   hoe:
     - "Click Next."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: sculpt a face, a rock or a monster. This does not count, it is for practice."
+  hoe:
+    - "Pull bumps, press dents and smooth things out. Nobody needs to see what it was before."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_klei:
+  - "The clay has hardly changed yet. Go to Sculpt Mode and drag across your shape."
+creatief_vorm:
+  - "I see few bumps and dents yet. Is that right? Make your brush bigger with F and work out the big shapes first."
+creatief_zelf:
+  - "Check it yourself: do you see the big shape first, and only then the small details?"
+creatief_af:
+  - "That has character. Now stroke with Shift over what is too rough, and see how it calms down."

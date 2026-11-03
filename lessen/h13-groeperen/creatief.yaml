@@ -1,0 +1,22 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: leeg
+controles:
+- id: vormen
+  scene:
+    objecten:
+      soort: MESH
+      minimaal: 5
+- id: map
+  scene:
+    collecties:
+      minimaal: 1
+- id: robot
+  beeld: Does the image show a robot?
+- id: hoofd
+  beeld: Does the model have a head?
+- id: armen
+  beeld: Does the model have two arms?
+- id: benen
+  beeld: Does the model have two legs?
+- id: vast
+  beeld: Are all parts of the model attached to each other, with no parts floating apart?

@@ -67,3 +67,15 @@ terugblik:
     - "An animation consists of frames; with I you set a keyframe, with the spacebar you play it and with Ctrl+F12 you render a video. With this the foundation is complete."
   hoe:
     - "Click Next."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: make the ball do something. This does not count, it is for practice."
+  hoe:
+    - "You choose: the ball rolls away, jumps over something or falls from above. Use at least three keyframes."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_beweging:
+  - "Your animation does not have three keyframes yet. Click the ball, go to another frame, move the ball and press I."
+creatief_af:
+  - "It moves. Play it with the spacebar: does the speed fit what you wanted to show?"

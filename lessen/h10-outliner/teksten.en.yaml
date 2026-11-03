@@ -54,3 +54,21 @@ terugblik:
     - "Well done! The Outliner is the list of everything in your scene. You select objects there with a click, rename them with a double-click and hide them with the eye."
   hoe:
     - "Click Next for the next chapter."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: build a small village with names. This does not count, it is for practice."
+  hoe:
+    - "Make at least four things, such as houses and trees. Give them their own names in the Outliner."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_vormen:
+  - "Your village has fewer than four things. Add shapes with Shift+A, or copy them with Shift+D."
+creatief_namen:
+  - "Many things are still called Cube or Cone. Double-click a name in the Outliner and type your own."
+creatief_dorp:
+  - "I do not see a village yet. Is that right? Spread the shapes out more and turn them into recognisable houses and trees."
+creatief_zelf:
+  - "Check it yourself: if you showed this to someone, would they say it is a village?"
+creatief_af:
+  - "Nice village. Now hide a house with the eye icon in the Outliner, and bring it back."

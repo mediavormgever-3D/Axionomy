@@ -58,3 +58,21 @@ terugblik:
     - "Well done! With Shift and A you add shapes, at the 3D Cursor. Shift and D makes a copy, X throws it away."
   hoe:
     - "Click Next for the next chapter."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: build your own little house. This does not count, it is for practice."
+  hoe:
+    - "You start with an empty field. Use Shift+A for shapes, and G, R and S to put them in place."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_vormen:
+  - "You do not have enough shapes yet. Press Shift+A and choose Cube for the walls and Cone for the roof."
+creatief_huis:
+  - "I do not see a house yet. Is that right? Start with a block for the walls and put a cone on top."
+creatief_dak:
+  - "I do not see a roof yet. Is that right? Add a Cone with Shift+A and move it above the walls with G."
+creatief_zelf:
+  - "Check it yourself: do you clearly see walls, and a roof sitting properly on top?"
+creatief_af:
+  - "That looks like a house. Make it truly yours: a chimney, a door or a tree next to it."

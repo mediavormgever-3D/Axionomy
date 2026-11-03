@@ -1,0 +1,9 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: begin
+controles:
+- id: cuts
+  scene:
+    bewerkt:
+      minimaal_vertices: 16
+- id: smal
+  beeld: Does the tower get narrower towards the top?

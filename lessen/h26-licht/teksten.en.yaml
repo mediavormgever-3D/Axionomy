@@ -49,3 +49,23 @@ terugblik:
     - "You see light in Rendered or in your render."
   hoe:
     - "Click Next for the next chapter."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: create a warm evening mood. This does not count, it is for practice."
+  hoe:
+    - "Use at least two lamps with warm colours, not too bright. Look at it in Rendered."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_warm:
+  - "Your light is not warm yet. Click the lamp and choose an orange or yellow Color in the Data tab."
+creatief_twee:
+  - "You still have only one lamp. Add one with Shift+A, under Light."
+creatief_warmbeeld:
+  - "The light does not look warm yet. Is that right? Choose more orange at Color."
+creatief_donker:
+  - "It does not look like evening yet. Is that right? Lower the Power of the lamps."
+creatief_zelf:
+  - "Check it yourself in Rendered: does this feel like a warm evening? Is the light soft and not too bright?"
+creatief_af:
+  - "Lovely mood. Add one more small lamp, like a candle or lantern."

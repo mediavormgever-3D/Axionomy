@@ -93,3 +93,19 @@ terugblik:
     - "Bump makes relief from shades of gray and Normal Map from a special image. The model doesn't change, only the light. You always read a normal map as Non-Color."
   hoe:
     - "Click Next."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: make an orange, a golf ball or a stone wall. This does not count, it is for practice."
+  hoe:
+    - "Give the surface relief with a Bump node or a normal map, without changing the model itself."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_relief:
+  - "There is no relief connected yet. Add a Bump node and connect Normal to Normal of the material."
+creatief_zichtbaar:
+  - "I see little relief yet. Is that right? Raise Strength on the Bump node, or change Scale on the Noise Texture."
+creatief_zelf:
+  - "Check it yourself from the side: the edge of your shape stays smooth, because the relief is an illusion. Do you see that?"
+creatief_af:
+  - "That looks real, and it takes almost no computing power. Try the same with real faces and feel the difference."

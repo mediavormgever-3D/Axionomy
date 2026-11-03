@@ -81,3 +81,19 @@ terugblik:
     - "A material is a diagram of nodes. You connect sockets by dragging, you add nodes with Shift+A, and the line to Surface decides what you see."
   hoe:
     - "Click Next."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: make something glow, like a neon sign or a lava lamp. This does not count, it is for practice."
+  hoe:
+    - "Make a shape with a material and connect an Emission node in the Shader Editor."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_emission:
+  - "There is no working Emission node yet. Add one in the Shader Editor and drag a line to Surface of Material Output."
+creatief_gloed:
+  - "I do not see a glow yet. Is that right? Raise Strength on the Emission node to 5 or more."
+creatief_zelf:
+  - "Check it yourself: does your shape really give off light? Raise Strength and see what happens."
+creatief_af:
+  - "That shines. Set the scene to Rendered and see whether the light also falls on other things."

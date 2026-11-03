@@ -66,6 +66,18 @@ def _teken():
         regels += [(r, groot, kleur) for r in _regels(zin, groot, tekstbreedte)]
     for zin in w["hint"]:
         regels += [(r, groot, HINT) for r in _regels(T("Hint: ") + zin, groot, tekstbreedte)]
+    c = w.get("creatief")
+    if c:
+        if c["status"]:
+            regels += [(r, groot, HINT) for r in _regels(c["status"], groot, tekstbreedte)]
+        if c["melding"]:
+            regels += [(r, klein, MELDING) for r in _regels(c["melding"], klein, tekstbreedte)]
+        kleur = GOED if c["soort"] == "af" else HINT
+        voor = T("Tip: ") if c["soort"] in ("tip", "blik") else ""
+        for zin in c["tip"]:
+            regels += [(r, groot, kleur) for r in _regels(voor + zin, groot, tekstbreedte)]
+        if c["model"]:
+            regels += [(r, klein, GRIJS) for r in _regels(T("De computer kan het mis hebben. Jij beslist."), klein, tekstbreedte)]
     if not regels and not w["kop"]:
         return
 

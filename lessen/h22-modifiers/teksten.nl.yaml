@@ -51,3 +51,21 @@ terugblik:
     - "Shade Smooth tekent de vlakken vloeiend; Shade Flat zet dat terug. Beide vind je onder de rechtermuisknop."
   hoe:
     - "Klik op Verder voor het volgende hoofdstuk."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: maak een gladde steen of peer. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Verander de kubus in Edit Mode een beetje en maak hem daarna zacht met een Subdivision Surface en Shade Smooth."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_sub:
+  - "Er staat nog geen modifier op je model. Open de Modifiers-tab en kies Subdivision Surface."
+creatief_glad:
+  - "Je model is nog hoekig getekend. Klik er in Object Mode met rechts op en kies Shade Smooth."
+creatief_rond:
+  - "Het ziet er nog niet glad uit. Klopt dat? Zet Levels Viewport bij de modifier op 2 of 3."
+creatief_zelf:
+  - "Kijk zelf: is het oppervlak overal glad, en lijkt het op wat je wilde maken?"
+creatief_af:
+  - "Mooi zacht. Zet de modifier eens even uit: je oude vorm is er nog gewoon."

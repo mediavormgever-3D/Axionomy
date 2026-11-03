@@ -59,3 +59,17 @@ terugblik:
     - "Timing en squash and stretch: de bal versnelt tot hij de grond raakt, en wordt daar even plat. Die twee principes gelden voor bijna alles wat beweegt."
   hoe:
     - "Klik op Verder."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: wat voor bal is jouw bal? Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Een bowlingbal stuitert anders dan een strandbal. Kies er een en laat hem minstens twee keer stuiteren, met squash and stretch."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_stuiter:
+  - "Je bal heeft nog te weinig keyframes voor twee stuiters: hoog, laag, minder hoog, laag. Zet er meer met I."
+creatief_plet:
+  - "Je bal blijft nog overal even rond. Maak hem bij de grond platter met S en zet ook daar een keyframe."
+creatief_af:
+  - "Laat het aan iemand zien zonder te zeggen wat voor bal het is. Raden ze het?"

@@ -43,3 +43,21 @@ terugblik:
     - "Goed gedaan! De Outliner is de lijst van alles in je scene. Je selecteert er objecten met een klik, hernoemt ze met een dubbelklik en verbergt ze met het oogje."
   hoe:
     - "Klik op Verder voor het volgende hoofdstuk."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: bouw een klein dorp met namen. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Maak minstens vier dingen, zoals huizen en bomen. Geef ze in de Outliner een eigen naam."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_vormen:
+  - "Je dorp heeft nog minder dan vier dingen. Voeg vormen toe met Shift+A, of kopieer ze met Shift+D."
+creatief_namen:
+  - "Veel dingen heten nog Cube of Cone. Dubbelklik in de Outliner op een naam en typ er een eigen naam in."
+creatief_dorp:
+  - "Ik zie nog geen dorp. Klopt dat? Zet de vormen wat meer uit elkaar en maak er herkenbare huizen en bomen van."
+creatief_zelf:
+  - "Kijk zelf: als je dit aan iemand laat zien, zou diegene dan zeggen dat het een dorp is?"
+creatief_af:
+  - "Mooi dorp. Verberg nu eens een huis met het oogje in de Outliner, en zet het weer terug."

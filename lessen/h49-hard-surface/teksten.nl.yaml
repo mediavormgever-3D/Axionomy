@@ -59,3 +59,21 @@ terugblik:
     - "Boolean snijdt, Bevel rondt de randen af, Shade Smooth maakt het glad en Weighted Normal houdt de vlakken strak. Dat is het recept voor hard-surface."
   hoe:
     - "Klik op Verder."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: ontwerp een klein apparaat, zoals een telefoon, een doos of een lader. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Geef het strakke vlakken en zachte randjes met een Bevel-modifier en Weighted Normal."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_bevel:
+  - "Je model heeft nog geen Bevel-modifier. Kies die in de Modifiers-tab."
+creatief_normaal:
+  - "Je model heeft nog geen Weighted Normal. Kies die als laatste modifier, en zet Shade Smooth aan."
+creatief_strak:
+  - "Het ziet er nog niet strak uit. Klopt dat? Zet Segments bij de Bevel op 2 of 3 en controleer Shade Smooth."
+creatief_zelf:
+  - "Kijk zelf van dichtbij: zijn de vlakken rustig en vangen de randjes licht?"
+creatief_af:
+  - "Dat lijkt uit een fabriek te komen. Geef het nog een knop of aansluiting."

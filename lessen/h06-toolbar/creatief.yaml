@@ -1,0 +1,14 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: begin
+weergave: SOLID
+controles:
+- id: weg
+  scene:
+    verplaatst_object:
+      minimaal: 1
+- id: draai
+  scene:
+    gedraaid_object: {}
+- id: schaal
+  scene:
+    geschaald_object: {}

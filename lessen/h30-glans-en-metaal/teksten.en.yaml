@@ -57,3 +57,23 @@ terugblik:
     - "Roughness decides whether something shines or is dull. Metallic turns it into metal. Together with Base Color you can make almost any material with these."
   hoe:
     - "Click Next."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: make gold, plastic and rubber. This does not count, it is for practice."
+  hoe:
+    - "Make three shapes. Give each its own material: shiny gold, glossy plastic and matte rubber."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_vormen:
+  - "You have fewer than three shapes. Add more with Shift+A."
+creatief_metaal:
+  - "There is no metal yet. Set Metallic to 1 on one shape."
+creatief_glans:
+  - "Everything has almost the same shine. Set Roughness low for plastic and high for rubber."
+creatief_goud:
+  - "I do not see gold yet. Is that right? Give the metal a warm yellow Base Color and a low Roughness."
+creatief_zelf:
+  - "Check it yourself in Material Preview: can you recognise gold, plastic and rubber without knowing which is which?"
+creatief_af:
+  - "Easy to tell apart. Try a fourth one, such as chrome or ice."

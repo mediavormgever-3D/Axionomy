@@ -51,3 +51,21 @@ terugblik:
     - "Een goede UV-map herken je aan vierkante hokjes. Dan rekt je textuur nergens uit, en dat is de kern van deze hele leerfase."
   hoe:
     - "Klik op Verder."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: maak een stuk parket of een muur. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Controleer je model eerst met de raster-afbeelding. Zijn de vakjes overal even groot? Zet er dan je echte texture op."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_afbeelding:
+  - "Je model heeft nog geen afbeelding. Voeg een Image Texture toe en verbind die met Base Color."
+creatief_uv:
+  - "Je model is nog niet opnieuw uitgevouwen. Selecteer alles, druk op U en kies een manier om uit te vouwen."
+creatief_netjes:
+  - "De afbeelding lijkt uitgerekt. Klopt dat? Bekijk het met de raster-afbeelding en maak de UV-vorm recht."
+creatief_zelf:
+  - "Kijk zelf: zijn de vakjes of planken overal even breed, op alle kanten van je model?"
+creatief_af:
+  - "Netjes, niets uitgerekt. Dit is de controle die vakmensen ook altijd doen."

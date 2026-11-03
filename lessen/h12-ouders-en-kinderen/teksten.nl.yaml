@@ -57,3 +57,21 @@ terugblik:
     - "Met Ctrl+P maak je het actieve object de ouder van de andere. Met Alt+P maak je het kind weer los. In de Outliner zie je de familie als een boom."
   hoe:
     - "Klik op Verder voor het volgende hoofdstuk."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: bouw een karretje dat in één keer meerijdt. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Maak een blok met vier wielen en koppel de wielen aan het blok. Verplaats dan het blok en kijk of de wielen meegaan."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_vormen:
+  - "Je karretje heeft nog niet alles: één blok en vier wielen. Een Cylinder of Torus is een goed wiel."
+creatief_koppel:
+  - "De wielen zitten nog los. Selecteer de wielen, houd Shift ingedrukt, klik als laatste op het blok en druk op Ctrl+P."
+creatief_wielen:
+  - "Ik zie nog geen karretje met wielen. Klopt dat? Zet aan elke kant van het blok wielen die de vloer raken."
+creatief_zelf:
+  - "Kijk zelf: staan er wielen aan het blok, en rijden ze mee als je het blok verplaatst?"
+creatief_af:
+  - "Rijden maar. Zet er nog een bestuurder op en koppel die ook aan het blok."

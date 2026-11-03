@@ -76,3 +76,17 @@ terugblik:
     - "Seams are the cuts along which the model opens. Alt-click selects a whole ring, U and Mark Seam turn it into a seam, and Unwrap unfolds along those seams."
   hoe:
     - "Click Next."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: cut the box open your way. This does not count, it is for practice."
+  hoe:
+    - "Choose where the seams go, so you will hardly see them later, and unfold the box."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_naden:
+  - "There are too few seams yet. Select edges in Edit Mode, press U and choose Mark Seam."
+creatief_uv:
+  - "Your model has not been unfolded yet. Select everything, press U and choose Unwrap."
+creatief_af:
+  - "Good. Where would you put the seams on a real cardboard box? You can hide them in exactly those places here."

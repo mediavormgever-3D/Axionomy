@@ -1,0 +1,14 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: leeg
+controles:
+- id: vormen
+  scene:
+    objecten:
+      soort: MESH
+      minimaal: 4
+- id: hoog
+  scene:
+    hoogte:
+      minimaal: 1.5
+- id: trap
+  beeld: Does the image show a staircase with steps?

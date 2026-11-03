@@ -57,3 +57,21 @@ terugblik:
     - "You make a material with New in the Material tab. Base Color is the color, and you only see materials in Material Preview or Rendered."
   hoe:
     - "Click Next."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: make a colourful tower or a fruit bowl. This does not count, it is for practice."
+  hoe:
+    - "Use at least three shapes, each with its own material and colour."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_vormen:
+  - "You have fewer than three shapes. Add more with Shift+A."
+creatief_kleuren:
+  - "You do not have three clearly different colours yet. Click a shape, click New in the Material tab and choose a Base Color."
+creatief_zichtbaar:
+  - "I do not see different colours yet. Is that right? Choose colours that are clearly different."
+creatief_zelf:
+  - "Check it yourself: can you tell the colours apart easily? Do they fit what you made?"
+creatief_af:
+  - "That looks cheerful. Now try three colours that are very close together."

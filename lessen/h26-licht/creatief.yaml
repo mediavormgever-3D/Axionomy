@@ -1,0 +1,16 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: begin
+weergave: RENDERED
+controles:
+- id: warm
+  scene:
+    lampen:
+      warm: true
+- id: twee
+  scene:
+    lampen:
+      minimaal: 2
+- id: warmbeeld
+  beeld: Is the scene lit with warm-coloured light, such as orange or yellow?
+- id: donker
+  beeld: Does the scene look dark and calm, like an evening?

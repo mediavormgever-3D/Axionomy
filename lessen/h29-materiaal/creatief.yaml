@@ -1,0 +1,14 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: leeg
+controles:
+- id: vormen
+  scene:
+    objecten:
+      soort: MESH
+      minimaal: 3
+- id: kleuren
+  scene:
+    kleuren:
+      minimaal: 3
+- id: zichtbaar
+  beeld: Do the objects have different colours?

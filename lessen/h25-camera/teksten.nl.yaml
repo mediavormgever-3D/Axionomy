@@ -43,3 +43,17 @@ terugblik:
     - "Focal Length is de brandpuntsafstand. Een camera verplaats en draai je net als elk ander object."
   hoe:
     - "Klik op Verder voor het volgende hoofdstuk."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: maak een portret van de kubus. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Kies een andere brandpuntsafstand en zet de kubus groot in beeld, alsof het een filmster is."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_lens:
+  - "De camera heeft nog de standaardlens. Klik op de camera en verander Focal Length in de Data-tab."
+creatief_beeld:
+  - "De kubus staat nog niet in beeld. Kijk door de camera en verplaats de camera tot je hem ziet."
+creatief_af:
+  - "Goed in beeld. Probeer eens een heel lange en een heel korte lens: de kubus verandert echt van karakter."

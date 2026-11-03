@@ -35,3 +35,19 @@ terugblik:
     - "Extrude is een van de meest gebruikte handelingen bij modelleren."
   hoe:
     - "Klik op Verder voor het volgende hoofdstuk."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: trek een tafel of stoel uit één kubus. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Maak de kubus eerst plat met S. Selecteer dan vlakken aan de onderkant en trek er poten uit met E."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_extrude:
+  - "Je model heeft nog geen nieuwe vorm. Ga naar Edit Mode, kies een vlak en druk op E."
+creatief_delen:
+  - "Ik zie nog geen delen die uitsteken. Klopt dat? Trek nog een keer met E, en maak het vlak daarna kleiner met S."
+creatief_zelf:
+  - "Kijk zelf: is het duidelijk een tafel of stoel, en staan de poten op de vloer?"
+creatief_af:
+  - "Daar kun je aan zitten. Trek er nu nog een rugleuning uit, of leg er iets op."

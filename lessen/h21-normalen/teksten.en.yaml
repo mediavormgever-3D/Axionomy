@@ -42,3 +42,18 @@ terugblik:
     - "With Shift+N you make all the selected normals point outward. The colors go off again after this chapter."
   hoe:
     - "Click Next for the next chapter."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: be your own inspector. This does not count, it is for practice."
+  hoe:
+    - "Make something with Extrude. Turn on Face Orientation and make sure everything is blue: blue is outside, red is inside."
+creatief_extrude:
+  - "Your model is still the plain cube. Pull something out in Edit Mode with E."
+creatief_kleur:
+  - "Face Orientation is still off. Turn it on in the Overlays menu at the top of the viewport."
+creatief_normalen:
+  - "Some faces are still inside out. In Edit Mode, press A and then Shift+N to fix them."
+creatief_af:
+  - "Everything points outwards. Make a habit of this: a quick check before you go on."

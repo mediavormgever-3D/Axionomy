@@ -67,3 +67,19 @@ terugblik:
     - "Sculpt Mode werkt met een kwast. Slepen trekt, Ctrl duwt, Shift strijkt glad, F verandert de grootte, en met Shift en de spatiebalk kies je een andere kwast."
   hoe:
     - "Klik op Verder."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: boetseer een gezicht, een rots of een monster. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Trek bulten, druk deuken en strijk glad. Niemand hoeft te zien wat het eerst was."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_klei:
+  - "De klei is nog bijna niet veranderd. Ga naar Sculpt Mode en sleep over je vorm."
+creatief_vorm:
+  - "Ik zie nog weinig bulten en deuken. Klopt dat? Maak je kwast groter met F en werk eerst de grote vormen uit."
+creatief_zelf:
+  - "Kijk zelf: zie je eerst de grote vorm, en daarna pas de kleine details?"
+creatief_af:
+  - "Dat heeft karakter. Strijk nu met Shift over wat te ruw is, en kijk hoe het rustiger wordt."

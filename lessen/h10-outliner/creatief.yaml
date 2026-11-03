@@ -1,0 +1,14 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: leeg
+controles:
+- id: vormen
+  scene:
+    objecten:
+      soort: MESH
+      minimaal: 4
+- id: namen
+  scene:
+    eigen_namen:
+      minimaal: 3
+- id: dorp
+  beeld: Does the image look like a small village with buildings or trees?

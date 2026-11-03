@@ -1,0 +1,17 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: begin
+controles:
+- id: modifier
+  scene:
+    modifiers:
+      soort: NODES
+- id: punten
+  scene:
+    geo_node:
+      soort: GeometryNodeDistributePointsOnFaces
+- id: kopie
+  scene:
+    geo_node:
+      soort: GeometryNodeInstanceOnPoints
+- id: veel
+  beeld: Are there many copies of a shape scattered over the ground?

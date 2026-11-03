@@ -59,3 +59,15 @@ terugblik:
     - "The Graph Editor shows a movement as a curve. Linear is always the same speed, Bezier speeds up and slows down, and Constant jumps."
   hoe:
     - "Click Next."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: give each ball its own character. This does not count, it is for practice."
+  hoe:
+    - "Make one accelerate and slow down gently, and another move like a robot or in jumps."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_soorten:
+  - "Everything still moves the same way. Select keyframes in the Graph Editor, press T and choose Linear or Constant."
+creatief_af:
+  - "Same distance, different character. That is the power of the curves in the Graph Editor."

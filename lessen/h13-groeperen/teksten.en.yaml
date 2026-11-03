@@ -53,3 +53,29 @@ terugblik:
     - "You now have the foundation: looking, making objects, placing, rotating, scaling, linking and organizing. Next you'll learn modeling: changing the shape itself."
   hoe:
     - "Click Next."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: build your own robot from basic shapes. This does not count, it is for practice."
+  hoe:
+    - "It has a head, a body, two arms and two legs. Put everything in a collection, so you can hide it all at once."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_vormen:
+  - "Your robot does not have five parts yet. Add shapes with Shift+A."
+creatief_map:
+  - "Your robot is not in its own collection yet. Select all parts and press M."
+creatief_robot:
+  - "I do not see a robot yet. Is that right? Start with a body and a head, and size them with S."
+creatief_hoofd:
+  - "I do not see a head yet. Is that right? Put a shape on top of the body."
+creatief_armen:
+  - "I do not see two arms yet. Is that right? Make one and copy it to the other side with Shift+D."
+creatief_benen:
+  - "I do not see two legs yet. Is that right? Put two long shapes under the body."
+creatief_vast:
+  - "It looks like parts are floating loose. Is that right? Move them together with G."
+creatief_zelf:
+  - "Check it yourself: do you see a head, a body, two arms and two legs, and is everything attached?"
+creatief_af:
+  - "That is a robot. Make it truly yours: an antenna, big feet or something only your robot has."

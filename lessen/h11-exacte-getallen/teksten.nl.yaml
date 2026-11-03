@@ -60,3 +60,21 @@ terugblik:
     - "Typ een getal voor precisie, of sleep in een vakje om te schuiven. Met G, R en S doe je hetzelfde in het beeld."
   hoe:
     - "Klik op Verder voor het volgende hoofdstuk."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: bouw een trap van vier treden. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Typ de plek van elke trede als getal in de Properties-editor, zodat ze precies even ver uit elkaar liggen."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_vormen:
+  - "Je hebt nog minder dan vier treden. Maak een blok met Shift+A en kopieer het met Shift+D."
+creatief_hoog:
+  - "De trap gaat nog niet echt omhoog. Maak bij elke trede het getal bij Location Z een stukje hoger."
+creatief_trap:
+  - "Ik zie nog geen trap. Klopt dat? Elke trede moet een stuk verder en een stuk hoger staan dan de vorige."
+creatief_zelf:
+  - "Kijk zelf van opzij: gaat elke trede even ver vooruit en even ver omhoog?"
+creatief_af:
+  - "Dat is een trap. Maak hem nu eens breder: typ bij elke trede dezelfde Scale X."

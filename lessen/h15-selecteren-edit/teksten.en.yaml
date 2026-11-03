@@ -56,3 +56,21 @@ terugblik:
     - "With X-Ray, or Alt and Z, you look through a model, so you can click the back as well."
   hoe:
     - "Click Next for the next chapter."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: grab something you cannot really see. This does not count, it is for practice."
+  hoe:
+    - "Turn on X-Ray and select a face at the back of the cube, without turning the view."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_edit:
+  - "You are not in Edit Mode yet. Click the cube and press Tab."
+creatief_vlak:
+  - "You are not selecting faces yet. Press 3 for faces."
+creatief_xray:
+  - "X-Ray is still off. Click the X-Ray button at the top right of the viewport."
+creatief_gekozen:
+  - "Nothing is selected yet. Click the dot in the middle of a face."
+creatief_af:
+  - "Good find. With X-Ray you can look and work through your model."

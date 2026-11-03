@@ -1,0 +1,12 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: begin
+weergave: SOLID
+controles:
+- id: sprong
+  scene:
+    animatie:
+      minimaal_keyframes: 4
+- id: hurk
+  scene:
+    animatie_van:
+      pad: scale

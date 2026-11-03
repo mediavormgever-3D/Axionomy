@@ -51,3 +51,15 @@ terugblik:
     - "Bewegingen lopen in bogen, en losse delen bewegen na. Samen met timing en anticipatie maakt dat een animatie levend."
   hoe:
     - "Klik op Verder."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: laat iets wegzwaaien en iets losjes naslingeren. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Bijvoorbeeld een hond met een staart, of een bal met een lint. Laat het ene deel in een boog bewegen, en het andere iets later stoppen."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_twee:
+  - "Er bewegen nog geen twee delen met elk drie keyframes. Animeer het tweede deel ook, en laat het een paar frames later stoppen."
+creatief_af:
+  - "Kijk maar: wat los zit, komt later tot rust. Schuif de keyframes van dat deel eens nog een paar frames op."

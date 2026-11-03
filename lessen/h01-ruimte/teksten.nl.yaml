@@ -99,3 +99,17 @@ terugblik:
     - "Je kent de drie assen: X is rood, Y is groen en Z is blauw en wijst omhoog. In het midden ligt de oorsprong."
   hoe:
     - "Klik op Verder voor het volgende hoofdstuk. Je kunt ook eerst vrij spelen, of iets herhalen."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: zoek je eigen plek in de ruimte. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Doe alsof je een mier bent: ga laag boven het grid hangen en kijk naar de horizon."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_draai:
+  - "Je kijkt nog bijna net als aan het begin. Houd de middelste muisknop ingedrukt en beweeg de muis om je beeld te draaien."
+creatief_zoom:
+  - "Je bent nog even ver weg als aan het begin. Scroll met je muiswiel om dichterbij te komen."
+creatief_af:
+  - "Mooi, zo bekijk je de ruimte als een filmmaker. Probeer ook eens recht van onderaf te kijken."

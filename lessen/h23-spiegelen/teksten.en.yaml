@@ -43,3 +43,19 @@ terugblik:
     - "You can now model in Edit Mode: reshaping, extruding, loop cuts, inset, bevel, normals and modifiers. Next you'll learn to look at light and material."
   hoe:
     - "Click Next."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: make something that is the same left and right. This does not count, it is for practice."
+  hoe:
+    - "You choose: a plane, a mask or a butterfly. Model one half and let the Mirror modifier make the other."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_mirror:
+  - "There is no Mirror on your model yet. Choose it in the Modifiers tab."
+creatief_gelijk:
+  - "I do not see a clear left and right side yet. Is that right? Pull something out of one side with E: the other side follows."
+creatief_zelf:
+  - "Check it yourself straight from the front: are left and right the same, and does the middle join neatly?"
+creatief_af:
+  - "Nicely symmetrical. That way you only do half the work. Where else do you see symmetry around you?"

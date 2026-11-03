@@ -67,3 +67,21 @@ terugblik:
     - "Een Noise Texture rekent zelf een patroon uit. Met Scale regel je de grootte, en een Color Ramp geeft het je eigen kleuren. Hiermee heb je de basis van materialen."
   hoe:
     - "Klik op Verder."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: maak marmer of lava, zonder afbeelding. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Verbind een Noise Texture via een Color Ramp met Base Color, en kies de kleuren zelf."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_noise:
+  - "Er is nog geen Noise Texture verbonden. Voeg die toe in de Shader Editor."
+creatief_ramp:
+  - "Er is nog geen Color Ramp verbonden. Zet die tussen de Noise Texture en Base Color."
+creatief_patroon:
+  - "Ik zie nog geen vlekkenpatroon. Klopt dat? Schuif de pijltjes in de Color Ramp dichter naar elkaar voor scherpere vlekken."
+creatief_zelf:
+  - "Kijk zelf in Material Preview: lijkt het patroon op wat je wilde maken? Verander Scale eens bij de Noise Texture."
+creatief_af:
+  - "Dat is uitgerekend, niet gefotografeerd. Maak nu eens een derde kleur in de Color Ramp."

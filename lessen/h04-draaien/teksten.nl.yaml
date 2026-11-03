@@ -52,3 +52,17 @@ terugblik:
     - "Typ je er een getal achter, dan draai je precies zoveel graden. Een kwartslag is 90."
   hoe:
     - "Klik op Verder voor het volgende hoofdstuk."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: laat de pijl de weg wijzen. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Draai de pijl zo dat hij schuin omhoog wijst, naar een plek die jij kiest. Daar heb je twee assen voor nodig."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_draai:
+  - "De pijl staat nog recht. Klik erop, druk op R en dan X, Y of Z, en beweeg de muis."
+creatief_schuin:
+  - "De pijl is rond één as gedraaid. Druk nog een keer op R, nu met een andere as, om hem ook schuin omhoog te krijgen."
+creatief_af:
+  - "De pijl wijst zijn eigen kant op. Typ eens een precies getal na R en een as, bijvoorbeeld 45."

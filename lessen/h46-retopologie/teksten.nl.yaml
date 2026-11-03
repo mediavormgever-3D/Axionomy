@@ -67,3 +67,19 @@ terugblik:
     - "De statistieken tonen het aantal vlakken. Decimate haalt vlakken weg, Remesh bouwt het oppervlak opnieuw op, en Apply legt een modifier vast."
   hoe:
     - "Klik op Verder."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: hoe licht kan het? Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Maak je model zo licht mogelijk met Decimate of Remesh, zonder dat je ziet dat het minder vlakken heeft."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_lichter:
+  - "Je model heeft nog geen Decimate of Remesh. Kies er een in de Modifiers-tab en kijk bij de statistieken hoeveel vlakken er overblijven."
+creatief_vorm:
+  - "Het lijkt erop dat je model kapotgaat. Klopt dat? Zet Ratio bij Decimate iets hoger."
+creatief_zelf:
+  - "Kijk zelf: bij welk aantal vlakken gaat het er slechter uitzien? Daar net boven zit je goede keuze."
+creatief_af:
+  - "Goede keuze. Een lichter model werkt prettiger en rendert sneller."

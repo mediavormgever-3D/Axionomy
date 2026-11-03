@@ -2,6 +2,8 @@
 
 Zonder tests en Python-caches. Gebruik vanuit de projectmap (of dubbelklik Maak-Zip.bat):
     python tools/zip/maak_zip.py
+
+Met --met-ai komt ook de map ai/ erin (D-70): dan is de zip ongeveer 2 GB groter en heet hij ...-met-AI.zip.
 """
 import re
 import sys
@@ -47,6 +49,12 @@ def inhoud(pad, doel):
 
 
 def main():
+    global DOEL
+    if "--met-ai" in sys.argv:
+        if not (ROOT / "ai" / "ai.json").exists():
+            sys.exit("De map ai/ ontbreekt: maak die met tools/feedback/maak_ai_map.py.")
+        ONDERDELEN.append((ROOT / "ai", "ai"))
+        DOEL = DOEL.with_name(f"{NAAM}-met-AI.zip")
     if not (ROOT / "app" / "blender" / "blender.exe").exists():
         sys.exit("app/blender/blender.exe ontbreekt: zet eerst de portable Blender 5.2.3 in app/blender.")
     ontbreekt = [str(bron) for bron, _ in ONDERDELEN if not bron.exists()]

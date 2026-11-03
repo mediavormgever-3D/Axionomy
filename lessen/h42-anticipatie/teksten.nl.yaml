@@ -51,3 +51,17 @@ terugblik:
     - "Anticipatie is een kleine tegenbeweging vooraf. Zo bereid je de kijker voor, en voelt de grote beweging krachtiger."
   hoe:
     - "Klik op Verder."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: laat je vorm iets eigens doen, met een tegenbeweging vooraf. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Bijvoorbeeld: hij duikt in elkaar en schiet dan naar voren, of hij zwaait naar achteren en slaat toe."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_sprong:
+  - "Je animatie heeft nog te weinig keyframes. Je hebt er minstens vier nodig: rust, tegenbeweging, actie en landen."
+creatief_hurk:
+  - "De vorm verandert nog niet van grootte. Maak hem vlak voor de actie platter met S."
+creatief_af:
+  - "Merk je dat de beweging krachtiger lijkt door dat kleine stukje vooraf? Dat doet anticipatie."

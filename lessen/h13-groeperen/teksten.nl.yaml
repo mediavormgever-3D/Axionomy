@@ -43,3 +43,29 @@ terugblik:
     - "Je hebt nu het fundament: kijken, objecten maken, plaatsen, draaien, schalen, koppelen en ordenen. Hierna leer je modelleren: de vorm zelf veranderen."
   hoe:
     - "Klik op Verder."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: bouw je eigen robot van basisvormen. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Hij heeft een hoofd, een lijf, twee armen en twee benen. Zet alles in een collection, zodat je hem in één keer kunt verbergen."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_vormen:
+  - "Je robot heeft nog geen vijf onderdelen. Voeg vormen toe met Shift+A."
+creatief_map:
+  - "Je robot zit nog niet in een eigen collection. Selecteer alle delen en druk op M."
+creatief_robot:
+  - "Ik zie nog geen robot. Klopt dat? Begin met een lijf en een hoofd, en maak ze met S de goede maat."
+creatief_hoofd:
+  - "Ik zie nog geen hoofd. Klopt dat? Zet een vorm bovenop het lijf."
+creatief_armen:
+  - "Ik zie nog geen twee armen. Klopt dat? Maak er een en kopieer die met Shift+D naar de andere kant."
+creatief_benen:
+  - "Ik zie nog geen twee benen. Klopt dat? Zet twee lange vormen onder het lijf."
+creatief_vast:
+  - "Het lijkt alsof er delen los zweven. Klopt dat? Schuif ze met G tegen elkaar."
+creatief_zelf:
+  - "Kijk zelf: zie je een hoofd, een lijf, twee armen en twee benen, en zit alles aan elkaar vast?"
+creatief_af:
+  - "Dat is een robot. Maak hem echt van jou: een antenne, grote voeten of iets anders dat alleen jouw robot heeft."

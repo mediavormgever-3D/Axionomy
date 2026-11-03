@@ -59,3 +59,21 @@ terugblik:
     - "Een Boolean gebruikt een ander object als mes. Difference snijdt uit, Union voegt samen en Intersect houdt de overlap. Het mes kun je verbergen en altijd nog verschuiven."
   hoe:
     - "Klik op Verder."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: maak een stuk gatenkaas of een raam in een muur. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Snijd met de Boolean-modifier de ene vorm uit de andere."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_vormen:
+  - "Je hebt twee vormen nodig: één om in te snijden en één als mes. Voeg er een toe met Shift+A."
+creatief_boolean:
+  - "Er staat nog geen Boolean op je vorm. Kies die in de Modifiers-tab en wijs bij Object het mes aan."
+creatief_gat:
+  - "Ik zie nog geen gat. Klopt dat? Verberg het mes met het oogje in de Outliner, en kijk of hij door je vorm heen steekt."
+creatief_zelf:
+  - "Kijk zelf met het mes verborgen: zit het gat waar je het wilde hebben?"
+creatief_af:
+  - "Mooi gesneden. Verplaats het mes eens: het gat loopt mee, want de modifier verandert je vorm niet echt."

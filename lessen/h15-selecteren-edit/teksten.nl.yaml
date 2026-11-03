@@ -49,3 +49,21 @@ terugblik:
     - "Met X-Ray, of Alt en Z, kijk je door een model heen, zodat je ook de achterkant kunt aanklikken."
   hoe:
     - "Klik op Verder voor het volgende hoofdstuk."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: pak iets dat je eigenlijk niet kunt zien. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Zet X-Ray aan en selecteer een vlak aan de achterkant van de kubus, zonder het beeld te draaien."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_edit:
+  - "Je bent nog niet in Edit Mode. Klik op de kubus en druk op Tab."
+creatief_vlak:
+  - "Je selecteert nu nog geen vlakken. Druk op 3 voor faces."
+creatief_xray:
+  - "X-Ray staat nog uit. Klik op de knop X-Ray rechtsboven in de viewport."
+creatief_gekozen:
+  - "Er is nog niets geselecteerd. Klik op het stipje in het midden van een vlak."
+creatief_af:
+  - "Goed gevonden. Met X-Ray kun je door je model heen kijken en werken."

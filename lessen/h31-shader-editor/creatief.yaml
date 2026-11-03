@@ -1,0 +1,9 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: leeg
+controles:
+- id: emission
+  scene:
+    nodes:
+      soort: ShaderNodeEmission
+- id: gloed
+  beeld: Is part of the object glowing with bright light?

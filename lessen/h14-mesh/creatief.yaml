@@ -1,0 +1,12 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: begin
+weergave: SOLID
+controles:
+- id: edit
+  scene:
+    modus_is: EDIT
+- id: vier
+  scene:
+    punten_geselecteerd:
+      minimaal: 4
+      maximaal: 4

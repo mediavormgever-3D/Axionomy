@@ -50,3 +50,17 @@ terugblik:
     - "Een getal is een factor: 2 is twee keer zo groot, 0.5 is half zo groot."
   hoe:
     - "Klik op Verder voor het volgende hoofdstuk."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: maak iets nieuws van de kubus. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Jij kiest: een hoge dunne toren, een lange plank of een plat tegeltje."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_schaal:
+  - "De kubus heeft nog zijn oude maat. Klik erop en druk op S."
+creatief_as:
+  - "De kubus is even groot in alle richtingen. Druk op S en dan X, Y of Z om maar één kant langer te maken."
+creatief_af:
+  - "Dat is geen kubus meer. Met één vorm en S kun je al heel veel maken."

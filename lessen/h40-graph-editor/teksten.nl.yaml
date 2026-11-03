@@ -51,3 +51,15 @@ terugblik:
     - "De Graph Editor toont een beweging als een bocht. Linear is steeds even snel, Bezier trekt op en remt af, en Constant springt."
   hoe:
     - "Klik op Verder."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: geef elke bol een eigen karakter. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Laat er een rustig optrekken en afremmen, en een andere als een robot of met sprongen bewegen."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_soorten:
+  - "Alles beweegt nog op dezelfde manier. Selecteer keyframes in de Graph Editor, druk op T en kies Linear of Constant."
+creatief_af:
+  - "Zelfde afstand, ander karakter. Dat is de kracht van de bochten in de Graph Editor."

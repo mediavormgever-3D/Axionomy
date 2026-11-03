@@ -50,3 +50,19 @@ terugblik:
     - "With A you select everything in Edit Mode. Small bevels make models look much more real."
   hoe:
     - "Click Next for the next chapter."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: make a soft toy block. This does not count, it is for practice."
+  hoe:
+    - "Select all edges of the cube and round them with Ctrl+B. Scroll for a rounder edge."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_bevel:
+  - "The edges are still razor sharp. In Edit Mode, press A for everything, then Ctrl+B, and move the mouse."
+creatief_rond:
+  - "The edges still look sharp. Is that right? Scroll during Ctrl+B for more segments."
+creatief_zelf:
+  - "Check it yourself up close: do the edges catch the light, and are they equally round everywhere?"
+creatief_af:
+  - "That almost feels real. Look around you: hardly anything in real life has a razor-sharp edge."

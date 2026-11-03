@@ -59,3 +59,17 @@ terugblik:
     - "Anticipation is a small counter-movement beforehand. That's how you prepare the viewer, and the big movement feels more powerful."
   hoe:
     - "Click Next."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: make your shape do something of its own, with a counter-movement first. This does not count, it is for practice."
+  hoe:
+    - "For example: it crouches and then shoots forward, or it swings back and then strikes."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_sprong:
+  - "Your animation has too few keyframes. You need at least four: rest, counter-movement, action and landing."
+creatief_hurk:
+  - "The shape does not change size yet. Make it flatter with S just before the action."
+creatief_af:
+  - "Do you notice the movement looks stronger because of that small part first? That is anticipation."

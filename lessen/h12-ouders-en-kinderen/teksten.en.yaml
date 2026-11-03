@@ -64,3 +64,21 @@ terugblik:
     - "With Ctrl+P you make the active object the parent of the others. With Alt+P you free the child again. In the Outliner you see the family as a tree."
   hoe:
     - "Click Next for the next chapter."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: build a little cart that moves as one. This does not count, it is for practice."
+  hoe:
+    - "Make a block with four wheels and parent the wheels to the block. Then move the block and see if the wheels follow."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_vormen:
+  - "Your cart is not complete yet: one block and four wheels. A Cylinder or Torus makes a good wheel."
+creatief_koppel:
+  - "The wheels are still loose. Select the wheels, hold Shift, click the block last and press Ctrl+P."
+creatief_wielen:
+  - "I do not see a cart with wheels yet. Is that right? Put wheels on each side of the block, touching the floor."
+creatief_zelf:
+  - "Check it yourself: are there wheels on the block, and do they follow when you move it?"
+creatief_af:
+  - "Off you go. Add a driver and parent that to the block as well."

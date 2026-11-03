@@ -59,3 +59,21 @@ terugblik:
     - "Een curve loopt door punten met handvatten. In Edit Mode verplaats je ze met G en verleng je met E. Bevel Depth maakt er een buis van."
   hoe:
     - "Klik op Verder."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: schrijf je naam of teken een achtbaan met één lijn. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Gebruik een Bezier-curve, verleng hem en verplaats de punten. Geef hem daarna dikte met Bevel."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_curve:
+  - "Er staat nog geen curve. Voeg een Bezier toe met Shift+A, onder Curve."
+creatief_dik:
+  - "Je curve heeft nog geen dikte. Zet Depth onder Bevel hoger in de Data-tab."
+creatief_buis:
+  - "Ik zie nog geen buis die een bocht volgt. Klopt dat? Verplaats in Edit Mode de punten en trek er meer uit met E."
+creatief_zelf:
+  - "Kijk zelf van verschillende kanten: loopt de lijn vloeiend, zonder knikken?"
+creatief_af:
+  - "Mooie lijn. Zet Resolution eens hoger of lager en kijk wat er met de bochten gebeurt."

@@ -75,3 +75,19 @@ terugblik:
     - "Een materiaal is een schema van nodes. Je verbindt sockets door te slepen, je voegt nodes toe met Shift+A, en de lijn naar Surface bepaalt wat je ziet."
   hoe:
     - "Klik op Verder."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: laat iets gloeien, zoals een neonbord of een lavalamp. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Maak een vorm met een materiaal en verbind in de Shader Editor een Emission-node."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_emission:
+  - "Er is nog geen werkende Emission-node. Voeg er een toe in de Shader Editor en sleep een lijn naar Surface van Material Output."
+creatief_gloed:
+  - "Ik zie nog geen gloed. Klopt dat? Zet Strength bij de Emission-node hoger, op 5 of meer."
+creatief_zelf:
+  - "Kijk zelf: geeft je vorm echt licht? Zet Strength eens hoger en kijk wat er gebeurt."
+creatief_af:
+  - "Dat straalt. Zet de scene eens op Rendered en kijk of het licht ook op andere dingen valt."

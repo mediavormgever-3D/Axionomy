@@ -1,0 +1,13 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: leeg
+controles:
+- id: noise
+  scene:
+    nodes:
+      soort: ShaderNodeTexNoise
+- id: ramp
+  scene:
+    nodes:
+      soort: ShaderNodeValToRGB
+- id: patroon
+  beeld: Does the object have a blotchy pattern, like marble or lava?

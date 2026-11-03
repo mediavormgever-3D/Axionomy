@@ -51,3 +51,21 @@ terugblik:
     - "Een materiaal maak je met New in de Material-tab. Base Color is de kleur, en je ziet materialen pas in Material Preview of Rendered."
   hoe:
     - "Klik op Verder."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: maak een kleurrijke toren of een fruitschaal. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Gebruik minstens drie vormen, elk met een eigen materiaal en een eigen kleur."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_vormen:
+  - "Je hebt nog minder dan drie vormen. Voeg er meer toe met Shift+A."
+creatief_kleuren:
+  - "Je hebt nog geen drie duidelijk andere kleuren. Klik op een vorm, klik in de Material-tab op New en kies een Base Color."
+creatief_zichtbaar:
+  - "Ik zie nog geen verschillende kleuren. Klopt dat? Kies kleuren die goed van elkaar verschillen."
+creatief_zelf:
+  - "Kijk zelf: zijn de kleuren goed van elkaar te onderscheiden? Passen ze bij wat je maakte?"
+creatief_af:
+  - "Dat ziet er vrolijk uit. Probeer nu eens drie kleuren die juist heel dicht bij elkaar liggen."

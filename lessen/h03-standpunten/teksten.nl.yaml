@@ -60,3 +60,19 @@ terugblik:
     - "In zo'n aanzicht staat Blender op Orthographic: alles even groot, hoe ver het ook is. Draai je het beeld, dan wordt het weer Perspective."
   hoe:
     - "Klik op Verder voor het volgende hoofdstuk."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: maak je eigen bouwtekening. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Zet de kubus ergens anders neer en bekijk hem daarna recht van boven, zonder perspectief, zoals op een plattegrond."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_weg:
+  - "De kubus staat nog bij het midden. Klik erop en verplaats hem met G en X, Y of Z."
+creatief_boven:
+  - "Je kijkt nog niet recht van boven. Klik rechtsboven in de navigatie-gizmo op de Z."
+creatief_ortho:
+  - "Je ziet nog perspectief. Een klik op de Z in de navigatie-gizmo zet je beeld ook orthografisch."
+creatief_af:
+  - "Dit is hoe een bouwtekening eruitziet. Bekijk je kubus nu ook recht van voren en van opzij."

@@ -50,3 +50,17 @@ terugblik:
     - "Focal Length is the focal distance. You move and rotate a camera just like any other object."
   hoe:
     - "Click Next for the next chapter."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: make a portrait of the cube. This does not count, it is for practice."
+  hoe:
+    - "Choose a different focal length and make the cube big in the frame, as if it were a film star."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_lens:
+  - "The camera still has the default lens. Click the camera and change Focal Length in the Data tab."
+creatief_beeld:
+  - "The cube is not in the frame yet. Look through the camera and move the camera until you see it."
+creatief_af:
+  - "Well framed. Try a very long and a very short lens: the cube really changes character."

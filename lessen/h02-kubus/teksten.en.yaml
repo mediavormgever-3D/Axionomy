@@ -95,3 +95,17 @@ terugblik:
     - "With the arrows of the Move gizmo, or faster with G. Add X, Y or Z to move along one axis, and undo something with Ctrl+Z."
   hoe:
     - "Click Next to finish. You can also play freely first, or review something."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: give the cube its own place. This does not count, it is for practice."
+  hoe:
+    - "Put it high in the air and far from the centre, as if it is flying away."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_weg:
+  - "The cube is still close to the centre. Click it and drag one of the arrows, or press G and then X, Y or Z."
+creatief_hoog:
+  - "The cube is still low. Up is the blue arrow: the Z axis."
+creatief_af:
+  - "Well done. Now look at your cube from all sides: is it really where you thought?"
