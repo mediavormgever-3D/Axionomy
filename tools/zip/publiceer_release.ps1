@@ -1,8 +1,9 @@
 # Zet een zip als download op GitHub: een Release met de zip als bijlage. Te groot voor gewone git.
 # Draai dit in een eigen terminal: het gebruikt de GitHub-inlog van Git Credential Manager.
-#   .\tools\zip\publiceer_release.ps1 -Versie 1.0.0
+#   .\tools\zip\publiceer_release.ps1 -Versie 1.0.0 -Commit <de commit waaruit de zip is gebouwd>
 param(
     [Parameter(Mandatory = $true)][string]$Versie,
+    [Parameter(Mandatory = $true)][string]$Commit,
     [string]$Repo = 'mediavormgever-3D/Blenama4D'
 )
 $ErrorActionPreference = 'Stop'
@@ -27,7 +28,7 @@ Portable leerpakket voor Blender 5.2.3, voor Windows. 60 hoofdstukken, Nederland
 
 Pak de hele zip uit en dubbelklik op Start.bat. Zie LEESMIJ.txt in de zip. Een muis met scrollwiel is verplicht.
 "@
-$body = @{ tag_name = $tag; target_commitish = 'main'; name = "Blenama4D $Versie"; body = $tekst } | ConvertTo-Json
+$body = @{ tag_name = $tag; target_commitish = (git rev-parse $Commit);name = "Blenama4D $Versie"; body = $tekst } | ConvertTo-Json
 try {
     $release = Invoke-RestMethod -Headers $koppen -Uri "$api/releases/tags/$tag"
     "Release $tag bestaat al; de zip wordt vervangen."
