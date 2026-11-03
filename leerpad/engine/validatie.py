@@ -137,7 +137,7 @@ def _valideer_les(les, register, alle_ids, fouten):
     for veld in ("id", "nummer", "titel", "leerdoel", "stappen"):
         if not les.get(veld):
             fouten.append(f"{plek}: veld {veld!r} ontbreekt")
-    for veld in set(les) - schema.LESVELDEN - {"_map", "_teksten", "_audio"}:
+    for veld in set(les) - schema.LESVELDEN - {"_map", "_teksten", "_audio", "_namen_vertaald"}:
         fouten.append(f"{plek}: onbekend veld {veld!r}")
     for nodig in les.get("vereist", []) or []:
         if nodig not in alle_ids:
@@ -229,4 +229,44 @@ def valideer(register, lessen):
         fouten.append("lessen: hoofdstuknummers zijn niet uniek")
     for les in lessen:
         _valideer_les(les, register if isinstance(register, dict) else {}, alle_ids, fouten)
+    return fouten
+
+
+def valideer_vertaling(lessen, taal="en"):
+    """Elk hoofdstuk heeft teksten.<taal>.yaml met dezelfde sleutels en vorm als het Nederlands.
+
+    `lessen` zijn de Nederlandse lessen. Aantallen zinnen mogen verschillen; een vertaling hoeft niet
+    zin voor zin gelijk op te lopen, maar elke tekst moet er zijn, met dezelfde waarom/hoe-indeling.
+    """
+    from . import lesloader
+    fouten = []
+    for les in lessen:
+        plek = les.get("id", "?")
+        pad = les["_map"] / f"teksten.{taal}.yaml"
+        if not pad.exists():
+            fouten.append(f"{plek}: teksten.{taal}.yaml ontbreekt")
+            continue
+        vertaling = lesloader.laad_yaml(pad)
+        meta = vertaling.get("_les") or {}
+        for veld in ("titel", "leerdoel"):
+            if not meta.get(veld):
+                fouten.append(f"{plek}: _les.{veld} ontbreekt in teksten.{taal}.yaml")
+        links = vertaling.get("_links") or {}
+        for stap in les.get("stappen") or []:
+            for soort in ("herhaling", "verdieping"):
+                for item in stap.get(soort) or []:
+                    if item.get("titel") not in links:
+                        fouten.append(f"{plek}: _links mist {item.get('titel')!r}")
+        for sleutel, nl in les["_teksten"].items():
+            if sleutel not in vertaling:
+                fouten.append(f"{plek}: tekst {sleutel!r} ontbreekt in teksten.{taal}.yaml")
+            elif isinstance(nl, dict):
+                ander = vertaling[sleutel]
+                if not isinstance(ander, dict) or set(ander) != set(nl) or not all(ander[k] for k in ander):
+                    fouten.append(f"{plek}: tekst {sleutel!r} heeft niet dezelfde waarom/hoe als het Nederlands")
+            elif not (isinstance(vertaling[sleutel], list) and vertaling[sleutel]):
+                fouten.append(f"{plek}: tekst {sleutel!r} moet een lijst met zinnen zijn")
+        for sleutel in vertaling:
+            if not sleutel.startswith("_") and sleutel not in les["_teksten"]:
+                fouten.append(f"{plek}: tekst {sleutel!r} staat niet in het Nederlands")
     return fouten

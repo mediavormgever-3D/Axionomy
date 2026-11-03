@@ -1,0 +1,55 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Grouping
+  leerdoel: You can organize objects in folders (Collections), hide a collection, and you build a figure of your own from basic shapes.
+_links:
+  "Nog eens: Collections": "Again: Collections"
+  "Nog eens: het Add-menu (H09)": "Again: the Add menu (H09)"
+  "Blender Manual: Collections": "Blender Manual: Collections"
+_namen:
+  Vormen: Shapes
+  Sneeuwpop: Snowman
+
+demo:
+  - "A real scene soon has dozens of objects. Folders keep it organized."
+  - "At the end of this chapter you'll build your own figure, entirely from basic shapes."
+
+collecties:
+  waarom:
+    - "In the Outliner you see Scene Collection at the top: one big folder with everything in it. You can make folders yourself; they are called Collections."
+    - "You can hide a collection all at once, just like an object."
+  hoe:
+    - "Click Next."
+
+naar_collectie:
+  waarom:
+    - "You move objects to a collection with the shortcut M, for Move to Collection."
+  hoe:
+    - "Click the cube and Shift-click the sphere. Press M, choose New Collection, type Shapes and click OK."
+naar_collectie_hint:
+  - "Are both objects orange? Then press M with your mouse in the view. Choose New Collection at the bottom. Type Shapes in the field and click OK."
+
+verbergen:
+  waarom:
+    - "The Outliner now has a folder called Shapes, with the cube and the sphere in it."
+  hoe:
+    - "Click the eye behind Shapes. Everything in the folder disappears from view."
+verbergen_hint:
+  - "The eye is on the right of the Shapes row, not next to the objects themselves."
+
+eindopdracht:
+  waarom:
+    - "Phase project! You now know enough to build a figure of your own: a snowman. You start with an empty world."
+  hoe:
+    - "Build a snowman from at least three stacked spheres, with a nose (a cone) and a hat (a cylinder). Together at least three and a half meters tall."
+    - "Put all the parts in a collection called Snowman. Use everything you have learned."
+eindopdracht_hint:
+  - "Add spheres with Shift+A and make them smaller with S. Stack them with G and Z, or type the Location in Properties. At the end, select everything with Shift-click and press M."
+
+terugblik:
+  waarom:
+    - "Well done! With Collections you organize your scene in folders. M puts objects in a collection, and the eye hides a whole folder."
+    - "You now have the foundation: looking, making objects, placing, rotating, scaling, linking and organizing. Next you'll learn modeling: changing the shape itself."
+  hoe:
+    - "Click Next."

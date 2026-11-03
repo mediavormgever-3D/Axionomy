@@ -1,0 +1,59 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Viewport Shading
+  leerdoel: You know that the viewport can draw in four ways (Wireframe, Solid, Material Preview, Rendered) and when to use which.
+_links:
+  "Nog eens: de vier soorten shading": "Again: the four kinds of shading"
+  "Blender Manual: Viewport Shading": "Blender Manual: Viewport Shading"
+_namen:
+  Kern: Core
+
+demo:
+  - "So far you have seen everything in gray. But Blender can draw your scene in four ways."
+  - "From a wire model to an image with real light and shadow."
+
+wireframe:
+  waarom:
+    - "At the top right of the header there are now four buttons: Viewport Shading. With them you choose how the viewport draws."
+    - "Wireframe only draws the lines. That way you can also see what is behind or inside something."
+  hoe:
+    - "Click the first button: Wireframe."
+wireframe_hint:
+  - "The four buttons are at the far top right of the viewport. The first is a little ball made of lines."
+
+material:
+  waarom:
+    - "Material Preview shows what your materials look like, with standard lighting. That's handy for colors and materials."
+  hoe:
+    - "Click the third button: Material Preview."
+material_hint:
+  - "The third of the four buttons at the top right: a little ball with a shine."
+
+rendered:
+  waarom:
+    - "Rendered draws your scene with the real lights, as the final image will look. That's prettier, but also heavier for your computer."
+  hoe:
+    - "Click the fourth button: Rendered. Do you see the shadows from the lamp?"
+rendered_hint:
+  - "The fourth button, at the far right."
+
+solid:
+  waarom:
+    - "Solid, the second button, is the normal gray view. It's fast, and it's where you work the most."
+  hoe:
+    - "Click Solid to go back."
+
+eindopdracht:
+  waarom:
+    - "Final task! There is a small cube hidden inside the ball: the Core."
+  hoe:
+    - "Select the Core, and only the Core. Which shading do you need for that?"
+eindopdracht_hint:
+  - "In Solid you can only click the ball. Set the shading to Wireframe: then you can see the cube inside and click it. You can also use the Outliner."
+
+terugblik:
+  waarom:
+    - "Well done! Wireframe for lines and hidden things, Solid for working, Material Preview for materials and Rendered for the real light."
+  hoe:
+    - "Click Next for the next chapter."

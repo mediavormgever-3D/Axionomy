@@ -1,0 +1,61 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: The Toolbar
+  leerdoel: You can move, rotate and scale with the tools in the Toolbar, as an alternative to G, R and S.
+_links:
+  "Nog eens: het gereedschap": "Again: the tools"
+  "Nog eens: schalen met S (H05)": "Again: scaling with S (H05)"
+  "Blender Manual: de Toolbar": "Blender Manual: the Toolbar"
+
+demo:
+  - "Everything you did with G, R and S can also be done with the mouse, using tools in the Toolbar."
+  - "Shortcuts are faster, tools are easier to see. The choice is yours."
+
+move_tool:
+  waarom:
+    - "On the left of the view there is now the Toolbar: a row of tools. The top one is for selecting; you use it to click objects."
+  hoe:
+    - "In the Toolbar, click the tool with the four arrows. It's called Move."
+move_tool_hint:
+  - "The Toolbar is the narrow row of buttons on the far left. The Move tool is the second button: four arrows in a cross."
+
+move_slepen:
+  waarom:
+    - "With the Move tool, the arrows appear by themselves on a selected object, even if you press nothing else."
+  hoe:
+    - "Click the cube and drag an arrow. You can also drag elsewhere in the view: then the cube moves freely."
+move_slepen_hint:
+  - "Isn't the cube orange? Click it first. Then hold the left mouse button on an arrow and drag at least one meter."
+
+rotate_tool:
+  waarom:
+    - "Below Move is Rotate: the same as R, but with rings to turn."
+  hoe:
+    - "Click Rotate in the Toolbar and drag a colored ring to rotate the cube."
+rotate_tool_hint:
+  - "Rotate is the button with the round arrow. Then grab a red, green or blue ring and drag along the ring."
+
+scale_tool:
+  waarom:
+    - "Below that is Scale: the same as S, with handles to pull on."
+  hoe:
+    - "Click Scale in the Toolbar and drag a handle to make the cube bigger or smaller."
+scale_tool_hint:
+  - "Scale is the button with the small square and the arrow. Drag a colored block for one axis, or the white ring for all directions."
+
+eindopdracht:
+  waarom:
+    - "Final task! Turn a new cube into a block that fits exactly in the blue box: move it and scale it."
+  hoe:
+    - "Use the tools in the Toolbar, or the shortcuts. Either is fine."
+    - "Check from the front, the side and the top."
+eindopdracht_hint:
+  - "The box is one and a half meters long, and half a meter wide and high. First scale with S, the axis and a number, then put the block in place with G."
+
+terugblik:
+  waarom:
+    - "Well done! The Toolbar has Move, Rotate and Scale: the same actions as G, R and S, but with the mouse."
+    - "Professionals often use shortcuts because that's faster. Pick what works for you."
+  hoe:
+    - "Click Next for the next chapter."

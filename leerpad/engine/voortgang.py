@@ -23,6 +23,7 @@ def nieuw():
     return {
         "schema": SCHEMA,
         "naam": "",
+        "taal": "nl",
         "aangemaakt": _nu(),
         "ontgrendeld": [],
         "huidig": {"hoofdstuk": None, "stap": 0},

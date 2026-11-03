@@ -335,3 +335,14 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 **Keuze:** Terwijl een operator loopt (bijv. G) en het actieve object niet in Object Mode staat, slaat de motor de controles van de stap over. Hij gaat ook niet door naar de volgende stap zolang er een operator loopt.
 **Reden:** Python-toegang tot een bmesh voegt een hulplaag toe en haalt die weer weg, waardoor Blender de gegevens van alle elementen verplaatst. Een lopende transform wijst dan naar vrijgegeven geheugen. Bij G in de UV Editor gaf dat een crash [Zeker, gemeten: `BM_data_layer_add` vanuit een timer, en daarna vervuild geheugen]. Een stap wordt toch pas afgerond als de operator klaar is (D-29), dus er gaat niets verloren.
 
+### D-63 Twee talen: Nederlands en Engels, per student te kiezen
+**Status:** Genomen (op verzoek van Kevin). Open: de Engelse stem. Dat blijft Kevins keuze; de inspreeksite is er klaar voor. Tot die tijd is de Engelse versie alleen tekst.
+**Keuze:** Een menu met de wereldbol rechts in de leerpadbalk, en knoppen in de naamvraag bij de eerste start. De keuze staat in de voortgang (`taal`). Blender zelf blijft Engels, net als in de Nederlandse versie.
+**Hoe het is opgebouwd:**
+- Nederlands blijft de brontaal. De lessen zelf (`les.yaml`) zijn taalloos op de namen na.
+- Elk hoofdstuk heeft `teksten.en.yaml` met dezelfde sleutels, plus `_les` (titel, leerdoel), `_links` (titels van herhaling en verdieping) en `_namen`. De validator eist dat er niets ontbreekt.
+- `_namen` vervangt objectnamen in de scene én in de controles, bijv. Doos/Box. Een student typt of zoekt die naam, dus hij moet in de uitleg, het beeld en de controle hetzelfde zijn.
+- Knoppen en meldingen staan in `leerpad/engine/taal.py`: `T("Verder")` geeft Next. Onbekende teksten blijven Nederlands in plaats van dat er iets stukgaat.
+- Opnames horen bij de tekst (hash), dus elke taal heeft eigen audio: `audio/index.<taal>.json`. Een Nederlandse stem onder Engelse tekst kan zo niet.
+**Wisselen tijdens een hoofdstuk:** de tekst wisselt meteen en de stap en de scene blijven staan. Heeft het hoofdstuk vertaalde objectnamen, dan past de scene niet meer bij de controles en begint het hoofdstuk opnieuw bij stap 1. Dat is de eenvoudigste regel die altijd klopt [Zeker, getest, ook vanuit Edit Mode].
+**Textures:** H32 en H37 noemen in het Engels `wood.png` en `tiles.png`. Beide namen staan in de Textures-map, want een student die de Engelse tekst leest, moet precies dat bestand zien.

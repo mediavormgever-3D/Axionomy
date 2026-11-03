@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Maak de textures voor H32 (Image Texture): hout.png en tegels.png.
+"""Maak de textures voor H32 (Image Texture): hout.png en tegels.png, ook als wood.png en tiles.png.
 
 Zelf gegenereerd (ruis en patronen), dus geen download en geen licentievraag. Draai met de
 Python van Blender (die heeft numpy):
@@ -89,8 +89,12 @@ def tegels(rng):
 def main():
     DOEL.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(29)
-    schrijf_png(DOEL / "hout.png", hout(rng))
-    schrijf_png(DOEL / "tegels.png", tegels(rng))
+    beeld_hout, beeld_tegels = hout(rng), tegels(rng)
+    # Onder beide namen: de Engelse lessen noemen wood.png en tiles.png (D-63).
+    schrijf_png(DOEL / "hout.png", beeld_hout)
+    schrijf_png(DOEL / "wood.png", beeld_hout)
+    schrijf_png(DOEL / "tegels.png", beeld_tegels)
+    schrijf_png(DOEL / "tiles.png", beeld_tegels)
     for pad in sorted(DOEL.glob("*.png")):
         print(f"{pad.name}: {pad.stat().st_size // 1024} kB")
 

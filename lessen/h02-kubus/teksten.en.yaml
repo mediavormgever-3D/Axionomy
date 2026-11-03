@@ -1,0 +1,97 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: The Cube
+  leerdoel: You know what an object is (a thing with its own place in space). You can select it and move it, also exactly along one axis.
+_links:
+  "Nog eens: verplaatsen met G": "Again: moving with G"
+  "Nog eens: rondkijken (H01)": "Again: looking around (H01)"
+  "Blender Manual: objecten selecteren": "Blender Manual: selecting objects"
+  "Blender Manual: Move (G)": "Blender Manual: Move (G)"
+  "Blender Manual: Undo": "Blender Manual: Undo"
+
+demo:
+  - "This is a cube. It can turn, jump, shrink and even bend."
+  - "But we'll start by moving it."
+
+object:
+  waarom:
+    - "This is a cube. Everything that stands in the world is called an object in Blender: a thing with its own place in space."
+  hoe:
+    - "Walk around it: orbit a good way around the cube with the middle mouse button."
+object_hint:
+  - "Hold the middle mouse button and slide the mouse far to the side, until you see the cube from another side."
+
+selecteren:
+  waarom:
+    - "Before you can do anything with the cube, Blender needs to know which object you mean."
+  hoe:
+    - "Click the cube with the left mouse button."
+    - "See the orange outline? That means: selected. In Blender this is called Select."
+selecteren_hint:
+  - "Point your mouse right at the cube and click once with the left button. Don't drag, just click."
+
+rode_pijl:
+  waarom:
+    - "A selected object gets colored arrows. This is called the Move gizmo."
+    - "Red, green and blue: the same colors as the axes from chapter 1."
+  hoe:
+    - "Grab the red arrow with the left mouse button and drag the cube at least one meter along the X axis. One square of the grid is one meter."
+rode_pijl_hint:
+  - "Point right at the tip of the red arrow, hold the left mouse button and drag. Don't see any arrows? Click the cube again first."
+
+omhoog:
+  waarom:
+    - "The other arrows work exactly the same way, each along its own axis."
+  hoe:
+    - "Move the cube at least one meter up with the blue arrow."
+omhoog_hint:
+  - "The blue arrow points up: that's the Z axis. Grab the tip and drag upward."
+
+ongedaan_maken:
+  waarom:
+    - "Did something you didn't want? No problem: making mistakes is fine."
+  hoe:
+    - "Hold Ctrl and press Z. Your last action is undone. This is called Undo."
+
+g_vrij:
+  waarom:
+    - "There is also a faster way, which you'll see in almost every Blender video: the shortcut G, for Grab. The arrows are gone for a moment, so you can practice G."
+  hoe:
+    - "Make sure the cube is orange. Point your mouse in the view, press G once and move the mouse: the cube comes along."
+    - "Click with the left mouse button to put it down."
+g_vrij_hint:
+  - "Isn't the cube orange? Click it first. Then press G (don't hold it) and move the mouse diagonally across the view."
+
+annuleren:
+  waarom:
+    - "Are you busy with G and do you not want to move after all? Then you can cancel."
+  hoe:
+    - "Press G and move the mouse. Then click the right mouse button, or press Esc: the cube jumps back."
+annuleren_hint:
+  - "First G, then move the mouse, and then the right mouse button. Don't click left, because that puts the cube down."
+
+g_as:
+  waarom:
+    - "With G, the cube goes in every direction. Often you want to move exactly along one axis."
+  hoe:
+    - "Press G and then X, Y or Z. Now the cube can only move along that axis."
+    - "Move it at least one meter this way and click to put it down."
+g_as_hint:
+  - "First press G, then X, and move the mouse. You'll see a line in the color of the axis: the cube moves along it."
+
+eindopdracht:
+  waarom:
+    - "Final task! There is a blue ghost box in space."
+  hoe:
+    - "Put the cube exactly in the ghost box. Use the arrows, or G with X, Y and Z."
+    - "Look from different sides: from one side it often looks right when it doesn't fit yet."
+eindopdracht_hint:
+  - "Do it one axis at a time: first G and X until it looks right from the front, then G and Y, then G and Z. Orbit in between to check."
+
+terugblik:
+  waarom:
+    - "Well done! You now know what an object is, and you can select and move it."
+    - "With the arrows of the Move gizmo, or faster with G. Add X, Y or Z to move along one axis, and undo something with Ctrl+Z."
+  hoe:
+    - "Click Next to finish. You can also play freely first, or review something."

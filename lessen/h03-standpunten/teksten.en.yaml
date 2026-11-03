@@ -1,0 +1,69 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Viewpoints
+  leerdoel: You can view an object straight from the front, the side and the top with the navigation gizmo, and you know the difference between perspective and orthographic.
+_links:
+  "Nog eens: de aanzichten": "Again: the views"
+  "Nog eens: verplaatsen met G (H02)": "Again: moving with G (H02)"
+  "Blender Manual: navigeren (o.a. de navigatie-gizmo)": "Blender Manual: navigating (including the navigation gizmo)"
+
+demo:
+  - "Designers often look straight from the front, from the side and from above."
+  - "That way you can see exactly where everything is. That's what you'll learn now."
+
+schuin:
+  waarom:
+    - "So far you have always looked at things at a slight angle. That makes it hard to see whether something is really right above or next to something else."
+    - "That's why you sometimes look straight from the front, the side or the top. These are called views."
+  hoe:
+    - "Click Next."
+
+zijkant:
+  waarom:
+    - "At the top right of the view there is now a circle with colored balls: the Navigation gizmo. They have the same colors as the axes."
+  hoe:
+    - "Click the red ball with the X. You are now looking straight from the side, along the X axis."
+zijkant_hint:
+  - "Look at the top right of the view. Click once on the red ball with an X in it."
+
+voorkant:
+  waarom:
+    - "Each ball gives a different view."
+  hoe:
+    - "Click a green ball: then you look along the Y axis, from the front or from the back."
+voorkant_hint:
+  - "The green ball with the Y is in the Navigation gizmo at the top right. The green ball without a letter works too."
+
+bovenkant:
+  waarom:
+    - "From above you see the floor plan, just like a map."
+  hoe:
+    - "Click the blue ball with the Z. Now you are looking straight down."
+bovenkant_hint:
+  - "The blue ball is the Z axis. Can't see it? Orbit the view a little; then it slides into view."
+
+orthografisch:
+  waarom:
+    - "See how the grid lines now all run parallel? Things farther away don't get smaller. This is called Orthographic."
+    - "Normal viewing, where distant things get smaller, is called Perspective. A view through the gizmo automatically switches Blender to Orthographic."
+  hoe:
+    - "Orbit the view a little with the middle mouse button. It goes back to Perspective."
+orthografisch_hint:
+  - "Hold the middle mouse button and slide the mouse a little. The grid slants again and fades into the distance."
+
+eindopdracht:
+  waarom:
+    - "Final task! A blue ghost box floats above the grid, and you have a new cube."
+  hoe:
+    - "First click the new cube. Then put it exactly in the ghost box with G and X, Y or Z."
+    - "Check it from the front, the side and the top. Only when it is right in all three views does it really fit."
+eindopdracht_hint:
+  - "Look from above and position it with G and X, and with G and Y. Then look from the front or side and set the height with G and Z."
+
+terugblik:
+  waarom:
+    - "Well done! With the Navigation gizmo you look straight from the front, the side or the top."
+    - "In such a view Blender is set to Orthographic: everything is the same size, however far away it is. If you orbit the view, it goes back to Perspective."
+  hoe:
+    - "Click Next for the next chapter."

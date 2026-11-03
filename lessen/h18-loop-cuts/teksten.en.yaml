@@ -1,0 +1,44 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Loop Cuts
+  leerdoel: You know what an edge loop is, and with Loop Cut (Ctrl+R) you can add extra lines around a model, also several at once.
+_links:
+  "Nog eens: Loop Cut": "Again: Loop Cut"
+  "Nog eens: Extrude (H17)": "Again: Extrude (H17)"
+  "Blender Manual: Loop Cut and Slide": "Blender Manual: Loop Cut and Slide"
+
+demo:
+  - "Sometimes you need more points to be able to bend or pull out a shape."
+  - "With a loop cut you lay a new line all around your model in one go, like a rubber band."
+
+loopcut:
+  waarom:
+    - "A row of edges running all around a model is called an edge loop. With Loop Cut you add one."
+  hoe:
+    - "Go to Edit Mode, press Ctrl and R, and point at an edge of the cube: you see a yellow line all around. Click to make the line and click once more to leave it in the middle."
+loopcut_hint:
+  - "After Ctrl+R nothing happens until your mouse is over an edge of the cube. Then click twice: once to cut, and once to confirm the place. Right-clicking puts it exactly in the middle."
+
+meerdere:
+  waarom:
+    - "You can also make several lines at once, evenly spread."
+  hoe:
+    - "Press Ctrl and R, point at an edge, and turn the scroll wheel for more lines. Click, and click once more."
+meerdere_hint:
+  - "Turn the scroll wheel while the yellow lines are showing, before you click. Two lines is enough."
+
+eindopdracht:
+  waarom:
+    - "Final task! Divide a new cube into a grid, like the front of a Rubik's Cube."
+  hoe:
+    - "Make two loop cuts running from top to bottom, and two running from left to right. The front then consists of nine squares."
+eindopdracht_hint:
+  - "Ctrl+R, point at a top edge, one click of the scroll wheel for two lines, click, right-click. Do the same on a side edge, so the lines run the other way."
+
+terugblik:
+  waarom:
+    - "Well done! An edge loop is a ring of edges around a model. With Ctrl+R you add one or more."
+    - "More edge loops mean more points: that lets you bend, round or pull out a shape further."
+  hoe:
+    - "Click Next for the next chapter."

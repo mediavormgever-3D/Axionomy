@@ -1,0 +1,43 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Inset
+  leerdoel: With Inset (I) you can make a border inside a face, and with inset and extrude you can make a hollow, like a tub.
+_links:
+  "Nog eens: Inset": "Again: Inset"
+  "Nog eens: Extrude (H17)": "Again: Extrude (H17)"
+  "Blender Manual: Inset Faces": "Blender Manual: Inset Faces"
+
+demo:
+  - "A tub, a mug or a window: they are all shapes with a rim and a hollow."
+  - "You make them with Inset: a smaller face inside a face, with a border around it."
+
+inset:
+  waarom:
+    - "Inset makes a smaller face inside the selected face, with a border around it. That gives you the rim of a tub, for example."
+  hoe:
+    - "In Edit Mode, select the top face, press I and move the mouse toward the middle. Click to confirm."
+inset_hint:
+  - "Tab, 3, click the top. Point the mouse some distance away from the cube, press I and move toward the middle. Or type I, 0.2 and Enter."
+
+naar_binnen:
+  waarom:
+    - "The inner face is still selected. If you extrude it downward, you get a hollow."
+  hoe:
+    - "Press E and move the mouse down, or type E, minus 1 and Enter. Look into it at an angle."
+naar_binnen_hint:
+  - "Type E, then -1 (the minus key and the 1), then Enter. Orbit the view to look into the tub."
+
+eindopdracht:
+  waarom:
+    - "Final task! Turn a new cube into a deep tub with thin walls."
+  hoe:
+    - "Inset the top with a narrow border, and extrude the inner face almost to the bottom: at least 1.6 meters deep."
+eindopdracht_hint:
+  - "Tab, 3, click the top. Type I, 0.1, Enter. Then type E, -1.8, Enter."
+
+terugblik:
+  waarom:
+    - "Well done! With I you make a border inside a face. With inset and extrude inward you make a hollow: a tub, a mug or a window frame."
+  hoe:
+    - "Click Next for the next chapter."

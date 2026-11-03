@@ -1,0 +1,69 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: What Is a Model Made Of?
+  leerdoel: You know that a 3D model is made of points (vertices), lines (edges) and surfaces (faces), and you can select points in Edit Mode.
+_links:
+  "Nog eens: vertices, edges en faces": "Again: vertices, edges and faces"
+  "Nog eens: Shift-klik (H12)": "Again: Shift-click (H12)"
+  "Blender Manual: mesh-structuur": "Blender Manual: mesh structure"
+  "Blender Manual: Edit Mode": "Blender Manual: Edit Mode"
+
+demo:
+  - "So far you have moved whole objects. But what is such an object actually made of?"
+  - "Of points, lines and surfaces. You can change each of them separately: that's how you make any shape."
+
+editmode:
+  waarom:
+    - "So far you worked in Object Mode: you move whole objects. To change the shape itself, you go to Edit Mode."
+  hoe:
+    - "Click the cube and press Tab. You now see points and lines. There are also buttons for Object Mode and Edit Mode at the top."
+editmode_hint:
+  - "Is the cube orange? Then point in the view and press Tab once, on the left of your keyboard."
+
+vertices:
+  waarom:
+    - "The corner points are called vertices. One corner point is a vertex. At its base, a model is a collection of points in space."
+  hoe:
+    - "Click one corner point of the cube. It turns orange."
+vertices_hint:
+  - "Point right at a corner and click once. Only that one point should be orange."
+
+edges:
+  waarom:
+    - "Between two vertices runs a line: an edge."
+  hoe:
+    - "Hold Shift and click the corner next to it. The line between them turns orange too: an edge is selected."
+edges_hint:
+  - "Choose a corner connected to the first by a straight line, and Shift-click it."
+
+faces:
+  waarom:
+    - "A closed loop of edges forms a surface: a face. A cube has six faces."
+  hoe:
+    - "With Shift-click, select all four corners of one side. The face between them changes color too."
+faces_hint:
+  - "You already have two. Shift-click the other two corners of the same side."
+
+terug:
+  waarom:
+    - "In Edit Mode you change the shape; in Object Mode you work with the whole object. You'll often switch back and forth."
+  hoe:
+    - "Press Tab to go back to Object Mode."
+terug_hint:
+  - "Point in the view and press Tab once. Or click Object Mode at the top."
+
+eindopdracht:
+  waarom:
+    - "Final task! A cube has eight vertices, twelve edges and six faces."
+  hoe:
+    - "Go to Edit Mode and select exactly the four vertices of the top, and nothing else."
+eindopdracht_hint:
+  - "Click the new cube and press Tab. Click one corner at the top and Shift-click the other three top corners. Orbit the view to see them all."
+
+terugblik:
+  waarom:
+    - "Well done! A model is made of vertices (points), edges (lines) and faces (surfaces)."
+    - "With Tab you switch between Object Mode, for whole objects, and Edit Mode, for the shape itself."
+  hoe:
+    - "Click Next for the next chapter."

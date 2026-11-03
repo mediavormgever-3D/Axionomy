@@ -1,0 +1,59 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Why UVs
+  leerdoel: You know that an image is flat and a model isn't, and that a UV map records which piece of the image goes on which face. In the UV Editor you can see where a face is on the image.
+_links:
+  "Nog eens: Select Mode (H15)": "Again: Select Mode (H15)"
+  "Blender Manual: UV Editor": "Blender Manual: UV Editor"
+
+demo:
+  - "An image is flat, but a model isn't. How do you get a picture neatly around something angular or round?"
+  - "You unfold the model in your mind, like a cardboard box. That flat pattern is called a UV map."
+
+uv_editor:
+  waarom:
+    - "On the right there is now the UV Editor: the flat image, with the unfolded model on top of it. U and V are the two directions on that image."
+  hoe:
+    - "Click the cube and press Tab to go to Edit Mode."
+uv_editor_hint:
+  - "First click the cube. Keep the mouse in the viewport, on the left, and press Tab."
+
+alles:
+  waarom:
+    - "The UV Editor only shows what is selected in the viewport."
+  hoe:
+    - "Point in the viewport and press A. Now the whole unfolded cube appears on the right, as a cross."
+alles_hint:
+  - "The mouse has to be in the viewport, not in the UV Editor, when you press A."
+
+een_vlak:
+  waarom:
+    - "Each face of the cube has its own piece on the image. That's how you see which piece goes on which face."
+  hoe:
+    - "Press 3 for faces, and in the viewport click the top of the cube. On the right only that one piece remains."
+een_vlak_hint:
+  - "Press the 3 above your letters. Then click one face of the cube. Compare the letters and numbers on that face with the piece on the right."
+
+rondkijken:
+  waarom:
+    - "Sometimes you want to look at a piece of the image up close."
+  hoe:
+    - "Point in the UV Editor and turn the scroll wheel to zoom. With the middle mouse button you pan, and with Home you see everything again."
+rondkijken_hint:
+  - "Put the mouse on the right in the UV Editor and turn the scroll wheel a few clicks."
+
+eindopdracht:
+  waarom:
+    - "Final task! Find two faces back on the image."
+  hoe:
+    - "In the viewport, select the top and one side at the same time. Then look on the right to see which two pieces those are."
+eindopdracht_hint:
+  - "Click the top, hold Shift and click a side. Exactly two faces have to be selected."
+
+terugblik:
+  waarom:
+    - "Well done! Now you know why a model needs a UV map."
+    - "A UV map is the unfolded model on the flat image. Each face has its own piece there, and the UV Editor shows what you select."
+  hoe:
+    - "Click Next."

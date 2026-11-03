@@ -1,0 +1,52 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: World and Local
+  leerdoel: You know that an object has its own (local) axes, and you can choose whether to move along the axes of the world (Global) or of the object (Local).
+_links:
+  "Nog eens: Local": "Again: Local"
+  "Nog eens: de Pivot Point (H07)": "Again: the Pivot Point (H07)"
+  "Blender Manual: Transform Orientation": "Blender Manual: Transform Orientation"
+
+demo:
+  - "The world has axes, but every object also has axes of its own."
+  - "If an object stands at an angle, its axes point a different way than those of the world."
+
+globaal:
+  waarom:
+    - "This plank is at an angle. If you move it with G and X, it goes along the red axis of the world, not along its own length."
+  hoe:
+    - "Click the plank and move it at least one meter with G and X. See how it slides off at an angle."
+globaal_hint:
+  - "Click the plank, press G and then X, move the mouse and click. Or type G, X, 1 and Enter."
+
+orientatie:
+  waarom:
+    - "At the top of the viewport there is now the Transform Orientation button. Global means the axes of the world. Local means the object's own axes."
+  hoe:
+    - "Click the button and choose Local."
+orientatie_hint:
+  - "The button is at the top, to the left of Pivot Point. It now says Global. Click it and choose Local."
+
+lokaal:
+  waarom:
+    - "Look at the arrows on the plank: they now point along the plank itself. This is how you slide something along its own length."
+  hoe:
+    - "Drag the red arrow and slide the plank at least one meter lengthwise."
+lokaal_hint:
+  - "Isn't the plank orange? Click it first. Grab the tip of the red arrow and drag. The plank now glides straight in its own direction."
+
+eindopdracht:
+  waarom:
+    - "Final task! Slide a new plank along its own length to the orange dot, without it drifting off at an angle."
+  hoe:
+    - "Click the plank and slide it with the red arrow, in Local. The dot is exactly four meters farther on."
+eindopdracht_hint:
+  - "Is Transform Orientation set to Local? Then drag the red arrow until the middle of the plank is on the dot. Check it from above."
+
+terugblik:
+  waarom:
+    - "Well done! Global means the axes of the world; Local means the object's own axes."
+    - "For an object at an angle, choose Local to move, rotate or scale it along its own direction."
+  hoe:
+    - "Click Next for the next chapter."

@@ -5,7 +5,7 @@ Draait in een onzichtbare Blender (`Inspreken.bat`), want Blender kan Ogg Opus m
 heeft numpy; er hoeft niets geïnstalleerd te worden. Alleen bereikbaar vanaf deze pc.
 
 Stroom: pagina neemt op → POST /api/opname → ruwe opname naar opnames/ → verwerk.py →
-opnames/<sleutel>.ogg → kopie in lessen/<hoofdstuk>/audio/ + index.json. De lesmotor leest die
+opnames/<sleutel>.ogg → kopie in lessen/<hoofdstuk>/audio/ + index.<taal>.json. De lesmotor leest die
 index (leerpad/engine/audio.py). Een zin is herkenbaar aan de hash van zijn tekst: verandert een
 tekst, dan is dat een nieuwe zin; staat dezelfde zin in meer hoofdstukken, dan is één opname genoeg.
 """
@@ -36,7 +36,7 @@ PROJECT = HIER.parents[1]
 sys.path.insert(0, str(PROJECT))
 sys.path.insert(0, str(HIER))
 
-from leerpad.engine import lesloader  # noqa: E402
+from leerpad.engine import lesloader, taal as taalmodule  # noqa: E402
 
 import verwerk  # noqa: E402
 
@@ -104,11 +104,11 @@ def bewaar_register(register):
     os.replace(tijdelijk, REGISTER)
 
 
-def overzicht(van=None, tot=None):
-    """Alle hoofdstukken en unieke zinnen, met wat er al ingesproken is."""
+def overzicht(taal="nl", van=None, tot=None):
+    """Alle hoofdstukken en unieke zinnen in deze taal, met wat er al ingesproken is."""
     register = laad_register()
     hoofdstukken, zinnen = [], {}
-    for les in lesloader.laad_lessen(LESSEN):
+    for les in lesloader.laad_lessen(LESSEN, taal):
         if (van is not None and les["nummer"] < van) or (tot is not None and les["nummer"] > tot):
             continue
         sleutels = []
@@ -122,7 +122,7 @@ def overzicht(van=None, tot=None):
             item["plekken"].append({"les": les["id"], "nummer": les["nummer"], "titel": les["titel"], "stap": stap, "rol": rol})
         hoofdstukken.append({"id": les["id"], "nummer": les["nummer"], "titel": les["titel"],
                              "zinnen": list(dict.fromkeys(sleutels))})
-    return {"hoofdstukken": hoofdstukken, "zinnen": list(zinnen.values())}
+    return {"taal": taal, "hoofdstukken": hoofdstukken, "zinnen": list(zinnen.values())}
 
 
 # --- van opname naar lesmap ------------------------------------------------------------------
@@ -151,7 +151,7 @@ def _schrijf_ogg(x, sr, doel):
     os.replace(tijdelijk, doel)
 
 
-def verwerk_opname(s, tekst, ruw_pad, spreker):
+def verwerk_opname(s, tekst, ruw_pad, spreker, taal="nl"):
     """Ruwe opname → register en lesmappen. Geeft het resultaat voor de pagina."""
     x, sr = _lees_audio(ruw_pad)
     uitkomst = verwerk.verwerk(x, sr, tekst)
@@ -159,7 +159,7 @@ def verwerk_opname(s, tekst, ruw_pad, spreker):
         return {"ok": False, "waarschuwingen": uitkomst["waarschuwingen"]}
     _schrijf_ogg(uitkomst["audio"], sr, OPNAMES / f"{s}.ogg")
     register = laad_register()
-    register[s] = {"tekst": tekst, "spreker": spreker, "datum": time.strftime("%Y-%m-%d %H:%M"),
+    register[s] = {"tekst": tekst, "taal": taal, "spreker": spreker, "datum": time.strftime("%Y-%m-%d %H:%M"),
                    "ruw": ruw_pad.name, "duur": round(uitkomst["duur"], 2),
                    "stem_db": round(uitkomst["stem_db"], 1), "waarschuwingen": uitkomst["waarschuwingen"]}
     bewaar_register(register)
@@ -174,28 +174,32 @@ def synchroniseer():
     verdwijnt een opname uit de les zodra zijn tekst verandert. Ruwe opnames blijven altijd bewaard.
     """
     register = laad_register()
-    for les in lesloader.laad_lessen(LESSEN):
-        map_ = les["_map"] / "audio"
-        index = {}
-        for zin, *_ in zinnen_uit(les):
-            s = sleutel_van(zin)
-            if s in register and (OPNAMES / f"{s}.ogg").exists():
-                index[zin] = f"{s}.ogg"
-        if not index and not map_.exists():
+    per_taal = {taal: lesloader.laad_lessen(LESSEN, taal) for taal in taalmodule.TALEN}
+    for i, nl in enumerate(per_taal["nl"]):
+        map_ = nl["_map"] / "audio"
+        indexen = {}
+        for taal, lessen in per_taal.items():
+            indexen[taal] = {}
+            for zin, *_ in zinnen_uit(lessen[i]):
+                s = sleutel_van(zin)
+                if s in register and (OPNAMES / f"{s}.ogg").exists():
+                    indexen[taal][zin] = f"{s}.ogg"
+        nodig = {naam for index in indexen.values() for naam in index.values()}
+        if not nodig and not map_.exists():
             continue
         map_.mkdir(exist_ok=True)
-        for zin, naam in index.items():
+        for naam in nodig:
             bron, doel = OPNAMES / naam, map_ / naam
             if not doel.exists() or doel.stat().st_mtime < bron.stat().st_mtime:
                 shutil.copy2(bron, doel)
-        nodig = set(index.values())
-        for bestand in map_.iterdir():
+        for bestand in map_.iterdir():  # alleen weg als geen enkele taal hem nog nodig heeft
             if ZIN_BESTAND.match(bestand.name) and bestand.name not in nodig:
                 bestand.unlink()
-        pad = map_ / "index.json"
-        nieuw = json.dumps(index, ensure_ascii=False, indent=1)
-        if not pad.exists() or pad.read_text(encoding="utf-8") != nieuw:
-            pad.write_text(nieuw, encoding="utf-8")
+        for taal, index in indexen.items():
+            pad = map_ / f"index.{taal}.json"
+            nieuw = json.dumps(index, ensure_ascii=False, indent=1)
+            if not pad.exists() or pad.read_text(encoding="utf-8") != nieuw:
+                pad.write_text(nieuw, encoding="utf-8")
 
 
 def bewaar_ruw(s, data, soort):
@@ -211,13 +215,14 @@ def bewaar_ruw(s, data, soort):
 
 def importeer(data):
     """Een zip van het meeneembestand: <sleutel>.<ext> plus meta.json met de spreker."""
-    bekend = {z["sleutel"]: z["tekst"] for z in overzicht()["zinnen"]}
     toegevoegd, overgeslagen, problemen = 0, 0, []
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         try:
             meta = json.loads(z.read("meta.json").decode("utf-8"))
         except (KeyError, ValueError):
             meta = {}
+        taal = meta.get("taal") if meta.get("taal") in taalmodule.TALEN else "nl"
+        bekend = {z_["sleutel"]: z_["tekst"] for z_ in overzicht(taal)["zinnen"]}
         for naam in z.namelist():
             s, _, extensie = naam.partition(".")
             if not SLEUTEL.match(s) or f".{extensie}" not in EXTENSIES.values():
@@ -227,7 +232,7 @@ def importeer(data):
                 continue
             soort = next(k for k, v in EXTENSIES.items() if v == f".{extensie}")
             ruw = bewaar_ruw(s, z.read(naam), soort)
-            uitkomst = verwerk_opname(s, bekend[s], ruw, meta.get("spreker") or "onbekend")
+            uitkomst = verwerk_opname(s, bekend[s], ruw, meta.get("spreker") or "onbekend", taal)
             if uitkomst["ok"]:
                 toegevoegd += 1
             else:
@@ -235,10 +240,10 @@ def importeer(data):
     return {"ok": True, "toegevoegd": toegevoegd, "overgeslagen": overgeslagen, "problemen": problemen}
 
 
-def meeneembestand(van, tot):
+def meeneembestand(van, tot, taal="nl"):
     """De pagina als één los bestand, met de zinnen erin: te openen zonder server, op elke pc."""
     html = (HIER / "pagina.html").read_text(encoding="utf-8")
-    data = overzicht(van, tot)
+    data = overzicht(taal, van, tot)
     for z in data["zinnen"]:
         z.update(klaar=False, spreker=None, duur=None, waarschuwingen=None)
     ingebed = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
@@ -247,6 +252,11 @@ def meeneembestand(van, tot):
 
 
 # --- de website ------------------------------------------------------------------------------
+
+def _taal(vraag):
+    taal = vraag.get("taal", ["nl"])[0]
+    return taal if taal in taalmodule.TALEN else "nl"
+
 
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.0"
@@ -281,7 +291,7 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == "/":
             return self._antwoord((HIER / "pagina.html").read_bytes(), "text/html; charset=utf-8")
         if url.path == "/api/zinnen":
-            return self._antwoord(overzicht())
+            return self._antwoord(overzicht(_taal(vraag)))
         if url.path.startswith("/audio/"):
             s = url.path[len("/audio/"):].removesuffix(".ogg")
             pad = OPNAMES / f"{s}.ogg"
@@ -290,8 +300,9 @@ class Handler(BaseHTTPRequestHandler):
             return self._antwoord({"ok": False}, status=404)
         if url.path == "/meeneem":
             van, tot = int(vraag.get("van", ["1"])[0]), int(vraag.get("tot", ["999"])[0])
-            return self._antwoord(meeneembestand(van, tot), "text/html; charset=utf-8", {
-                "Content-Disposition": f'attachment; filename="Blenama4D-inspreken-H{van:02d}-H{tot:02d}.html"'})
+            taal = _taal(vraag)
+            return self._antwoord(meeneembestand(van, tot, taal), "text/html; charset=utf-8", {
+                "Content-Disposition": f'attachment; filename="Blenama4D-inspreken-{taal}-H{van:02d}-H{tot:02d}.html"'})
         return self._antwoord({"ok": False}, status=404)
 
     def do_POST(self):
@@ -309,11 +320,12 @@ class Handler(BaseHTTPRequestHandler):
     def _schrijf(self, url, vraag, data):
         if url.path == "/api/opname":
             s = vraag.get("sleutel", [""])[0]
-            bekend = {z["sleutel"]: z["tekst"] for z in overzicht()["zinnen"]}
+            taal = _taal(vraag)
+            bekend = {z["sleutel"]: z["tekst"] for z in overzicht(taal)["zinnen"]}
             if s not in bekend:
                 return self._antwoord({"ok": False, "fout": "Deze zin bestaat niet meer. Laad de pagina opnieuw."}, status=409)
             ruw = bewaar_ruw(s, data, self.headers.get("Content-Type", "audio/webm"))
-            return self._antwoord(verwerk_opname(s, bekend[s], ruw, vraag.get("spreker", [""])[0]))
+            return self._antwoord(verwerk_opname(s, bekend[s], ruw, vraag.get("spreker", [""])[0], taal))
         if url.path == "/api/import":
             return self._antwoord(importeer(data))
         return self._antwoord({"ok": False}, status=404)

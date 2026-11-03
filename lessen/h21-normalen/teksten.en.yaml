@@ -1,0 +1,44 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Normals
+  leerdoel: You know that each face has an inside and an outside (the normal), you can see which side is outside, and you can correct faces that are wrong.
+_links:
+  "Nog eens: normalen rechtzetten": "Again: correcting normals"
+  "Nog eens: Select All (H20)": "Again: Select All (H20)"
+  "Blender Manual: Normals": "Blender Manual: Normals"
+
+demo:
+  - "A face has two sides: an outside and an inside. You usually can't see that."
+  - "But if a face is inside out, things go wrong with light, materials and 3D printing."
+
+kleuren:
+  waarom:
+    - "The direction in which a face points outward is called the normal. Blender now colors each face: blue is the outside, red the inside. This is called Face Orientation."
+  hoe:
+    - "Orbit around the cube and the cylinder. Do you see red faces? Those are inside out."
+kleuren_hint:
+  - "Orbit a good way with the middle mouse button, also downward. Blue is right, red is wrong."
+
+rechtzetten:
+  waarom:
+    - "Blender can make all the normals point outward in one go. This is called Recalculate Outside."
+  hoe:
+    - "Click the cube, go to Edit Mode, select everything with A and press Shift and N. All the faces turn blue."
+rechtzetten_hint:
+  - "Click the cube, Tab, A, and then Shift+N. Is there still some red? Check that everything really was selected."
+
+eindopdracht:
+  waarom:
+    - "Final task! The cylinder also has faces that are inside out."
+  hoe:
+    - "Correct the normals of the cylinder, so that it is completely blue."
+eindopdracht_hint:
+  - "First press Tab to go back to Object Mode. Click the cylinder, Tab, A, Shift+N."
+
+terugblik:
+  waarom:
+    - "Well done! Each face has a normal: the direction of its outside. With Face Orientation you see blue for outside and red for inside."
+    - "With Shift+N you make all the selected normals point outward. The colors go off again after this chapter."
+  hoe:
+    - "Click Next for the next chapter."

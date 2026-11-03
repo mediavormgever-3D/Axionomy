@@ -1,0 +1,61 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Modifiers
+  leerdoel: You know what a modifier is (an operation that doesn't really change your model and that you can always adjust), you can add and set up a Subdivision Surface, and you can have a model drawn smooth (Shade Smooth).
+_links:
+  "Nog eens: Subdivision Surface": "Again: Subdivision Surface"
+  "Nog eens: Loop cuts (H18)": "Again: Loop cuts (H18)"
+  "Blender Manual: Modifiers": "Blender Manual: Modifiers"
+  "Blender Manual: Subdivision Surface": "Blender Manual: Subdivision Surface"
+
+demo:
+  - "Turning a blocky cube into a smooth ball, without moving a single point. How is that possible?"
+  - "With a modifier: an operation that doesn't really change your model, and that you can always adjust or remove."
+
+tab:
+  waarom:
+    - "A modifier is an operation that lies on top of your model. The model itself stays the same, so you can still adjust everything later. This is called working non-destructively."
+  hoe:
+    - "Click the cube, and in Properties click the new tab with the blue wrench: Modifiers."
+tab_hint:
+  - "In the Properties editor, at the bottom right, there are vertical tabs on the left. Click the tab with the blue wrench."
+
+subsurf:
+  waarom:
+    - "The best-known modifier is Subdivision Surface: it divides each face into smaller faces and rounds everything off."
+  hoe:
+    - "Click Add Modifier and choose Subdivision Surface. The cube becomes a round shape."
+subsurf_hint:
+  - "Add Modifier is at the top of the Modifiers tab. Click it and then click Subdivision Surface."
+
+levels:
+  waarom:
+    - "With Levels Viewport you choose how many times it divides. Higher is smoother, but also heavier for your computer."
+  hoe:
+    - "Set Levels Viewport to 3. Double-click in the field and type 3, or click the arrow next to it."
+levels_hint:
+  - "The modifier shows Levels Viewport with a number. Click the arrow on the right twice, or double-click and type 3."
+
+glad:
+  waarom:
+    - "The shape is round, but you can still see facets, like a disco ball. With Shade Smooth, Blender draws the faces so they flow into each other."
+  hoe:
+    - "In Object Mode, right-click in the view and choose Shade Smooth."
+glad_hint:
+  - "First press Tab to go to Object Mode. Point at the cube, right-click and choose Shade Smooth."
+
+eindopdracht:
+  waarom:
+    - "Final task! Turn a new cube into a soft, flat pillow."
+  hoe:
+    - "Give the cube a Subdivision Surface with at least Levels 2, have it drawn smooth, and flatten it in Edit Mode: lower than 1.2 meters."
+eindopdracht_hint:
+  - "Add Modifier, Subdivision Surface, Levels at 2 or more. Right-click, Shade Smooth. Then Tab, A, S, Z, 0.4, Enter, and Tab back."
+
+terugblik:
+  waarom:
+    - "Well done! A modifier edits your model without really changing it. Subdivision Surface makes shapes round and smooth; with Levels you choose how smooth."
+    - "Shade Smooth draws the faces flowing together; Shade Flat puts that back. You can find both under the right mouse button."
+  hoe:
+    - "Click Next for the next chapter."

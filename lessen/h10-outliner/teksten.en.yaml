@@ -1,0 +1,56 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: The Outliner
+  leerdoel: You know that the Outliner shows everything in your scene as a list. You can select, rename and hide objects there.
+_links:
+  "Nog eens: hernoemen": "Again: renaming"
+  "Nog eens: het Add-menu (H09)": "Again: the Add menu (H09)"
+  "Blender Manual: de Outliner": "Blender Manual: the Outliner"
+_namen:
+  Doos: Box
+  Bal: Ball
+  Paal: Pole
+
+demo:
+  - "The more objects you have, the harder it gets to keep track of them."
+  - "That's why Blender has a list of everything in your scene."
+
+outliner:
+  waarom:
+    - "On the right there is now the Outliner: a list of all the objects in your scene, with their names."
+    - "In a big scene, clicking in the list is often easier than clicking in the view."
+  hoe:
+    - "In the Outliner, click Cylinder. Watch what happens in the view."
+outliner_hint:
+  - "The Outliner is the list on the right. Click the word Cylinder."
+
+hernoemen:
+  waarom:
+    - "Names like Cube and Sphere don't say much. Good names help you and others in big projects."
+  hoe:
+    - "In the Outliner, double-click Cube, type Box and press Enter. This is called Rename."
+hernoemen_hint:
+  - "Click twice quickly on the word Cube. It becomes a text field: remove the old name, type Box and press Enter."
+
+verbergen:
+  waarom:
+    - "Behind each name there is an eye. It makes an object invisible for a while, without throwing it away."
+  hoe:
+    - "Click the eye behind Sphere. The ball disappears from view, but it's still in the list."
+verbergen_hint:
+  - "The eye is at the far right of the Sphere row. Click it once."
+
+eindopdracht:
+  waarom:
+    - "Final task: tidy up the scene."
+  hoe:
+    - "Name the sphere Ball and the cylinder Pole. Make the ball visible again and hide the box."
+eindopdracht_hint:
+  - "Double-click Sphere and type Ball, double-click Cylinder and type Pole. Click the eye behind Ball to bring it back, and the eye behind Box to hide it."
+
+terugblik:
+  waarom:
+    - "Well done! The Outliner is the list of everything in your scene. You select objects there with a click, rename them with a double-click and hide them with the eye."
+  hoe:
+    - "Click Next for the next chapter."

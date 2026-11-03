@@ -1,0 +1,59 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Unwrap and the UV Editor
+  leerdoel: You can have a model unfolded automatically (Smart UV Project) and move and scale the UV shape in the UV Editor. You know that a smaller UV shape gives a bigger pattern on the model.
+_links:
+  "Nog eens: waarom UV's (H34)": "Again: why UVs (H34)"
+  "Blender Manual: UV Tools": "Blender Manual: UV Tools"
+
+demo:
+  - "This plank is stretched: the squares of the pattern have become long stripes."
+  - "That's because each face now gets a big piece of the image, however narrow it is. Blender can also unfold the model neatly for you."
+
+kijk:
+  waarom:
+    - "First look at what the UV shape looks like now."
+  hoe:
+    - "Click the plank, press Tab and then A. Do you see that the squares on the long side are stretched?"
+kijk_hint:
+  - "Click the plank in the viewport. Point in the viewport, press Tab and then A."
+
+smart:
+  waarom:
+    - "With Smart UV Project, Blender unfolds the model by itself, without you having to set anything. That works well for many simple models."
+  hoe:
+    - "Point in the viewport and press U. Choose Smart UV Project. See what happens to the squares."
+smart_hint:
+  - "All the faces have to be selected (A). Point in the viewport, press U and click Smart UV Project."
+
+verplaatsen:
+  waarom:
+    - "The pattern is right now, but maybe you want to see a different piece of the image. Then you move the UV shape."
+  hoe:
+    - "Point on the right in the UV Editor and press A to choose everything. Press G, move the mouse and click. The pattern on the plank moves along."
+verplaatsen_hint:
+  - "The mouse now has to be in the UV Editor, on the right. It's the same G as in the viewport: press it, move the mouse, click."
+
+kleiner:
+  waarom:
+    - "Making the UV shape bigger or smaller changes the size of the pattern. A smaller shape covers less of the image, so the pattern on the model gets bigger."
+  hoe:
+    - "Point in the UV Editor, press S, move the mouse toward the middle until the shape is much smaller, and click."
+kleiner_hint:
+  - "Everything has to be selected in the UV Editor (A). Press S, move the mouse toward the middle and click. The shape has to get at least a third smaller."
+
+eindopdracht:
+  waarom:
+    - "Final task! Now make the pattern finer."
+  hoe:
+    - "Make the UV shape at least twice as big as it is now, so that the pattern gets small. The shape can go outside the image: the pattern simply repeats."
+eindopdracht_hint:
+  - "Point in the UV Editor, press A and then S. Move the mouse away from the middle, or type 2.5, and press Enter."
+
+terugblik:
+  waarom:
+    - "Nice! The plank now has a pattern without stretching, in the size you choose."
+    - "With U and Smart UV Project, Blender unfolds a model. In the UV Editor you move and scale the shape with G and S. A bigger shape gives a finer pattern."
+  hoe:
+    - "Click Next."

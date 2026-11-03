@@ -9,6 +9,8 @@ keymaps die de whitelist dichtzet.
 import bpy
 
 from .. import NAAM
+from ..engine import taal
+from ..engine.taal import T
 
 _topbar_origineel = None
 
@@ -33,51 +35,54 @@ class LEERPAD_HT_balk(bpy.types.Header):
 
         if m.modus == "fout":
             layout.alert = True
-            layout.label(text="Fout in de lessen", icon='ERROR')
+            layout.label(text=T("Fout in de lessen"), icon='ERROR')
             return
         if les is None:
             return
 
         sub = layout.row()
         sub.ui_units_x = 6.5  # anders kapt Blender het label af door het icoon ("Hoofdstukk...")
-        sub.menu("LEERPAD_MT_hoofdstukken", text="Hoofdstukken", icon='COLLAPSEMENU')
+        sub.menu("LEERPAD_MT_hoofdstukken", text=T("Hoofdstukken"), icon='COLLAPSEMENU')
         layout.label(text=f"H{les['nummer']:02d} {les['titel']}")
         if m.modus in ("stap", "goed"):
-            layout.label(text=f"Stap {m.stap_i + 1} van {len(les['stappen'])}")
+            layout.label(text=T("Stap {} van {}").format(m.stap_i + 1, len(les["stappen"])))
 
         rij = layout.row(align=True)
         if m.modus == "demo":
-            rij.operator("leerpad.demo_overslaan", text="Demo overslaan", icon='FF')
+            rij.operator("leerpad.demo_overslaan", text=T("Demo overslaan"), icon='FF')
         if m.modus == "vrij":
-            rij.operator("leerpad.terug_naar_leerpad", text="Terug naar leerpad", icon='LOOP_BACK')
+            rij.operator("leerpad.terug_naar_leerpad", text=T("Terug naar leerpad"), icon='LOOP_BACK')
         if m.modus == "stap" and stap and "knop" in str(stap.get("klaar_als")):
-            rij.operator("leerpad.verder", text="Verder", icon='TRIA_RIGHT')
+            rij.operator("leerpad.verder", text=T("Verder"), icon='TRIA_RIGHT')
         if "beginbeeld" in m.interface.knoppen:
             sub = rij.row(align=True)
             sub.alert = m.modus == "stap" and stap.get("nieuw") == "leerpadknop.beginbeeld"
-            sub.operator("leerpad.beginbeeld", text="Beginbeeld", icon='HOME')
+            sub.operator("leerpad.beginbeeld", text=T("Beginbeeld"), icon='HOME')
 
         layout.separator(type='LINE')
         rij = layout.row(align=True)
         rij.enabled = m.modus in ("stap", "goed")
-        rij.operator("leerpad.hint", text="Hint", icon='QUESTION')
-        rij.operator("leerpad.herhaal", text="Herhaal uitleg", icon='FILE_REFRESH')
-        rij.operator("leerpad.reset_stap", text="Reset stap", icon='LOOP_BACK')
+        rij.operator("leerpad.hint", text=T("Hint"), icon='QUESTION')
+        rij.operator("leerpad.herhaal", text=T("Herhaal uitleg"), icon='FILE_REFRESH')
+        rij.operator("leerpad.reset_stap", text=T("Reset stap"), icon='LOOP_BACK')
         rij = layout.row(align=True)
         rij.enabled = m.modus in ("stap", "goed")
-        rij.operator("leerpad.vorig_hoofdstuk", text="Vorig hoofdstuk", icon='REW')
+        rij.operator("leerpad.vorig_hoofdstuk", text=T("Vorig hoofdstuk"), icon='REW')
         if les.get("demo"):
-            rij.operator("leerpad.bekijk_demo", text="Bekijk demo", icon='PLAY')
+            rij.operator("leerpad.bekijk_demo", text=T("Bekijk demo"), icon='PLAY')
 
         if stap and stap.get("soort") == "terugblik" and m.modus == "stap":
             layout.separator(type='LINE')
             rij = layout.row(align=True)
             if stap.get("herhaling") or stap.get("verdieping"):
-                rij.menu("LEERPAD_MT_terugblik", text="Herhaling en verdieping", icon='BOOKMARKS')
-            rij.operator("leerpad.vrij_spelen", text="Vrij spelen", icon='MESH_CUBE')
+                rij.menu("LEERPAD_MT_terugblik", text=T("Herhaling en verdieping"), icon='BOOKMARKS')
+            rij.operator("leerpad.vrij_spelen", text=T("Vrij spelen"), icon='MESH_CUBE')
 
         layout.separator_spacer()
-        layout.operator("leerpad.voortgangskaart", text="Voortgangskaart", icon='IMAGE_DATA')
+        sub = layout.row()
+        sub.ui_units_x = 3.5
+        sub.menu("LEERPAD_MT_taal", text=taal.huidig().upper(), icon='WORLD')
+        layout.operator("leerpad.voortgangskaart", text=T("Voortgangskaart"), icon='IMAGE_DATA')
 
 
 class LEERPAD_MT_terugblik(bpy.types.Menu):
@@ -87,7 +92,7 @@ class LEERPAD_MT_terugblik(bpy.types.Menu):
         stap = _motor().stap or {}
         layout = self.layout
         if stap.get("herhaling"):
-            layout.label(text="Herhaling")
+            layout.label(text=T("Herhaling"))
             for item in stap["herhaling"]:
                 op = layout.operator("leerpad.ga_naar", text=item["titel"], icon='LOOP_BACK')
                 op.hoofdstuk = item["hoofdstuk"]
@@ -95,10 +100,35 @@ class LEERPAD_MT_terugblik(bpy.types.Menu):
         if stap.get("verdieping"):
             if stap.get("herhaling"):
                 layout.separator()
-            layout.label(text="Verdieping (opent in je browser)")
+            layout.label(text=T("Verdieping (opent in je browser)"))
             for item in stap["verdieping"]:
                 op = layout.operator("wm.url_open", text=item["titel"], icon='URL')
                 op.url = item["url"]
+
+
+class LEERPAD_MT_taal(bpy.types.Menu):
+    bl_label = "Taal / Language"
+
+    def draw(self, context):
+        for code, naam in taal.TALEN.items():
+            op = self.layout.operator("leerpad.kies_taal", text=naam, icon='CHECKMARK' if code == taal.huidig() else 'BLANK1')
+            op.taal = code
+
+
+class LEERPAD_OT_kies_taal(bpy.types.Operator):
+    bl_idname = "leerpad.kies_taal"
+    bl_label = "Taal / Language"
+    bl_description = "Kies de taal van de uitleg en de knoppen"
+
+    taal: bpy.props.StringProperty()
+
+    @classmethod
+    def description(cls, context, properties):
+        return T(cls.bl_description)
+
+    def execute(self, context):
+        _motor().kies_taal(self.taal)
+        return {'FINISHED'}
 
 
 class LEERPAD_MT_hoofdstukken(bpy.types.Menu):
@@ -112,7 +142,7 @@ class LEERPAD_MT_hoofdstukken(bpy.types.Menu):
         for fase in m.leerfasen:
             lessen = [les for les in m.lessen if fase["van"] <= les["nummer"] <= fase["tot"]]
             if lessen:
-                groepen.append((fase["naam"], lessen))
+                groepen.append((fase.get(taal.huidig(), fase["naam"]), lessen))
         per_kolom = (sum(len(lessen) + 1 for _, lessen in groepen) + self.KOLOMMEN - 1) // self.KOLOMMEN
         rij = self.layout.row()
         kolom, gevuld = rij.column(), 0
@@ -138,6 +168,7 @@ def _knop(idname, label, beschrijving, actie):
         "bl_idname": f"leerpad.{idname}",
         "bl_label": label,
         "bl_description": beschrijving,
+        "description": classmethod(lambda cls, context, properties: T(beschrijving)),
         "execute": execute,
     })
 
@@ -164,6 +195,10 @@ class LEERPAD_OT_ga_naar(bpy.types.Operator):
     hoofdstuk: bpy.props.StringProperty()
     stap: bpy.props.StringProperty()
 
+    @classmethod
+    def description(cls, context, properties):
+        return T(cls.bl_description)
+
     def execute(self, context):
         _motor().ga_naar(self.hoofdstuk, self.stap or None)
         ververs()
@@ -177,6 +212,10 @@ class LEERPAD_OT_spring_naar(bpy.types.Operator):
 
     hoofdstuk: bpy.props.StringProperty()
 
+    @classmethod
+    def description(cls, context, properties):
+        return T(cls.bl_description)
+
     def execute(self, context):
         _motor().spring_naar(self.hoofdstuk)
         ververs()
@@ -187,6 +226,10 @@ class LEERPAD_OT_voortgangskaart(bpy.types.Operator):
     bl_idname = "leerpad.voortgangskaart"
     bl_label = "Voortgangskaart maken"
     bl_description = "Maak een afbeelding van je voortgang om in Canvas in te leveren; de map gaat open"
+
+    @classmethod
+    def description(cls, context, properties):
+        return T(cls.bl_description)
 
     def execute(self, context):
         m = _motor()
@@ -208,14 +251,20 @@ class LEERPAD_OT_naam(bpy.types.Operator):
     daarna_kaart: bpy.props.BoolProperty(options={'HIDDEN'})
 
     def invoke(self, context, event):
-        return context.window_manager.invoke_props_dialog(self, width=420, confirm_text="Beginnen")
+        # De dialoog blijft open bij een taalknop en tekent zich opnieuw, maar titel en knop liggen vast.
+        return context.window_manager.invoke_props_dialog(self, width=420, title=NAAM, confirm_text="OK")
 
     def draw(self, context):
         layout = self.layout
-        layout.label(text="Hoe heet je? Je naam komt op je voortgangskaart.")
+        layout.label(text=T("Welkom bij {}").format(NAAM))
+        rij = layout.row(align=True)  # meteen bij de eerste start kiezen; later kan het via het menu
+        for code, naam in taal.TALEN.items():
+            rij.operator("leerpad.kies_taal", text=naam, depress=code == taal.huidig()).taal = code
+        layout.separator()
+        layout.label(text=T("Hoe heet je? Je naam komt op je voortgangskaart."))
         layout.prop(self, "naam", text="")
         layout.separator()
-        layout.label(text="Je hebt een muis met scrollwiel nodig.", icon='MOUSE_MMB')
+        layout.label(text=T("Je hebt een muis met scrollwiel nodig."), icon='MOUSE_MMB')
 
     def execute(self, context):
         m = _motor()
@@ -247,8 +296,8 @@ class LEERPAD_OT_demo_esc(bpy.types.Operator):
         return {'PASS_THROUGH'}
 
 
-_klassen = (LEERPAD_HT_balk, LEERPAD_MT_terugblik, LEERPAD_MT_hoofdstukken, LEERPAD_OT_ga_naar,
-            LEERPAD_OT_spring_naar, LEERPAD_OT_voortgangskaart,
+_klassen = (LEERPAD_HT_balk, LEERPAD_MT_terugblik, LEERPAD_MT_hoofdstukken, LEERPAD_MT_taal, LEERPAD_OT_kies_taal,
+            LEERPAD_OT_ga_naar, LEERPAD_OT_spring_naar, LEERPAD_OT_voortgangskaart,
             LEERPAD_OT_naam, LEERPAD_OT_demo_esc, *_KNOPPEN)
 
 

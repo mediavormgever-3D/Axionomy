@@ -1,0 +1,59 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Shine and Metal
+  leerdoel: You know what Roughness (how rough, and so how dull a surface is) and Metallic (metal or not) do, and you can set them to make plastic, rubber and metal.
+_links:
+  "Nog eens: Base Color (H29)": "Again: Base Color (H29)"
+  "Blender Manual: Principled BSDF": "Blender Manual: Principled BSDF"
+
+demo:
+  - "Color isn't everything. A red ball can shine like plastic, or be dull like rubber."
+  - "And metal reflects the world around it. You control that with two sliders: Roughness and Metallic."
+
+glanzend:
+  waarom:
+    - "Roughness means how rough something is. A smooth surface shines, a rough surface is dull."
+  hoe:
+    - "Click the red ball, Plastic. In the Material tab, set Roughness to 0.1 or lower. Drag the slider, or double-click it and type 0.1."
+glanzend_hint:
+  - "Is the Properties editor on a different tab? Click the Material tab. The Roughness slider is below Base Color; drag it all the way to the left."
+
+dof:
+  waarom:
+    - "Now the other way around: a rough surface, like rubber or stone, hardly shines at all."
+  hoe:
+    - "Click the black ball, Rubber. Set Roughness to 0.9 or higher."
+dof_hint:
+  - "First click the black ball on the right. Then drag the Roughness slider almost all the way to the right."
+
+metaal:
+  waarom:
+    - "Metal is different from plastic: it reflects its surroundings, and its color is in that reflection. You turn that on with Metallic."
+  hoe:
+    - "Click the middle ball, Metal. Set Metallic to 1."
+metaal_hint:
+  - "Metallic is above Roughness. Drag the slider all the way to the right, or double-click and type 1."
+
+spiegel:
+  waarom:
+    - "Smooth metal is a mirror, like chrome. Rough metal is matte, like an old pan."
+  hoe:
+    - "On the Metal ball, also set Roughness to 0.1 or lower. Look around: you can see the surroundings in it."
+spiegel_hint:
+  - "Click the middle ball and drag Roughness to the left. Metallic has to stay at 1."
+
+eindopdracht:
+  waarom:
+    - "Final task! Make three real materials."
+  hoe:
+    - "Turn the middle ball into gold: a yellow-orange Base Color, Metallic at 1 and Roughness at 0.3 or lower. Give the other two balls a color of your choice."
+eindopdracht_hint:
+  - "Gold: click Metal, choose a warm yellow at Base Color, leave Metallic at 1 and keep Roughness low. Then give Plastic and Rubber each a new color."
+
+terugblik:
+  waarom:
+    - "Nice! You made plastic, rubber and gold with the same three settings."
+    - "Roughness decides whether something shines or is dull. Metallic turns it into metal. Together with Base Color you can make almost any material with these."
+  hoe:
+    - "Click Next."

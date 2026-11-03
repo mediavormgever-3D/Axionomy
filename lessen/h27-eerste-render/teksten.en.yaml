@@ -1,0 +1,44 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: First Render
+  leerdoel: You can make an image of your scene (rendering with F12) and save it as a file, for example to hand in on Canvas.
+_links:
+  "Nog eens: de camera (H25)": "Again: the camera (H25)"
+  "Nog eens: licht (H26)": "Again: light (H26)"
+  "Blender Manual: renderen": "Blender Manual: rendering"
+
+demo:
+  - "You have a scene, a camera and light. Time for your first real image."
+  - "This is called rendering: Blender calculates what your scene looks like through the camera."
+
+f12:
+  waarom:
+    - "Rendering makes an image of what the camera sees, with the light and the shadows. It can take a while: Blender calculates every pixel."
+  hoe:
+    - "Press F12. A new window opens with your render."
+f12_hint:
+  - "F12 is in the top row of your keyboard. On some laptops you have to hold Fn."
+
+opslaan:
+  waarom:
+    - "The render is still only in Blender. To hand it in, you save it as a file."
+  hoe:
+    - "In the render window, choose the Image menu and then Save As. Click Pictures on the left, open the Blenama4D folder and click Save As Image."
+opslaan_hint:
+  - "The Image menu is at the top left of the render window. The save window has shortcuts on the left: choose Pictures, and double-click the Blenama4D folder."
+
+eindopdracht:
+  waarom:
+    - "Final task! Make your own render."
+  hoe:
+    - "Change the scene: add something with Shift+A, move the lamp or give the light a color. Render with F12 and save the image in Pictures, Blenama4D again."
+eindopdracht_hint:
+  - "First close the render window. Change something, press F12 and choose Image, Save As. Save in Pictures, Blenama4D."
+
+terugblik:
+  waarom:
+    - "Well done! With F12 you render an image of what the camera sees. With Image, Save As you save it."
+    - "You can hand that image in on Canvas, just like your progress card."
+  hoe:
+    - "Click Next for the next chapter."

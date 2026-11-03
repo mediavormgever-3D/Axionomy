@@ -1,0 +1,45 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Mirroring
+  leerdoel: You can model symmetrically with the Mirror modifier, and as a phase project you make a mug with everything you have learned in Edit Mode.
+_links:
+  "Nog eens: Inset en Extrude (H19)": "Again: Inset and Extrude (H19)"
+  "Nog eens: Modifiers (H22)": "Again: Modifiers (H22)"
+  "Blender Manual: Mirror-modifier": "Blender Manual: Mirror modifier"
+
+demo:
+  - "A face, a car, a chair: many things are the same on the left and on the right."
+  - "Then you only have to model half of it. Blender mirrors the other half."
+
+mirror:
+  waarom:
+    - "The Mirror modifier makes a mirror image of your model, mirrored in the origin. What you do on one side also happens on the other."
+  hoe:
+    - "Click the cube, and in the Modifiers tab choose Add Modifier and then Mirror."
+mirror_hint:
+  - "Click the cube, go to the wrench in Properties, click Add Modifier and choose Mirror."
+
+symmetrie:
+  waarom:
+    - "You can't see anything yet, because the cube is exactly on the mirror. If you move the model in Edit Mode, the mirror image moves the other way."
+  hoe:
+    - "Go to Edit Mode, select everything with A and move it with G, X and 1.5."
+symmetrie_hint:
+  - "Click the cube, Tab, A, and type G, X, 1.5, Enter. You now see two cubes: the model and its mirror image."
+
+eindopdracht:
+  waarom:
+    - "Phase project! Turn the cylinder on the right into a mug. You have already learned everything you need for it."
+  hoe:
+    - "Make the cylinder hollow with Inset and Extrude inward, at least 1.2 meters deep. Give it a Subdivision Surface and have it drawn smooth."
+    - "Want more? Use loop cuts and Extrude to make a handle on the side. A loop cut just above the bottom keeps the underside tight."
+eindopdracht_hint:
+  - "Click Mug, Tab, 3, click the top, I, 0.15, Enter, E, -1.6, Enter. Tab. Then Add Modifier, Subdivision Surface, and right-click, Shade Smooth."
+
+terugblik:
+  waarom:
+    - "Well done! With the Mirror modifier you model symmetrically: make one half, and the rest is mirrored."
+    - "You can now model in Edit Mode: reshaping, extruding, loop cuts, inset, bevel, normals and modifiers. Next you'll learn to look at light and material."
+  hoe:
+    - "Click Next."

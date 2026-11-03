@@ -1,0 +1,62 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: The Pivot Point
+  leerdoel: You know what an object's origin is, you can place the 3D Cursor, and you can choose which point Blender rotates around (Pivot Point).
+_links:
+  "Nog eens: de 3D Cursor": "Again: the 3D Cursor"
+  "Nog eens: draaien met R (H04)": "Again: rotating with R (H04)"
+  "Blender Manual: Pivot Point": "Blender Manual: Pivot Point"
+  "Blender Manual: 3D Cursor": "Blender Manual: 3D Cursor"
+
+demo:
+  - "A door doesn't turn around its middle, but around the hinges on its side."
+  - "In Blender, you can choose for yourself what something turns around."
+
+origin:
+  waarom:
+    - "This is a door. Every object has its own center point: the Origin. That's the small orange dot you see when the object is selected."
+  hoe:
+    - "Click the door and find the orange dot in the middle."
+origin_hint:
+  - "Click the door once. The dot is exactly in the middle of the door."
+
+draaien_om_origin:
+  waarom:
+    - "Rotation always happens around a point. If you don't set anything, that's the Origin."
+  hoe:
+    - "Rotate the door with R and Z. See how it turns around its middle, like a revolving door?"
+draaien_om_origin_hint:
+  - "R, then Z, then move the mouse in an arc and click. Or type R, Z, 45 and Enter."
+
+cursor:
+  waarom:
+    - "In the middle of the world there is now a red-and-white circle: the 3D Cursor. It's a marker you place yourself."
+  hoe:
+    - "Hold Shift and right-click on the door. The 3D Cursor jumps to that spot on the door."
+cursor_hint:
+  - "First hold Shift, then click on the door with the right mouse button, not the left. If you click next to an object, the 3D Cursor ends up at an unexpected depth."
+
+pivot:
+  waarom:
+    - "At the top of the viewport there is now a button: Pivot Point. There you choose which point Blender rotates and scales around."
+  hoe:
+    - "Click the Pivot Point button and choose 3D Cursor."
+pivot_hint:
+  - "The button is at the top of the viewport, in the new bar. Click it; a list opens. Choose 3D Cursor there."
+
+eindopdracht:
+  waarom:
+    - "Final task! Make the door swing on its hinges: it has to open a quarter turn around its left edge, where the orange dot is."
+  hoe:
+    - "Put the 3D Cursor on the left edge of the door with Shift and the right mouse button, near the dot. Make sure Pivot Point is set to 3D Cursor."
+    - "Click the door and rotate it with R, Z and 90."
+eindopdracht_hint:
+  - "Look from above and zoom in, so you can hit the edge better. Shift-right-click as close to the dot as you can. Then rotate with R, Z, 90, Enter."
+
+terugblik:
+  waarom:
+    - "Well done! Every object has an Origin. You place the 3D Cursor with Shift and the right mouse button."
+    - "With Pivot Point you choose what Blender rotates and scales around: the Origin, or for instance the 3D Cursor. That's how you make hinges."
+  hoe:
+    - "Click Next for the next chapter."

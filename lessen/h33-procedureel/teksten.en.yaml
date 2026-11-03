@@ -1,0 +1,77 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Procedural Textures
+  leerdoel: You know that Blender can calculate patterns by itself (a procedural texture), without an image. You can connect a Noise Texture through a Color Ramp to Base Color and adjust the scale and the colors.
+_links:
+  "Nog eens: Image Texture (H32)": "Again: Image Texture (H32)"
+  "Nog eens: nodes verbinden (H31)": "Again: connecting nodes (H31)"
+  "Blender Manual: Noise Texture Node": "Blender Manual: Noise Texture Node"
+  "Blender Manual: Color Ramp Node": "Blender Manual: Color Ramp Node"
+
+demo:
+  - "A pattern doesn't have to be an image. Blender can also calculate patterns by itself: this is called a procedural texture."
+  - "With noise and two colors you can make lava, marble or a mottled stone, for example. And the pattern never has an edge."
+
+noise:
+  waarom:
+    - "The best-known procedural texture is Noise: a cloudy noise pattern."
+  hoe:
+    - "Click the ball. Point in the Shader Editor, press Shift+A and choose Noise Texture. Put it to the left of the Principled BSDF."
+noise_hint:
+  - "The mouse has to be in the Shader Editor when you press Shift+A. Click to put the node down."
+
+kleur:
+  waarom:
+    - "Just like an image, the noise only takes part once it is connected to the material."
+  hoe:
+    - "Drag from the yellow dot Color, on the right of the Noise Texture, to Base Color. The ball gets colorful blotches."
+kleur_hint:
+  - "Color is the lower yellow dot on the right of the Noise Texture. Let go on the yellow dot next to Base Color."
+
+schaal:
+  waarom:
+    - "With Scale you decide how big the blotches are. A small number gives big blotches, a big number small blotches."
+  hoe:
+    - "In the Noise Texture, change the Scale number, for example to 2 or to 15. See what happens to the ball."
+schaal_hint:
+  - "Scale is in the Noise Texture node. Drag the number left or right, or double-click it and type a number."
+
+colorramp:
+  waarom:
+    - "Colorful noise is rarely pretty. With a Color Ramp you choose which colors the noise gets."
+  hoe:
+    - "In the Shader Editor, press Shift+A and choose Color Ramp. Put it between the Noise Texture and the Principled BSDF."
+colorramp_hint:
+  - "Shift+A with the mouse in the Shader Editor, and then Color Ramp. First make some room by dragging the Principled BSDF to the right."
+
+keten:
+  waarom:
+    - "Now you make a chain: the noise goes into the Color Ramp as shades of gray, and your colors come out."
+  hoe:
+    - "Drag from the gray dot Factor on the Noise Texture to Factor on the Color Ramp. Then drag from Color on the Color Ramp to Base Color."
+keten_hint:
+  - "Factor is the upper, gray dot on the right of the Noise Texture. The old line to Base Color disappears by itself when you connect the Color Ramp to Base Color."
+
+kleuren:
+  waarom:
+    - "The Color Ramp now runs from black to white. You can replace those two colors."
+  hoe:
+    - "In the Color Ramp, click the black flag below the color bar. Then click the color area below it and choose a color. Do the same with the white flag."
+kleuren_hint:
+  - "The flags are the small arrows below the bar, on the left and on the right. After you click a flag, the color area below it changes along."
+
+eindopdracht:
+  waarom:
+    - "Final task! Make lava, marble or a pattern of your own."
+  hoe:
+    - "The ball is white again. Make the chain again: Noise Texture, Color Ramp, Base Color. Choose your own colors and a different Scale."
+eindopdracht_hint:
+  - "Lava: black and bright orange, Scale 3. Marble: white and light gray, Scale 8. Don't forget the line from Factor to the Color Ramp."
+
+terugblik:
+  waarom:
+    - "Great job! You made a pattern without a single image."
+    - "A Noise Texture calculates a pattern by itself. With Scale you control the size, and a Color Ramp gives it your own colors. With this you have the basics of materials."
+  hoe:
+    - "Click Next."

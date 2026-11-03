@@ -1,0 +1,63 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Checking the Texture
+  leerdoel: With a grid image you check whether a model is unfolded well, without stretching. After that you put the real texture on it.
+_links:
+  "Nog eens: Image Texture (H32)": "Again: Image Texture (H32)"
+  "Nog eens: Seams (H36)": "Again: Seams (H36)"
+  "Blender Manual: UV Tools": "Blender Manual: UV Tools"
+_namen:
+  Kist: Chest
+  hout: wood
+
+demo:
+  - "You can't always tell from the texture itself whether your model is unfolded well: wood grain hides a lot."
+  - "That's why makers test with a grid first. If all the squares are square and the same size, it's right."
+
+raster:
+  waarom:
+    - "Blender can make a test image by itself, with colored squares, letters and numbers. On it you can see right away if something is stretched."
+  hoe:
+    - "Click the plank. In the Shader Editor, add an Image Texture and click New in the node. At Generated Type, choose Color Grid and click OK."
+raster_hint:
+  - "Shift+A in the Shader Editor, Image Texture, click to put it down. In the node, click New, not Open. The window has Generated Type: choose Color Grid."
+
+verbinden:
+  waarom:
+    - "The image still has to be connected to the material."
+  hoe:
+    - "Drag from the yellow dot Color to Base Color on the Principled BSDF."
+verbinden_hint:
+  - "The same as in H32: from Color, on the right of the Image Texture, to the yellow dot to the left of Base Color."
+
+uitvouwen:
+  waarom:
+    - "Look at the plank: the squares are stretched, so the UV map isn't right yet."
+  hoe:
+    - "Press Tab to go to Edit Mode. Press A and then U, and choose Smart UV Project. See whether the squares are square now."
+uitvouwen_hint:
+  - "The mouse in the viewport, Tab, A, U, Smart UV Project. The squares have to be square on every face."
+
+echt:
+  waarom:
+    - "The test is good, so now the real texture can go on. The UV map simply stays."
+  hoe:
+    - "Press Tab to go back to Object Mode. In the Image Texture node, click the cross next to the name, then Open, and choose wood.png."
+echt_hint:
+  - "The cross is in the node, next to the name of the image. After that the Open button appears again. The Textures folder opens by itself."
+
+eindopdracht:
+  waarom:
+    - "Final task! Finish the chest completely."
+  hoe:
+    - "Give the chest wood.png as a texture on Base Color, and unfold it without stretching. Check it with a grid first if you like."
+eindopdracht_hint:
+  - "Click the chest. Shift+A, Image Texture, Open, wood.png, and drag to Base Color. Then Tab, A, U, Smart UV Project, and Tab again."
+
+terugblik:
+  waarom:
+    - "Good work! This is how makers do it too: first check with a grid, then the real texture."
+    - "You recognize a good UV map by its square squares. Then your texture doesn't stretch anywhere, and that's the core of this whole learning phase."
+  hoe:
+    - "Click Next."

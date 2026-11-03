@@ -1,0 +1,59 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Scaling
+  leerdoel: You can make an object bigger and smaller with S, along one axis with S and X, Y or Z, and by an exact factor.
+_links:
+  "Nog eens: schalen langs één as": "Again: scaling along one axis"
+  "Nog eens: draaien (H04)": "Again: rotating (H04)"
+  "Blender Manual: Scale (S)": "Blender Manual: Scale (S)"
+
+demo:
+  - "Scaling makes something bigger, smaller, taller or flatter."
+  - "That's how a cube becomes a plank, a post or a tabletop."
+
+selecteren:
+  waarom:
+    - "You're going to change the size of the cube. Select it first, as always."
+  hoe:
+    - "Click the cube."
+
+s_vrij:
+  waarom:
+    - "Making something bigger or smaller is called Scale in Blender. The shortcut is S."
+  hoe:
+    - "Point in the view, press S and move the mouse away from the cube to make it bigger, or toward it to make it smaller. Click to confirm."
+s_vrij_hint:
+  - "Start with your mouse some distance from the cube. Press S and slide the mouse even farther away. Then click."
+
+s_as:
+  waarom:
+    - "Just like with G and R, you can choose one axis. Then only that direction changes."
+  hoe:
+    - "Press S and then Z, and move the mouse. The cube gets taller or shorter, but not wider."
+s_as_hint:
+  - "First S, then Z, then move the mouse and click. Make it a good deal taller or shorter."
+
+s_getal:
+  waarom:
+    - "A number here isn't a distance, but a factor: 2 is twice as big, 0.5 is half as big."
+  hoe:
+    - "Press S, type 2 and press Enter. The cube becomes exactly twice as big."
+s_getal_hint:
+  - "S, then the digit 2, then Enter. Don't move the mouse in between."
+
+eindopdracht:
+  waarom:
+    - "Final task! Turn a new cube into a plank: long, narrow and thin. The blue box shows how big."
+  hoe:
+    - "First click the new cube. Then scale one axis at a time: twice as long along X, half as wide along Y, and very thin along Z: one tenth."
+    - "Using the mouse is fine too, as long as it fits exactly in the box."
+eindopdracht_hint:
+  - "Type the factors: S, X, 2, Enter. Then S, Y, 0.5, Enter. Then S, Z, 0.1, Enter. Use the period key for the point."
+
+terugblik:
+  waarom:
+    - "Well done! With S you scale an object. With S and X, Y or Z you scale along one axis."
+    - "A number is a factor: 2 is twice as big, 0.5 is half as big."
+  hoe:
+    - "Click Next for the next chapter."

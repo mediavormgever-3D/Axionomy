@@ -1,0 +1,66 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Parents and Children
+  leerdoel: You can select several objects and link one object to another (Parent), so that it moves along. You can also undo that link.
+_links:
+  "Nog eens: Parent met Ctrl+P": "Again: Parent with Ctrl+P"
+  "Nog eens: Pivot Point (H07)": "Again: Pivot Point (H07)"
+  "Blender Manual: Parent": "Blender Manual: Parent"
+
+demo:
+  - "A moon circles a planet, and the planet circles the sun."
+  - "When the planet moves, the moon comes along by itself. You'll make such a link yourself now."
+
+meerdere:
+  waarom:
+    - "To link two objects, you select them both. The object you clicked last is called the active object; it has a lighter orange outline."
+  hoe:
+    - "Click the moon. Then hold Shift and click the planet. Now they are both selected, and the planet is active."
+meerdere_hint:
+  - "The moon is the smallest ball. Just click it. Then hold Shift and click the medium-sized ball."
+
+ouder:
+  waarom:
+    - "Now you make the planet the parent of the moon. In Blender this is called Parent: the child moves along with the parent."
+  hoe:
+    - "Press Ctrl and P, and choose Object."
+ouder_hint:
+  - "Are the moon and the planet both orange, with the planet clicked last? Then press Ctrl+P and click Object."
+
+meedraaien:
+  waarom:
+    - "A child follows its parent: moving, rotating and scaling."
+  hoe:
+    - "Click only the planet and rotate it a good way with R and Z. See what the moon does."
+meedraaien_hint:
+  - "Click the planet without Shift, so that only it is selected. Then type R, Z, 90 and Enter."
+
+boom:
+  waarom:
+    - "Look in the Outliner: the moon isn't loose in the list anymore, but inside the planet. That's how you see who is whose child."
+  hoe:
+    - "In the Outliner, click the little arrow in front of Planet to open it. Then click Next."
+
+loskoppelen:
+  waarom:
+    - "Do you want to free a child again? This is called Clear Parent."
+  hoe:
+    - "Click the moon, press Alt and P, and choose Clear Parent."
+loskoppelen_hint:
+  - "Select only the moon. Hold Alt, press P and click Clear Parent. The moon is then loose in the Outliner again."
+
+eindopdracht:
+  waarom:
+    - "Final task! Make a solar system: the moon belongs to the planet, and the planet belongs to the sun."
+  hoe:
+    - "First link the moon to the planet, then the planet to the sun. Then rotate the sun a quarter turn: everything should turn along."
+eindopdracht_hint:
+  - "Click the moon, Shift-click the planet, Ctrl+P, Object. Then click the planet, Shift-click the sun, Ctrl+P, Object. Then click only the sun and type R, Z, 90, Enter."
+
+terugblik:
+  waarom:
+    - "Well done! With Shift and clicking you select several objects; the last one is active."
+    - "With Ctrl+P you make the active object the parent of the others. With Alt+P you free the child again. In the Outliner you see the family as a tree."
+  hoe:
+    - "Click Next for the next chapter."

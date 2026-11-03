@@ -1,0 +1,60 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: More Shapes
+  leerdoel: You can add new objects with the Add menu (Shift+A), duplicate them with Shift+D and delete them with X.
+_links:
+  "Nog eens: het Add-menu": "Again: the Add menu"
+  "Nog eens: de 3D Cursor (H07)": "Again: the 3D Cursor (H07)"
+  "Blender Manual: primitieven (Add ▸ Mesh)": "Blender Manual: primitives (Add ▸ Mesh)"
+  "Blender Manual: Duplicate": "Blender Manual: Duplicate"
+
+demo:
+  - "You won't get far with just a cube. Blender has more basic shapes: a sphere, a cylinder, a cone."
+  - "With those you can already build a lot: a snowman, a table, a rocket."
+
+add_menu:
+  waarom:
+    - "You make new objects with the Add menu. It opens with Shift and A."
+  hoe:
+    - "Point in the view, press Shift and A, and choose UV Sphere: a ball."
+add_menu_hint:
+  - "Hold Shift and press A, with your mouse in the view. A list opens; click UV Sphere there."
+
+op_de_cursor:
+  waarom:
+    - "A new object always appears at the 3D Cursor. If you want it somewhere else, first put the 3D Cursor there."
+  hoe:
+    - "Put the 3D Cursor on top of the cube with Shift and the right mouse button, and add a Cone there."
+op_de_cursor_hint:
+  - "Shift and the right mouse button exactly on top of the cube. Then Shift and A, and choose Cone. If you click next to an object, the 3D Cursor ends up at an unexpected depth."
+
+dupliceren:
+  waarom:
+    - "Do you need something that's already there? Then make a copy. This is called Duplicate."
+  hoe:
+    - "Click an object, press Shift and D, move the mouse and click to put the copy down."
+dupliceren_hint:
+  - "Shift and D makes a copy that hangs on your mouse right away, just like with G. Click to put it down."
+
+verwijderen:
+  waarom:
+    - "Made too many? Throwing something away is called Delete."
+  hoe:
+    - "Click an object and press X. Confirm with Delete. The Delete key works too, without asking."
+verwijderen_hint:
+  - "Click the object that has to go, press X and click Delete in the list that appears."
+
+eindopdracht:
+  waarom:
+    - "Final task! Build a tower of at least three shapes, tall enough to touch the orange dot: five meters."
+  hoe:
+    - "Add shapes with Shift and A, copy with Shift and D, and stack them with G and Z. Rotating and scaling are fine too."
+eindopdracht_hint:
+  - "A cube is two meters tall. Stack three cubes: the first with G, Z, 1, the second with G, Z, 3, the third with G, Z, 5. Or make them taller with S and Z."
+
+terugblik:
+  waarom:
+    - "Well done! With Shift and A you add shapes, at the 3D Cursor. Shift and D makes a copy, X throws it away."
+  hoe:
+    - "Click Next for the next chapter."

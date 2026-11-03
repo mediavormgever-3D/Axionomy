@@ -26,7 +26,40 @@ def laad_leerfasen(map_=LESSENMAP):
     return laad_yaml(pad) if pad.exists() else []
 
 
-def laad_lessen(map_=LESSENMAP):
+def _vervang_namen(data, namen):
+    """Elke tekst die precies een naam is (bijv. het object Doos), diep in lijsten en dicts."""
+    if isinstance(data, str):
+        return namen.get(data, data)
+    if isinstance(data, list):
+        return [_vervang_namen(x, namen) for x in data]
+    if isinstance(data, dict):
+        return {k: _vervang_namen(v, namen) for k, v in data.items()}
+    return data
+
+
+def _leg_taal_over(les, map_, taal):
+    """Teksten uit teksten.<taal>.yaml over de Nederlandse heen, plus titel, links en namen (D-63)."""
+    pad = map_ / f"teksten.{taal}.yaml"
+    if not pad.exists():
+        return
+    vertaling = laad_yaml(pad)
+    meta = vertaling.pop("_les", {}) or {}
+    links = vertaling.pop("_links", {}) or {}
+    namen = vertaling.pop("_namen", {}) or {}
+    les["_teksten"].update(vertaling)
+    les["titel"] = meta.get("titel", les.get("titel"))
+    les["leerdoel"] = meta.get("leerdoel", les.get("leerdoel"))
+    for stap in les.get("stappen") or []:
+        for soort in ("herhaling", "verdieping"):
+            for item in stap.get(soort) or []:
+                item["titel"] = links.get(item.get("titel"), item.get("titel"))
+    if namen:  # bijv. Doos → Box: in de scene en in de controles, want de student typt die naam
+        les["beginscene"] = _vervang_namen(les.get("beginscene") or [], namen)
+        les["stappen"] = _vervang_namen(les.get("stappen") or [], namen)
+    les["_namen_vertaald"] = bool(namen)
+
+
+def laad_lessen(map_=LESSENMAP, taal="nl"):
     lessen = []
     for d in sorted(p for p in map_.iterdir() if p.is_dir()):
         if not (d / "les.yaml").exists():
@@ -35,17 +68,19 @@ def laad_lessen(map_=LESSENMAP):
         les["_map"] = d
         teksten = d / "teksten.nl.yaml"
         les["_teksten"] = laad_yaml(teksten) if teksten.exists() else {}
-        index = d / "audio" / "index.json"
+        if taal != "nl":
+            _leg_taal_over(les, d, taal)
+        index = d / "audio" / f"index.{taal}.json"
         les["_audio"] = json.loads(index.read_text(encoding="utf-8")) if index.exists() else {}
         lessen.append(les)
     lessen.sort(key=lambda les: les.get("nummer", 0))
     return lessen
 
 
-def laad_alles(map_=LESSENMAP):
+def laad_alles(map_=LESSENMAP, taal="nl"):
     """(register, lessen, fouten). Bij fouten gebruikt de motor de lessen niet."""
     register = laad_register(map_)
-    lessen = laad_lessen(map_)
+    lessen = laad_lessen(map_, taal)
     return register, lessen, validatie.valideer(register, lessen)
 
 

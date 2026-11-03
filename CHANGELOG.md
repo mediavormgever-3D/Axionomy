@@ -7,6 +7,20 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Versies
 ### Toegevoegd
 - `tools/feedback`: testset, meetscripts en rapport voor lokale formatieve AI-feedback op renders. Alleen meetgereedschap; er zit nog niets van in de lessen of de motor.
 
+## [0.5.0] – 3-11-2026 – Engelse versie
+
+### Toegevoegd
+- Taalkeuze Nederlands of Engels (D-63): menu met de wereldbol rechts in de leerpadbalk, en knoppen in de naamvraag bij de eerste start. De keuze wordt onthouden in de voortgang. Wisselen kan altijd, ook tijdens een demo of in Edit Mode.
+- Engelse teksten voor H01–H37 (`teksten.en.yaml`), plus alle knoppen, meldingen, de voortgangskaart en de namen van de leerfasen. Objectnamen die de student ziet of typt, zijn mee vertaald in de scene en de controles (bijv. Doos/Box); textures ook als `wood.png` en `tiles.png`.
+- Inspreeksite per taal: kies de taal van de zinnen; elke taal heeft eigen opnames in `audio/index.<taal>.json`, en het meeneembestand is in de taal van de zinnen. Een Engelse stem is er nog niet: de Engelse versie is voorlopig alleen tekst.
+- Validator `valideer_vertaling`; headless tests voor vertaling, namen en interface (30 tests); scenariotest `gui_taal.py` met drie startpunten (46 + 8 + 9 controles).
+
+### Gewijzigd
+- De naamvraag heeft als titel alleen Blenama4D en als knop OK, zodat die niet Nederlands blijven nadat je Engels kiest.
+
+### Gerepareerd
+- Foutmelding in de console als een aanwijsdoos naar een net weggegooid object wees (gevonden in de regressie, geen gevolg voor de student).
+
 ## [0.4.2] – 3-11-2026 – Blok B (UV-mapping) en crash-reparatie
 
 ### Toegevoegd

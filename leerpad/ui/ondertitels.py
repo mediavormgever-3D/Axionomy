@@ -11,6 +11,8 @@ import bpy
 import gpu
 from gpu_extras.batch import batch_for_shader
 
+from ..engine.taal import T
+
 _handle = None
 
 WIT = (1.0, 1.0, 1.0, 1.0)
@@ -56,14 +58,14 @@ def _teken():
 
     regels = []  # (tekst, grootte, kleur)
     if w["goed"]:
-        regels.append(("Goed zo!", groot, GOED))
+        regels.append((T("Goed zo!"), groot, GOED))
     if w["melding"]:
         regels += [(r, klein, MELDING) for r in _regels(w["melding"], klein, tekstbreedte)]
     for i, zin in enumerate(w["zinnen"]):
         kleur = WIT if i == w["huidig"] else GRIJS
         regels += [(r, groot, kleur) for r in _regels(zin, groot, tekstbreedte)]
     for zin in w["hint"]:
-        regels += [(r, groot, HINT) for r in _regels("Hint: " + zin, groot, tekstbreedte)]
+        regels += [(r, groot, HINT) for r in _regels(T("Hint: ") + zin, groot, tekstbreedte)]
     if not regels and not w["kop"]:
         return
 

@@ -1,0 +1,52 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Reshaping
+  leerdoel: In Edit Mode you can move, rotate and scale vertices, edges and faces with G, R and S, and that way change an object's shape.
+_links:
+  "Nog eens: vervormen met G": "Again: reshaping with G"
+  "Nog eens: Face select (H15)": "Again: Face select (H15)"
+  "Blender Manual: Transform in Edit Mode": "Blender Manual: Transform in Edit Mode"
+
+demo:
+  - "With G, R and S you moved, rotated and scaled whole objects."
+  - "In Edit Mode they work exactly the same, but on points, lines and faces. That's how you change the shape."
+
+g_vlak:
+  waarom:
+    - "G, R and S also work in Edit Mode. Then you only move what is selected, and the rest of the model stretches along."
+  hoe:
+    - "Go to Edit Mode, select the top face with Face select, and move it up with G and Z."
+g_vlak_hint:
+  - "Click the cube, Tab, press 3 and click the top. Then type G, Z, 1 and Enter."
+
+s_vlak:
+  waarom:
+    - "With S you make a face bigger or smaller. That way you can make the top narrower than the bottom, for instance."
+  hoe:
+    - "Scale the selected top face smaller with S. You get a pyramid with its tip cut off."
+s_vlak_hint:
+  - "Is the top face still selected? Press S and move the mouse toward the middle, or type S, 0.5 and Enter."
+
+r_vlak:
+  waarom:
+    - "With R you rotate a face. The sides twist along, like a twisted cake."
+  hoe:
+    - "Rotate the top face with R and Z."
+r_vlak_hint:
+  - "Type R, Z, 45 and Enter with the top face selected."
+
+eindopdracht:
+  waarom:
+    - "Final task! Turn a new cube into a pyramid with a sharp tip, at least three meters tall."
+  hoe:
+    - "Pull the top face up and scale it down to a point: a scale of 0 makes all the corners one point."
+eindopdracht_hint:
+  - "Tab, 3, click the top. Type G, Z, 1.5 and Enter. Then type S, 0 and Enter: the four corners come together."
+
+terugblik:
+  waarom:
+    - "Well done! In Edit Mode, G, R and S work on what is selected: points, lines or faces."
+    - "The rest of the model stretches along by itself. That's how you turn a cube into any shape."
+  hoe:
+    - "Click Next for the next chapter."

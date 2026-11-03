@@ -1,0 +1,52 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Bevel
+  leerdoel: You know that real edges are never razor-sharp, and you can round edges with Bevel (Ctrl+B), with more segments for a rounder edge.
+_links:
+  "Nog eens: Bevel": "Again: Bevel"
+  "Nog eens: Edge select (H15)": "Again: Edge select (H15)"
+  "Blender Manual: Bevel": "Blender Manual: Bevel"
+
+demo:
+  - "Take a good look at a table, a phone or a die: the edges are never razor-sharp."
+  - "A small rounded edge catches the light and makes a model look real right away."
+
+bevel:
+  waarom:
+    - "A slanted or rounded edge is called a bevel. Without bevels a 3D model looks fake."
+  hoe:
+    - "Go to Edit Mode, choose Edge select with 2, and click one edge. Press Ctrl and B and move the mouse away from the edge. Click to confirm."
+bevel_hint:
+  - "Tab, 2, click an edge. Point the mouse some distance away from the cube, press Ctrl+B and move the mouse farther away. Then click."
+
+segmenten:
+  waarom:
+    - "With one segment you get a slanted side. With more segments the edge becomes round."
+  hoe:
+    - "Click a different edge, press Ctrl and B, move the mouse, and turn the scroll wheel for more segments. Click to confirm."
+segmenten_hint:
+  - "Turn the scroll wheel while you are beveling, before you click. Three or four segments give a nice curve."
+
+alles:
+  waarom:
+    - "Often you want to bevel all the edges at once. Then you first select everything."
+  hoe:
+    - "In Edit Mode, press A. Everything turns orange: this is called Select All."
+alles_hint:
+  - "Point your mouse in the view and press A once."
+
+eindopdracht:
+  waarom:
+    - "Final task! Turn a new cube into a die with round edges."
+  hoe:
+    - "In Edit Mode, select everything, and bevel all the edges at once with at least three segments."
+eindopdracht_hint:
+  - "Click the cube, Tab, A. Then press Ctrl+B, move the mouse a little and turn the scroll wheel two clicks. Click."
+
+terugblik:
+  waarom:
+    - "Well done! With Ctrl+B you bevel edges. With the scroll wheel you choose the number of segments: more segments is rounder."
+    - "With A you select everything in Edit Mode. Small bevels make models look much more real."
+  hoe:
+    - "Click Next for the next chapter."

@@ -1,0 +1,61 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Rotating
+  leerdoel: You can rotate an object with R, around one axis with R and X, Y or Z, and by an exact number of degrees by typing the number.
+_links:
+  "Nog eens: draaien rond één as": "Again: rotating around one axis"
+  "Nog eens: de aanzichten (H03)": "Again: the views (H03)"
+  "Blender Manual: Rotate (R)": "Blender Manual: Rotate (R)"
+
+demo:
+  - "An arrow points somewhere. By rotating it, you choose where."
+  - "Rotating works just like moving: with a shortcut and, if you like, an axis."
+
+selecteren:
+  waarom:
+    - "This is an arrow. You're going to rotate it, so first Blender needs to know which object you mean."
+  hoe:
+    - "Click the arrow to select it."
+selecteren_hint:
+  - "Point right at the arrow and click once with the left mouse button. It gets an orange outline."
+
+r_vrij:
+  waarom:
+    - "Turning is called Rotate in Blender. The shortcut is R."
+  hoe:
+    - "Point in the view, press R and move the mouse in a circle around the arrow. Click to confirm."
+r_vrij_hint:
+  - "Press R (don't hold it) and make a big arc around the arrow with the mouse. Then click with the left mouse button."
+
+r_as:
+  waarom:
+    - "Free rotation goes every way. Just like with G, you can choose one axis."
+  hoe:
+    - "Press R and then Z. Now the arrow turns around the blue axis, like the hand of a clock lying on a table."
+r_as_hint:
+  - "First R, then Z, then move the mouse in an arc and click. Rotate at least an eighth of a turn."
+
+r_getal:
+  waarom:
+    - "Sometimes you want to rotate exactly, for instance a quarter turn. A quarter turn is 90 degrees."
+  hoe:
+    - "Press R, then Z, type 90 and press Enter."
+r_getal_hint:
+  - "R, Z, then the digits 9 and 0, and then Enter. Don't move the mouse in between."
+
+eindopdracht:
+  waarom:
+    - "Final task! You have a new arrow. It has to point at the orange dot, diagonally upward."
+  hoe:
+    - "First click the new arrow. Then rotate it with R and an axis until it points exactly at the dot. You need two rotations for that."
+    - "Look from different views to see whether it really points the right way."
+eindopdracht_hint:
+  - "First look from above and rotate with R and Z until the arrow points toward the dot. Then look from the front and rotate with R and Y until it points up at the dot."
+
+terugblik:
+  waarom:
+    - "Well done! With R you rotate an object. With R and X, Y or Z you rotate around one axis."
+    - "If you type a number, you rotate exactly that many degrees. A quarter turn is 90."
+  hoe:
+    - "Click Next for the next chapter."

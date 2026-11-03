@@ -20,6 +20,10 @@ from bpy_extras import view3d_utils
 
 from .. import NAAM
 from ..ui import aanwijzen, eigenschappen, leerpadbalk, ondertitels, viewport
+from . import taal
+from .taal import T
+
+MELDING_SCENE = "Er klopt iets niet meer in de scene. Klik op Reset stap om deze stap opnieuw te doen."
 from . import (audio, demo as demomodule, kaart, lesloader, onthulling, predicaten, scene,
                sneltoetsen, ui_register, vangnet, voortgang)
 
@@ -89,7 +93,7 @@ class Motor:
         try:
             voortgang.bewaar(self.voortgang)
         except OSError as fout:
-            self.melding = f"Voortgang opslaan lukte niet: {fout}"
+            self.melding = T("Voortgang opslaan lukte niet: {}").format(fout)
         self.laatste_bewaar = time.monotonic()
 
     def _toon(self, zinnen):
@@ -118,18 +122,19 @@ class Motor:
     # --- verloop ---------------------------------------------------------------------------
 
     def begin(self, window):
+        self.voortgang, melding = voortgang.laad()
+        taal.zet(self.voortgang.get("taal", "nl"))
         try:
-            self.register, self.lessen, self.fouten = lesloader.laad_alles()
+            self.register, self.lessen, self.fouten = lesloader.laad_alles(taal=taal.huidig())
         except Exception as fout:  # kapotte YAML: in beeld melden in plaats van stil falen
-            self.fouten = [f"Lessen inlezen mislukt: {fout}"]
+            self.fouten = [T("Lessen inlezen mislukt: {}").format(fout)]
         if self.fouten or not self.lessen:
             self.modus = "fout"
-            self._toon(["Er zit een fout in de lessen; vraag je docent om hulp."] + self.fouten[:5])
+            self._toon([T("Er zit een fout in de lessen; vraag je docent om hulp.")] + self.fouten[:5])
             self.pas_ui_toe()
             return
         self.leerfasen = lesloader.laad_leerfasen()
-        self.voortgang, melding = voortgang.laad()
-        self.melding = melding
+        self.melding = T(melding) if melding else None
         huidig = self.voortgang["huidig"]
         ids = [les["id"] for les in self.lessen]
         if huidig.get("hoofdstuk") in ids:
@@ -252,15 +257,15 @@ class Motor:
             self.start_hoofdstuk(self.les_i + 1)
         else:
             self.modus = "einde"
-            self._toon(["Je hebt alle hoofdstukken gedaan die er nu zijn. Knap werk!",
-                        "Je voortgangskaart staat in je map Afbeeldingen."])
+            self._toon([T("Je hebt alle hoofdstukken gedaan die er nu zijn. Knap werk!"),
+                        T("Je voortgangskaart staat in je map Afbeeldingen.")])
             leerpadbalk.ververs()
 
     def maak_kaart(self, open_map=False):
         try:
             pad = kaart.maak(self.voortgang, self.lessen, self.les)
         except Exception as fout:
-            self.melding = f"Voortgangskaart maken lukte niet: {fout}"
+            self.melding = T("Voortgangskaart maken lukte niet: {}").format(fout)
             return None
         if open_map:
             from .. import platform
@@ -439,9 +444,9 @@ class Motor:
             return
         vereist = stap.get("vereist_scene")
         if vereist and not predicaten.evalueer(vereist, self.omg):
-            self.melding = "Er klopt iets niet meer in de scene. Klik op Reset stap om deze stap opnieuw te doen."
+            self.melding = T(MELDING_SCENE)
             return
-        if self.melding and self.melding.startswith("Er klopt iets niet"):
+        if self.melding == T(MELDING_SCENE):
             self.melding = None
 
         waar = predicaten.evalueer(stap["klaar_als"], self.omg)
@@ -502,6 +507,33 @@ class Motor:
         j = stap_ids.index(stap_id) if stap_id in stap_ids else 0
         self.start_hoofdstuk(i, j, met_demo=False)
 
+    def kies_taal(self, nieuw):
+        """Andere taal (D-63): lessen opnieuw inlezen en de huidige tekst opnieuw tonen.
+
+        Heeft het hoofdstuk vertaalde objectnamen (bijv. Doos/Box), dan past de scene niet meer bij de
+        controles en begint het hoofdstuk opnieuw. Anders blijft alles gewoon staan.
+        """
+        if nieuw == taal.huidig() or nieuw not in taal.TALEN:
+            return
+        herbouw = bool(self.les and self.les.get("_namen_vertaald"))
+        taal.zet(nieuw)
+        self.voortgang["taal"] = nieuw
+        self.bewaar()
+        self.lessen = lesloader.laad_lessen(taal=nieuw)
+        herbouw = herbouw or bool(self.les and self.les.get("_namen_vertaald"))
+        audio.stop()
+        if herbouw:
+            self.start_hoofdstuk(self.les_i, 0, met_demo=False)
+        elif self.modus in ("stap", "goed") and self.stap:
+            self.hint_zinnen = []
+            self._toon(lesloader.zinnen(self.les, self.stap["tekst"]))
+        elif self.modus == "demo":
+            self._toon(lesloader.zinnen(self.les, "demo"))
+        elif self.modus == "vrij":
+            self._toon([T("Vrij spelen: probeer alles uit wat je tot nu toe hebt geleerd."),
+                        T("Klik op Terug naar leerpad als je verder wilt.")])
+        leerpadbalk.ververs()
+
     def spring_naar(self, les_id):
         """De knop Hoofdstukken (D-61): precies de interface die bij dat hoofdstuk hoort, vooruit én terug."""
         ids = [les["id"] for les in self.lessen]
@@ -546,8 +578,8 @@ class Motor:
         scene.na_opbouw(window, f"{NAAM}: vrij spelen")
         self.modus = "vrij"
         self.pas_ui_toe()
-        self._toon(["Vrij spelen: probeer alles uit wat je tot nu toe hebt geleerd.",
-                    "Klik op Terug naar leerpad als je verder wilt."])
+        self._toon([T("Vrij spelen: probeer alles uit wat je tot nu toe hebt geleerd."),
+                    T("Klik op Terug naar leerpad als je verder wilt.")])
         self.hint_zinnen, self.melding = [], None
         leerpadbalk.ververs()
 
@@ -577,11 +609,11 @@ class Motor:
         les, stap = self.les, self.stap
         kop = NAAM
         if les and self.modus in ("stap", "goed"):
-            kop = f"H{les['nummer']:02d} {les['titel']} · stap {self.stap_i + 1} van {len(les['stappen'])}"
+            kop = f"H{les['nummer']:02d} {les['titel']}" + T(" · stap {} van {}").format(self.stap_i + 1, len(les["stappen"]))
         elif les and self.modus == "demo":
             kop = f"H{les['nummer']:02d} {les['titel']} · demo"
         elif self.modus == "vrij":
-            kop = "Vrij spelen"
+            kop = T("Vrij spelen")
         return {
             "verberg": self.verberg_tekst,
             "kop": kop,
@@ -607,7 +639,7 @@ class Motor:
             uit.append({"soort": "punt", "plek": punt, "bekeken": i in bekeken})
         if "doos" in wijs:
             doos = {"soort": "doos", **wijs["doos"]}
-            obj = self.omg.objecten.get(doos.get("object", ""))
+            obj = bpy.data.objects.get(doos.get("object", ""))  # niet uit omg: dat kan net weggegooid zijn
             if obj is not None:  # de doos volgt het object (bijv. de plank in H05)
                 doos["midden"] = tuple(obj.location)
             uit.append(doos)
@@ -625,7 +657,7 @@ def _tik():
     except Exception as fout:  # de tik mag nooit stoppen; fout in de console en doorgaan
         import traceback
         traceback.print_exc()
-        M.melding = f"Interne fout: {fout}"
+        M.melding = T("Interne fout: {}").format(fout)
     return TIK
 
 

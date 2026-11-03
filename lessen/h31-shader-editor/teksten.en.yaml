@@ -1,0 +1,83 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: The Shader Editor
+  leerdoel: You know that a material consists of nodes connected by lines. In the Shader Editor you can select, drag, connect and add nodes.
+_links:
+  "Nog eens: Roughness en Metallic (H30)": "Again: Roughness and Metallic (H30)"
+  "Blender Manual: Shader Editor": "Blender Manual: Shader Editor"
+
+demo:
+  - "Behind every material there is a diagram of blocks with lines between them. A block is called a node."
+  - "With nodes you can do much more than with the Material tab: a ball can give off light by itself, for example."
+
+editor:
+  waarom:
+    - "Below the viewport there is now the Shader Editor. There you see the material of the selected object as nodes."
+  hoe:
+    - "First click the ball. Then, in the Shader Editor, click the big node Principled BSDF: it gets a white border."
+editor_hint:
+  - "Can't see any nodes? First click the ball in the viewport. Then, in the Shader Editor, click the green title bar that says Principled BSDF."
+
+verslepen:
+  waarom:
+    - "You can put nodes wherever you like. A tidy diagram is easier to read."
+  hoe:
+    - "Click the title bar of Principled BSDF, hold the mouse button and drag the node a little to the side."
+verslepen_hint:
+  - "Grab the node by the green title bar at the top, not by a slider. You can also click the node, press G and move the mouse."
+
+rondkijken:
+  waarom:
+    - "A diagram can get big. Looking around works almost like in the viewport, but everything is flat: you can't orbit."
+  hoe:
+    - "Zoom with the scroll wheel. Pan with the middle mouse button held. Lost? Point in the Shader Editor and press Home: now you see everything."
+rondkijken_hint:
+  - "Point the mouse in the Shader Editor and turn the scroll wheel."
+
+waarde:
+  waarom:
+    - "The Principled BSDF is the same thing as the Surface block in the Material tab. So you can change the color here too."
+  hoe:
+    - "In the node, click the colored area next to Base Color and choose a different color."
+waarde_hint:
+  - "The color area is in the node, to the right of Base Color. You can also zoom in if the node is small."
+
+los:
+  waarom:
+    - "The line from BSDF to Surface says: this is the surface of the ball. Without that line the ball has no surface."
+  hoe:
+    - "Grab the line at the green dot Surface, on the left of Material Output, and drag it away into the empty space. The ball turns black."
+los_hint:
+  - "Start exactly on the green dot next to the word Surface. Hold the mouse button, drag a good distance away and let go."
+
+vast:
+  waarom:
+    - "You connect by dragging from one dot to another dot. Such a dot is called a socket."
+  hoe:
+    - "Drag from the green dot BSDF, on the right of Principled BSDF, to the dot Surface. Does a long list appear? Then press Esc and try again."
+vast_hint:
+  - "Start on the dot to the right of BSDF and only let go when you are exactly on the dot Surface. The list appears if you let go in the empty space."
+
+toevoegen:
+  waarom:
+    - "You add a new node just like a new object: with Shift+A. Emission is a shader that gives off light."
+  hoe:
+    - "Point the mouse in the Shader Editor, press Shift+A and choose Emission. Click to put the node down."
+toevoegen_hint:
+  - "Hold Shift and press A, while the mouse is in the Shader Editor (not in the viewport)."
+
+eindopdracht:
+  waarom:
+    - "Final task! Make the ball glow."
+  hoe:
+    - "Connect the Emission output to Surface. In the node, set Strength to 5 or higher and choose a color at Color."
+eindopdracht_hint:
+  - "Drag from the green dot on the right of the Emission node to Surface. Then double-click Strength and type 5."
+
+terugblik:
+  waarom:
+    - "Beautiful! Your ball now gives off light by itself."
+    - "A material is a diagram of nodes. You connect sockets by dragging, you add nodes with Shift+A, and the line to Surface decides what you see."
+  hoe:
+    - "Click Next."

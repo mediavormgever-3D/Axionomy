@@ -1,0 +1,98 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Taal van de interface (D-63). Nederlands is de brontaal: T("Verder") geeft de vertaling.
+
+De teksten van de lessen staan per hoofdstuk in teksten.<taal>.yaml; hier staat alleen wat de motor
+en de leerpadbalk zelf zeggen. Zonder bpy, zodat de validator en de tests dit overal kunnen gebruiken.
+"""
+
+TALEN = {"nl": "Nederlands", "en": "English"}
+
+_huidig = "nl"
+
+EN = {
+    # Leerpadbalk
+    "Fout in de lessen": "Error in the lessons",
+    "Hoofdstukken": "Chapters",
+    "Stap {} van {}": "Step {} of {}",
+    "Demo overslaan": "Skip Demo",
+    "Terug naar leerpad": "Back to Path",
+    "Verder": "Next",
+    "Beginbeeld": "Start View",
+    "Hint": "Hint",
+    "Herhaal uitleg": "Repeat",
+    "Reset stap": "Reset Step",
+    "Vorig hoofdstuk": "Previous Chapter",
+    "Bekijk demo": "Watch Demo",
+    "Herhaling en verdieping": "Review and Explore",
+    "Herhaling": "Review",
+    "Verdieping (opent in je browser)": "Explore (opens in your browser)",
+    "Vrij spelen": "Free Play",
+    "Voortgangskaart": "Progress Card",
+    # Uitleg bij de knoppen
+    "Ga naar de volgende stap": "Go to the next step",
+    "Zet het beeld terug zoals het was bij het begin (handig als je verdwaald bent)":
+        "Put the view back as it was at the start (handy if you are lost)",
+    "Een extra tip voor deze stap": "An extra tip for this step",
+    "Laat de uitleg van deze stap nog een keer zien en horen": "Show and play the explanation of this step again",
+    "Zet de scene terug zoals die was bij het begin van deze stap": "Put the scene back as it was at the start of this step",
+    "Ga terug naar het vorige hoofdstuk; wat je al kon, blijft open": "Go back to the previous chapter; what you already learned stays available",
+    "Sla de demo over en begin met het hoofdstuk (of druk op Esc)": "Skip the demo and start the chapter (or press Esc)",
+    "Bekijk de demo van dit hoofdstuk nog een keer": "Watch the demo of this chapter again",
+    "Probeer vrij uit wat je tot nu toe hebt geleerd, zonder opdrachten": "Freely try out what you have learned so far, without tasks",
+    "Ga verder waar je was": "Continue where you were",
+    "Doe dit stuk nog een keer": "Do this part again",
+    "Ga naar dit hoofdstuk, met precies de knoppen die je daar hoort te kennen. Je voortgang blijft bewaard":
+        "Go to this chapter, with exactly the buttons you should know there. Your progress is kept",
+    "Maak een afbeelding van je voortgang om in Canvas in te leveren; de map gaat open":
+        "Make an image of your progress to hand in on Canvas; the folder opens",
+    "Kies de taal van de uitleg en de knoppen": "Choose the language of the explanations and the buttons",
+    # Eerste start
+    "Welkom bij {}": "Welcome to {}",
+    "Hoe heet je? Je naam komt op je voortgangskaart.": "What is your name? It goes on your progress card.",
+    "Je hebt een muis met scrollwiel nodig.": "You need a mouse with a scroll wheel.",
+    # Ondertitels en meldingen
+    "Goed zo!": "Well done!",
+    "Hint: ": "Hint: ",
+    " · stap {} van {}": " · step {} of {}",
+    "Voortgang opslaan lukte niet: {}": "Saving your progress failed: {}",
+    "Lessen inlezen mislukt: {}": "Reading the lessons failed: {}",
+    "Er zit een fout in de lessen; vraag je docent om hulp.": "There is an error in the lessons; ask your teacher for help.",
+    "Je hebt alle hoofdstukken gedaan die er nu zijn. Knap werk!": "You have done all the chapters there are so far. Great work!",
+    "Je voortgangskaart staat in je map Afbeeldingen.": "Your progress card is in your Pictures folder.",
+    "Voortgangskaart maken lukte niet: {}": "Making the progress card failed: {}",
+    "Er klopt iets niet meer in de scene. Klik op Reset stap om deze stap opnieuw te doen.":
+        "Something in the scene is no longer right. Click Reset Step to do this step again.",
+    "Vrij spelen: probeer alles uit wat je tot nu toe hebt geleerd.": "Free play: try out everything you have learned so far.",
+    "Klik op Terug naar leerpad als je verder wilt.": "Click Back to Path when you want to continue.",
+    "Interne fout: {}": "Internal error: {}",
+    "Je voortgang was beschadigd; de vorige versie is teruggezet.": "Your progress was damaged; the previous version has been restored.",
+    "Je voortgang kon niet worden gelezen; je begint opnieuw. Het oude bestand is bewaard.":
+        "Your progress could not be read; you are starting over. The old file has been kept.",
+    # Voortgangskaart
+    "{} · voortgangskaart": "{} · progress card",
+    "(naam onbekend)": "(name unknown)",
+    "voltooid": "completed",
+    "bezig: {} van {} stappen": "in progress: {} of {} steps",
+    "Nog geen eindopdracht gemaakt": "Final task not done yet",
+    "Leerdoel": "Goal",
+    "Tijd": "Time",
+    "Stappen": "Steps",
+    "Hints": "Hints",
+    "Resets": "Resets",
+    "{} van {}": "{} of {}",
+    "minder dan een minuut": "less than a minute",
+}
+
+
+def zet(taal):
+    global _huidig
+    _huidig = taal if taal in TALEN else "nl"
+
+
+def huidig():
+    return _huidig
+
+
+def T(tekst):
+    """De vertaling van een Nederlandse interface-tekst; onbekend blijft zoals het is."""
+    return EN.get(tekst, tekst) if _huidig == "en" else tekst

@@ -1,0 +1,78 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Seams
+  leerdoel: You know that with seams you decide where a model is cut open. You can mark edges as a seam and then unfold with Unwrap.
+_links:
+  "Nog eens: Smart UV Project (H35)": "Again: Smart UV Project (H35)"
+  "Blender Manual: UV Tools": "Blender Manual: UV Tools"
+_namen:
+  Blik: Can
+  Doos: Box
+
+demo:
+  - "To get a can flat, you have to cut somewhere: the lids off, and a slit along the side. Then the wall rolls out into a rectangle by itself."
+  - "Those cuts are called seams. You decide where they go, and so also where a seam will run in your pattern."
+
+randen:
+  waarom:
+    - "A seam is an edge where the model is cut open. That's why you now work with edges."
+  hoe:
+    - "Click the can, press Tab and then 2 for Edge Select."
+randen_hint:
+  - "Click the can, point in the viewport, press Tab, and press the 2 above your letters."
+
+lus:
+  waarom:
+    - "The top rim of the can consists of many separate edges. You don't want to click those one by one. A whole ring is called an edge loop."
+  hoe:
+    - "Hold Alt and click an edge of the top ring. The whole ring gets selected."
+lus_hint:
+  - "Click exactly on an edge of the top ring, not on an upright edge. Hold Alt while you click."
+
+naad:
+  waarom:
+    - "Now you tell Blender that it can cut here."
+  hoe:
+    - "Point in the viewport, press U and choose Mark Seam. The ring turns red: that's the color of a seam."
+naad_hint:
+  - "The ring still has to be selected. Point in the viewport, press U and click Mark Seam."
+
+onderkant:
+  waarom:
+    - "The bottom has to come loose too, or else the lid stays attached to the wall."
+  hoe:
+    - "Orbit below the can with the middle mouse button. Alt-click the bottom ring, and then U and Mark Seam."
+onderkant_hint:
+  - "Orbit the view until you see the bottom ring. Alt-click one of its edges and then choose U, Mark Seam."
+
+zijrand:
+  waarom:
+    - "The wall is still a closed ring. With one cut from top to bottom it can go flat."
+  hoe:
+    - "Click one upright edge of the can. Then choose U and Mark Seam."
+zijrand_hint:
+  - "Just click, without Alt: only that one upright edge should turn orange. Then U and Mark Seam."
+
+unwrap:
+  waarom:
+    - "Now everything is cut. Unwrap unfolds the model exactly along your seams."
+  hoe:
+    - "Point in the viewport, press A to select everything, then U and Unwrap. On the right you see two circles and a rectangle."
+unwrap_hint:
+  - "Everything has to be selected: press A in the viewport. Then U and Unwrap."
+
+eindopdracht:
+  waarom:
+    - "Final task! Unfold the box yourself, just like a cardboard box."
+  hoe:
+    - "Press Tab to go back to Object Mode, and click the box. Go to Edit Mode again, mark at least five edges as seams so the box can open, select everything and choose Unwrap."
+eindopdracht_hint:
+  - "You open a box like a cardboard box: seams along three edges of the lid, along the bottom and along the upright edges you need. Then A, U, Unwrap."
+
+terugblik:
+  waarom:
+    - "Great job! You now decide for yourself how a model opens up."
+    - "Seams are the cuts along which the model opens. Alt-click selects a whole ring, U and Mark Seam turn it into a seam, and Unwrap unfolds along those seams."
+  hoe:
+    - "Click Next."

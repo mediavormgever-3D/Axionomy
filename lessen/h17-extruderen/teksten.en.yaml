@@ -1,0 +1,44 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Extruding
+  leerdoel: You can pull new shape out of an existing face with Extrude (E), also by an exact number of meters.
+_links:
+  "Nog eens: Extrude": "Again: Extrude"
+  "Nog eens: vervormen (H16)": "Again: reshaping (H16)"
+  "Blender Manual: Extrude Region": "Blender Manual: Extrude Region"
+
+demo:
+  - "Reshaping alone won't get you far: a cube keeps its eight points."
+  - "With Extrude you pull new shape out of a face, like a telescope sliding out."
+
+extrude:
+  waarom:
+    - "Extrude makes a copy of the selected face, connected by new sides. That's how your model grows."
+  hoe:
+    - "In Edit Mode, select the top face, press E and move the mouse up. Click to confirm."
+extrude_hint:
+  - "Tab, 3, click the top. Then press E (don't hold it), move the mouse up, and click."
+
+extrude_getal:
+  waarom:
+    - "Just like with G, you can type a number with E: then it gets exactly that long."
+  hoe:
+    - "Press E again, type 1 and press Enter. The shape grows exactly one meter."
+extrude_getal_hint:
+  - "The top face is still selected after the last step. Type E, 1 and Enter."
+
+eindopdracht:
+  waarom:
+    - "Final task! Turn a new cube into a tower with an extension: tall and wide."
+  hoe:
+    - "Extrude the top upward until the tower is at least four meters tall. Then extrude a side face outward, until the model is at least four meters wide along X."
+eindopdracht_hint:
+  - "Top face: E, 3, Enter. Then click the side face that points toward the red X axis (orbit or use X-Ray) and type E, 2, Enter."
+
+terugblik:
+  waarom:
+    - "Well done! With E you extrude: you pull new shape out of a face. Add a number for exactly that many meters."
+    - "Extrude is one of the most used actions in modeling."
+  hoe:
+    - "Click Next for the next chapter."

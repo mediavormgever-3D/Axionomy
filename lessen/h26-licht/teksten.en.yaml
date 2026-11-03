@@ -1,0 +1,51 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Light
+  leerdoel: You know the kinds of lights (Point, Sun, Spot, Area) and you can set the strength and color of light to create a mood.
+_links:
+  "Nog eens: Viewport Shading (H24)": "Again: Viewport Shading (H24)"
+  "Blender Manual: Lights": "Blender Manual: Lights"
+
+demo:
+  - "Without light you can't see anything. With light you set the mood: a sunny day, a dark cellar, a cozy evening."
+  - "In Blender you place lights, just like in a photo studio."
+
+rendered:
+  waarom:
+    - "You only really see light in Rendered: then Blender draws with the lights in your scene."
+  hoe:
+    - "Set the Viewport Shading at the top right to Rendered."
+rendered_hint:
+  - "The fourth of the four shading buttons at the top right."
+
+power:
+  waarom:
+    - "A lamp is an object. Its settings are in the green tab of Properties, just like with the camera. Power is the strength, in watts."
+  hoe:
+    - "Click the lamp and set Power to 2000 in the green tab. Watch how the scene lights up."
+power_hint:
+  - "The lamp is the small ball with rays, at the top right of the cube. Click it, then click the green lamp tab in Properties, and type 2000 at Power."
+
+zon:
+  waarom:
+    - "There are four kinds of lights: Point shines in all directions, Sun is sunlight from very far away, Spot is a beam and Area is a glowing surface."
+  hoe:
+    - "Add a Sun with Shift+A. The sun gives the same light everywhere, wherever it is; only its direction counts."
+zon_hint:
+  - "Shift+A, and choose Sun. Too bright? Set Strength lower in the green tab, for example to 2."
+
+eindopdracht:
+  waarom:
+    - "Final task! Create a warm evening mood."
+  hoe:
+    - "Give the Point lamp a warm orange color, and make sure there is also a sun besides the lamp. Check in Rendered whether it looks cozy."
+eindopdracht_hint:
+  - "Click the lamp, green tab, click the color box at Color and choose orange. Less blue makes it warmer."
+
+terugblik:
+  waarom:
+    - "Well done! Point, Sun, Spot and Area are the four kinds of lights. With Power or Strength you set the strength, with Color the color."
+    - "You see light in Rendered or in your render."
+  hoe:
+    - "Click Next for the next chapter."

@@ -1,0 +1,58 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Selecting in Edit Mode
+  leerdoel: In Edit Mode you can choose whether you select vertices, edges or faces, and you can look through a model with X-Ray.
+_links:
+  "Nog eens: Face select": "Again: Face select"
+  "Nog eens: Edit Mode (H14)": "Again: Edit Mode (H14)"
+  "Blender Manual: Select Mode": "Blender Manual: Select Mode"
+
+demo:
+  - "Clicking four corners to choose one face is a lot of work."
+  - "That's why you can choose in Edit Mode: do you click points, lines or faces?"
+
+naar_edit:
+  waarom:
+    - "You're working with the shape itself again, so in Edit Mode."
+  hoe:
+    - "Click the cube and press Tab."
+
+face_select:
+  waarom:
+    - "In Edit Mode you choose what a click selects: vertices, edges or faces. This is called Select Mode."
+  hoe:
+    - "Press 3, or click the button with the face at the top: Face select. Then click one face of the cube."
+face_select_hint:
+  - "The number key 3 is above the letters, not on the numpad. Or click the third of the three buttons at the top."
+
+edge_select:
+  waarom:
+    - "With 2 you choose Edge select: then you click lines."
+  hoe:
+    - "Press 2 and click one edge of the cube."
+edge_select_hint:
+  - "Press the number key 2 and click right on a line. With 1 you get back to Vertex select."
+
+xray:
+  waarom:
+    - "You can only click what you can see. The back of the cube is hidden. With X-Ray the model becomes see-through."
+  hoe:
+    - "Click the X-Ray button at the top right of the header, or press Alt and Z."
+xray_hint:
+  - "The X-Ray button is at the far right of the bar at the top of the viewport: two overlapping squares."
+
+eindopdracht:
+  waarom:
+    - "Final task! Select the bottom of the cube: the face that lies on the ground."
+  hoe:
+    - "Use Face select and X-Ray, or orbit the view so you look from below. Select only that one face."
+eindopdracht_hint:
+  - "Turn on X-Ray and press 3. Click in the middle of the cube, but slightly below the middle, or look from below and click the face."
+
+terugblik:
+  waarom:
+    - "Well done! With 1, 2 and 3 you choose whether to select vertices, edges or faces. They are also buttons at the top."
+    - "With X-Ray, or Alt and Z, you look through a model, so you can click the back as well."
+  hoe:
+    - "Click Next for the next chapter."

@@ -1,13 +1,13 @@
 # Leerfasen (PLAN §5): de groepen in het menu Hoofdstukken. Nummers zijn hoofdstuknummers (D-48).
 
-- {naam: Oriëntatie, van: 1, tot: 3}
-- {naam: Objecten, van: 4, tot: 13}
-- {naam: Mesh begrijpen, van: 14, tot: 23}
-- {naam: Kijken en licht, van: 24, tot: 28}
-- {naam: Materialen, van: 29, tot: 33}
-- {naam: UV-mapping, van: 34, tot: 37}
-- {naam: Animatie, van: 38, tot: 44}
-- {naam: Geavanceerd modelleren, van: 45, tot: 49}
-- {naam: Procedureel, van: 50, tot: 52}
-- {naam: Simulaties, van: 53, tot: 56}
-- {naam: Afwerking, van: 57, tot: 60}
+- {naam: Oriëntatie, en: Orientation, van: 1, tot: 3}
+- {naam: Objecten, en: Objects, van: 4, tot: 13}
+- {naam: Mesh begrijpen, en: Understanding Meshes, van: 14, tot: 23}
+- {naam: Kijken en licht, en: View and Light, van: 24, tot: 28}
+- {naam: Materialen, en: Materials, van: 29, tot: 33}
+- {naam: UV-mapping, en: UV Mapping, van: 34, tot: 37}
+- {naam: Animatie, en: Animation, van: 38, tot: 44}
+- {naam: Geavanceerd modelleren, en: Advanced Modeling, van: 45, tot: 49}
+- {naam: Procedureel, en: Procedural, van: 50, tot: 52}
+- {naam: Simulaties, en: Simulations, van: 53, tot: 56}
+- {naam: Afwerking, en: Finishing, van: 57, tot: 60}

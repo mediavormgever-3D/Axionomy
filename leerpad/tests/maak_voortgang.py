@@ -16,6 +16,7 @@ sys.path.insert(0, str(HIER.parents[1]))
 from leerpad.engine import lesloader  # noqa: E402
 
 n = int(sys.argv[1])
+taal = sys.argv[2] if len(sys.argv) > 2 else None
 _, lessen, fouten = lesloader.laad_alles()
 assert not fouten, fouten
 voorbeeld = {"status": "klaar", "voltooide_stappen": [], "hints": 0, "resets": 0, "seconden": 300,
@@ -30,6 +31,8 @@ for les in lessen:
     for stap in les["stappen"]:
         if stap.get("nieuw") and stap["nieuw"] not in voortgang["ontgrendeld"]:
             voortgang["ontgrendeld"].append(stap["nieuw"])
-pad = HIER / f"voortgang_na_h{n:02d}.json"
+if taal:
+    voortgang["taal"] = taal
+pad = HIER / f"voortgang_na_h{n:02d}{'_' + taal if taal else ''}.json"
 pad.write_text(json.dumps(voortgang, ensure_ascii=False, indent=1), encoding="utf-8")
 print(pad.name, len(voortgang["ontgrendeld"]), "ontgrendeld; begint bij", voortgang["huidig"]["hoofdstuk"])

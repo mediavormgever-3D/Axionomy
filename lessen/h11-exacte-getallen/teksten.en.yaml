@@ -1,0 +1,70 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Exact Numbers
+  leerdoel: You can read an object's location, rotation and scale as numbers and type them exactly in the Properties editor.
+_links:
+  "Nog eens: getallen intypen": "Again: typing numbers"
+  "Nog eens: de Outliner (H10)": "Again: the Outliner (H10)"
+  "Blender Manual: de Properties-editor": "Blender Manual: the Properties editor"
+  "Blender Manual: Object Properties ▸ Transform": "Blender Manual: Object Properties ▸ Transform"
+
+demo:
+  - "Every object has a location, a rotation and a size. Blender keeps them as numbers."
+  - "With numbers you can place something exactly right, down to the millimeter."
+
+properties:
+  waarom:
+    - "At the bottom right there is now the Properties editor. It shows the data of the active object, as numbers."
+  hoe:
+    - "Click the cube. In Properties you now see Location, Rotation and Scale."
+properties_hint:
+  - "The Properties editor is on the right, below the Outliner. Click the cube in the view or in the Outliner."
+
+location:
+  waarom:
+    - "Location is the place in meters: X, Y and Z, just like the axes. The cube is now at 0, 0, 0: the origin."
+  hoe:
+    - "Double-click in the X field under Location, type 2 and press Enter."
+location_hint:
+  - "The X field is under the heading Location. Double-click it, remove the old number, type 2 and press Enter."
+
+rotation:
+  waarom:
+    - "Rotation is the turn in degrees, around X, Y and Z."
+  hoe:
+    - "Under Rotation Z, type 45. The cube turns an eighth of a turn."
+rotation_hint:
+  - "Double-click in the Z field under Rotation, type 45 and press Enter."
+
+scale:
+  waarom:
+    - "Scale is the factor: 1 is the normal size, 2 is twice as big."
+  hoe:
+    - "Under Scale Z, type 3. The cube becomes three times as tall."
+scale_hint:
+  - "Double-click in the Z field under Scale, type 3 and press Enter."
+
+slepen:
+  waarom:
+    - "You can also change a number by dragging. Handy if you don't know yet which number you want."
+  hoe:
+    - "Hold the left mouse button on the Y field under Location and slide the mouse sideways. Let go when the cube has moved a good way."
+slepen_hint:
+  - "Don't double-click: hold the button and drag, to the left or to the right."
+
+eindopdracht:
+  waarom:
+    - "Final task! Put three objects exactly in place, using numbers."
+  hoe:
+    - "The cube at X 3, Y 3, Z 1. The sphere at X minus 3, Y 3, Z 1, with Scale 0.5. The cylinder at X 0, Y minus 3, Z 1, with Rotation X 90."
+    - "Click the object first each time, then type the numbers in Properties."
+eindopdracht_hint:
+  - "Type a minus with the minus key: -3. For Scale, set all three fields to 0.5. Tip: drag down a column of fields to choose them all at once."
+
+terugblik:
+  waarom:
+    - "Well done! In the Properties editor you see the Location, Rotation and Scale of an object as numbers."
+    - "Type a number for precision, or drag in a field to slide it. With G, R and S you do the same in the view."
+  hoe:
+    - "Click Next for the next chapter."

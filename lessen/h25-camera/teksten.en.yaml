@@ -1,0 +1,52 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: The Camera
+  leerdoel: You know that the camera decides what ends up in a render, you can look through the camera, set the focal length and frame an object neatly.
+_links:
+  "Nog eens: door de camera kijken": "Again: looking through the camera"
+  "Nog eens: draaien met R (H04)": "Again: rotating with R (H04)"
+  "Blender Manual: Camera": "Blender Manual: Camera"
+
+demo:
+  - "A render is a photo of your 3D world. And you take a photo with a camera."
+  - "What the camera sees ends up in your image. The rest doesn't."
+
+camera_object:
+  waarom:
+    - "There is now a camera in the scene: the object shaped like a pyramid with a little triangle on it. The triangle points up."
+  hoe:
+    - "Click the camera."
+camera_object_hint:
+  - "The camera is at the front right, angled upward. Look for the lines of a pyramid and click one of the lines."
+
+cameraview:
+  waarom:
+    - "Next to the Navigation gizmo there are now a few buttons. With the camera button you look through the camera: you see exactly what ends up in the render."
+  hoe:
+    - "Click the button with the film camera, at the top right below the gizmo."
+cameraview_hint:
+  - "Below the colored gizmo at the top right there are now four buttons. Click the button with the film camera."
+
+lens:
+  waarom:
+    - "Properties has a new tab with a green camera icon: the settings of the camera itself. Focal Length is the focal distance: small is wide angle, large is zoomed in."
+  hoe:
+    - "With the camera selected, click the green camera tab and set Focal Length to 35."
+lens_hint:
+  - "Select the camera, click the green film camera in Properties and double-click in the Focal Length field. Type 35 and Enter."
+
+eindopdracht:
+  waarom:
+    - "Final task! This camera is now looking the wrong way."
+  hoe:
+    - "Rotate and move the camera so that the cube is completely in view, with some space around it. Check it by looking through the camera."
+eindopdracht_hint:
+  - "Click the camera and type R, Z, 180, Enter: now it looks at the middle again. Look through the camera and move it with G or change Focal Length until the cube fits completely."
+
+terugblik:
+  waarom:
+    - "Well done! The camera decides what ends up in your render. With the camera button you look through it."
+    - "Focal Length is the focal distance. You move and rotate a camera just like any other object."
+  hoe:
+    - "Click Next for the next chapter."

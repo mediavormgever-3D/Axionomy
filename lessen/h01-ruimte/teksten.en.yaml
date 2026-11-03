@@ -1,0 +1,109 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: The Space
+  leerdoel: You know that 3D has three directions (X, Y and Z), that the grid is the floor, and where the origin is. You can look around by orbiting, zooming and panning.
+_links:
+  "Nog eens: de drie assen": "Again: the three axes"
+  "Nog eens: Spot de stippen": "Again: Spot the dots"
+  "Blender Manual: navigeren in de 3D-viewport": "Blender Manual: navigating the 3D Viewport"
+  "Blender Manual: overlays (o.a. de assen)": "Blender Manual: overlays (including the axes)"
+
+demo:
+  - "This is an empty 3D world. Soon, all kinds of things can stand here."
+  - "But first you'll learn how to look around."
+
+welkom:
+  waarom:
+    - "Welcome to Blenama4D! You'll learn Blender here, step by step."
+    - "Your screen is flat, but behind it there is space: depth, just like in real life."
+  hoe:
+    - "You need a mouse with a scroll wheel. Click Next at the top when you're ready."
+
+draaien:
+  waarom:
+    - "To work in 3D, you need to be able to look around things."
+  hoe:
+    - "Hold down the middle mouse button and move the mouse. The middle mouse button is the scroll wheel: you can press it in."
+    - "This is called Orbit: you turn around the middle of your view."
+draaien_hint:
+  - "Press the scroll wheel in as if it were a button, hold it, and slide the mouse a good way to the side."
+
+onderkant:
+  waarom:
+    - "The pattern on the ground is called the grid. It is the floor of the world: everything you make will stand on it."
+  hoe:
+    - "Turn the view until you are looking up from underneath the floor."
+onderkant_hint:
+  - "Hold the middle mouse button and move the mouse upward, until you come out below the grid."
+
+zoomen:
+  waarom:
+    - "Sometimes you want to look at something up close, and sometimes you want the overview."
+  hoe:
+    - "Turn the scroll wheel to zoom in and out. This is called Zoom."
+zoomen_hint:
+  - "Roll the scroll wheel a few clicks toward you or away from you. You don't need to press it."
+
+schuiven:
+  waarom:
+    - "When you orbit and zoom, the middle of your view stays in the same place. Sometimes you want to slide the view sideways instead."
+  hoe:
+    - "Hold Shift, then also press the middle mouse button and move the mouse. This is called Pan."
+schuiven_hint:
+  - "First hold Shift with your other hand, then press the scroll wheel and move the mouse."
+
+beginbeeld:
+  waarom:
+    - "Are you lost, or can't you see anything anymore? That happens to everyone."
+  hoe:
+    - "Click the Start View button at the top. You're back where you started."
+
+x_as:
+  waarom:
+    - "In 3D, everything has three directions. Blender gives each one a letter and a color."
+  hoe:
+    - "The red line is the X axis: from left to right."
+    - "Turn the view so that the red line runs straight from left to right across your screen."
+x_as_hint:
+  - "Orbit sideways with the middle mouse button until you are looking straight at the world from the front. Then the red line lies flat across your screen."
+
+y_as:
+  waarom:
+    - "The green line is the Y axis: from front to back, into the depth."
+  hoe:
+    - "Turn the view a quarter turn, until the green line runs straight from left to right across your screen."
+y_as_hint:
+  - "Orbit sideways with the middle mouse button until you are looking from the side. The lines themselves stay where they are: only your view turns."
+
+z_as:
+  waarom:
+    - "The blue line is the Z axis: up and down. In Blender, Z is always up."
+  hoe:
+    - "Turn the view so that you are looking straight down at the floor. The blue line then points right at you."
+z_as_hint:
+  - "Hold the middle mouse button and move the mouse down, until you look straight down at the grid like a bird."
+
+oorsprong:
+  waarom:
+    - "Where the three lines cross is the middle of the world. It's called the origin: there X, Y and Z are all zero."
+  hoe:
+    - "Zoom in until the origin is large and in the middle of your view. The orange dot marks it."
+oorsprong_hint:
+  - "Isn't the orange dot in the middle? Click Start View first, then zoom in with the scroll wheel."
+
+eindopdracht:
+  waarom:
+    - "Final task: spot the dots! Three orange dots are floating in space."
+  hoe:
+    - "Find them one by one and look at them up close: put a dot in the middle of your view and zoom in."
+    - "A dot turns green when you have looked at it properly."
+eindopdracht_hint:
+  - "Slide the view with Shift and the middle mouse button until a dot is in the middle. Then zoom in with the scroll wheel."
+
+terugblik:
+  waarom:
+    - "Well done! You can now look around in 3D: turn with Orbit, zoom with Zoom and slide with Pan."
+    - "You know the three axes: X is red, Y is green, and Z is blue and points up. In the middle lies the origin."
+  hoe:
+    - "Click Next for the next chapter. You can also play freely first, or review something."

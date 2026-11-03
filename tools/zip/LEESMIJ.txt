@@ -9,6 +9,9 @@ ding bij. De uitleg staat onderin beeld; Blender zelf blijft Engels.
 Bovenin staat de leerpadbalk met o.a. Hint, Herhaal uitleg, Reset stap,
 Vorig hoofdstuk en Voortgangskaart.
 
+English: choose your language when you first start, or later with the globe
+menu at the top right. Blender itself is always in English.
+
 STARTEN
 1. Pak de hele zip uit (rechtsklik op de zip - Alles uitpakken).
    Kies een kort pad, bijvoorbeeld C:\Blenama4D of je Bureaublad.

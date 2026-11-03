@@ -463,6 +463,52 @@ def motor_speelt_een_opname_af():
 
 
 @test
+def elk_hoofdstuk_is_vertaald():
+    register, lessen, fouten = lesloader.laad_alles()
+    assert not validatie.valideer_vertaling(lessen, "en"), validatie.valideer_vertaling(lessen, "en")[:8]
+    _, engels, fouten = lesloader.laad_alles(taal="en")
+    assert not fouten, fouten[:8]
+    assert all(a["id"] == b["id"] and a["nummer"] == b["nummer"] for a, b in zip(lessen, engels))
+    # De titel en de teksten zijn echt Engels, en namen volgen in de scene en de controles.
+    h01 = next(les for les in engels if les["nummer"] == 1)
+    assert h01["titel"] == "The Space" and "Welcome" in " ".join(lesloader.zinnen(h01, "welkom"))
+
+
+@test
+def namen_worden_vertaald_in_scene_en_controles():
+    d = Path(tempfile.mkdtemp())
+    (d / "h99-test").mkdir()
+    (d / "h99-test" / "les.yaml").write_text(
+        "id: h99-test\nnummer: 99\ntitel: Test\nleerdoel: x\n"
+        "beginscene:\n  - {soort: kubus, naam: Doos}\n"
+        "stappen:\n  - {id: a, tekst: a, klaar_als: {bestaat: {object: Doos}}, herhaling: [{titel: Nog eens, hoofdstuk: h99-test}]}\n",
+        encoding="utf-8")
+    (d / "h99-test" / "teksten.nl.yaml").write_text("a:\n  waarom: [Eerst.]\n  hoe: [Dan.]\n", encoding="utf-8")
+    (d / "h99-test" / "teksten.en.yaml").write_text(
+        "_les: {titel: Test EN, leerdoel: y}\n_links: {Nog eens: Again}\n_namen: {Doos: Box}\n"
+        "a:\n  waarom: [First.]\n  hoe: [Then.]\n", encoding="utf-8")
+    les = lesloader.laad_lessen(d, "en")[0]
+    assert les["beginscene"][0]["naam"] == "Box" and les["stappen"][0]["klaar_als"] == {"bestaat": {"object": "Box"}}
+    assert les["titel"] == "Test EN" and les["stappen"][0]["herhaling"][0]["titel"] == "Again"
+    assert lesloader.zinnen(les, "a") == ["First.", "Then."]
+    nl = lesloader.laad_lessen(d, "nl")[0]
+    assert nl["beginscene"][0]["naam"] == "Doos" and not validatie.valideer_vertaling([nl], "en")
+    (d / "h99-test" / "teksten.en.yaml").write_text("_les: {titel: T, leerdoel: y}\n", encoding="utf-8")
+    assert validatie.valideer_vertaling([nl], "en")
+
+
+@test
+def interface_vertaalt_en_valt_terug():
+    from leerpad.engine import taal
+    taal.zet("en")
+    assert taal.T("Verder") == "Next" and taal.T("Onbekende tekst") == "Onbekende tekst"
+    taal.zet("nl")
+    assert taal.T("Verder") == "Verder"
+    taal.zet("xx")
+    assert taal.huidig() == "nl"
+
+
+@test
 def elk_hoofdstuk_hoort_bij_een_leerfase():
     fasen = lesloader.laad_leerfasen()
     for les in _echte()[1]:

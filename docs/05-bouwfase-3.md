@@ -80,3 +80,27 @@ Direct gezet (en zo genoemd in de controle):
 5. H33: is de ketting Noise ▸ Color Ramp ▸ Base Color te volgen? Lukt het om de vlaggetjes van de Color Ramp te kiezen en te kleuren?
 6. Algemeen: zijn de demo's nu rustiger, zonder dubbele objecten (ook H24–H28)?
 7. Algemeen: de Timeline (sinds H28) toont in Blender 5.2 links een kolom met *Summary* en een zoekveld. Storend, of laten staan?
+
+## 6. Blok B (H34–H37) en de regressie op zip 0.4.2
+
+Blok B staat in de CHANGELOG (0.4.2). Volledige regressie **vanuit de uitgepakte zip 0.4.2**, alle tien scenariotests: **463/463** [Zeker]: H01–H02 86, H03–H05 36, H06–H10 47, H11–H13 34, H14–H18 39, H19–H23 35, H24–H28 42, H29–H33 66, H34–H37 43, Springen 35.
+
+Eén foutmelding in de console tijdens H03–H05: een aanwijsdoos las een net weggegooid object. Geen crash en geen gevolg voor de student, wel een echte fout; gerepareerd in 0.5.0 [Zeker].
+
+Nagemeten: Unwrap met de seams van H36 geeft twee rondjes en een rechthoek binnen de afbeelding (u 0–0,64, v 0–1). De tekst van H36 klopt [Zeker, headless gemeten].
+
+## 7. Taalkeuze (D-63)
+
+| Test | Uitkomst |
+|---|---|
+| Headless (`run.py`) | 30/30: elk hoofdstuk compleet vertaald, namen in scene en controles, interface [Zeker] |
+| `gui_taal.py`, wisselen (start bij H01) | 46/46: echt menu, tijdens demo, H04 zonder namen (stap, scene en selectie blijven), H36 met namen (ook vanuit Edit Mode), echte klikken op Can en Blik, H10, H24, H37, kaart [Zeker] |
+| `gui_taal.py`, herstart (start bij H36 in het Engels) | 8/8: taal onthouden, scene meteen vertaald [Zeker] |
+| `gui_taal.py`, eerste start (geen naam) | 9/9: knop English met de muis in de naamvraag, naam typen, OK [Zeker] |
+| Inspreeksite | Per taal opnemen via de echte `MediaRecorder` met een kunstmatig signaal: elke taal krijgt eigen index en opname, de andere taal blijft onaangeroerd, meeneembestand in het Engels [Zeker]. Een echte microfoon nog niet [Giswerk tot Kevin het probeert]. |
+
+Beoordeeld op schermafdruk: leerpadbalk, ondertitels, menu Hoofdstukken met Engelse leerfasen, voortgangskaart en naamvraag. Geen Nederlandse resten gezien [Zeker]. De titel *Hoofdstukken* in de kop van het menu bestaat alleen als het menu via de test wordt geopend, niet via de knop in de balk [Waarschijnlijk].
+
+De Engelse teksten zijn door mij vertaald en niet door een moedertaalspreker nagelezen [Giswerk of de toon overal goed is]. Termen zijn wel overal dezelfde. Kevin kan ze per hoofdstuk aanpassen in `teksten.en.yaml`; de validator bewaakt dat er niets ontbreekt.
+
+"H01" blijft ook in het Engels H01, zodat een docent met twee talen in de klas hetzelfde nummer bedoelt.

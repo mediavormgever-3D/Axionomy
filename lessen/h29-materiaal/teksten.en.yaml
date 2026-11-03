@@ -1,0 +1,59 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: What Is a Material
+  leerdoel: You know that a material decides what the surface of an object looks like. You can give an object a new material and set the color (Base Color), and you look at the result in Material Preview.
+_links:
+  "Nog eens: Viewport Shading (H24)": "Again: Viewport Shading (H24)"
+  "Blender Manual: Materials": "Blender Manual: Materials"
+
+demo:
+  - "So far everything was gray. With a material you decide what the surface looks like: the color, and soon also whether it shines."
+  - "That way the same ball can be red plastic, blue glass or green rubber."
+
+tab:
+  waarom:
+    - "A material belongs to an object. You set it on a tab of its own in the Properties editor: Material."
+  hoe:
+    - "Click the ball in the middle. Then, in the Properties editor, click the tab with the red and white ball: Material."
+tab_hint:
+  - "The tabs are in a narrow column on the left of the Properties editor. The red and white ball is at the bottom. Can't see it? Click the ball first."
+
+nieuw:
+  waarom:
+    - "The ball has no material yet. You make one with a single click."
+  hoe:
+    - "Click the New button. There is now a material called Material, and below it the Surface block."
+nieuw_hint:
+  - "The New button is at the top of the Material tab, with a plus in front of it."
+
+preview:
+  waarom:
+    - "In the normal view, Solid, you can't see materials. That's what Material Preview is for: it shows the colors and the shine."
+  hoe:
+    - "At the top right of the viewport header, click the third ball: Material Preview. Is it on already? Then you're done."
+preview_hint:
+  - "The four balls on the right of the header are the views: Wireframe, Solid, Material Preview and Rendered. Choose the third."
+
+kleur:
+  waarom:
+    - "The most important setting of a material is the color. In Blender it's called Base Color."
+  hoe:
+    - "In Surface, click the white area next to Base Color. Choose a color in the circle and then click next to the small window."
+kleur_hint:
+  - "The white area is next to the words Base Color. In the color circle you choose the color; with the bar next to it you make it lighter or darker."
+
+eindopdracht:
+  waarom:
+    - "Final task! Color the whole scene."
+  hoe:
+    - "Give the cube, the cylinder and the floor each a material of its own, with a color of its own. Each time, click the object first and then New."
+eindopdracht_hint:
+  - "Click the cube, click New and choose a color. Do the same with the cylinder and with the floor. All three a different color, and no gray."
+
+terugblik:
+  waarom:
+    - "Well done! Each object now has its own material."
+    - "You make a material with New in the Material tab. Base Color is the color, and you only see materials in Material Preview or Rendered."
+  hoe:
+    - "Click Next."

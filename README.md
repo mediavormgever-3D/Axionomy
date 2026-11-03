@@ -1,6 +1,6 @@
 # Blenama4D
 
-Een leeromgeving waarin eerstejaars studenten mediavormgeving de **echte Blender** leren, in een interface die met elk hoofdstuk groeit. Bij de start zien ze alleen een lege 3D-ruimte; stap voor stap komt er precies één nieuw stuk interface of één nieuw concept bij. De uitleg is Nederlands, met tekst en stem. De Blender-interface blijft Engels. Het pakket draait volledig offline op de laptop van de student.
+Een leeromgeving waarin eerstejaars studenten mediavormgeving de **echte Blender** leren, in een interface die met elk hoofdstuk groeit. Bij de start zien ze alleen een lege 3D-ruimte; stap voor stap komt er precies één nieuw stuk interface of één nieuw concept bij. De uitleg is Nederlands of Engels (te kiezen in het menu rechts in de leerpadbalk), met tekst en stem. De Blender-interface blijft Engels. Het pakket draait volledig offline op de laptop van de student.
 
 Dit is geen officieel product van de Blender Foundation. Het leerpakket gebruikt een ongewijzigde, officiële Blender 5.2.3 LTS.
 
@@ -29,7 +29,7 @@ Een portable zip voor studenten maak je met een dubbelklik op `tools\zip\Maak-Zi
 
 ## Inspreken
 
-Dubbelklik op `tools\inspreken\Inspreken.bat`; de site opent in de browser (D-60). Links staan de hoofdstukken, in het midden de zin. **Spatie** neemt op, **Enter** stopt en gaat door, **P** luistert terug. Elke opname komt meteen in de juiste lesmap. Iemand anders laten inspreken: maak op de site een meeneembestand, en voeg de zip die terugkomt daar weer toe. De ruwe opnames staan in `tools/inspreken/opnames/` (niet in git): maak daar zelf een reservekopie van.
+Dubbelklik op `tools\inspreken\Inspreken.bat`; de site opent in de browser (D-60). Links staan de hoofdstukken, in het midden de zin. **Spatie** neemt op, **Enter** stopt en gaat door, **P** luistert terug. Elke opname komt meteen in de juiste lesmap. Kies linksboven de taal van de zinnen: elke taal heeft eigen opnames, dus een Engelse spreker kan er los naast. Iemand anders laten inspreken: maak op de site een meeneembestand, en voeg de zip die terugkomt daar weer toe. De ruwe opnames staan in `tools/inspreken/opnames/` (niet in git): maak daar zelf een reservekopie van.
 
 ## Lessen en tests
 

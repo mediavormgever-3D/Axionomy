@@ -18,6 +18,7 @@ from gpu_extras.batch import batch_for_shader
 from mathutils import Matrix
 
 from .. import NAAM, platform
+from .taal import T
 
 BREED, HOOG = 1600, 900
 BEELD = (60, 150, 960, 540)  # x, y, breedte, hoogte van het eindbeeld
@@ -73,7 +74,7 @@ def _regels(tekst, grootte, breedte):
 
 def _minuten(seconden):
     minuten = round(seconden / 60)
-    return "minder dan een minuut" if minuten < 1 else f"{minuten} min"
+    return T("minder dan een minuut") if minuten < 1 else f"{minuten} min"
 
 
 def _teken(gegevens):
@@ -93,7 +94,7 @@ def _teken(gegevens):
             gpu.state.blend_set('ALPHA')
 
             _rechthoek(shader, 0, HOOG - 8, BREED, 8, ACCENT)
-            _tekst(60, HOOG - 70, f"{NAAM} · voortgangskaart", 22, ACCENT)
+            _tekst(60, HOOG - 70, T("{} · voortgangskaart").format(NAAM), 22, ACCENT)
             _tekst(BREED - 260, HOOG - 70, gegevens["datum"], 22, GRIJS)
             _tekst(60, HOOG - 130, gegevens["naam"], 44, WIT)
             _tekst(60, HOOG - 185, gegevens["hoofdstuk"], 28, WIT)
@@ -103,10 +104,10 @@ def _teken(gegevens):
             x, y, w, h = BEELD
             _rechthoek(shader, x - 4, y - 4, w + 8, h + 8, VLAK)
             if not gegevens["eindbeeld"]:
-                _tekst(x + 40, y + h / 2, "Nog geen eindopdracht gemaakt", 24, GRIJS)
+                _tekst(x + 40, y + h / 2, T("Nog geen eindopdracht gemaakt"), 24, GRIJS)
 
             kx, ky = 1060, HOOG - 250
-            _tekst(kx, ky, "Leerdoel", 20, GRIJS)
+            _tekst(kx, ky, T("Leerdoel"), 20, GRIJS)
             for i, regel in enumerate(_regels(gegevens["leerdoel"], 22, BREED - kx - 60)):
                 _tekst(kx, ky - 34 - 30 * i, regel, 22, WIT)
             ky -= 34 + 30 * len(_regels(gegevens["leerdoel"], 22, BREED - kx - 60)) + 30
@@ -166,17 +167,17 @@ def maak(voortgang_data, lessen, les):
         strook.append((andere["nummer"], "klaar" if status == "klaar" else ("nu" if andere is les else "open")))
     stappen = len(les["stappen"])
     gegevens = {
-        "naam": voortgang_data.get("naam") or "(naam onbekend)",
+        "naam": voortgang_data.get("naam") or T("(naam onbekend)"),
         "datum": date.today().strftime("%d-%m-%Y"),
         "hoofdstuk": f"H{nummer:02d} {les['titel']}",
-        "status": "voltooid" if klaar else f"bezig: {len(h.get('voltooide_stappen', []))} van {stappen} stappen",
+        "status": T("voltooid") if klaar else T("bezig: {} van {} stappen").format(len(h.get("voltooide_stappen", [])), stappen),
         "klaar": klaar,
         "leerdoel": les.get("leerdoel", ""),
         "eindbeeld": eindbeeld.exists(),
-        "cijfers": [("Tijd", _minuten(h.get("seconden", 0))),
-                    ("Stappen", f"{len(h.get('voltooide_stappen', []))} van {stappen}"),
-                    ("Hints", str(h.get("hints", 0))),
-                    ("Resets", str(h.get("resets", 0)))],
+        "cijfers": [(T("Tijd"), _minuten(h.get("seconden", 0))),
+                    (T("Stappen"), T("{} van {}").format(len(h.get("voltooide_stappen", [])), stappen)),
+                    (T("Hints"), str(h.get("hints", 0))),
+                    (T("Resets"), str(h.get("resets", 0)))],
         "strook": strook,
     }
     pixels = _teken(gegevens)

@@ -1,0 +1,51 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Image Texture
+  leerdoel: You know that you can put an image (a texture) on an object. You can add an Image Texture node, open an image and connect it to Base Color.
+_links:
+  "Nog eens: nodes verbinden (H31)": "Again: connecting nodes (H31)"
+  "Blender Manual: Image Texture Node": "Blender Manual: Image Texture Node"
+
+demo:
+  - "You can't make a wooden crate with one color. For that you put an image on the surface: a texture."
+  - "That way a gray cube becomes a crate, and a gray sheet becomes a tiled floor."
+
+toevoegen:
+  waarom:
+    - "An image gets into the material through a node of its own: Image Texture."
+  hoe:
+    - "Click the cube. Point in the Shader Editor, press Shift+A and choose Image Texture. Put it to the left of the Principled BSDF."
+toevoegen_hint:
+  - "The mouse has to be in the Shader Editor when you press Shift+A. Click to put the node down."
+
+openen:
+  waarom:
+    - "The node is still empty. You choose which image goes in it."
+  hoe:
+    - "In the node, click Open. The Textures folder opens. Double-click wood.png."
+openen_hint:
+  - "Open is in the Image Texture node, with a little folder in front of it. Isn't the Textures folder open? Click Pictures on the left and open Blenama4D and then Textures."
+
+verbinden:
+  waarom:
+    - "The image only takes part once it is connected to the material. The colors of the image then become the Base Color."
+  hoe:
+    - "Drag from the yellow dot Color, on the right of the Image Texture, to the yellow dot Base Color on the Principled BSDF."
+verbinden_hint:
+  - "The yellow dot of Color is at the top right of the Image Texture node. Let go on the yellow dot to the left of Base Color."
+
+eindopdracht:
+  waarom:
+    - "Final task! Make a tiled floor."
+  hoe:
+    - "Click the floor. Give it an Image Texture with tiles.png and connect it to Base Color."
+eindopdracht_hint:
+  - "Click the floor, Shift+A in the Shader Editor, Image Texture, Open, double-click tiles.png, and drag from Color to Base Color."
+
+terugblik:
+  waarom:
+    - "Well done! The crate is made of wood and the floor has tiles."
+    - "An Image Texture puts an image on your object. This also works with your own photos: put them in Pictures, Blenama4D, Textures."
+  hoe:
+    - "Click Next."
