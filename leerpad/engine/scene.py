@@ -14,6 +14,9 @@ def maak_leeg(instellingen_terug=True):
     (3D Cursor, pivot, oriëntatie) gaan terug naar de fabrieksstand."""
     if bpy.context.screen is not None and bpy.context.screen.is_animation_playing:
         bpy.ops.screen.animation_cancel(restore_frame=False)  # een nieuwe simulatie moet op frame 1 beginnen
+    if bpy.context.scene.sequence_editor is not None:
+        bpy.context.scene.sequence_editor_clear()
+    bpy.context.scene.compositing_node_group = None
     if bpy.context.scene.rigidbody_world is not None:  # anders blijft de vorige simulatie meerekenen
         bpy.ops.rigidbody.world_remove()
     for obj in list(bpy.data.objects):
@@ -177,7 +180,7 @@ def laad_textuur(naam):
     return bpy.data.images.load(str(pad), check_existing=True) if pad else None
 
 
-def maak_materiaal(obj, naam=None, kleur=None, metallic=None, roughness=None, textuur=None):
+def maak_materiaal(obj, naam=None, kleur=None, metallic=None, roughness=None, textuur=None, gloed=None):
     """Geef `obj` een nieuw materiaal (Principled BSDF), zoals de knop New in de Material-tab.
 
     Geen node is geselecteerd of actief, zodat een stap "klik op de node" echt een klik vraagt.
@@ -192,6 +195,9 @@ def maak_materiaal(obj, naam=None, kleur=None, metallic=None, roughness=None, te
             bsdf.inputs["Metallic"].default_value = metallic
         if roughness is not None:
             bsdf.inputs["Roughness"].default_value = roughness
+        if gloed is not None:  # een lichtgevend voorwerp, bijv. om Glare te zien (H58)
+            bsdf.inputs["Emission Color"].default_value = (*(kleur or (1.0, 1.0, 1.0)), 1.0)
+            bsdf.inputs["Emission Strength"].default_value = gloed
     beeld = laad_textuur(textuur) if textuur else None
     if beeld is not None and bsdf is not None:
         node = mat.node_tree.nodes.new("ShaderNodeTexImage")
@@ -261,9 +267,25 @@ def bouw_beginscene(les, instellingen_terug=True, erbij=None):
             bmesh.ops.reverse_faces(bm, faces=bm.faces[:item["omgedraaid"]])
             bm.to_mesh(obj.data)
             bm.free()
+    if les.get("compositor"):
+        maak_compositor(bpy.context.scene)
     for obj in bpy.context.scene.objects:
         obj.select_set(False)
     bpy.context.view_layer.objects.active = None
+
+
+def maak_compositor(scene):
+    """Hetzelfde schema als de knop New in de Compositor: Render Layers rechtstreeks naar de uitvoer.
+
+    Die knop staat in de header, en die blijft dicht (zie onthulling.zet_scherm).
+    """
+    groep = bpy.data.node_groups.new("Compositor", 'CompositorNodeTree')
+    groep.interface.new_socket("Image", in_out='OUTPUT', socket_type='NodeSocketColor')
+    lagen = groep.nodes.new("CompositorNodeRLayers")
+    uit = groep.nodes.new("NodeGroupOutput")
+    lagen.location, uit.location = (-300, 0), (200, 0)
+    groep.links.new(lagen.outputs["Image"], uit.inputs[0])
+    scene.compositing_node_group = groep
 
 
 def zet_render(scene, instelling):
@@ -271,6 +293,11 @@ def zet_render(scene, instelling):
     from .. import platform
     instelling = instelling or {}
     render = scene.render
+    render.engine = 'BLENDER_EEVEE'
+    # Cycles staat standaard op 4096 samples. Een student die het getal vergeet, moet niet uren wachten.
+    if hasattr(scene, "cycles"):
+        scene.cycles.samples = 128
+        scene.cycles.time_limit = 60.0
     render.resolution_percentage = instelling.get("procent", 50)
     scene.frame_start = 1
     scene.frame_end = instelling.get("eind_frame", 250)

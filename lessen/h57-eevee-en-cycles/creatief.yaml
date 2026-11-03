@@ -1,0 +1,27 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: begin
+controles:
+- id: nieuw
+  scene:
+    nieuwe_objecten:
+      minimaal: 1
+- id: cycles
+  scene:
+    eigenschap:
+      pad: scene.render.engine
+      is: CYCLES
+- id: samples
+  scene:
+    eigenschap:
+      pad: scene.cycles.samples
+      kleiner_dan: 64
+- id: render
+  scene:
+    gerenderd: true
+- id: bewaard
+  scene:
+    bestand_bewaard:
+      extensies:
+      - .png
+      - .jpg
+      - .jpeg

@@ -154,3 +154,18 @@ Scenariotest H53–H56 53/53, validator in orde: 56 hoofdstukken [Zeker]. De sim
 | F43 | Rondt een student een stap af terwijl de animatie loopt, dan begint de deeltjesberekening op dat moment opnieuw: even een tros rond de bol. Dat komt door de momentopname bij elke nieuwe stap. Na één keer doorlopen is het weer goed. [Waarschijnlijk de oorzaak; gezien op schermafdruk] | Laten staan: geen fout, wel een kort visueel hikje. |
 
 Niet gemeten: hoe traag rook en water zijn op de laptops van studenten. Op deze pc liep het vlot, met daarnaast een andere meting. [Giswerk voor zwakkere laptops.] Daarom staat in de tekst dat traag normaal is.
+
+## 12. Blok G (H57–H60)
+
+Scenariotest H57–H60 64/64, headless groen, validator in orde: 60 hoofdstukken, 393 stappen [Zeker]. De test maakt echte renders in Eevee en Cycles, controleert dat die verschillen, laat Glare een zichtbaar ander beeld geven, knipt echte clips met K en X, en rendert echt een video met Ctrl+F12. Direct gezet, en zo genoemd in de test: keuzes en getallen in de Properties-editor en in nodes, bestanden kiezen en bewaren, en de export-vensters zelf.
+
+| # | Bevinding | Gevolg |
+|---|---|---|
+| F44 | Blender 5 wil in de Video Editor een `sequencer_scene`, anders doet Add niets. [Zeker, gemeten] | D-68. |
+| F45 | Een nieuwe clip hangt aan de muis tot je klikt. [Zeker, gemeten: `move_strips`] | Dat staat nu in de tekst van H59. |
+| F46 | Het menu Add zit in de keymap `Sequencer`, niet in `SequencerCommon`. De whitelist-audit ving dit. [Zeker] | Register aangepast. |
+| F47 | Standaard toont de Video Editor tijdcode en op elke clip het hele pad. [Zeker, schermafdruk] | Frames en alleen de naam. |
+
+Niet gemeten: of klikken in het menu Export en dan in het export-venster goed gaat. Het menu en de operators zijn apart getest, maar gesimuleerde klikken in een bestandsvenster worden geen dubbelklik. [Waarschijnlijk dat het werkt; staat op de speel-checklist.]
+
+Zo is de hele reeks nu gebouwd. Wat overblijft: een speelronde door een mens, de stem, en macOS.

@@ -1,0 +1,70 @@
+id: h58-compositing
+nummer: 58
+titel: Compositing
+leerdoel: Je kunt een render achteraf bewerken in de Compositor. Je geeft licht een gloed met Glare en past het contrast aan, zonder opnieuw te hoeven modelleren.
+vereist: [h57-eevee-en-cycles]
+demo: demo.py
+uit: [editor.shader, editor.uv, editor.graph, editor.geometrie, editor.timeline]
+render: {procent: 50}
+compositor: true
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [14, 14, 0.1], plek: [0, 0, -0.05], materiaal: {kleur: [0.1, 0.1, 0.12], roughness: 0.4}}
+  - {soort: bol, naam: Ball, plek: [0, 0, 1], materiaal: {kleur: [1.0, 0.55, 0.15], gloed: 12}}
+  - {soort: kubus, naam: Cube, plek: [2.4, 0.5, 1], materiaal: {kleur: [0.2, 0.3, 0.6], roughness: 0.4}}
+  - {soort: licht, naam: Light, plek: [3, -3, 5], energie: 200}
+  - {soort: camera, naam: Camera, plek: [7, -7, 5], rotatie: [63, 0, 45]}
+
+stappen:
+  - id: editor
+    tekst: editor
+    nieuw: editor.compositor
+    klaar_als: {gerenderd: true}
+    hint: {na_seconden: 30, tekst: editor_hint}
+
+  - id: glare
+    tekst: glare
+    nieuw: menu.comp_glare
+    klaar_als:
+      alle:
+        - {node_verbonden: {object: Camera, boom: compositor, van: CompositorNodeRLayers, naar: CompositorNodeGlare}}
+        - {node_verbonden: {object: Camera, boom: compositor, van: CompositorNodeGlare, naar: NodeGroupOutput}}
+    hint: {na_seconden: 60, tekst: glare_hint}
+
+  - id: kijken
+    tekst: kijken
+    klaar_als: {gerenderd: true}
+    hint: {na_seconden: 40, tekst: kijken_hint}
+
+  - id: drempel
+    tekst: drempel
+    klaar_als: {node_invoer: {object: Camera, boom: compositor, node: CompositorNodeGlare, invoer: Threshold, kleiner_dan: 0.9}}
+    hint: {na_seconden: 45, tekst: drempel_hint}
+
+  - id: contrast
+    tekst: contrast
+    nieuw: menu.comp_contrast
+    klaar_als:
+      alle:
+        - {node_verbonden: {object: Camera, boom: compositor, van: CompositorNodeGlare, naar: CompositorNodeBrightContrast}}
+        - {node_verbonden: {object: Camera, boom: compositor, van: CompositorNodeBrightContrast, naar: NodeGroupOutput}}
+        - {node_invoer: {object: Camera, boom: compositor, node: CompositorNodeBrightContrast, invoer: Contrast, groter_dan: 5}}
+    hint: {na_seconden: 60, tekst: contrast_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    klaar_als:
+      alle:
+        - {node_verbonden: {object: Camera, boom: compositor, van: CompositorNodeBrightContrast, naar: NodeGroupOutput}}
+        - {gerenderd: true}
+        - {bestand_bewaard: {extensies: [.png, .jpg, .jpeg]}}
+    hint: {na_seconden: 120, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: nodes verbinden (H31)", hoofdstuk: h31-shader-editor, stap: vast}
+    verdieping:
+      - {titel: "Blender Manual: Compositing", url: "https://docs.blender.org/manual/en/5.2/compositing/index.html"}

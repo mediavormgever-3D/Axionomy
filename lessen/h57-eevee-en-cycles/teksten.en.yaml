@@ -1,0 +1,88 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Eevee and Cycles
+  leerdoel: You know that Eevee is fast and approximates light, and that Cycles is slower and really calculates the light. You can choose, set the number of samples and see the differences.
+_links:
+  "Nog eens: eerste render (H27)": "Again: first render (H27)"
+  "Blender Manual: EEVEE": "Blender Manual: EEVEE"
+  "Blender Manual: Cycles": "Blender Manual: Cycles"
+
+demo:
+  - "Blender has two engines for calculating light. Eevee is fast and makes clever estimates. Cycles really follows the rays of light, and that takes longer."
+  - "So the same scene looks slightly different. You see the difference especially in reflections and soft shadows."
+
+tab:
+  waarom:
+    - "Everything about how rendering is done is on the Render tab."
+  hoe:
+    - "In Properties, click the tab with the back of a camera: Render."
+tab_hint:
+  - "The tabs are on the left of the Properties editor. Render is the top one, with a small camera icon. Render Engine now says EEVEE."
+
+eevee:
+  waarom:
+    - "Eevee is the default. It calculates everything at once on the graphics card, just like a game. That's why it's so fast."
+  hoe:
+    - "Press F12 and notice how long it takes. Then close the render window."
+eevee_hint:
+  - "Point in the viewport and press F12. Look at the image, especially the golden ball. Close the window with the cross."
+
+cycles:
+  waarom:
+    - "Cycles follows the path of light for each pixel, reflections and all. That's how light really works."
+  hoe:
+    - "At the top of the Render tab, click the Render Engine list and choose Cycles."
+cycles_hint:
+  - "Render Engine is at the very top. Click EEVEE and choose Cycles. The block below it then looks different."
+
+samples:
+  waarom:
+    - "A sample is one ray of light per pixel. More samples give less noise, but also take longer. For practice, 64 is enough."
+  hoe:
+    - "Open the Sampling block and in it Render. Set Max Samples to 64."
+samples_hint:
+  - "Careful: there are two blocks, Viewport and Render. You need Render. Double-click the number at Max Samples, type 64 and press Enter."
+
+vergelijken:
+  waarom:
+    - "Now the same image, but with light that is really calculated."
+  hoe:
+    - "Press F12 and wait until it's done. That can take a minute. Now look at the reflection in the golden ball and the soft shadows."
+vergelijken_hint:
+  - "Point in the viewport and press F12. At the top left of the window you can see how far along it is. Then close the window."
+
+eindopdracht:
+  waarom:
+    - "Final task! Find the limit of what still looks good."
+  hoe:
+    - "Set Max Samples to 16 or 32. Render with F12 and look at the noise. Save the image with Image, Save As in Pictures, Blenama4D."
+eindopdracht_hint:
+  - "Double-click Max Samples and type 16. F12. In the render window choose Image, Save As. The folder Pictures, Blenama4D is the same as in H27."
+
+terugblik:
+  waarom:
+    - "Well done! Now you know what you are choosing and why."
+    - "Eevee is fast, and so nice to work with. Cycles is slower and more real. Samples decide how much noise remains. Many makers work in Eevee and make the last render in Cycles."
+  hoe:
+    - "Click Next."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: find your own balance between fast and beautiful. This does not count, it is for practice."
+  hoe:
+    - "Add something shiny and render with Cycles. How few samples can you use before the noise bothers you? Save the image you still find good enough."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_nieuw:
+  - "This is still the scene from the chapter. Add something with Shift+A, and give it a shiny material."
+creatief_cycles:
+  - "You are not rendering with Cycles yet. Choose it at the top of the Render tab, at Render Engine."
+creatief_samples:
+  - "You still have a lot of samples. Open the Sampling panel in the Render tab, and lower Max Samples under Render."
+creatief_render:
+  - "You have not rendered yet. Press F12 and wait until it is done."
+creatief_bewaard:
+  - "Your image is not saved yet. In the render window, choose Image and then Save As."
+creatief_af:
+  - "Now you know what you find good enough. Render the same with Eevee and put the two images side by side."

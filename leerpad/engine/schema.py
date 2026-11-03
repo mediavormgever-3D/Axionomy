@@ -123,6 +123,9 @@ PREDICATEN = {
     "simulatie_vervormd": {"verplicht": {"object", "minimaal"}, "optioneel": set()},
     "mesh_hoogste": {"verplicht": {"object", "minimaal"}, "optioneel": set()},
     "deeltjes_ver": {"verplicht": {"object", "minimaal"}, "optioneel": set()},
+    # Afwerking
+    "strips": {"verplicht": set(), "optioneel": {"minimaal", "maximaal"}},
+    "strips_op_rij": "vlag",
 }
 
 # Mechanisme → verplichte velden in het UI-register (§2.4). Elk item mag ook `toetsen` hebben.
@@ -155,7 +158,7 @@ PROPERTIES_TABS = {
 }
 
 HEADER_ELEMENTEN = {"pivot", "orientatie", "modus", "selectiemodus", "xray", "shading", "sculpt"}
-EDITORS = {"OUTLINER", "PROPERTIES", "TIMELINE", "SHADER", "UV", "GRAPH", "GEOMETRIE"}
+EDITORS = {"OUTLINER", "PROPERTIES", "TIMELINE", "SHADER", "UV", "GRAPH", "GEOMETRIE", "COMPOSITOR", "VIDEO"}
 
 LEERPADKNOPPEN = {"beginbeeld"}
 
@@ -169,7 +172,7 @@ STAPVELDEN = {"id", "tekst", "nieuw", "klaar_als", "hint", "soort", "aanwijzen",
 AANWIJZEN = {"punt", "punten", "doos", "assen"}
 
 LESVELDEN = {"id", "nummer", "titel", "leerdoel", "vereist", "demo", "beginscene", "beginbeeld", "stappen", "render",
-             "weergave", "uit"}
+             "weergave", "uit", "compositor"}
 
 # Viewport Shading bij het begin van een hoofdstuk (standaard SOLID; materialen zie je pas in MATERIAL).
 WEERGAVEN = {"SOLID", "MATERIAL", "RENDERED", "WIREFRAME"}
@@ -177,4 +180,4 @@ WEERGAVEN = {"SOLID", "MATERIAL", "RENDERED", "WIREFRAME"}
 BEGINSCENE_SOORTEN = {"kubus", "pijl", "plank", "bol", "cilinder", "camera", "licht", "buis", "klei", "doek"}
 
 # Een object in de beginscene kan een materiaal krijgen: `materiaal: {kleur: [r, g, b], ...}`.
-MATERIAALVELDEN = {"naam", "kleur", "metallic", "roughness", "textuur"}
+MATERIAALVELDEN = {"naam", "kleur", "metallic", "roughness", "textuur", "gloed"}

@@ -359,6 +359,21 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 **Reden:** Met de hand retopologiseren vraagt snapping, Poly Build, loop-tools en veel oefentijd, en dat past niet in één hoofdstuk met één nieuw element per stap. Het doel "weet dat te veel vlakken zwaar is en kan dat oplossen" wordt wel gehaald. De link naar de handleiding staat bij Verdieping.
 
 
+### D-66 De knop Export staat in de leerpadbalk
+**Status:** Genomen
+**Keuze:** In H60 komt rechts in de balk de knop Export, met glTF, FBX en OBJ. Hij opent Blenders eigen export-vensters, met de map Afbeeldingen\Blenama4D al ingevuld.
+**Reden:** De balk vervangt de Topbar (D-05), dus File ▸ Export bestaat hier niet. Een eigen knop is de kleinste oplossing, en in de echte Blender vindt een student het daarna zo terug. De map staat al goed, zodat het bestand op dezelfde plek belandt als de renders voor Canvas.
+
+### D-67 Cycles kan niet per ongeluk uren duren
+**Status:** Genomen
+**Keuze:** Bij het begin van elk hoofdstuk gaat de engine terug naar Eevee, en Cycles krijgt hooguit 128 samples en een tijdslimiet van een minuut per beeld. De lessen laten de student de samples daarna verder verlagen.
+**Reden:** Blenders standaard is 4096 samples zonder tijdslimiet. Een student die het getal vergeet, zou op een laptop lang vastzitten [Waarschijnlijk: gemeten alleen op deze pc, 64 samples op 50% resolutie ging vlot]. De limiet is geen beperking voor later werk: wie de tijdslimiet wil veranderen, kan dat in dezelfde tab.
+
+### D-68 Compositor en Video Editor zonder header
+**Status:** Genomen
+**Keuze:** De Compositor krijgt bij het begin van H58 meteen het schema dat de knop New zou maken. De Video Editor krijgt de scene als `sequencer_scene` van de werkruimte en toont frames in plaats van tijdcode.
+**Reden:** De knop New en de scenekeuze staan in de header, en die blijft dicht (zoals bij de andere editors). Zonder `sequencer_scene` weigert Blender 5 elke handeling in de Video Editor [Zeker, gemeten: "Context missing sequencer scene"]. Frames sluiten aan op de Timeline, die de student al kent.
+
 ### D-70 Creatieve opdracht aan het eind van elk hoofdstuk, alleen formatief
 **Status:** Genomen (op verzoek van Kevin: "alleen formatief", "bouw helemaal af"). Voorlopig: de precieze vorm kan na de eerste playtest veranderen.
 **Keuze:** Na de terugblik volgt een creatieve opdracht met de knoppen Geef me een tip, Herhaal opdracht en Volgend hoofdstuk. Het hoofdstuk is dan al af en de student kan altijd verder. Eerst kijkt de motor naar de scene. Is daar niets mis en is het AI-pakket er, dan kijkt een klein model mee. De tips zijn vaste teksten van een mens, in twee talen, en kunnen ingesproken worden. Het werk wordt bewaard in Afbeeldingen\Blenama4D\Eigen werk.

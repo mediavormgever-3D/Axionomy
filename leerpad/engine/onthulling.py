@@ -22,7 +22,7 @@ GIZMOS = OBJECT_GIZMOS + ("show_gizmo_navigate",)
 _ALTIJD_UIT_GIZMOS = ("show_gizmo_camera_lens", "show_gizmo_camera_dof_distance",
                       "show_gizmo_light_size", "show_gizmo_light_look_at",
                       "show_gizmo_empty_image", "show_gizmo_empty_force_field", "show_gizmo_modifier")
-NODE_EDITORS = {'ShaderNodeTree', 'GeometryNodeTree'}
+NODE_EDITORS = {'ShaderNodeTree', 'GeometryNodeTree', 'CompositorNodeTree'}
 
 # Overlays die standaard uit staan; een les kan ze aanzetten (bijv. de 3D Cursor in H07).
 _OVERLAY_BASIS_UIT = ("show_axis_x", "show_axis_y", "show_axis_z", "show_cursor", "show_text", "show_stats",
@@ -129,6 +129,15 @@ def zet_scherm(window, interface):
                              "show_region_hud", "show_region_asset_shelf"):
                     if hasattr(space, naam):
                         _zet(space, naam, False)
+            elif area.type == 'SEQUENCE_EDITOR':
+                # Alleen de clips en het beeld: de header heeft menu's voor later.
+                space = area.spaces.active
+                for naam in ("show_region_header", "show_region_toolbar", "show_region_ui", "show_region_tool_header",
+                             "show_region_hud", "show_region_channels", "show_region_footer"):
+                    if hasattr(space, naam):
+                        _zet(space, naam, False)
+                _zet(space, "show_seconds", False)  # frames, net als in de Timeline
+                _zet(space.timeline_overlay, "show_strip_source", False)  # anders staat het hele pad op elke clip
             elif area.ui_type == 'TIMELINE':
                 # Alleen de tijdlijn zelf; zijn header (met Playback-, Keying- en View-menu's) blijft dicht.
                 _zet(area.spaces.active, "show_region_header", False)
@@ -215,6 +224,23 @@ def zet_editors(window, interface):
                 geometrie.ui_type = 'GeometryNodeTree'
     if "GEOMETRIE" not in interface.editors:
         _sluit(window, [a for a in screen.areas if a.ui_type == 'GeometryNodeTree'])
+    if "COMPOSITOR" in interface.editors and not any(a.ui_type == 'CompositorNodeTree' for a in screen.areas):
+        area, _, _ = viewport(window)
+        if area is not None:
+            compositor = _splits(window, area, 'HORIZONTAL', 0.42, 'NODE_EDITOR')
+            with bpy.context.temp_override(window=window, screen=screen):
+                compositor.ui_type = 'CompositorNodeTree'
+    if "COMPOSITOR" not in interface.editors:
+        _sluit(window, [a for a in screen.areas if a.ui_type == 'CompositorNodeTree'])
+    if "VIDEO" in interface.editors and not any(a.type == 'SEQUENCE_EDITOR' for a in screen.areas):
+        area, _, _ = viewport(window)
+        if area is not None:
+            # Blender 5: de clips horen bij een scene die aan de werkruimte hangt; zonder doet Add niets.
+            window.workspace.sequencer_scene = window.scene
+            video = _splits(window, area, 'HORIZONTAL', 0.45, 'SEQUENCE_EDITOR')
+            video.spaces.active.view_type = 'SEQUENCER_PREVIEW'  # de clips en het beeld samen
+    if "VIDEO" not in interface.editors:
+        _sluit(window, [a for a in screen.areas if a.type == 'SEQUENCE_EDITOR'])
     if "GRAPH" in interface.editors and not any(a.ui_type == 'FCURVES' for a in screen.areas):
         area, _, _ = viewport(window)
         if area is not None:

@@ -1,0 +1,85 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Een film maak je niet uit één stuk. Je rendert losse shots, en die zet je achter elkaar."
+  - "Blender heeft daar een eigen montage-programma voor: de Video Editor. Je hoeft er niets anders voor te openen."
+
+editor:
+  waarom:
+    - "Onder de viewport staat nu de Video Editor. Bovenin zie je het beeld, daaronder de tijd. De blauwe streep is het huidige frame, net als in de Timeline."
+  hoe:
+    - "Klik in de strook met getallen op frame 24, of druk een paar keer op het pijltje naar rechts."
+editor_hint:
+  - "De strook met getallen staat boven de lege ruimte voor de clips. Klik daarin op een getal boven de 10."
+
+clip:
+  waarom:
+    - "Een stuk video heet een clip of strip. In de map Textures staan twee korte clips om mee te oefenen."
+  hoe:
+    - "Wijs in de Video Editor, druk op Shift+A en kies Movie. Dubbelklik op clip-1.mp4. De clip hangt nu aan je muis: klik om hem neer te zetten."
+clip_hint:
+  - "De muis moet in de Video Editor staan. Is de map Textures niet open? Klik links op Pictures, en open Blenama4D en dan Textures. Na het dubbelklikken beweegt de clip met je muis mee, tot je klikt."
+
+tweede:
+  waarom:
+    - "Een montage heeft minstens twee shots."
+  hoe:
+    - "Voeg op dezelfde manier clip-2.mp4 toe, en klik om hem neer te zetten."
+tweede_hint:
+  - "Shift+A in de Video Editor, Movie, en dubbelklik op clip-2.mp4. Daarna klikken. Ligt er al iets op die plek, dan komt hij een rij hoger te liggen."
+
+schuiven:
+  waarom:
+    - "Clips die boven elkaar liggen, spelen tegelijk, en de bovenste wint. Voor een montage leg je ze achter elkaar."
+  hoe:
+    - "Klik op clip-2 en sleep hem tot hij begint waar clip-1 ophoudt. G werkt ook."
+schuiven_hint:
+  - "Elke clip duurt 48 frames. Sleep clip-2 tot hij voorbij het einde van clip-1 begint. Hij hoeft niet op dezelfde rij te liggen, maar ze mogen elkaar niet overlappen."
+
+knippen:
+  waarom:
+    - "Knippen doe je op de blauwe streep. Daarmee haal je een stuk uit een clip dat je niet wilt."
+  hoe:
+    - "Klik op clip-1. Zet de blauwe streep midden in die clip, en druk op K."
+knippen_hint:
+  - "Wijs in de Video Editor als je op K drukt. De clip moet gekozen zijn, en de streep moet erboven staan. Na het knippen zijn het twee stukken."
+
+weghalen:
+  waarom:
+    - "Een stuk dat je niet wilt, gooi je weg."
+  hoe:
+    - "Klik op het eerste stuk van clip-1 en druk op X."
+weghalen_hint:
+  - "Klik op het linker stuk, zodat het oplicht. Wijs in de Video Editor en druk op X. Er blijft een gat over aan het begin, en dat mag."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Maak er een echte video van."
+  hoe:
+    - "Schuif de twee overgebleven clips achter elkaar, zo dicht mogelijk bij het begin. Druk op Ctrl+F12: Blender bewaart de video in Pictures, Blenama4D."
+eindopdracht_hint:
+  - "Sleep de clips met de muis. Ctrl ingedrukt houden en dan F12. Wacht tot de balk in het render-venster vol is, en sluit dan dat venster."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! Je hebt je eerste montage gemaakt."
+    - "In de Video Editor zet je clips achter elkaar. Met Shift+A voeg je ze toe, met K knip je op de blauwe streep en met X gooi je weg. Ctrl+F12 maakt er een video van, klaar om in te leveren."
+  hoe:
+    - "Klik op Verder."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: maak je eigen montage. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Knip de clips in stukken en zet ze in een andere volgorde, zodat er iets verrassends gebeurt. Bewaar je video."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_stukken:
+  - "Je hebt nog minder dan drie stukken. Voeg een clip toe met Shift+A en Movie, of knip er een met K op de blauwe streep."
+creatief_rij:
+  - "Er staan nog stukken over elkaar heen. Sleep ze, of gebruik G, zodat elk stuk begint waar het vorige ophoudt."
+creatief_bewaard:
+  - "Je video is nog niet bewaard. Druk op Ctrl+F12: Blender bewaart hem in Pictures, Blenama4D."
+creatief_af:
+  - "Dat is montage: dezelfde beelden, een ander verhaal. Maak een stuk eens veel korter en kijk wat dat doet met het ritme."

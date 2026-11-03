@@ -57,7 +57,7 @@ EN = {
     "Voortgang opslaan lukte niet: {}": "Saving your progress failed: {}",
     "Lessen inlezen mislukt: {}": "Reading the lessons failed: {}",
     "Er zit een fout in de lessen; vraag je docent om hulp.": "There is an error in the lessons; ask your teacher for help.",
-    "Je hebt alle hoofdstukken gedaan die er nu zijn. Knap werk!": "You have done all the chapters there are so far. Great work!",
+    "Je hebt alle hoofdstukken gedaan. Knap werk!": "You have done all the chapters. Great work!",
     "Je voortgangskaart staat in je map Afbeeldingen.": "Your progress card is in your Pictures folder.",
     "Voortgangskaart maken lukte niet: {}": "Making the progress card failed: {}",
     "Er klopt iets niet meer in de scene. Klik op Reset stap om deze stap opnieuw te doen.":

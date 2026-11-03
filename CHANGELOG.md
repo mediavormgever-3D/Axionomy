@@ -9,6 +9,17 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Versies
 - Optioneel AI-pakket (D-71, D-73): een klein lokaal model kijkt mee en beantwoordt vaste ja/nee-vragen; de tips schreef een mens. Geen internet en geen admin nodig; zonder pakket krijgt de student vragen om zelf te kijken. `Meet-snelheid.bat` meet de snelheid op een laptop.
 - `tools/feedback`: testset, meetscripts en trainscripts (D-72). `docs/06-creatieve-opdracht.md` beschrijft de opzet. Scenariotest `gui_creatief.py`.
 
+## [0.6.0] – 3-11-2026 – Blok G: alle 60 hoofdstukken
+
+### Toegevoegd
+- Bouwfase 3, blok G (leerfase 11, afwerking): H57 *Eevee en Cycles* (Render-tab, Render Engine, Max Samples, vergelijken), H58 *Compositing* (Compositor, Glare, Threshold, Bright/Contrast), H59 *Video Editor* (clips toevoegen, schuiven, knippen met K, weghalen met X, video met Ctrl+F12), H60 *Exporteren* (knop Export met glTF, FBX en OBJ; eindwerk). In het Nederlands en het Engels. Daarmee zijn alle 60 hoofdstukken er.
+- Motor: Compositor en Video Editor als editors; knop Export in de leerpadbalk; predicaten `strips`, `strips_op_rij`; hoofdstukveld `compositor`; materiaalveld `gloed`.
+- `tools/textures/maak_clips.py`: twee zelf gerenderde videoclips voor H59.
+- Scenariotest H57–H60 (64 controles), met echte renders in Eevee en Cycles en een echte video.
+
+### Gewijzigd
+- Bij elk hoofdstuk staat de engine weer op Eevee, en Cycles begint met hooguit 128 samples en een minuut per beeld (D-67).
+
 ## [0.5.4] – 3-11-2026 – Blok F: simulaties
 
 ### Toegevoegd

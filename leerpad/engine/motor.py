@@ -265,7 +265,7 @@ class Motor:
             self.start_hoofdstuk(self.les_i + 1)
         else:
             self.modus = "einde"
-            self._toon([T("Je hebt alle hoofdstukken gedaan die er nu zijn. Knap werk!"),
+            self._toon([T("Je hebt alle hoofdstukken gedaan. Knap werk!"),
                         T("Je voortgangskaart staat in je map Afbeeldingen.")])
             leerpadbalk.ververs()
 

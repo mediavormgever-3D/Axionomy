@@ -1,0 +1,79 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Een render is niet het einde. Net als een foto kun je hem achteraf nog bewerken: een gloed om het licht, meer contrast, een andere sfeer."
+  - "Dat heet compositing. En omdat het nodes zijn, past het zich vanzelf aan als je scene verandert."
+
+editor:
+  waarom:
+    - "Onder de viewport staat nu de Compositor. Het schema staat al klaar: Render Layers is je render, en die gaat rechtstreeks naar de uitvoer."
+  hoe:
+    - "Druk op F12 om een render te maken. Sluit daarna het render-venster."
+editor_hint:
+  - "Wijs in de viewport en druk op F12. De Compositor werkt met het beeld van de render, dus er moet eerst een render zijn."
+
+glare:
+  waarom:
+    - "Elke node tussen de render en de uitvoer bewerkt het beeld. Glare laat fel licht gloeien, zoals in een echte camera."
+  hoe:
+    - "Wijs in de Compositor, druk op Shift+A en kies Glare. Zet hem op de lijn tussen Render Layers en de uitvoer, en klik."
+glare_hint:
+  - "De lijn licht op als de node er precies boven hangt. Lukt het niet? Sleep dan van Image op Render Layers naar Image op Glare, en van Image op Glare naar de uitvoer."
+
+kijken:
+  waarom:
+    - "Nodes doen hun werk bij het renderen."
+  hoe:
+    - "Druk op F12 en kijk naar de gloeiende bol. Sluit daarna het venster."
+kijken_hint:
+  - "Wijs in de viewport en druk op F12. De bol heeft nu een waas van licht om zich heen."
+
+drempel:
+  waarom:
+    - "Threshold is de drempel: hoe fel iets moet zijn om te gaan gloeien. Hoe lager, hoe meer er gloeit."
+  hoe:
+    - "Zet Threshold in de node Glare op 0.5."
+drempel_hint:
+  - "Dubbelklik op het getal bij Threshold, typ 0.5 en druk op Enter. Zoom in als de node klein is."
+
+contrast:
+  waarom:
+    - "Net als in een foto-app kun je het beeld meer contrast geven."
+  hoe:
+    - "Voeg met Shift+A Bright/Contrast toe en zet hem op de lijn achter Glare. Zet Contrast op 20."
+contrast_hint:
+  - "De node moet tussen Glare en de uitvoer komen. Dubbelklik op het getal bij Contrast, typ 20 en druk op Enter."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Maak er je eigen beeld van."
+  hoe:
+    - "Kies zelf de getallen voor Glare en Bright/Contrast. Render met F12, en bewaar het beeld met Image, Save As in Pictures, Blenama4D."
+eindopdracht_hint:
+  - "Probeer bij Glare een lagere Threshold. F12. In het render-venster Image, Save As, en dan de map Pictures, Blenama4D."
+
+terugblik:
+  waarom:
+    - "Mooi! Dat beeld had je niet zo uit de render gekregen."
+    - "De Compositor bewerkt de render met nodes: Glare geeft gloed, Bright/Contrast past het licht aan. Je model hoef je er niet voor aan te raken, en het werkt bij elke nieuwe render weer."
+  hoe:
+    - "Klik op Verder."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: geef je beeld een eigen stijl, zoals een droom of een filmposter. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Kies een stijl, en stel Glare en Bright/Contrast daarop in. Render en bewaar je beeld."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_gloed:
+  - "Er is nog geen werkende Glare. Wijs in de Compositor, druk op Shift+A en kies Glare. Zet hem op de lijn tussen Render Layers en de uitvoer."
+creatief_contrast:
+  - "Er is nog geen werkende Bright/Contrast. Voeg die toe met Shift+A en zet hem op de lijn achter Glare."
+creatief_render:
+  - "Je hebt nog niet gerenderd. Druk op F12: pas dan zie je het resultaat."
+creatief_bewaard:
+  - "Je beeld is nog niet bewaard. Kies in het rendervenster Image en dan Save As."
+creatief_af:
+  - "Dat is jouw stijl. Maak nu eens het tegenovergestelde: veel gloed wordt geen gloed, en zacht wordt hard."

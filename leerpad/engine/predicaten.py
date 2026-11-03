@@ -794,6 +794,8 @@ def bestand_bewaard(arg, omg):
 
 def _boom(arg, omg):
     """De node tree van het actieve materiaal van een object, of (`boom: geometrie`) van zijn Geometry Nodes-modifier."""
+    if arg.get("boom") == "compositor":
+        return omg.scene.compositing_node_group
     obj = omg.objecten.get(arg["object"])
     if arg.get("boom") == "geometrie":
         mod = next((m for m in obj.modifiers if m.type == 'NODES'), None) if obj is not None else None
@@ -1248,6 +1250,24 @@ def mesh_hoogste(arg, omg):
         return False
     matrix = obj.matrix_world
     return max(((matrix @ v.co).z for v in _geevalueerd(obj).data.vertices), default=-1e9) >= arg["minimaal"]
+
+
+# --- Afwerking -------------------------------------------------------------------------------
+
+def _video_strips(omg):
+    editor = omg.scene.sequence_editor
+    return list(editor.strips_all) if editor is not None else []
+
+
+def strips(arg, omg):
+    n = len(_video_strips(omg))
+    return arg.get("minimaal", 0) <= n <= arg.get("maximaal", n)
+
+
+def strips_op_rij(arg, omg):
+    """Minstens twee clips, en de ene begint pas als de vorige klaar is."""
+    rij = sorted(_video_strips(omg), key=lambda s: s.left_handle)
+    return len(rij) >= 2 and all(a.right_handle <= b.left_handle for a, b in zip(rij, rij[1:]))
 
 
 PREDICATEN = {naam: functie for naam, functie in globals().items()

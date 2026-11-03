@@ -1,0 +1,28 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: houden
+controles:
+- id: vormen
+  scene:
+    objecten:
+      soort: MESH
+      minimaal: 5
+- id: render
+  scene:
+    gerenderd: true
+- id: bewaard
+  scene:
+    bestand_bewaard:
+      extensies:
+      - .png
+      - .jpg
+      - .jpeg
+- id: export
+  scene:
+    bestand_bewaard:
+      extensies:
+      - .glb
+      - .gltf
+      - .fbx
+      - .obj
+- id: geheel
+  beeld: Does the image show a scene with several different objects that belong together?

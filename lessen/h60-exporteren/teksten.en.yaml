@@ -1,0 +1,75 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Exporting
+  leerdoel: You can save a model as glTF, FBX or OBJ, so that you can use it in a game engine, on the web or for 3D printing. You make a final piece of your own.
+_links:
+  "Nog eens: eerste render (H27)": "Again: first render (H27)"
+  "Blender Manual: Import and Export": "Blender Manual: Import and Export"
+
+demo:
+  - "Your model doesn't have to stay in Blender. It can go to a game, to a website or to a 3D printer."
+  - "For that you save it in a file format that other programs can read. This is called exporting."
+
+gltf:
+  waarom:
+    - "At the top of the path bar there is now the Export button. glTF is the modern choice for the web and for apps: materials and colors come along."
+  hoe:
+    - "Click Export and choose glTF. The file is already in the right place, in Pictures, Blenama4D. Click Export glTF 2.0 at the bottom right."
+gltf_hint:
+  - "The Export button is on the right of the bar at the top, next to the language. A window opens. The button to save is at the bottom right of it."
+
+fbx:
+  waarom:
+    - "FBX is the old familiar one in the game world. Unity and Unreal both read it, also with animations and bones."
+  hoe:
+    - "Click Export and choose FBX. In the window, click Export FBX at the bottom right."
+fbx_hint:
+  - "The same as with glTF, but the other choice in the menu."
+
+obj:
+  waarom:
+    - "OBJ is very old and very simple. Only the shape and a simple material come along, but almost every program can open it, also software for 3D printers."
+  hoe:
+    - "Click Export and choose Wavefront. In the window, click Export Wavefront OBJ at the bottom right."
+obj_hint:
+  - "The same as the previous two. Then look in your folder Pictures, Blenama4D: there are now three models there."
+
+eindopdracht:
+  waarom:
+    - "Final piece! This is the last task, and you can use everything you've learned."
+  hoe:
+    - "Make it a scene of your own. Add at least two objects, give them materials, set up the camera and the light."
+    - "Make a render with F12 and save it in Pictures, Blenama4D. Then export your model with the Export button."
+eindopdracht_hint:
+  - "Shift+A for new shapes. Look through the camera with the button below the gizmo. F12 and Image, Save As for the render. Then Export and a file format of your choice."
+
+terugblik:
+  waarom:
+    - "Congratulations! You have done all sixty chapters."
+    - "You started in an empty space and you can now model, make materials, animate, simulate, render, edit and export. You're working in the real Blender, so everything you learned here you can use anywhere."
+    - "Make a progress card for Canvas, or go and play freely. Blender is yours now."
+  hoe:
+    - "Click Next."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Last creative task: show what you enjoyed most. This does not count, it is for yourself."
+  hoe:
+    - "Work on your scene until you want to show it to someone. Use what you liked best in the learning path, render the image and export your model."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_vormen:
+  - "Your scene still has few objects. Add more with Shift+A."
+creatief_render:
+  - "You have not rendered your latest version yet. Press F12."
+creatief_bewaard:
+  - "Your image is not saved yet. In the render window, choose Image and then Save As."
+creatief_export:
+  - "Your model has not been exported yet. Click the Export button and choose a format."
+creatief_geheel:
+  - "I do not see a scene that belongs together yet. Is that right? Move the objects closer together, and give them materials that go together."
+creatief_zelf:
+  - "Check it yourself: if you showed this to someone, would they understand what it is? What would you improve one more time?"
+creatief_af:
+  - "This is truly your work, made in the real Blender. You can now continue without the learning path. Have fun!"

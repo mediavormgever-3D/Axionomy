@@ -1,0 +1,54 @@
+id: h60-exporteren
+nummer: 60
+titel: Exporteren
+leerdoel: Je kunt een model bewaren als glTF, FBX of OBJ, zodat je het kunt gebruiken in een game-engine, op het web of bij het 3D-printen. Je maakt een eigen eindwerk.
+vereist: [h59-video-editor]
+demo: demo.py
+uit: [editor.shader, editor.uv, editor.graph, editor.geometrie, editor.timeline, editor.compositor, editor.video]
+render: {procent: 50}
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [14, 14, 0.1], plek: [0, 0, -0.05], materiaal: {kleur: [0.35, 0.35, 0.38], roughness: 0.3}}
+  - {soort: bol, naam: Ball, plek: [-1.2, 0, 1], materiaal: {kleur: [0.9, 0.7, 0.3], metallic: 1.0, roughness: 0.15}}
+  - {soort: kubus, naam: Cube, plek: [1.4, 0.6, 1], materiaal: {kleur: [0.7, 0.15, 0.12], roughness: 0.5}}
+  - {soort: licht, naam: Light, plek: [3, -3, 5], energie: 1500}
+  - {soort: camera, naam: Camera, plek: [7, -7, 5], rotatie: [63, 0, 45]}
+
+stappen:
+  - id: gltf
+    tekst: gltf
+    nieuw: menu.export_gltf
+    klaar_als: {bestand_bewaard: {extensies: [.glb, .gltf]}}
+    hint: {na_seconden: 60, tekst: gltf_hint}
+
+  - id: fbx
+    tekst: fbx
+    nieuw: menu.export_fbx
+    klaar_als: {bestand_bewaard: {extensies: [.fbx]}}
+    hint: {na_seconden: 60, tekst: fbx_hint}
+
+  - id: obj
+    tekst: obj
+    nieuw: menu.export_obj
+    klaar_als: {bestand_bewaard: {extensies: [.obj]}}
+    hint: {na_seconden: 60, tekst: obj_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    nieuwe_scene: true
+    beginbeeld: true
+    klaar_als:
+      alle:
+        - {aantal: {soort: MESH, minimaal: 5}}
+        - {bestand_bewaard: {extensies: [.png, .jpg, .jpeg]}}
+        - {bestand_bewaard: {extensies: [.glb, .gltf, .fbx, .obj]}}
+    hint: {na_seconden: 300, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: eerste render (H27)", hoofdstuk: h27-eerste-render, stap: opslaan}
+    verdieping:
+      - {titel: "Blender Manual: Import and Export", url: "https://docs.blender.org/manual/en/5.2/files/import_export.html"}

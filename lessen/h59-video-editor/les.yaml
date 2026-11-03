@@ -1,0 +1,64 @@
+id: h59-video-editor
+nummer: 59
+titel: Video Editor
+leerdoel: Je kunt in de Video Editor clips achter elkaar zetten, knippen en weghalen, en het resultaat als video bewaren.
+vereist: [h58-compositing]
+demo: demo.py
+uit: [editor.shader, editor.uv, editor.graph, editor.geometrie, editor.timeline, editor.compositor]
+render: {video: true, eind_frame: 120, procent: 100}
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [10, 10, 0.1], plek: [0, 0, -0.05]}
+
+stappen:
+  - id: editor
+    tekst: editor
+    nieuw: editor.video
+    klaar_als: {eigenschap: {pad: scene.frame_current, groter_dan: 10}}
+    hint: {na_seconden: 30, tekst: editor_hint}
+
+  - id: clip
+    tekst: clip
+    nieuw: menu.video_clip
+    klaar_als: {strips: {minimaal: 1}}
+    hint: {na_seconden: 60, tekst: clip_hint}
+
+  - id: tweede
+    tekst: tweede
+    klaar_als: {strips: {minimaal: 2}}
+    hint: {na_seconden: 60, tekst: tweede_hint}
+
+  - id: schuiven
+    tekst: schuiven
+    nieuw: toets.video_schuiven
+    klaar_als: {strips_op_rij: true}
+    hint: {na_seconden: 45, tekst: schuiven_hint}
+
+  - id: knippen
+    tekst: knippen
+    nieuw: toets.video_knippen
+    klaar_als: {strips: {minimaal: 3}}
+    hint: {na_seconden: 60, tekst: knippen_hint}
+
+  - id: weghalen
+    tekst: weghalen
+    nieuw: toets.video_weg
+    klaar_als: {strips: {maximaal: 2, minimaal: 1}}
+    hint: {na_seconden: 45, tekst: weghalen_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    klaar_als:
+      alle:
+        - {strips: {minimaal: 2}}
+        - {bestand_bewaard: {extensies: [.mp4]}}
+    hint: {na_seconden: 150, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: je eerste animatie (H28)", hoofdstuk: h28-eerste-animatie, stap: video}
+    verdieping:
+      - {titel: "Blender Manual: Video Editing", url: "https://docs.blender.org/manual/en/5.2/video_editing/index.html"}

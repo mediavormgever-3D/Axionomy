@@ -98,12 +98,15 @@ def _maak_menu_draw(menunaam):
             op = layout.operator(item["operator"], text=item["tekst"], icon=item.get("icoon", 'NONE'))
             for naam, waarde in (item.get("eigenschappen") or {}).items():  # bijv. type: SUBSURF
                 setattr(op, naam, waarde)
+            if item.get("in_textures"):  # de bestandskiezer begint meteen in de goede map
+                from .. import platform
+                op.directory = str(platform.texturemap())
     return draw
 
 
 GEFILTERDE_MENUS = ("VIEW3D_MT_add", "OBJECT_MT_modifier_add", "VIEW3D_MT_object_context_menu", "NODE_MT_add",
-                    "VIEW3D_MT_uv_map")
-_MENU_CONTEXT = {"NODE_MT_add": 'INVOKE_REGION_WIN'}
+                    "VIEW3D_MT_uv_map", "SEQUENCER_MT_add")
+_MENU_CONTEXT = {"NODE_MT_add": 'INVOKE_REGION_WIN', "SEQUENCER_MT_add": 'INVOKE_REGION_WIN'}
 
 
 def register():

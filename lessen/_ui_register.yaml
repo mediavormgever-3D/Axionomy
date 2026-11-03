@@ -271,6 +271,12 @@ toets.extrude:
   toetsen:
     - {keymap: Mesh, operator: view3d.edit_mesh_extrude_move_normal, toets: E}
 
+toets.extrude_menu:
+  mechanisme: toets
+  naam: Extrude menu (Alt+E)
+  toetsen:
+    - {keymap: Mesh, operator: wm.call_menu, toets: E, alt: true}
+
 toets.loopcut:
   mechanisme: toets
   naam: Loop Cut (Ctrl+R)
@@ -880,3 +886,108 @@ menu.quick_liquid:
   menu: VIEW3D_MT_object_context_menu
   items:
     - {operator: object.quick_liquid, tekst: Quick Liquid, icoon: MOD_FLUIDSIM}
+
+# --- Afwerking (H57–H60) --------------------------------------------------------------------
+
+tab.render:
+  mechanisme: panel
+  naam: Render Properties
+  tabs: [RENDER]
+  panels: []          # Eevee en Cycles hebben elk hun eigen panels; die worden niet gefilterd
+
+editor.compositor:
+  mechanisme: editor
+  naam: Compositor
+  soort: COMPOSITOR
+  toetsen:
+    - {keymap: Node Editor, operator: node.select, toets: LEFTMOUSE, waarde: CLICK}
+    - {keymap: Node Editor, operator: node.select_box, toets: LEFTMOUSE, waarde: CLICK_DRAG}
+    - {keymap: Node Editor, operator: node.translate_attach, toets: LEFTMOUSE, waarde: CLICK_DRAG}
+    - {keymap: Node Editor, operator: node.translate_attach, toets: G}
+    - {keymap: Node Editor, operator: node.delete, toets: X}
+    - {keymap: Node Editor, operator: node.delete, toets: DEL}
+    - {keymap: Node Editor, operator: node.view_all, toets: HOME}
+    - {keymap: View2D, operator: view2d.pan, toets: MIDDLEMOUSE}
+    - {keymap: View2D, operator: view2d.zoom_in, toets: WHEELINMOUSE}
+    - {keymap: View2D, operator: view2d.zoom_out, toets: WHEELOUTMOUSE}
+
+menu.comp_glare:
+  mechanisme: menu
+  naam: Add ▸ Glare
+  menu: NODE_MT_add
+  items:
+    - {boom: CompositorNodeTree, operator: node.add_node, tekst: Glare, icoon: LIGHT_SUN, eigenschappen: {type: CompositorNodeGlare, use_transform: true}}
+  toetsen:
+    - {keymap: Node Editor, operator: wm.call_menu, toets: A, shift: true}
+
+menu.comp_contrast:
+  mechanisme: menu
+  naam: Add ▸ Bright/Contrast
+  menu: NODE_MT_add
+  items:
+    - {boom: CompositorNodeTree, operator: node.add_node, tekst: Bright/Contrast, icoon: IMAGE_RGB, eigenschappen: {type: CompositorNodeBrightContrast, use_transform: true}}
+  toetsen:
+    - {keymap: Node Editor, operator: wm.call_menu, toets: A, shift: true}
+
+editor.video:
+  mechanisme: editor
+  naam: Video Editor
+  soort: VIDEO
+  toetsen:
+    - {keymap: Sequencer, operator: sequencer.select, toets: LEFTMOUSE, waarde: CLICK}
+    - {keymap: Sequencer, operator: sequencer.view_all, toets: HOME}
+    - {keymap: Time Scrub, operator: anim.change_frame, toets: LEFTMOUSE}
+    - {keymap: Frames, operator: screen.frame_offset, toets: LEFT_ARROW}
+    - {keymap: Frames, operator: screen.frame_offset, toets: RIGHT_ARROW}
+    - {keymap: View2D, operator: view2d.pan, toets: MIDDLEMOUSE}
+    - {keymap: View2D, operator: view2d.zoom_in, toets: WHEELINMOUSE}
+    - {keymap: View2D, operator: view2d.zoom_out, toets: WHEELOUTMOUSE}
+
+menu.video_clip:
+  mechanisme: menu
+  naam: Add ▸ Movie (Video Editor)
+  menu: SEQUENCER_MT_add
+  items:
+    - {operator: sequencer.movie_strip_add, tekst: Movie, icoon: FILE_MOVIE, in_textures: true}
+  toetsen:
+    - {keymap: Sequencer, operator: wm.call_menu, toets: A, shift: true}
+
+toets.video_schuiven:
+  mechanisme: toets
+  naam: Move a clip (G, drag)
+  toetsen:
+    - {keymap: Sequencer, operator: transform.seq_slide, toets: G}
+    - {keymap: Sequencer, operator: transform.seq_slide, toets: LEFTMOUSE, waarde: CLICK_DRAG}
+
+toets.video_knippen:
+  mechanisme: toets
+  naam: Split a clip (K)
+  toetsen:
+    - {keymap: Sequencer, operator: sequencer.split, toets: K}
+
+toets.video_weg:
+  mechanisme: toets
+  naam: Delete a clip (X)
+  toetsen:
+    - {keymap: Sequencer, operator: sequencer.delete, toets: X}
+
+menu.export_gltf:
+  mechanisme: menu
+  naam: Export ▸ glTF (.glb)
+  menu: LEERPAD_MT_export
+  items:
+    - {operator: export_scene.gltf, tekst: glTF (.glb), icoon: EXPORT, bestand: model.glb}
+
+menu.export_fbx:
+  mechanisme: menu
+  naam: Export ▸ FBX (.fbx)
+  menu: LEERPAD_MT_export
+  items:
+    - {operator: export_scene.fbx, tekst: FBX (.fbx), icoon: EXPORT, bestand: model.fbx}
+
+menu.export_obj:
+  mechanisme: menu
+  naam: Export ▸ Wavefront (.obj)
+  menu: LEERPAD_MT_export
+  items:
+    - {operator: wm.obj_export, tekst: Wavefront (.obj), icoon: EXPORT, bestand: model.obj}

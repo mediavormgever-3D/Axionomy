@@ -1,0 +1,81 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Blender heeft twee rekenmachines voor licht. Eevee is snel en maakt slimme schattingen. Cycles volgt de lichtstralen echt, en dat duurt langer."
+  - "Dezelfde scene ziet er dus net anders uit. Vooral in spiegelingen en zachte schaduwen zie je het verschil."
+
+tab:
+  waarom:
+    - "Alles over hoe er gerenderd wordt, staat op de tab Render."
+  hoe:
+    - "Klik in Properties op de tab met de achterkant van een camera: Render."
+tab_hint:
+  - "De tabs staan links in de Properties-editor. Render is de bovenste, met een klein camera-icoon. Bij Render Engine staat nu EEVEE."
+
+eevee:
+  waarom:
+    - "Eevee is de standaard. Hij rekent alles tegelijk op de videokaart uit, net als een game. Daarom is hij zo snel."
+  hoe:
+    - "Druk op F12 en let op hoe lang het duurt. Sluit daarna het render-venster."
+eevee_hint:
+  - "Wijs in de viewport en druk op F12. Kijk naar het beeld, vooral naar de gouden bol. Sluit het venster met het kruisje."
+
+cycles:
+  waarom:
+    - "Cycles volgt voor elk pixel de weg van het licht, met weerkaatsingen en al. Dat is hoe licht echt werkt."
+  hoe:
+    - "Klik bovenaan de tab Render op de keuzelijst Render Engine en kies Cycles."
+cycles_hint:
+  - "Render Engine staat helemaal bovenaan. Klik op EEVEE en kies Cycles. Het blok eronder ziet er dan anders uit."
+
+samples:
+  waarom:
+    - "Een sample is één lichtstraal per pixel. Meer samples geven minder ruis, maar het duurt ook langer. Om te oefenen is 64 genoeg."
+  hoe:
+    - "Open het blok Sampling en daarin Render. Zet Max Samples op 64."
+samples_hint:
+  - "Pas op: er zijn twee blokken, Viewport en Render. Het gaat om Render. Dubbelklik op het getal bij Max Samples, typ 64 en druk op Enter."
+
+vergelijken:
+  waarom:
+    - "Nu hetzelfde beeld, maar met echt uitgerekend licht."
+  hoe:
+    - "Druk op F12 en wacht tot hij klaar is. Dat kan een minuut duren. Kijk nu naar de spiegeling in de gouden bol en de zachte schaduwen."
+vergelijken_hint:
+  - "Wijs in de viewport en druk op F12. Linksboven in het venster zie je hoe ver hij is. Sluit daarna het venster."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Zoek de grens van wat nog mooi is."
+  hoe:
+    - "Zet Max Samples op 16 of 32. Render met F12 en kijk naar de ruis. Bewaar het beeld met Image, Save As in Pictures, Blenama4D."
+eindopdracht_hint:
+  - "Dubbelklik op Max Samples en typ 16. F12. Kies in het render-venster Image, Save As. De map Pictures, Blenama4D is dezelfde als in H27."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! Nu weet je wat je kiest en waarom."
+    - "Eevee is snel, en dus fijn om mee te werken. Cycles is trager en echter. Samples bepalen hoeveel ruis er overblijft. Veel makers werken in Eevee en maken de laatste render in Cycles."
+  hoe:
+    - "Klik op Verder."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: zoek je eigen grens tussen snel en mooi. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Zet er iets glanzends bij en render met Cycles. Hoe weinig samples kun je gebruiken voordat de ruis je stoort? Bewaar het beeld dat jij nog goed genoeg vindt."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_nieuw:
+  - "Dit is nog de scene van het hoofdstuk. Voeg iets toe met Shift+A, en geef het een glanzend materiaal."
+creatief_cycles:
+  - "Je rendert nog niet met Cycles. Kies het bovenaan de tab Render, bij Render Engine."
+creatief_samples:
+  - "Je hebt nog veel samples. Open in de tab Render het blok Sampling, en zet onder Render het getal Max Samples lager."
+creatief_render:
+  - "Je hebt nog niet gerenderd. Druk op F12 en wacht tot hij klaar is."
+creatief_bewaard:
+  - "Je beeld is nog niet bewaard. Kies in het rendervenster Image en dan Save As."
+creatief_af:
+  - "Nu weet je wat jij goed genoeg vindt. Render hetzelfde eens met Eevee en leg de twee beelden naast elkaar."

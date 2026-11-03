@@ -1,0 +1,69 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Je model hoeft niet in Blender te blijven. Het kan naar een game, naar een website of naar een 3D-printer."
+  - "Daarvoor bewaar je het in een bestandsvorm die andere programma's kunnen lezen. Dat heet exporteren."
+
+gltf:
+  waarom:
+    - "Bovenaan in de leerpadbalk staat nu de knop Export. glTF is de moderne keuze voor het web en voor apps: materialen en kleuren gaan mee."
+  hoe:
+    - "Klik op Export en kies glTF. Het bestand staat al goed, in Pictures, Blenama4D. Klik rechtsonder op Export glTF 2.0."
+gltf_hint:
+  - "De knop Export staat rechts in de balk bovenaan, naast de taal. Er opent een venster. De knop om te bewaren staat daarin rechtsonder."
+
+fbx:
+  waarom:
+    - "FBX is de oude bekende in de game-wereld. Unity en Unreal lezen het allebei, ook met animaties en bones."
+  hoe:
+    - "Klik op Export en kies FBX. Klik in het venster rechtsonder op Export FBX."
+fbx_hint:
+  - "Hetzelfde als bij glTF, maar dan de andere keuze in het menu."
+
+obj:
+  waarom:
+    - "OBJ is heel oud en heel eenvoudig. Alleen de vorm en een simpel materiaal gaan mee, maar bijna elk programma kan het openen, ook software voor 3D-printers."
+  hoe:
+    - "Klik op Export en kies Wavefront. Klik in het venster rechtsonder op Export Wavefront OBJ."
+obj_hint:
+  - "Hetzelfde als de vorige twee. Kijk daarna in je map Pictures, Blenama4D: daar staan nu drie modellen."
+
+eindopdracht:
+  waarom:
+    - "Eindwerk! Dit is de laatste opdracht, en je mag alles gebruiken wat je hebt geleerd."
+  hoe:
+    - "Maak er een eigen scene van. Voeg minstens twee voorwerpen toe, geef ze materialen, zet de camera en het licht goed."
+    - "Maak een render met F12 en bewaar die in Pictures, Blenama4D. Exporteer je model daarna met de knop Export."
+eindopdracht_hint:
+  - "Shift+A voor nieuwe vormen. Kijk door de camera met het knopje onder de gizmo. F12 en Image, Save As voor de render. Daarna Export en een bestandsvorm naar keuze."
+
+terugblik:
+  waarom:
+    - "Gefeliciteerd! Je hebt alle zestig hoofdstukken gedaan."
+    - "Je begon in een lege ruimte en je kunt nu modelleren, materialen maken, animeren, simuleren, renderen, monteren en exporteren. Je werkt in de echte Blender, dus alles wat je hier leerde, kun je overal gebruiken."
+    - "Maak een voortgangskaart voor Canvas, of ga vrij spelen. Blender is nu van jou."
+  hoe:
+    - "Klik op Verder."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Laatste creatieve opdracht: laat zien wat jij het leukst vond. Dit telt niet mee, het is voor jezelf."
+  hoe:
+    - "Werk je scene verder uit tot je hem aan iemand wilt laten zien. Gebruik wat jij het mooist vond in het leerpad, render het beeld en exporteer je model."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_vormen:
+  - "Je scene heeft nog weinig voorwerpen. Voeg er meer toe met Shift+A."
+creatief_render:
+  - "Je hebt je laatste versie nog niet gerenderd. Druk op F12."
+creatief_bewaard:
+  - "Je beeld is nog niet bewaard. Kies in het rendervenster Image en dan Save As."
+creatief_export:
+  - "Je model is nog niet geëxporteerd. Klik op de knop Export en kies een formaat."
+creatief_geheel:
+  - "Ik zie nog geen scene die bij elkaar hoort. Klopt dat? Zet de voorwerpen wat dichter bij elkaar, en geef ze materialen die bij elkaar passen."
+creatief_zelf:
+  - "Kijk zelf: als je dit aan iemand laat zien, begrijpt die dan wat het voorstelt? Wat zou je nog één keer verbeteren?"
+creatief_af:
+  - "Dit is echt jouw werk, gemaakt in de echte Blender. Je kunt nu verder zonder leerpad. Veel plezier!"

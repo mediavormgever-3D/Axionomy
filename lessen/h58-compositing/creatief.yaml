@@ -1,0 +1,21 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: begin
+controles:
+- id: gloed
+  scene:
+    compositor_node:
+      soort: CompositorNodeGlare
+- id: contrast
+  scene:
+    compositor_node:
+      soort: CompositorNodeBrightContrast
+- id: render
+  scene:
+    gerenderd: true
+- id: bewaard
+  scene:
+    bestand_bewaard:
+      extensies:
+      - .png
+      - .jpg
+      - .jpeg

@@ -1,0 +1,91 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Video Editor
+  leerdoel: In the Video Editor you can put clips one after the other, cut and remove them, and save the result as a video.
+_links:
+  "Nog eens: je eerste animatie (H28)": "Again: your first animation (H28)"
+  "Blender Manual: Video Editing": "Blender Manual: Video Editing"
+
+demo:
+  - "You don't make a film in one piece. You render separate shots, and you put them one after the other."
+  - "Blender has its own editing program for that: the Video Editor. You don't have to open anything else."
+
+editor:
+  waarom:
+    - "Below the viewport there is now the Video Editor. At the top you see the image, below it the time. The blue line is the current frame, just like in the Timeline."
+  hoe:
+    - "Click frame 24 in the strip with numbers, or press the right arrow a few times."
+editor_hint:
+  - "The strip with numbers is above the empty space for the clips. Click a number above 10 in it."
+
+clip:
+  waarom:
+    - "A piece of video is called a clip or strip. The Textures folder has two short clips to practice with."
+  hoe:
+    - "Point in the Video Editor, press Shift+A and choose Movie. Double-click clip-1.mp4. The clip now hangs on your mouse: click to put it down."
+clip_hint:
+  - "The mouse has to be in the Video Editor. Isn't the Textures folder open? Click Pictures on the left, and open Blenama4D and then Textures. After double-clicking, the clip moves with your mouse until you click."
+
+tweede:
+  waarom:
+    - "An edit has at least two shots."
+  hoe:
+    - "Add clip-2.mp4 in the same way, and click to put it down."
+tweede_hint:
+  - "Shift+A in the Video Editor, Movie, and double-click clip-2.mp4. Then click. If there is already something in that spot, it goes one row higher."
+
+schuiven:
+  waarom:
+    - "Clips on top of each other play at the same time, and the top one wins. For an edit you put them one after the other."
+  hoe:
+    - "Click clip-2 and drag it until it starts where clip-1 ends. G works too."
+schuiven_hint:
+  - "Each clip lasts 48 frames. Drag clip-2 until it starts past the end of clip-1. It doesn't have to be on the same row, but they can't overlap."
+
+knippen:
+  waarom:
+    - "You cut at the blue line. That lets you take a piece you don't want out of a clip."
+  hoe:
+    - "Click clip-1. Put the blue line in the middle of that clip, and press K."
+knippen_hint:
+  - "Point in the Video Editor when you press K. The clip has to be selected, and the line has to be above it. After cutting there are two pieces."
+
+weghalen:
+  waarom:
+    - "You throw away a piece you don't want."
+  hoe:
+    - "Click the first piece of clip-1 and press X."
+weghalen_hint:
+  - "Click the left piece, so that it lights up. Point in the Video Editor and press X. A gap remains at the start, and that's fine."
+
+eindopdracht:
+  waarom:
+    - "Final task! Make it a real video."
+  hoe:
+    - "Slide the two remaining clips one after the other, as close to the start as you can. Press Ctrl+F12: Blender saves the video in Pictures, Blenama4D."
+eindopdracht_hint:
+  - "Drag the clips with the mouse. Hold Ctrl and then press F12. Wait until the bar in the render window is full, and then close that window."
+
+terugblik:
+  waarom:
+    - "Well done! You have made your first edit."
+    - "In the Video Editor you put clips one after the other. With Shift+A you add them, with K you cut at the blue line and with X you throw away. Ctrl+F12 turns it into a video, ready to hand in."
+  hoe:
+    - "Click Next."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: make your own edit. This does not count, it is for practice."
+  hoe:
+    - "Cut the clips into pieces and put them in a different order, so something surprising happens. Save your video."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_stukken:
+  - "You have fewer than three pieces. Add a clip with Shift+A and Movie, or cut one with K at the blue line."
+creatief_rij:
+  - "Some pieces still overlap. Drag them, or use G, so each piece starts where the previous one ends."
+creatief_bewaard:
+  - "Your video is not saved yet. Press Ctrl+F12: Blender saves it in Pictures, Blenama4D."
+creatief_af:
+  - "That is editing: the same images, a different story. Make one piece much shorter and see what that does to the rhythm."

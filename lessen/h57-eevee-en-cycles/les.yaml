@@ -1,0 +1,61 @@
+id: h57-eevee-en-cycles
+nummer: 57
+titel: Eevee en Cycles
+leerdoel: Je weet dat Eevee snel is en het licht benadert, en dat Cycles trager is en het licht echt uitrekent. Je kunt kiezen, het aantal samples instellen en de verschillen zien.
+vereist: [h56-vloeistof-en-rook]
+demo: demo.py
+uit: [editor.shader, editor.uv, editor.graph, editor.geometrie, editor.timeline]
+render: {procent: 50}
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [14, 14, 0.1], plek: [0, 0, -0.05], materiaal: {kleur: [0.35, 0.35, 0.38], roughness: 0.3}}
+  - {soort: bol, naam: Ball, plek: [-1.2, 0, 1], materiaal: {kleur: [0.9, 0.7, 0.3], metallic: 1.0, roughness: 0.15}}
+  - {soort: kubus, naam: Cube, plek: [1.4, 0.6, 1], materiaal: {kleur: [0.7, 0.15, 0.12], roughness: 0.5}}
+  - {soort: licht, naam: Light, plek: [3, -3, 5], energie: 1500}
+  - {soort: camera, naam: Camera, plek: [7, -7, 5], rotatie: [63, 0, 45]}
+
+stappen:
+  - id: tab
+    tekst: tab
+    nieuw: tab.render
+    klaar_als: {properties_tab: RENDER}
+    hint: {na_seconden: 30, tekst: tab_hint}
+
+  - id: eevee
+    tekst: eevee
+    klaar_als: {gerenderd: true}
+    hint: {na_seconden: 30, tekst: eevee_hint}
+
+  - id: cycles
+    tekst: cycles
+    klaar_als: {eigenschap: {pad: scene.render.engine, is: CYCLES}}
+    hint: {na_seconden: 40, tekst: cycles_hint}
+
+  - id: samples
+    tekst: samples
+    klaar_als: {eigenschap: {pad: scene.cycles.samples, kleiner_dan: 65}}
+    hint: {na_seconden: 45, tekst: samples_hint}
+
+  - id: vergelijken
+    tekst: vergelijken
+    klaar_als: {gerenderd: true}
+    hint: {na_seconden: 60, tekst: vergelijken_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    klaar_als:
+      alle:
+        - {eigenschap: {pad: scene.cycles.samples, kleiner_dan: 33}}
+        - {gerenderd: true}
+        - {bestand_bewaard: {extensies: [.png, .jpg, .jpeg]}}
+    hint: {na_seconden: 120, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: eerste render (H27)", hoofdstuk: h27-eerste-render, stap: f12}
+    verdieping:
+      - {titel: "Blender Manual: EEVEE", url: "https://docs.blender.org/manual/en/5.2/render/eevee/index.html"}
+      - {titel: "Blender Manual: Cycles", url: "https://docs.blender.org/manual/en/5.2/render/cycles/index.html"}

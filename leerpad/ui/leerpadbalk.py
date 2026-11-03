@@ -85,6 +85,10 @@ class LEERPAD_HT_balk(bpy.types.Header):
             rij.operator("leerpad.vrij_spelen", text=T("Vrij spelen"), icon='MESH_CUBE')
 
         layout.separator_spacer()
+        if m.interface.menu.get("LEERPAD_MT_export"):
+            sub = layout.row()
+            sub.ui_units_x = 4.5  # anders kapt Blender het label af door het icoon ("Exp...")
+            sub.menu("LEERPAD_MT_export", text="Export", icon='EXPORT')
         sub = layout.row()
         sub.ui_units_x = 3.5
         sub.menu("LEERPAD_MT_taal", text=taal.huidig().upper(), icon='WORLD')
@@ -110,6 +114,18 @@ class LEERPAD_MT_terugblik(bpy.types.Menu):
             for item in stap["verdieping"]:
                 op = layout.operator("wm.url_open", text=item["titel"], icon='URL')
                 op.url = item["url"]
+
+
+class LEERPAD_MT_export(bpy.types.Menu):
+    """Blenders eigen export-vensters. De balk vervangt de Topbar (D-05), dus File ▸ Export is er niet."""
+    bl_label = "Export"
+
+    def draw(self, context):
+        from .. import platform
+        self.layout.operator_context = 'INVOKE_DEFAULT'
+        for item in _motor().interface.menu.get("LEERPAD_MT_export", []):
+            op = self.layout.operator(item["operator"], text=item["tekst"], icon=item.get("icoon", 'NONE'))
+            op.filepath = str(platform.afbeeldingenmap() / item["bestand"])  # meteen de map voor Canvas
 
 
 class LEERPAD_MT_taal(bpy.types.Menu):
@@ -304,7 +320,7 @@ class LEERPAD_OT_demo_esc(bpy.types.Operator):
         return {'PASS_THROUGH'}
 
 
-_klassen = (LEERPAD_HT_balk, LEERPAD_MT_terugblik, LEERPAD_MT_hoofdstukken, LEERPAD_MT_taal, LEERPAD_OT_kies_taal,
+_klassen = (LEERPAD_HT_balk, LEERPAD_MT_terugblik, LEERPAD_MT_hoofdstukken, LEERPAD_MT_taal, LEERPAD_MT_export, LEERPAD_OT_kies_taal,
             LEERPAD_OT_ga_naar, LEERPAD_OT_spring_naar, LEERPAD_OT_voortgangskaart,
             LEERPAD_OT_naam, LEERPAD_OT_demo_esc, *_KNOPPEN)
 
