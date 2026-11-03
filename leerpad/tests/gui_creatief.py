@@ -21,7 +21,6 @@ import bpy  # noqa: E402
 
 import gui_hulp as h  # noqa: E402
 
-PAKKET = Path(__file__).resolve().parents[2] / "ai"
 
 
 def spring(les_id):
@@ -70,7 +69,8 @@ def test():
     m = h.motor()
     ok = yield from h.wacht_tot(lambda: m.modus != "laden", 15)
     h.check("motor gestart", ok)
-    from leerpad.engine import ai_feedback, creatief, voortgang
+    from leerpad.engine import ai_feedback, creatief
+    pakket = ai_feedback.PAKKETMAP / "ai"  # uit de zip als die wordt getest
     eigen_werk = Path(os.environ["LEERPAD_AFBEELDINGEN"]) / "Eigen werk"
     fouten = []
     creatief.print = lambda *a, **k: fouten.append(" ".join(map(str, a)))
@@ -126,8 +126,8 @@ def test():
 
     # --- met het echte model ------------------------------------------------------------------
     resultaten = {}
-    if (PAKKET / "ai.json").exists():
-        os.environ["LEERPAD_AI_MAP"] = str(PAKKET)
+    if (pakket / "ai.json").exists():
+        os.environ["LEERPAD_AI_MAP"] = str(pakket)
         h.check("met pakket: beschikbaar", ai_feedback.beschikbaar()[0], ai_feedback.beschikbaar())
         h.op("creatieve_tip")
         yield 0.3

@@ -358,3 +358,33 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 **Keuze:** H46 leert Decimate, Remesh en Apply, en zegt in de demo dat makers het voor belangrijke figuren ook met de hand doen. Vlakken met de hand overtrekken (snapping, Poly Build) zit er niet in.
 **Reden:** Met de hand retopologiseren vraagt snapping, Poly Build, loop-tools en veel oefentijd, en dat past niet in één hoofdstuk met één nieuw element per stap. Het doel "weet dat te veel vlakken zwaar is en kan dat oplossen" wordt wel gehaald. De link naar de handleiding staat bij Verdieping.
 
+
+### D-70 Creatieve opdracht aan het eind van elk hoofdstuk, alleen formatief
+**Status:** Genomen (op verzoek van Kevin: "alleen formatief", "bouw helemaal af"). Voorlopig: de precieze vorm kan na de eerste playtest veranderen.
+**Keuze:** Na de terugblik volgt een creatieve opdracht met de knoppen Geef me een tip, Herhaal opdracht en Volgend hoofdstuk. Het hoofdstuk is dan al af en de student kan altijd verder. Eerst kijkt de motor naar de scene. Is daar niets mis en is het AI-pakket er, dan kijkt een klein model mee. De tips zijn vaste teksten van een mens, in twee talen, en kunnen ingesproken worden. Het werk wordt bewaard in Afbeeldingen\Blenama4D\Eigen werk.
+**Reden:** Docenten beoordelen elders; dit is voor het eigen leren van de student. Vaste tips kunnen vooraf worden nagelezen, een model dat zelf schrijft niet (gemeten: Gemma 4 E2B gaf onware zinnen). Niets gaat naar de voortgang of de voortgangskaart.
+**Scenariotests:** `draai_gui.ps1` zet `LEERPAD_GEEN_CREATIEF=1`, behalve voor `gui_creatief*`. De hoofdstuktests lopen dus door; `gui_creatief.py` test de hele weg en alle hoofdstukken.
+
+### D-71 Model: imajev 2B, als los pakket, kiest ja of nee en schrijft niets
+**Status:** Voorlopige keuze, op verzoek van Kevin doorgebouwd. Het model blijft Kevins beslissing en is met `ai/ai.json` te vervangen. Dit past de eis "geen live AI-afhankelijkheid" aan: het model is optioneel, lokaal en zonder internet, en alles werkt zonder.
+**Keuze:** imajev 2B Q4_K_M met mmproj (Apache-2.0, samen 1,9 GB), gewone llama-server op de CPU, beeld van 480 x 360 uit de viewport in de kijkrichting van de student en passend om het werk. Elke vraag is één rekenstap. Pas bij een kans op nee van 0,7 of hoger geeft het model een tip.
+**Gemeten op 20 testscènes** (zelf gemaakt, geen studentenwerk; grens gekozen op dezelfde scènes, dus iets te gunstig):
+- Gemma 4 E2B: tip kiezen 29 van 60, gokken ±21, en onware zinnen in eigen tekst.
+- imajev 2B op renders van 720 x 540: 81 van 88 ja/nee-vragen, 17 van 20 tips via vaste regels. imajev 4B: 78 van 88, 16 van 20, en bijna twee keer zo groot.
+- imajev 2B via de echte route: 78 van 88 vragen, 16 van 20 tips; met de controles op de scene erbij 19 van 20 (berekend: materiaal en textuur uit de scene).
+- Op de CPU met 4 threads op een Core Ultra 9 285K: 2,35 s per vraag bij 480 x 360, 5,5 s bij 720 x 540. Piek 2,4 tot 3,0 GB. Een studentenlaptop is nog niet gemeten; daarvoor is `Meet-snelheid.bat`.
+**Niet gekozen:** de grote JEV-modellen (18 en 52 GB), Jevling E2B (eigen llama.cpp-tak nodig, de gewone geeft stil foute kansen), de gesloten Jev van TypeSafe (internet).
+**Open voor Kevin:** advies van de privacyfunctionaris (AI Act bijlage III 3(b), en de kaart van imajev sluit beslissingen over mensen zonder menselijke controle uit).
+
+### D-72 Zelf trainen kan, en is voorlopig niet nodig
+**Status:** Onderzocht (op vraag van Kevin), niet in het product.
+**Gemeten:** Blender maakte 930 renders met de antwoorden uit de bouw, in ongeveer 5 minuten. Kleine laagjes op het gemiddelde van de verborgen toestand van imajev 2B, met alleen numpy getraind in minder dan een minuut, samen 1,1 MB, zonder extra download, met één rekenstap per render in plaats van één per vraag.
+- Op Eevee-renders van 480 x 360: 81 van 88 vragen en 18 van 20 tips (imajev zelf op dezelfde beelden: 80 van 88 en 15 van 20).
+- Op viewport-beelden uit de echte route: 74 van 88 vragen en 14 van 20 tips (imajev zelf: 78 van 88 en 16 van 20). De trainingsbeelden moeten dus lijken op wat het model straks ziet.
+**Reden om het niet te gebruiken:** Op de echte route is het niet beter, en elke opdracht heeft dan een eigen generator nodig. imajev beantwoordt elke nieuwe vraag zonder training.
+**Wanneer wel:** als een echte studentenlaptop te traag blijkt (één rekenstap per tip is tot vijf keer sneller), of als echt studentenwerk tegenvalt. Dan is er eerst een testset van echte renders nodig; die heeft alleen Kevin. De training moet dan ook viewport-beelden gebruiken.
+
+### D-73 De AI-server draait los van Blender en mag nooit iets blokkeren
+**Status:** Genomen.
+**Keuze:** Blender start `llama-server` pas bij de eerste vraag, op lage prioriteit, alleen bereikbaar op 127.0.0.1 en op een vrije poort. Vragen lopen in een eigen thread; de student kan doorwerken. Na 5 minuten zonder vraag gaat het model uit het geheugen. Een job object laat de server ook stoppen als Blender crasht (geen adminrechten nodig). Bij minder dan 3 GB vrij of een fout krijgt de student een vraag om zelf te kijken. Een hangende verbinding wordt opnieuw geprobeerd (gemeten: WinError 10060).
+**Reden:** Geen admin, geen registry, niets buiten de pakketmap en de gebruikersmap. De lesmotor mag nooit afhangen van het model.

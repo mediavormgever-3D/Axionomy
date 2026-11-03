@@ -15,7 +15,6 @@ from statistics import median
 
 sys.path.insert(0, str(Path(__file__).parent))
 import meet_jev  # noqa: E402
-import train_laagje  # noqa: E402
 import train_eenpass  # noqa: E402
 
 meet_jev.POORT = 8795
@@ -29,7 +28,7 @@ def main():
     p.add_argument("--conditie", default="cpu4")
     args = p.parse_args()
     begin = time.monotonic()
-    server = train_laagje.start(args.model, args.conditie, pooling="mean")
+    server = train_eenpass.start(args.model, args.conditie, pooling="mean")
     uit = {"model": args.model, "conditie": args.conditie, "laadtijd_s": round(time.monotonic() - begin, 1)}
     try:
         prompt = meet_jev.rendered(train_eenpass.PROMPT)

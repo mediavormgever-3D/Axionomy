@@ -5,7 +5,9 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Versies
 ## [Onuitgebracht]
 
 ### Toegevoegd
-- `tools/feedback`: testset, meetscripts en rapport voor lokale formatieve AI-feedback op renders. Alleen meetgereedschap; er zit nog niets van in de lessen of de motor.
+- Creatieve opdracht aan het eind van elk hoofdstuk, in twee talen (D-70): zelf iets maken en om een tip vragen. Alleen formatief: het hoofdstuk is al af, de student kan altijd verder en er gaat niets naar de voortgang. Het werk wordt bewaard in Afbeeldingen\Blenama4D\Eigen werk.
+- Optioneel AI-pakket (D-71, D-73): een klein lokaal model kijkt mee en beantwoordt vaste ja/nee-vragen; de tips schreef een mens. Geen internet en geen admin nodig; zonder pakket krijgt de student vragen om zelf te kijken. `Meet-snelheid.bat` meet de snelheid op een laptop.
+- `tools/feedback`: testset, meetscripts en trainscripts (D-72). `docs/06-creatieve-opdracht.md` beschrijft de opzet. Scenariotest `gui_creatief.py`.
 
 ## [0.5.4] – 3-11-2026 – Blok F: simulaties
 

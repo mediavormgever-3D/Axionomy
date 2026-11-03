@@ -12,6 +12,10 @@ import json
 from collections import defaultdict
 from pathlib import Path
 from statistics import median
+import sys
+
+sys.path.insert(0, str(Path(__file__).parent))
+from regels import kies_tip  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2] / "testresultaten" / "feedback"
 TIPS = json.loads((Path(__file__).parent / "tips.json").read_text(encoding="utf-8"))
@@ -92,23 +96,81 @@ def getal(x):
     return f"{x:.1f}".replace(".", ",")
 
 
-rijen_tijd = []
-for naam, label, opm in [("cpu4", "CPU, 4 threads", ""), ("cpu8", "CPU, 8 threads", ""),
-                         ("igpu", "Intel-iGPU", "Andere Blender-test liep mee"), ("gpu_feiten", "RTX 5090", "Geheugen op de kaart niet meegeteld"),
-                         ("cpu4_keuze", "CPU, 4 threads, tip kiezen", "Korter antwoord")]:
-    t = tijden(naam)
-    spanne = f"{getal(t['min'])} tot {getal(t['max'])} s"
-    rijen_tijd.append(f"<tr><th scope=row>{label}</th><td>{getal(t['laad'])} s</td><td>{getal(t['eerste'])} s</td><td>{spanne}</td>"
-                      f"<td>{t['ts']:.0f}</td><td>{t['piek'] / 1024:.1f} GB".replace(".", ",") + f"</td><td class=opm>{opm}</td></tr>")
+GRENS = 0.7
+VRAGEN = json.loads((Path(__file__).parent / "vragen.json").read_text(encoding="utf-8"))
+SCENEOPDRACHTEN = {"materiaal", "textuur"}  # in het product beslissen hier de controles op de scene
 
-rijen_kwaliteit = []
-for naam, label, opm in [("gpu_feiten", "Nederlands, met scènefeiten", "Beste van de vier, maar spreekt zichzelf tegen."),
-                         ("gpu_zonder", "Nederlands, zonder scènefeiten", "Mist armen die er wel zijn."),
-                         ("gpu_en", "Engels, met scènefeiten", "Antwoordt soms in het Nederlands.")]:
-    g, n, s, w, c = past_score(naam)
-    rijen_kwaliteit.append(f"<tr><th scope=row>{label}</th><td>{g} van {n}</td><td>{round(n / 3)}</td><td>{s}</td><td>{w if n > c else '-'}{' van ' + str(c) if n > c else ''}</td><td class=opm>{opm}</td></tr>")
+
+def jev_score(naam, met_scene=False):
+    """(ja/nee goed, vragen, tip goed, tips per scène). Bij met_scene volgen materiaal en textuur uit de scene zelf."""
+    per = defaultdict(dict)
+    for a in laad(naam)["antwoorden"]:
+        if a["soort"] == "vraag":
+            per[a["id"]][a["nummer"]] = a["kansen"]
+    goed, vragen, tip_goed, tips = 0, 0, 0, {}
+    for gid, antwoorden in per.items():
+        soort = gid.split("-")[0]
+        ja = []
+        for i in range(len(antwoorden)):
+            k = antwoorden[i]
+            j = k[1] / max(k[0] + k[1], 1e-9) < GRENS
+            w = VRAGEN[soort]["waar"][gid][i]
+            if w is not None:
+                vragen += 1
+                goed += j == bool(w)
+            ja.append(bool(w) if met_scene and soort in SCENEOPDRACHTEN and w is not None else j)
+        tips[gid] = kies_tip(soort, ja)
+        tip_goed += tips[gid] in TIPS[soort]["goed"][gid]
+    return goed, vragen, tip_goed, tips
+
+
 kg, kn, kk, kw, kc, KEUZES = keuze_score("gpu_keuze")
-rijen_kwaliteit.append(f"<tr><th scope=row>Kiezen uit tips die een mens schreef</th><td>{kg} van {kn}</td><td>{kk}</td><td>-</td><td>{kw} van {kc}</td><td class=opm>Niets verzonnen in de tip, wel vaak de verkeerde tip.</td></tr>")
+g_past, g_n, _, _, _ = past_score("gpu_feiten")
+r2 = jev_score("jev_2b_lm_beeld")
+r4 = jev_score("jev_4b_lm_beeld")
+echt = jev_score("jev_2b_echt_480")
+echt_scene = jev_score("jev_2b_echt_480", met_scene=True)
+eenpass_groot = json.loads((ROOT / "eenpass_imajev-2b_groot.json").read_text(encoding="utf-8"))
+eenpass_klein = json.loads((ROOT / "eenpass_imajev-2b_klein.json").read_text(encoding="utf-8"))
+eenpass_echt = json.loads((ROOT / "eenpass_imajev-2b_viewport.json").read_text(encoding="utf-8"))
+klein = jev_score("jev_2b_lm_klein")
+rijen_route = [
+    f"<tr><th scope=row>Gemma 4 E2B schrijft zelf</th><td>{g_past} van {g_n} (past het)</td><td>-</td><td>tekst</td><td>3,4 GB</td><td class=opm>Onware zinnen, die je vooraf niet kunt nakijken</td></tr>",
+    f"<tr><th scope=row>Gemma 4 E2B kiest uit tips</th><td>-</td><td>{kg} van {kn}</td><td>tekst</td><td>3,4 GB</td><td class=opm>Niets verzonnen, wel vaak de verkeerde tip</td></tr>",
+    f"<tr><th scope=row>imajev 2B op renders</th><td>{r2[0]} van {r2[1]}</td><td>{r2[2]} van 20</td><td>één per vraag</td><td>1,9 GB</td><td class=opm>Beeld van 720 x 540 uit Eevee</td></tr>",
+    f"<tr><th scope=row>imajev 4B op renders</th><td>{r4[0]} van {r4[1]}</td><td>{r4[2]} van 20</td><td>één per vraag</td><td>3,4 GB</td><td class=opm>Niet beter, wel bijna twee keer zo groot</td></tr>",
+    f"<tr><th scope=row>imajev 2B op kleine renders</th><td>{klein[0]} van {klein[1]}</td><td>{klein[2]} van 20</td><td>één per vraag</td><td>1,9 GB</td><td class=opm>Beeld van 480 x 360 uit Eevee</td></tr>",
+    f"<tr><th scope=row>Eigen laagjes op kleine renders</th><td>{eenpass_klein['vragen_goed']} van {eenpass_klein['vragen']}</td><td>{eenpass_klein['tip_goed']} van 20</td><td>één per render</td><td>1,9 GB + 1 MB</td><td class=opm>Zelf getraind op 930 renders uit Blender</td></tr>",
+    f"<tr><th scope=row>Eigen laagjes, echte route</th><td>{eenpass_echt['vragen_goed']} van {eenpass_echt['vragen']}</td><td>{eenpass_echt['tip_goed']} van 20</td><td>één per render</td><td>1,9 GB + 1 MB</td><td class=opm>Getraind op Eevee, getest op viewport-beelden: dat scheelt veel</td></tr>",
+    f"<tr><th scope=row>imajev 2B, echte route</th><td>{echt[0]} van {echt[1]}</td><td>{echt[2]} van 20</td><td>één per vraag</td><td>1,9 GB</td><td class=opm>Viewport-beeld van 480 x 360 in Blender</td></tr>",
+    f"<tr class=keuze><th scope=row>Echte route met scenecontroles</th><td>-</td><td>{echt_scene[2]} van 20</td><td>hoogstens één per vraag</td><td>1,9 GB</td><td class=opm>Materiaal en textuur controleert de scene (berekend)</td></tr>",
+]
+
+
+def tijd_uit(naam):
+    d = laad(naam)
+    eerste = [a for a in d["antwoorden"] if a["herhaling"] == 0][1:]
+    return median(a["duur_s"] for a in eerste), d["na_afloop"]["piek_mb"] / 1024
+
+
+cpu = json.loads((ROOT / "eenpass_cpu_imajev-2b_cpu4.json").read_text(encoding="utf-8"))
+gem4, gem4_p = tijd_uit("cpu4")
+gem8, gem8_p = tijd_uit("cpu8")
+gemi, gemi_p = tijd_uit("igpu")
+gemg, gemg_p = tijd_uit("gpu_feiten")
+vier = laad("jev_4b_cpu4")
+rijen_tijd = [
+    f"<tr class=keuze><th scope=row>imajev 2B, CPU 4 threads, 480 x 360</th><td>{getal(cpu['jev_klein']['mediaan'])} s per vraag</td><td>{getal(cpu['na_afloop']['piek_mb'] / 1024)} GB</td><td class=opm>De instelling in het product</td></tr>",
+    f"<tr><th scope=row>imajev 2B, CPU 4 threads, 720 x 540</th><td>{getal(cpu['jev']['mediaan'])} s per vraag</td><td>{getal(laad('jev_2b_cpu4')['na_afloop']['piek_mb'] / 1024)} GB</td><td class=opm></td></tr>",
+    f"<tr><th scope=row>imajev 4B, CPU 4 threads, 720 x 540</th><td>{getal(sorted(x for a in vier['antwoorden'] for x in a['passen_s'])[12])} s per vraag</td><td>niet gemeten</td><td class=opm>Reeks na één scène afgebroken door een verbindingsfout</td></tr>",
+    f"<tr><th scope=row>Gemma 4 E2B, CPU 4 threads</th><td>{getal(gem4)} s per tekst</td><td>{getal(gem4_p)} GB</td><td class=opm></td></tr>",
+    f"<tr><th scope=row>Gemma 4 E2B, CPU 8 threads</th><td>{getal(gem8)} s per tekst</td><td>{getal(gem8_p)} GB</td><td class=opm></td></tr>",
+    f"<tr><th scope=row>Gemma 4 E2B, Intel-iGPU</th><td>{getal(gemi)} s per tekst</td><td>{getal(gemi_p)} GB</td><td class=opm>Niet sneller dan de CPU; een andere Blender-test liep mee</td></tr>",
+    f"<tr><th scope=row>Gemma 4 E2B, RTX 5090</th><td>{getal(gemg)} s per tekst</td><td>{getal(gemg_p)} GB</td><td class=opm>Geheugen op de kaart niet meegeteld</td></tr>",
+]
+rijen_training = [f"<tr><th scope=row>{naam}</th><td>{e_['vragen_goed']} van {e_['vragen']}</td><td>{e_['tip_goed']} van 20</td><td>{getal(e_['grootte_bytes'] / 1e6)} MB</td><td>{opm}</td></tr>"
+                  for naam, e_, opm in [("Renders 720 x 540", eenpass_groot, "5,5 s op de CPU"), ("Renders 480 x 360", eenpass_klein, "2,35 s op de CPU"),
+                                        ("Viewport 480 x 360", eenpass_echt, "De echte route: niet beter dan imajev zelf")]]
 
 telling = defaultdict(int)
 for soort, _ in OORDEEL.values():
@@ -122,10 +184,7 @@ for g in TESTSET:
     soort, reden = OORDEEL[i]
     beeld = base64.b64encode((ROOT / "testset" / "klein" / f"{i}.jpg").read_bytes()).decode()
     ontbreekt = "; ".join(a.get("ontbreekt") or []) or "niets"
-    lijst = KEUZES[i]
     tipset = TIPS[i.split("-")[0]]
-    raak = sum(k in tipset["goed"][i] for k in lijst)
-    tip_gekozen = tipset["tips"][max(set(lijst), key=lijst.count)]
     kaarten.append(f"""<article class="kaart s-{soort}">
 <img src="data:image/jpeg;base64,{beeld}" alt="Render van testgeval {e(i)}" width=480 height=360 loading=lazy>
 <div class=tekst>
@@ -137,17 +196,18 @@ for g in TESTSET:
 <dt>Model ziet</dt><dd>{e(a.get('wat_ik_zie'))}</dd>
 <dt>Ontbreekt</dt><dd>{e(ontbreekt)}</dd>
 <dt>Tip van model</dt><dd>{e(a.get('tip'))}</dd>
-<dt>Gekozen tip</dt><dd>{e(tip_gekozen)} <span class=raak>{raak} van {len(lijst)} keer de juiste</span></dd>
+<dt>imajev 2B</dt><dd>{e(tipset["tips"][echt[3][i]])} <span class=chip style="font-weight:400">{'juiste tip' if echt[3][i] in tipset["goed"][i] else 'niet de juiste tip'}</span></dd>
 </dl>
 <p class=reden>{e(reden)}</p>
 </div>
 </article>""")
 
 PAGINA = (Path(__file__).parent / "rapport_sjabloon.html").read_text(encoding="utf-8")
-vulling = {"{{TIJD}}": "\n".join(rijen_tijd), "{{KWALITEIT}}": "\n".join(rijen_kwaliteit), "{{KAARTEN}}": "\n".join(kaarten),
+vulling = {"{{TIJD}}": "\n".join(rijen_tijd), "{{ROUTES}}": "\n".join(rijen_route), "{{TRAINING}}": "\n".join(rijen_training), "{{KAARTEN}}": "\n".join(kaarten),
            "{{GOED}}": str(telling["goed"]), "{{ZWAK}}": str(telling["zwak"]), "{{DEELS}}": str(telling["deels"]), "{{FOUT}}": str(telling["fout"]),
-           "{{PAST}}": f"{past_score('gpu_feiten')[0]} van {past_score('gpu_feiten')[1]}", "{{KEUZE}}": f"{kg} van {kn}", "{{KANS}}": str(kk)}
+           "{{KANS}}": str(kk), "{{ECHT_TIP}}": str(echt[2]), "{{SCENE_TIP}}": str(echt_scene[2]), "{{CPU_KLEIN}}": getal(cpu["jev_klein"]["mediaan"]),
+           "{{ALTIJD_JA}}": str(sum(w == 1 for s in VRAGEN.values() for rij in s["waar"].values() for w in rij))}
 for sleutel, waarde in vulling.items():
     PAGINA = PAGINA.replace(sleutel, waarde)
 (ROOT / "rapport.html").write_text(PAGINA, encoding="utf-8")
-print("rapport", round(len(PAGINA) / 1024), "KB", dict(telling), f"keuze {kg}/{kn} kans {kk}")
+print("rapport", round(len(PAGINA) / 1024), "KB", dict(telling), f"keuze {kg}/{kn} kans {kk}; echt {echt[:3]}; met scene {echt_scene[2]}; 2b {r2[:3]}; 4b {r4[:3]}")

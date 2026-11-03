@@ -41,6 +41,7 @@ tr:last-child th, tr:last-child td { border-bottom: 0; }
 thead th { font-size: .78rem; color: var(--zacht); font-weight: 700; letter-spacing: .02em; }
 tbody th { font-weight: 700; }
 td { font-variant-numeric: tabular-nums; }
+tr.keuze th, tr.keuze td { background: var(--goed-bg); }
 .opm { color: var(--zacht); font-size: .88rem; }
 .voet { font-size: .9rem; color: var(--zacht); margin-top: 10px; }
 .teller { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
@@ -58,7 +59,6 @@ td { font-variant-numeric: tabular-nums; }
 dl { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 3px 10px; margin: 0 0 10px; font-size: .92rem; }
 dt { color: var(--zacht); }
 dd { margin: 0; }
-.raak { color: var(--zacht); font-size: .84rem; white-space: nowrap; }
 .reden { font-weight: 700; font-size: .92rem; margin: 0; }
 @media (max-width: 720px) {
   .kaart { grid-template-columns: minmax(0, 1fr); }
@@ -70,80 +70,77 @@ dd { margin: 0; }
 <main class="pagina">
 
 <header>
-<p class="meta">Blenama4D · gemeten op 3 november 2026 · Gemma 4 E2B Q4_0 met llama.cpp b12068</p>
+<p class="meta">Blenama4D · gemeten op 3 november 2026 · Core Ultra 9 285K, RTX 5090 · llama.cpp b12068</p>
 <h1>Feedbackmeting Blenama4D</h1>
-<p class="intro">Kan een klein model op de laptop een student helpen door naar de render te kijken? Alleen formatief: geen cijfer, geen invloed op de voortgang. Ik mat Gemma 4 E2B op 20 testscènes. De kleine Jev-modellen staan hieronder ook, maar die zijn nog niet gemeten.</p>
+<p class="intro">Kan een klein model op de laptop een student helpen door naar het werk te kijken? Ja, als het geen tekst schrijft maar vaste vragen beantwoordt. Zo is het nu ingebouwd in de creatieve opdracht, als los en optioneel pakket. Alleen formatief: geen cijfer, geen invloed op de voortgang.</p>
 </header>
 
 <section>
 <h2>Uitkomst</h2>
 <ul class="uitkomst">
-<li><span class="label">[ZEKER] gemeten</span><div>Op deze werkplek is snelheid geen probleem: een nieuwe render duurt op de CPU met 4 threads 12 à 13 seconden. Op een echte studentenlaptop is dit nog niet gemeten.</div></li>
-<li><span class="label">[ZEKER] gemeten</span><div>Het oordeel van Gemma is zwak. Bij de vraag of het werk past, klopt {{PAST}} antwoorden. Bij het kiezen van de juiste tip klopt {{KEUZE}}, terwijl gokken er ongeveer {{KANS}} zou halen.</div></li>
-<li><span class="label">[WAARSCHIJNLIJK] mijn lezing</span><div>Van de 20 geschreven antwoorden zijn er {{GOED}} bruikbaar en {{FOUT}} misleidend. Zo zegt het model bij een houten kist op tegels dat er nog geen textuur op zit.</div></li>
-<li><span class="label">[WAARSCHIJNLIJK] niet gemeten</span><div>Een klein Jev-model past beter bij dit doel. Het schrijft geen tekst maar beantwoordt vaste vragen met een kans. De student leest dan alleen tips die jij hebt goedgekeurd.</div></li>
+<li><span class="label">[ZEKER] gemeten</span><div>Met imajev 2B via de echte route, dus in Blender en op de CPU, kiezen vaste regels {{ECHT_TIP}} van de 20 keer de juiste tip. Met de controles op de scene erbij is dat {{SCENE_TIP}} van de 20. Gemma koos 29 van de 60 keer goed, en gokken haalt ongeveer {{KANS}}.</div></li>
+<li><span class="label">[ZEKER] gemeten</span><div>Op deze werkplek kost een vraag op de CPU met 4 threads {{CPU_KLEIN}} seconden, bij een klein beeld van 480 x 360. Een tip kost één tot vijf vragen. Laden duurt ongeveer 3 seconden, het geheugen piekt op 2,4 tot 3,0 GB.</div></li>
+<li><span class="label">[GISWERK] niet gemeten</span><div>Een studentenlaptop is twee à drie keer zo traag: 5 tot 7 seconden per vraag. Meet dit met Meet-snelheid.bat in het AI-pakket; het kost een minuut.</div></li>
+<li><span class="label">[WAARSCHIJNLIJK] proef</span><div>Zelf trainen kan: Blender maakte 930 renders en kleine laagjes van samen 1 MB leerden daarvan, met één rekenstap per render. Op renders is dat beter dan imajev zelf, maar op beelden uit de echte route niet. Voorlopig is het dus niet ingebouwd.</div></li>
+<li><span class="label">[ONBEKEND]</span><div>Alle scènes komen uit mijn eigen script en de grens koos ik op dezelfde scènes. Echt studentenwerk kan duidelijk lager uitvallen. Dat is de belangrijkste volgende meting.</div></li>
 </ul>
 </section>
 
 <section>
-<h2>Drie routes</h2>
+<h2>Alle routes naast elkaar</h2>
 <div class="schuif"><table>
-<thead><tr><th scope="col">Route</th><th scope="col">Wat de student leest</th><th scope="col">Extra download</th><th scope="col">Risico</th><th scope="col">Stand</th></tr></thead>
+<thead><tr><th scope="col">Route</th><th scope="col">Ja/nee goed</th><th scope="col">Juiste tip</th><th scope="col">Stappen per render</th><th scope="col">Download</th><th scope="col">Opmerking</th></tr></thead>
 <tbody>
-<tr><th scope="row">A. Gemma schrijft zelf</th><td>Tekst van het model</td><td>3,4 GB</td><td>Onware zinnen, die je vooraf niet kunt nakijken</td><td>Gemeten</td></tr>
-<tr><th scope="row">B. Jev-model kiest</th><td>Tip die jij schreef, in eigen stem in te spreken</td><td>1,8 of 3,2 GB</td><td>Verkeerde tip, onbekend hoe vaak op 3D-renders</td><td>Nog niet gemeten</td></tr>
-<tr><th scope="row">C. Alleen scènecontrole</th><td>Tip die jij schreef</td><td>Geen</td><td>Geen oordeel over hoe het eruitziet</td><td>Niet gebouwd</td></tr>
+{{ROUTES}}
 </tbody></table></div>
-<p class="voet">Veel van wat misging kan Blender zelf vaststellen: welke objecten er zijn, of ze een materiaal hebben, of delen elkaar raken. Route C vangt dat zonder model. Routes B en C zijn ook samen te gebruiken.</p>
+<p class="voet">Bij gokken klopt ongeveer 35% van de tips, en altijd ja zeggen geeft {{ALTIJD_JA}} van de 88 ja/nee-vragen goed. Gemma schrijft of kiest zelf; bij imajev kiezen vaste regels de tip uit de ja/nee-antwoorden. De groene rij is de route in het product.</p>
 </section>
 
 <section>
 <h2>Snelheid en geheugen</h2>
 <div class="schuif"><table>
-<thead><tr><th scope="col">Waar</th><th scope="col">Laden</th><th scope="col">Eerste beeld</th><th scope="col">Volgende beelden</th><th scope="col">Tokens/s</th><th scope="col">Piek werkgeheugen</th><th scope="col">Opmerking</th></tr></thead>
+<thead><tr><th scope="col">Waar</th><th scope="col">Eén antwoord</th><th scope="col">Piek werkgeheugen</th><th scope="col">Opmerking</th></tr></thead>
 <tbody>
 {{TIJD}}
 </tbody></table></div>
-<p class="voet">Werkplek: Core Ultra 9 285K met 95 GB werkgeheugen. Herhalingen met hetzelfde beeld tellen niet mee, want die komen uit de cache. Een studentenlaptop is trager; twee à drie keer zo traag is <strong>[giswerk]</strong>. De iGPU-reeks draaide terwijl een Blender-test van de andere sessie liep, dus dat getal valt op een rustige machine mogelijk beter uit. Reken Blender zelf er nog bij op het werkgeheugen: op 8 GB wordt dat krap, op 16 GB waarschijnlijk niet.</p>
+<p class="voet">Bij imajev is de tijd per vraag. Het model hergebruikt het beeld niet tussen vragen, dus elke vraag is een volledige rekenstap. Een eerste antwoord na het starten kost ongeveer 3 seconden extra. Reken Blender zelf er nog bij op het werkgeheugen; bij minder dan 3 GB vrij start het model niet en kijkt de student zelf.</p>
 </section>
 
 <section>
-<h2>Kwaliteit per variant</h2>
+<h2>Zelf trainen</h2>
+<p>Blender maakte in ongeveer 5 minuten 930 renders met variatie in vorm, kleur, licht en kijkrichting. Omdat het script zelf bouwt, weet het van elke render het juiste antwoord. Daarmee trainde ik per vraag een klein laagje bovenop imajev 2B, met alleen numpy, zonder extra download, in minder dan een minuut.</p>
 <div class="schuif"><table>
-<thead><tr><th scope="col">Variant</th><th scope="col">Goed</th><th scope="col">Bij gokken</th><th scope="col">Ja en nee verwisseld</th><th scope="col">Wisselt per herhaling</th><th scope="col">Opmerking</th></tr></thead>
+<thead><tr><th scope="col">Getest op</th><th scope="col">Ja/nee goed</th><th scope="col">Juiste tip</th><th scope="col">Laagjes samen</th><th scope="col">Eén render kost</th></tr></thead>
 <tbody>
-{{KWALITEIT}}
+{{TRAINING}}
 </tbody></table></div>
-<p class="voet">De juiste antwoorden heb ik zelf vastgelegd. De testscènes komen uit een script en zijn geen echt studentenwerk. Twintig gevallen is weinig: deze getallen wijzen een richting aan, meer niet.</p>
+<p class="voet">De laagjes leerden van Eevee-renders en zakken op viewport-beelden: de trainingsbeelden moeten dus lijken op wat het model straks ziet. Dat is op te lossen door ook de training met viewport-beelden te doen. Ik heb het nog niet ingebouwd: elke opdracht heeft dan een eigen generator nodig, terwijl imajev elke nieuwe vraag zonder training aankan. Het wordt interessant als een laptop te traag blijkt, want één rekenstap per tip is tot vijf keer sneller, of als echt studentenwerk tegenvalt. Dan heb je eerst een testset van echte renders nodig, en die kun alleen jij verzamelen.</p>
 </section>
 
 <section>
 <h2>Jev voor beelden</h2>
-<p>Jev-modellen krijgen een beeld en een getypeerde vraag: ja of nee, een keuze uit opties, of een score. Ze geven in één rekenstap een kans per antwoord en schrijven geen zinnen. Daarmee vervalt de verzonnen tekst. Of het oordeel ook beter is, moet de meting laten zien: het model moet duidelijk boven de {{KEUZE}} van Gemma uitkomen. De grote versies passen niet op een laptop; de kleine misschien wel.</p>
+<p>Jev-modellen krijgen een beeld en een getypeerde vraag, en geven in één rekenstap een kans per antwoord. Ze schrijven geen zinnen. Daardoor kan het model niets onwaars tegen de student zeggen; het ergste is een verkeerde vaste tip.</p>
 <div class="schuif"><table>
 <thead><tr><th scope="col">Model</th><th scope="col">Grootte</th><th scope="col">Draait op</th><th scope="col">Voor ons</th></tr></thead>
 <tbody>
-<tr><th scope="row"><a href="https://huggingface.co/mindchain/imajev-2b-GGUF">imajev 2B</a></th><td>1,19 + 0,64 GB</td><td>Gewone llama-server</td><td>Meten</td></tr>
-<tr><th scope="row"><a href="https://huggingface.co/mindchain/imajev-4b-GGUF">imajev 4B</a></th><td>2,52 + 0,64 GB</td><td>Gewone llama-server</td><td>Meten</td></tr>
+<tr><th scope="row"><a href="https://huggingface.co/mindchain/imajev-2b-GGUF">imajev 2B</a></th><td>1,27 + 0,67 GB</td><td>Gewone llama-server</td><td>Gekozen</td></tr>
+<tr><th scope="row"><a href="https://huggingface.co/mindchain/imajev-4b-GGUF">imajev 4B</a></th><td>2,71 + 0,67 GB</td><td>Gewone llama-server; 8 s per vraag bij 720 x 540</td><td>Niet beter op onze scènes</td></tr>
 <tr><th scope="row"><a href="https://huggingface.co/BricksDisplay/jevling-e2b-v1-GGUF">Jevling E2B</a></th><td>3,44 + 0,56 GB</td><td>Eigen llama.cpp-tak; de gewone geeft stil foute kansen</td><td>Overslaan</td></tr>
-<tr><th scope="row"><a href="https://huggingface.co/sidman007/jev-vlm-4b-lite-gguf">jev-vlm 4B lite</a></th><td>2,7 + 0,68 GB</td><td>llama-server; getraind op documenten, bonnen en grafieken</td><td>Overslaan</td></tr>
 <tr><th scope="row"><a href="https://huggingface.co/autotrust/JEV-9B">JEV-9B</a></th><td>±18 GB</td><td>vLLM, gemeten op een B200-kaart</td><td>Te groot</td></tr>
 <tr><th scope="row"><a href="https://huggingface.co/autotrust/JEV-27B-VL">JEV-27B-VL</a></th><td>±52 GB</td><td>Kaart vraagt een GPU met 80 GB</td><td>Te groot</td></tr>
 </tbody></table></div>
-<p class="voet">Op <a href="https://benchmarkheaven.com/image-jev-bench">ImageJevBench</a> scoort imajev 4B 68,0 en een model op basis van Gemma 4 E2B 47,3; Jev 1.13 zelf 72,4. Die test gaat over schermafdrukken, bonnen en grafieken, niet over 3D-renders van beginners, en ik heb de ranglijst niet zelf nagerekend.</p>
-<p><strong>Wat nog onzeker is.</strong> De modelkaarten noemen geen CPU-snelheid. De modellen werken in het Engels; dat hoeft de student niet te merken, omdat de vragen verborgen blijven en de tips uit onze eigen teksten komen. De GGUF-bestanden zijn omzettingen door een derde, en het is niet gedocumenteerd of de kleinere versies even goed oordelen. De Jev van TypeSafe zelf is volgens de bronnen die ik vond gesloten en een gehoste dienst <strong>[waarschijnlijk]</strong>; die valt dan af door de eis dat er geen internet nodig is.</p>
-<p><strong>Licentie en gebruik.</strong> imajev en het basismodel staan onder Apache-2.0, en de maker meldt dat er geen uitvoer van Jev zelf in de training zit. De kaart van imajev 2B sluit beslissingen over mensen zonder menselijke controle uit. Een tip is geen beslissing over de student, maar neem dit wel mee in je vraag aan de privacyfunctionaris.</p>
-<p><strong>Wat ik zou uitzetten.</strong> Deze modellen kunnen ook een score geven. Die zou ik niet gebruiken, want voor een student leest dat als een cijfer.</p>
+<p class="voet">Op <a href="https://benchmarkheaven.com/image-jev-bench">ImageJevBench</a> scoort imajev 4B 68,0 en een model op basis van Gemma 4 E2B 47,3. Die test gaat over schermafdrukken en bonnen. Het getrainde beslislaagje zit niet in de GGUF, maar op onze scènes gaf de gewone route dezelfde uitkomst als het laagje (gemeten). imajev en het basismodel staan onder Apache-2.0. De kaart van imajev 2B sluit beslissingen over mensen zonder menselijke controle uit; neem dat mee in je vraag aan de privacyfunctionaris.</p>
 </section>
 
 <section>
-<h2>Elke render met het antwoord</h2>
-<p>Het antwoord is de eerste herhaling van de variant Nederlands met scènefeiten. Het oordeel bovenaan de kaart is mijn lezing; kijk vooral of jij het ermee eens bent.</p>
+<h2>Elke render met de antwoorden</h2>
+<p>Per scène: wat Gemma zelf schreef met mijn lezing daarvan, en welke vaste tip er met imajev uitkomt via de echte route. Kijk vooral of jij het eens bent.</p>
 <div class="teller">
 <span class="chip c-goed">{{GOED}} bruikbaar</span>
 <span class="chip c-zwak">{{ZWAK}} klopt, zwakke tip</span>
 <span class="chip c-deels">{{DEELS}} deels onwaar</span>
 <span class="chip c-fout">{{FOUT}} misleidend</span>
+<span class="opm">bij de tekst van Gemma</span>
 </div>
 <div class="kaarten">
 {{KAARTEN}}

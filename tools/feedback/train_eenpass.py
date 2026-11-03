@@ -11,8 +11,11 @@ De 20 testscènes doen niet mee aan de training.
 import argparse
 import base64
 import json
+import subprocess
 import sys
 import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 import numpy
@@ -20,16 +23,66 @@ import numpy
 sys.path.insert(0, str(Path(__file__).parent))
 import meet_jev  # noqa: E402
 from regels import kies_tip  # noqa: E402
-import train_laagje  # noqa: E402
 
+meet_jev.POORT = 8794  # los van een meting die tegelijk loopt
 ROOT = meet_jev.ROOT
 VRAGEN = meet_jev.VRAGEN
-TIPS = train_laagje.TIPS
+TIPS = json.loads((Path(__file__).parent / "tips.json").read_text(encoding="utf-8"))
 PROMPT = "Inspect the image."
 
 
-def verzamel(model, conditie, map_test, map_train):
-    bestand = ROOT / f"eenpass_{model}{'_klein' if 'klein' in map_train else ''}.npz"
+def start(model, conditie, pooling="last"):
+    map_ = ROOT / model
+    uitvoer, opties = meet_jev.CONDITIES[conditie]
+    logboek = open(ROOT / "server_train.log", "w", encoding="utf-8")
+    server = subprocess.Popen([str(ROOT / uitvoer / "llama-server.exe"), "-m", str(map_ / f"{model}-Q4_K_M.gguf"), "--mmproj", str(map_ / f"{model}-mmproj-f16.gguf"),
+                               "--host", "127.0.0.1", "--port", str(meet_jev.POORT), "-c", "4096", "-np", "1", "--embeddings", "--pooling", pooling, "-ub", "2048", *opties],
+                              stdout=logboek, stderr=subprocess.STDOUT, creationflags=meet_jev.LAAG | meet_jev.GEEN_VENSTER)
+    for _ in range(600):
+        try:
+            with urllib.request.urlopen(f"http://127.0.0.1:{meet_jev.POORT}/health", timeout=2) as r:
+                if r.status == 200:
+                    break
+        except (urllib.error.URLError, ConnectionError, TimeoutError):
+            pass
+        time.sleep(0.5)
+    with urllib.request.urlopen(f"http://127.0.0.1:{meet_jev.POORT}/props", timeout=10) as r:
+        meet_jev.MARKER = json.load(r)["media_marker"]
+    return server
+
+
+def fit(X, y, startlogit, lam, stappen=25):
+    """Newton op logloss + lam/2 |d|^2 met de bestaande logit als vaste start; de laatste kolom van X is de constante."""
+    d = numpy.zeros(X.shape[1])
+    straf = numpy.full(X.shape[1], lam)
+    straf[-1] = 1e-6
+    for _ in range(stappen):
+        z = startlogit + X @ d
+        p = 1 / (1 + numpy.exp(-z))
+        gewicht = numpy.maximum(p * (1 - p), 1e-6)
+        grad = X.T @ (p - y) + straf * d
+        H = (X * gewicht[:, None]).T @ X + numpy.diag(straf)
+        stap = numpy.linalg.solve(H, grad)
+        d -= stap
+        if numpy.abs(stap).max() < 1e-5:
+            break
+    return d
+
+
+def logloss(y, z):
+    z = numpy.clip(z, -30, 30)
+    return float(numpy.mean(numpy.logaddexp(0, -z) * y + numpy.logaddexp(0, z) * (1 - y)))
+
+
+def rangorde(y, z):
+    pos, neg = z[y == 1], z[y == 0]
+    if not len(pos) or not len(neg):
+        return float("nan")
+    return float(((pos[:, None] > neg[None, :]).sum() + 0.5 * (pos[:, None] == neg[None, :]).sum()) / (len(pos) * len(neg)))
+
+
+def verzamel(model, conditie, map_test, map_train, naam):
+    bestand = ROOT / f"eenpass_{model}{naam}.npz"
     train = json.loads((ROOT / "trainset" / "trainset.json").read_text(encoding="utf-8"))
     test = json.loads((ROOT / "testset" / "testset.json").read_text(encoding="utf-8"))
     werk = [(g["id"], ROOT / map_train / g["render"]) for g in train] + [(g["id"], ROOT / map_test / g["render"]) for g in test]
@@ -38,7 +91,7 @@ def verzamel(model, conditie, map_test, map_train):
         namen = json.loads(str(d["namen"]))
         if namen == [w[0] for w in werk]:
             return d["X"], train, test
-    server = train_laagje.start(model, conditie, pooling="mean")
+    server = start(model, conditie, pooling="mean")
     begin = time.monotonic()
     X = []
     try:
@@ -58,8 +111,7 @@ def verzamel(model, conditie, map_test, map_train):
 
 
 def fit_vraag(F, y, lam):
-    start = numpy.zeros(len(y))
-    return train_laagje.fit(F, y, start, lam)
+    return fit(F, y, numpy.zeros(len(y)), lam)
 
 
 def main():
@@ -69,8 +121,9 @@ def main():
     p.add_argument("--dim", type=int, default=128)
     p.add_argument("--map-test", default="testset/jev")
     p.add_argument("--map-train", default="trainset")
+    p.add_argument("--naam", default="", help="achtervoegsel van de uitvoerbestanden, bijv. _klein")
     args = p.parse_args()
-    X, train, test = verzamel(args.model, args.conditie, args.map_test, args.map_train)
+    X, train, test = verzamel(args.model, args.conditie, args.map_test, args.map_train, args.naam)
     n = len(train)
     gem = X[:n].mean(0)
     _, _, vt = numpy.linalg.svd(X[:n] - gem, full_matrices=False)
@@ -97,7 +150,7 @@ def main():
                     continue
                 d = fit_vraag(Ft[a], w[a], lam)
                 z = Ft[b] @ d
-                fout += train_laagje.logloss(w[b], z) * b.sum()
+                fout += logloss(w[b], z) * b.sum()
                 raak += int(((z > 0) == (w[b] == 1)).sum())
                 tel += int(b.sum())
         print(f"  sterkte {lam:>6}: controlefout {fout / tel:.4f}, goed {raak}/{tel}", flush=True)
@@ -143,13 +196,13 @@ def main():
         if not raak:
             fouten.append(g["id"])
         regels_uit.append({"id": g["id"], "ja": ja, "oordeel": oordeel, "tip": tip})
-    rang = train_laagje.rangorde(numpy.array(alle_y), numpy.array(alle_z))
+    rang = rangorde(numpy.array(alle_y), numpy.array(alle_z))
     print(f"één rekenstap, sterkte {lam}: vragen {goed}/{totaal}  rangorde {rang:.2f}  oordeel {oordeel_goed}/{len(test)}  verwisseld {swap}  tip {tip_goed}/{len(test)}  verkeerd: {','.join(fouten)}", flush=True)
     print("per opdracht", per_soort, flush=True)
     grootte = (basis.size + gem.size + sum(v.size for v in koppen.values())) * 4
     uit = {"model": args.model, "dim": args.dim, "sterkte": lam, "vragen_goed": goed, "vragen": totaal, "rangorde": round(rang, 3), "oordeel_goed": oordeel_goed, "scenes": len(test),
            "verwisseld": swap, "tip_goed": tip_goed, "tip_fout": fouten, "per_opdracht": per_soort, "grootte_bytes": grootte, "antwoorden": regels_uit, "trainrenders": n}
-    (ROOT / f"eenpass_{args.model}{'_klein' if 'klein' in args.map_train else ''}.json").write_text(json.dumps(uit, ensure_ascii=False, indent=1), encoding="utf-8")
+    (ROOT / f"eenpass_{args.model}{args.naam}.json").write_text(json.dumps(uit, ensure_ascii=False, indent=1), encoding="utf-8")
     print("KLAAR, laagjes samen", round(grootte / 1e6, 2), "MB", flush=True)
 
 

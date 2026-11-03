@@ -1,0 +1,13 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: begin
+controles:
+- id: deeltjes
+  scene:
+    deeltjes: {}
+- id: speel
+  scene:
+    eigenschap:
+      pad: scene.frame_current
+      groter_dan: 15
+- id: zichtbaar
+  beeld: Are there many small particles visible in the image?

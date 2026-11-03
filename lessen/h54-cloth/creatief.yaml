@@ -1,0 +1,16 @@
+# Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
+scene: begin
+controles:
+- id: doek
+  scene:
+    modifiers:
+      soort: CLOTH
+- id: botsing
+  scene:
+    modifiers:
+      soort: COLLISION
+- id: speel
+  scene:
+    eigenschap:
+      pad: scene.frame_current
+      groter_dan: 30
