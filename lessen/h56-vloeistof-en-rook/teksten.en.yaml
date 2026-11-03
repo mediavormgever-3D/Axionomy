@@ -1,0 +1,90 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Liquid and Smoke
+  leerdoel: You can make smoke or a liquid in a few clicks with Quick Effects, you know what a domain is, and you know that a higher resolution is nicer and much slower.
+_links:
+  "Nog eens: Particles (H55)": "Again: Particles (H55)"
+  "Blender Manual: Fluid": "Blender Manual: Fluid"
+  "Blender Manual: Quick Effects": "Blender Manual: Quick Effects"
+
+demo:
+  - "Smoke and water move in a way you could never animate by hand."
+  - "Blender divides space into small blocks and calculates for each block what happens. That looks great, but it's also the heaviest thing your PC can do."
+
+rook:
+  waarom:
+    - "Quick Effects sets up everything for you in one go: the source, the space around it and a material."
+  hoe:
+    - "Click the cube. Right-click in the viewport and choose Quick Smoke."
+rook_hint:
+  - "Is the cube orange? Point in the viewport, right-click and click Quick Smoke. A bigger block appears around it: the Smoke Domain."
+
+afspelen:
+  waarom:
+    - "The big block is the domain: the space where the smoke may exist. Blender doesn't calculate outside of it. It can be slow, and that's normal: each frame builds on the previous one."
+  hoe:
+    - "Point in the viewport and press the spacebar. Let it run until dark smoke rises."
+afspelen_hint:
+  - "The mouse has to be in the viewport. Smoke starts small; give it a few seconds."
+
+terug:
+  waarom:
+    - "Back to the start, because we're going to change the setting that makes the difference."
+  hoe:
+    - "Press the spacebar to stop, and then Shift and the left arrow."
+terug_hint:
+  - "First the spacebar, then hold Shift and press the left arrow."
+
+resolutie:
+  waarom:
+    - "The space is divided into blocks. Resolution Divisions is how many fit on the long side. Higher is nicer, but also much slower: twice as high means about eight times as many blocks."
+  hoe:
+    - "Click the big block, Smoke Domain. Open the Physics tab and set Resolution Divisions to 48."
+resolutie_hint:
+  - "You can also choose Smoke Domain in the Outliner. The Resolution Divisions field is in the Settings block, at the top of the Physics tab."
+
+vloeistof:
+  waarom:
+    - "Water works the same way, also with a domain around the source."
+  hoe:
+    - "The scene is empty again. Click the cube, right-click in the viewport and choose Quick Liquid."
+vloeistof_hint:
+  - "First click the cube. Right-click in the viewport, and click Quick Liquid."
+
+water:
+  waarom:
+    - "Blender has set the view to Wireframe by itself, so that you can see the drops."
+  hoe:
+    - "Press the spacebar. The water falls out of the cube and fills the domain from below."
+water_hint:
+  - "The mouse has to be in the viewport. The cube is now the source, and the dots are the water. Give it a moment."
+
+eindopdracht:
+  waarom:
+    - "Final task! You choose: smoke or water."
+  hoe:
+    - "Click the ball and give it a Quick Smoke or a Quick Liquid. Play until at least frame 15."
+eindopdracht_hint:
+  - "Click the ball, right-click in the viewport, and choose one of the two. Then the spacebar. Is it slow? Let it run calmly."
+
+terugblik:
+  waarom:
+    - "Well done! With this the learning phase on simulations is done."
+    - "Quick Effects makes smoke and liquid in a few clicks. The domain is the space where it calculates, and Resolution Divisions decides how fine. It only really looks right in a render. Big simulations are first calculated all the way through once; that's called baking."
+  hoe:
+    - "Click Next."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: let smoke come out of a chimney, or water out of a bucket. This does not count, it is for practice."
+  hoe:
+    - "Build the thing it comes out of, and use Quick Smoke or Quick Liquid. Keep the resolution low, or it gets very slow."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_effect:
+  - "You have no smoke or water yet. Select your shape and choose a Quick Effect in the Object menu."
+creatief_speel:
+  - "You have not played it yet. Press the spacebar and look at it in Material Preview."
+creatief_af:
+  - "You have a domain and a source. Raise the resolution a little: nicer, but do you notice how much slower it gets?"

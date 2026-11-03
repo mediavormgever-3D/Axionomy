@@ -1,0 +1,74 @@
+id: h54-cloth
+nummer: 54
+titel: Cloth
+leerdoel: Je kunt een vlak als stof laten vallen met Cloth, en andere objecten meedoen met Collision, zodat de stof eroverheen plooit.
+vereist: [h53-rigid-body]
+demo: demo.py
+uit: [editor.shader, editor.uv, editor.graph, editor.geometrie]
+render: {eind_frame: 120}
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [10, 10, 0.1], plek: [0, 0, -0.05]}
+  - {soort: bol, naam: Ball, plek: [0, 0, 1]}
+  - {soort: doek, naam: Doek, plek: [0, 0, 3]}
+
+stappen:
+  - id: cloth
+    tekst: cloth
+    vereist_scene: {bestaat: {object: Doek}}
+    klaar_als: {modifier: {object: Doek, soort: CLOTH}}
+    hint: {na_seconden: 40, tekst: cloth_hint}
+
+  - id: vallen
+    tekst: vallen
+    vereist_scene: {bestaat: {object: Doek}}
+    klaar_als:
+      alle:
+        - {eigenschap: {pad: scene.frame_current, groter_dan: 15}}
+        - {simulatie_vervormd: {object: Doek, minimaal: 0.5}}
+    hint: {na_seconden: 30, tekst: vallen_hint}
+
+  - id: terug
+    tekst: terug
+    klaar_als: {eigenschap: {pad: scene.frame_current, kleiner_dan: 3}}
+    hint: {na_seconden: 30, tekst: terug_hint}
+
+  - id: collision
+    tekst: collision
+    vereist_scene: {bestaat: {object: Ball}}
+    klaar_als: {modifier: {object: Ball, soort: COLLISION}}
+    hint: {na_seconden: 40, tekst: collision_hint}
+
+  - id: plooien
+    tekst: plooien
+    vereist_scene: {bestaat: {object: Doek}}
+    klaar_als:
+      alle:
+        - {eigenschap: {pad: scene.frame_current, groter_dan: 40}}
+        - {mesh_hoogste: {object: Doek, minimaal: 1.5}}
+    hint: {na_seconden: 60, tekst: plooien_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    nieuwe_scene: true
+    beginbeeld: true
+    scene_erbij:
+      - {soort: kubus, naam: Kist, plek: [0, 1.6, 0.7], schaal: [0.7, 0.6, 0.7]}
+    vereist_scene: {bestaat: {object: Doek}}
+    klaar_als:
+      alle:
+        - {modifier: {object: Doek, soort: CLOTH}}
+        - {modifier: {object: Ball, soort: COLLISION}}
+        - {modifier: {object: Kist, soort: COLLISION}}
+        - {eigenschap: {pad: scene.frame_current, groter_dan: 40}}
+        - {mesh_hoogste: {object: Doek, minimaal: 1.3}}
+    hint: {na_seconden: 120, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: Rigid Body (H53)", hoofdstuk: h53-rigid-body, stap: actief}
+    verdieping:
+      - {titel: "Blender Manual: Cloth", url: "https://docs.blender.org/manual/en/5.2/physics/cloth/index.html"}

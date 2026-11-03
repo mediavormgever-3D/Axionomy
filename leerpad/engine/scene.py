@@ -12,6 +12,10 @@ def maak_leeg(instellingen_terug=True):
     """Alle objecten, losse meshes en collections weg; de fabrieksscene heeft een kubus, camera,
     lamp en een collection "Collection". Instellingen die een vorig hoofdstuk kan hebben veranderd
     (3D Cursor, pivot, oriëntatie) gaan terug naar de fabrieksstand."""
+    if bpy.context.screen is not None and bpy.context.screen.is_animation_playing:
+        bpy.ops.screen.animation_cancel(restore_frame=False)  # een nieuwe simulatie moet op frame 1 beginnen
+    if bpy.context.scene.rigidbody_world is not None:  # anders blijft de vorige simulatie meerekenen
+        bpy.ops.rigidbody.world_remove()
     for obj in list(bpy.data.objects):
         bpy.data.objects.remove(obj)
     for mesh in list(bpy.data.meshes):
@@ -19,7 +23,8 @@ def maak_leeg(instellingen_terug=True):
             bpy.data.meshes.remove(mesh)
     for collection in list(bpy.data.collections):
         bpy.data.collections.remove(collection)
-    for soort in (bpy.data.cameras, bpy.data.lights, bpy.data.actions, bpy.data.materials):
+    for soort in (bpy.data.cameras, bpy.data.lights, bpy.data.actions, bpy.data.materials, bpy.data.curves,
+                  bpy.data.armatures, bpy.data.node_groups, bpy.data.particles):
         for blok in list(soort):
             if blok.users == 0:
                 soort.remove(blok)
@@ -108,6 +113,15 @@ def maak_klei(naam, plek=(0.0, 0.0, 0.0), onderverdeling=5, bobbels=False):
         for vertex in bm.verts if bobbels else ():
             x, y, z = vertex.co
             vertex.co *= 1.0 + 0.18 * math.sin(3.1 * x) * math.sin(2.7 * y) + 0.1 * math.sin(5.3 * z + x)
+        for vlak in bm.faces:
+            vlak.smooth = True
+    return _maak_mesh(naam, plek, bouw)
+
+
+def maak_doek(naam, plek=(0.0, 0.0, 0.0), delen=40, grootte=4.0):
+    """Een vierkant vlak met genoeg punten om te kunnen plooien (H54)."""
+    def bouw(bm):
+        bmesh.ops.create_grid(bm, x_segments=delen, y_segments=delen, size=grootte / 2.0)
         for vlak in bm.faces:
             vlak.smooth = True
     return _maak_mesh(naam, plek, bouw)
@@ -209,6 +223,8 @@ def bouw_beginscene(les, instellingen_terug=True, erbij=None):
             obj = maak_bol(item["naam"], plek)
         elif item["soort"] == "buis":
             obj = maak_buis(item["naam"], plek)
+        elif item["soort"] == "doek":
+            obj = maak_doek(item["naam"], plek)
         elif item["soort"] == "klei":
             obj = maak_klei(item["naam"], plek, item.get("onderverdeling", 5), item.get("bobbels", False))
         elif item["soort"] == "camera":
@@ -232,6 +248,8 @@ def bouw_beginscene(les, instellingen_terug=True, erbij=None):
             maak_materiaal(obj, **item["materiaal"])
         if "beweging" in item:
             zet_beweging(obj, item["beweging"])
+        if item.get("botsing"):  # deeltjes stuiteren erop in plaats van er dwars doorheen te vallen
+            obj.modifiers.new("Collision", 'COLLISION')
         if "oorsprong" in item:  # draaipunt: de mesh schuift, `plek` blijft de plek van het draaipunt
             obj.data.transform(Matrix.Translation([-w for w in item["oorsprong"]]))
         if "ouder" in item:  # lokaal: `plek` is ten opzichte van de ouder

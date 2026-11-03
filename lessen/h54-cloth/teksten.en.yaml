@@ -1,0 +1,86 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Cloth
+  leerdoel: You can drop a plane as fabric with Cloth, and let other objects take part with Collision, so that the fabric folds over them.
+_links:
+  "Nog eens: Rigid Body (H53)": "Again: Rigid Body (H53)"
+  "Blender Manual: Cloth": "Blender Manual: Cloth"
+_namen:
+  Doek: Cloth
+  Kist: Chest
+
+demo:
+  - "A tablecloth, a flag, a cape: fabric bends and folds. You don't do that point by point by hand."
+  - "With a Cloth simulation a plane falls like a sheet, and folds over everything in its way."
+
+cloth:
+  waarom:
+    - "Fabric isn't a stiff thing: all the points move separately, with threads between them. That's why the cloth has many points."
+  hoe:
+    - "Click the cloth, the plane above the ball. In the Physics tab, click Cloth."
+cloth_hint:
+  - "Click the plane, not the ball. Is Properties on a different tab? Click the blue dot: Physics."
+
+vallen:
+  waarom:
+    - "Here too you only see something when time is running."
+  hoe:
+    - "Point in the viewport and press the spacebar. The cloth falls, and goes straight through the ball."
+vallen_hint:
+  - "The mouse has to be in the viewport. The ball isn't taking part yet, so the cloth goes straight through it."
+
+terug:
+  waarom:
+    - "Just like with Rigid Body, changing a simulation works best on the first frame."
+  hoe:
+    - "Press the spacebar to stop, and then Shift and the left arrow."
+terug_hint:
+  - "First the spacebar, then hold Shift and press the left arrow. The blue line then goes to frame 1."
+
+collision:
+  waarom:
+    - "The ball has to know that it's in the way. This is called Collision."
+  hoe:
+    - "Click the ball. In the Physics tab, click Collision."
+collision_hint:
+  - "Click the ball, below the cloth. In the Physics tab, Collision is among the other buttons."
+
+plooien:
+  waarom:
+    - "Now the cloth collides with the ball."
+  hoe:
+    - "Press the spacebar and let it run for a while. See how the cloth folds over the ball."
+plooien_hint:
+  - "Isn't the blue line at the start? Go back first. On a slow PC playback is slower; that comes with simulations."
+
+eindopdracht:
+  waarom:
+    - "Final task! Lay a cloth over two things."
+  hoe:
+    - "The cloth hangs above the ball and a chest. Give the cloth Cloth, and the ball and the chest both Collision. Play until at least frame 40."
+eindopdracht_hint:
+  - "Click the cloth and then Cloth. Click the ball and then Collision. Click the chest and then Collision. Then the spacebar."
+
+terugblik:
+  waarom:
+    - "Nice! You didn't have to fold that yourself."
+    - "Cloth turns a plane into fabric with many points, and Collision lets other objects take part. More points give nicer folds, but also take longer to calculate."
+  hoe:
+    - "Click Next."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: make a ghost or a set table. This does not count, it is for practice."
+  hoe:
+    - "Let a cloth fall over something you chose, and stop the animation at the best moment."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_doek:
+  - "Your cloth is not fabric yet. Click it and choose Cloth in the Physics tab."
+creatief_botsing:
+  - "The cloth falls straight through everything. Give what is underneath Collision in the Physics tab."
+creatief_speel:
+  - "You have not played the simulation long enough. Press the spacebar and wait for the cloth to fold."
+creatief_af:
+  - "Nice folds. Give the cloth more faces with a Loop Cut before playing, and see what changes."

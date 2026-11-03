@@ -1,0 +1,81 @@
+id: h53-rigid-body
+nummer: 53
+titel: Rigid Body
+leerdoel: Je weet dat Blender in een simulatie zelf uitrekent hoe dingen bewegen. Je kunt objecten Active of Passive maken met Rigid Body, de simulatie afspelen en terug naar het begin gaan.
+vereist: [h52-shader-verdiept]
+demo: demo.py
+uit: [editor.shader, editor.uv, editor.graph, editor.geometrie]
+render: {eind_frame: 120}
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [10, 10, 0.1], plek: [0, 0, -0.05]}
+  - {soort: kubus, naam: Cube, plek: [0, 0, 5]}
+
+stappen:
+  - id: tab
+    tekst: tab
+    nieuw: tab.physics
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {alle: [{geselecteerd: {object: Cube}}, {properties_tab: PHYSICS}]}
+    hint: {na_seconden: 30, tekst: tab_hint}
+
+  - id: actief
+    tekst: actief
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {rigid_body: {object: Cube, soort: ACTIVE}}
+    hint: {na_seconden: 30, tekst: actief_hint}
+
+  - id: vallen
+    tekst: vallen
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {hoogte: {object: Cube, maximaal: -1}}
+    hint: {na_seconden: 30, tekst: vallen_hint}
+
+  - id: terug
+    tekst: terug
+    nieuw: toets.terug_naar_begin
+    klaar_als: {eigenschap: {pad: scene.frame_current, kleiner_dan: 3}}
+    hint: {na_seconden: 30, tekst: terug_hint}
+
+  - id: vloer
+    tekst: vloer
+    vereist_scene: {bestaat: {object: Floor}}
+    klaar_als: {rigid_body: {object: Floor, soort: PASSIVE}}
+    hint: {na_seconden: 45, tekst: vloer_hint}
+
+  - id: botsen
+    tekst: botsen
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als:
+      alle:
+        - {eigenschap: {pad: scene.frame_current, groter_dan: 40}}
+        - {hoogte: {object: Cube, minimaal: 0.7, maximaal: 1.5}}
+    hint: {na_seconden: 45, tekst: botsen_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    nieuwe_scene: true
+    beginbeeld: true
+    scene_erbij:
+      - {soort: kubus, naam: Block, plek: [0, 2.5, 1]}
+      - {soort: kubus, naam: Block.001, plek: [0, 2.5, 2.8], schaal: [0.8, 0.8, 0.8]}
+      - {soort: bol, naam: Ball, plek: [0.3, 2.5, 6.5], schaal: [0.7, 0.7, 0.7]}
+    vereist_scene: {bestaat: {object: Ball}}
+    klaar_als:
+      alle:
+        - {rigid_body: {object: Floor, soort: PASSIVE}}
+        - {rigid_body: {object: Cube, soort: ACTIVE}}
+        - {rigid_body: {object: Block, soort: ACTIVE}}
+        - {rigid_body: {object: Block.001, soort: ACTIVE}}
+        - {rigid_body: {object: Ball, soort: ACTIVE}}
+        - {eigenschap: {pad: scene.frame_current, groter_dan: 60}}
+    hint: {na_seconden: 120, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: Keyframes (H28)", hoofdstuk: h28-eerste-animatie, stap: keyframe}
+    verdieping:
+      - {titel: "Blender Manual: Rigid Body", url: "https://docs.blender.org/manual/en/5.2/physics/rigid_body/index.html"}

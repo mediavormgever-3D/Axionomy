@@ -1199,6 +1199,57 @@ def boolean_met(arg, omg):
                                    for m in obj.modifiers)
 
 
+# --- Simulaties ------------------------------------------------------------------------------
+
+def _geevalueerd(obj):
+    return obj.evaluated_get(bpy.context.evaluated_depsgraph_get())
+
+
+def rigid_body(arg, omg):
+    obj = omg.objecten.get(arg["object"])
+    lichaam = obj.rigid_body if obj is not None else None
+    return lichaam is not None and arg.get("soort", lichaam.type) == lichaam.type
+
+
+def hoogte(arg, omg):
+    """Waar een object nu echt staat, ook tijdens een simulatie (de oorsprong, in meters boven nul)."""
+    obj = omg.objecten.get(arg["object"])
+    if obj is None:
+        return False
+    z = _geevalueerd(obj).matrix_world.translation.z
+    return arg.get("minimaal", z) <= z <= arg.get("maximaal", z)
+
+
+def simulatie_vervormd(arg, omg):
+    """Een simulatie (bijv. Cloth) heeft de vorm veranderd: wat je ziet, wijkt af van de mesh zelf."""
+    obj = omg.objecten.get(arg["object"])
+    if obj is None or obj.type != 'MESH':
+        return False
+    getekend = _geevalueerd(obj).data.vertices
+    if len(getekend) != len(obj.data.vertices):
+        return False
+    return max(((a.co - b.co).length for a, b in zip(getekend, obj.data.vertices)), default=0.0) >= arg["minimaal"]
+
+
+def deeltjes_ver(arg, omg):
+    """Een levend deeltje is minstens `minimaal` van het object vandaan: de simulatie loopt echt."""
+    obj = omg.objecten.get(arg["object"])
+    if obj is None or not obj.particle_systems:
+        return False
+    plek = obj.matrix_world.translation
+    return any(p.alive_state == 'ALIVE' and (p.location - plek).length >= arg["minimaal"]
+               for p in _geevalueerd(obj).particle_systems[0].particles)
+
+
+def mesh_hoogste(arg, omg):
+    """Het hoogste punt zoals je het ziet. Blijft een doek hangen, of valt het er dwars doorheen?"""
+    obj = omg.objecten.get(arg["object"])
+    if obj is None or obj.type != 'MESH':
+        return False
+    matrix = obj.matrix_world
+    return max(((matrix @ v.co).z for v in _geevalueerd(obj).data.vertices), default=-1e9) >= arg["minimaal"]
+
+
 PREDICATEN = {naam: functie for naam, functie in globals().items()
               if callable(functie) and not naam.startswith("_") and naam not in
               {"evalueer", "operatornaam", "Kijk", "Omgeving", "Quaternion", "Vector", "dataclass", "field",

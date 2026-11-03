@@ -141,3 +141,16 @@ Scenariotest H50–H52 44/44, headless 31/31, validator in orde: 52 hoofdstukken
 
 Restrisico: de lijnen naar de ingangen Instance, Height en Normal zijn in de test direct gelegd. Slepen naar zo'n ingang is in de Shader Editor wel getest (H31–H33), maar niet naar deze ingangen. [Waarschijnlijk dat het werkt.]
 
+## 11. Blok F (H53–H56)
+
+Scenariotest H53–H56 53/53, validator in orde: 56 hoofdstukken [Zeker]. De simulaties lopen echt: spatie, wachten op de frames, stoppen en terug met Shift+pijl links, en de uitkomst gemeten aan wat Blender tekent (de kubus landt op de vloer, het doek blijft op de bol hangen, de deeltjes vliegen weg, er is rook berekend). Direct gezet, en zo genoemd in de test: tabs en knoppen in de Properties-editor, velden daarin, en Quick Smoke en Quick Liquid.
+
+| # | Bevinding | Gevolg |
+|---|---|---|
+| F39 | Liep de animatie nog bij een nieuwe scene, dan begon de simulatie halverwege en leek er niets te gebeuren. [Zeker, schermafdruk] | Een nieuwe scene stopt nu het afspelen. |
+| F40 | De toren uit de eerste versie van H53 stond buiten beeld. [Zeker, schermafdruk] | Hij staat nu op de vloer. |
+| F41 | Deeltjes vielen dwars door de vloer uit beeld, en met de standaard Scale (0,05) waren de druppels nauwelijks te zien. De oude test keek alleen naar het frame en meldde groen. [Zeker, gemeten en op schermafdruk] | De vloer heeft Collision, de tekst zet Scale op 1, en `deeltjes_ver` meet of ze echt wegvliegen. |
+| F42 | Quick Smoke tekent de domain als draadmodel, dus rook is niet te zien in Material Preview en wel in Solid. Quick Liquid zet zelf de weergave op Wireframe. Mijn eerste tekst zei het andersom. [Zeker, gelezen in Blenders script en op schermafdruk] | Tekst aangepast. |
+| F43 | Rondt een student een stap af terwijl de animatie loopt, dan begint de deeltjesberekening op dat moment opnieuw: even een tros rond de bol. Dat komt door de momentopname bij elke nieuwe stap. Na één keer doorlopen is het weer goed. [Waarschijnlijk de oorzaak; gezien op schermafdruk] | Laten staan: geen fout, wel een kort visueel hikje. |
+
+Niet gemeten: hoe traag rook en water zijn op de laptops van studenten. Op deze pc liep het vlot, met daarnaast een andere meting. [Giswerk voor zwakkere laptops.] Daarom staat in de tekst dat traag normaal is.

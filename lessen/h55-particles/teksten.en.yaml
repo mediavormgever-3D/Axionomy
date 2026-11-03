@@ -1,0 +1,103 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Particles
+  leerdoel: You can make an object emit thousands of small particles with a particle system, and you set the number, the speed, the lifetime and the shape.
+_links:
+  "Nog eens: Instances (H51)": "Again: Instances (H51)"
+  "Blender Manual: Particles": "Blender Manual: Particles"
+_namen:
+  Druppel: Drop
+
+demo:
+  - "Sparks, snow, rain, a fountain: those are thousands of small things that all move separately."
+  - "A particle system emits them for you. You decide how many, how fast, how long they live and what they look like."
+
+tab:
+  waarom:
+    - "Particles have their own tab: Particles."
+  hoe:
+    - "Click the small ball, Emitter. In Properties, click the Particles tab, with the icon of a few dots."
+tab_hint:
+  - "The tabs are on the left of the Properties editor. You can also choose Emitter in the Outliner. Can't see the tab? Then the ball isn't selected yet."
+
+toevoegen:
+  waarom:
+    - "The ball doesn't have a particle system yet. An object can also have more than one."
+  hoe:
+    - "Click the plus at the top right of the Particles tab."
+toevoegen_hint:
+  - "The plus is to the right of the empty list, at the top of the tab."
+
+afspelen:
+  waarom:
+    - "You only see particles when time is running too. The floor already has Collision, so they don't fall through it."
+  hoe:
+    - "Point in the viewport and press the spacebar. Let it run for a few seconds."
+afspelen_hint:
+  - "The mouse has to be in the viewport. The particles are small dots falling from the ball and bouncing on the floor."
+
+terug:
+  waarom:
+    - "Change the settings from the start, so you see the whole effect."
+  hoe:
+    - "Press the spacebar to stop, and then Shift and the left arrow."
+terug_hint:
+  - "First the spacebar, then hold Shift and press the left arrow."
+
+aantal:
+  waarom:
+    - "Number is the total number of particles. More looks nicer, but is heavier."
+  hoe:
+    - "In the Emission block, set Number to 200."
+aantal_hint:
+  - "Emission is at the top of the tab. Double-click the number at Number, type 200 and press Enter."
+
+snelheid:
+  waarom:
+    - "The particles now simply fall down. With Normal in the Velocity block they spray away from the surface."
+  hoe:
+    - "Open the Velocity block and set Normal to 5. Play to see it."
+snelheid_hint:
+  - "Velocity is below Emission; click the name to open it. Double-click Normal, type 5 and press Enter."
+
+vorm:
+  waarom:
+    - "Particles can also look like an object. Just like with instances, that hardly affects the speed."
+  hoe:
+    - "Open the Render block. Set Render As to Object, and Scale to 1: otherwise they are too small to see. In the Object block, at Instance Object, choose the small ball: Drop."
+vorm_hint:
+  - "Render is lower down in the tab; scroll down. Click the Render As field and choose Object. Scale is in the same block. Then the Object block appears with the Instance Object field."
+
+eindopdracht:
+  waarom:
+    - "Final task! Make a fountain."
+  hoe:
+    - "Make a new particle system for Emitter. Make the particles spray up with Normal, make them live shorter with Lifetime, and make them look like Drop, with Scale at 1. Play until at least frame 30."
+eindopdracht_hint:
+  - "Plus. Velocity: Normal at 5. Emission: Lifetime at 30. Render: Render As to Object, Scale at 1, Instance Object to Drop. Then the spacebar."
+
+terugblik:
+  waarom:
+    - "Beautiful! That's a whole fountain, with just a few numbers."
+    - "A particle system emits particles. Number is how many, Lifetime how long they live, Normal how hard they spray away. With Render As you choose what they look like."
+  hoe:
+    - "Click Next."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: make snow, sparks or fireflies. This does not count, it is for practice."
+  hoe:
+    - "Choose how many particles you have, how fast they go, how long they live and what they look like."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_deeltjes:
+  - "There is no particle system yet. Click the Emitter, open the Particles tab and click the plus."
+creatief_speel:
+  - "You have not played it yet, so there is nothing to see. Press the spacebar."
+creatief_zichtbaar:
+  - "I see few particles yet. Is that right? Raise Number, or go to a later frame."
+creatief_zelf:
+  - "Check it yourself: when you play it, does it look like snow, sparks or fireflies?"
+creatief_af:
+  - "That is a lot of movement with a few numbers. Now give the particles a shape of their own."

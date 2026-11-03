@@ -1,0 +1,74 @@
+id: h56-vloeistof-en-rook
+nummer: 56
+titel: Vloeistof en rook
+leerdoel: Je kunt in een paar klikken rook of een vloeistof maken met Quick Effects, je weet wat een domain is, en je weet dat een hogere resolutie mooier en veel trager is.
+vereist: [h55-particles]
+demo: demo.py
+uit: [editor.shader, editor.uv, editor.graph, editor.geometrie]
+render: {eind_frame: 60}
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [10, 10, 0.1], plek: [0, 0, -0.05]}
+  - {soort: kubus, naam: Cube, plek: [0, 0, 1]}
+
+stappen:
+  - id: rook
+    tekst: rook
+    nieuw: menu.quick_smoke
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {bestaat: {object: Smoke Domain}}
+    hint: {na_seconden: 40, tekst: rook_hint}
+
+  - id: afspelen
+    tekst: afspelen
+    klaar_als: {eigenschap: {pad: scene.frame_current, groter_dan: 20}}
+    hint: {na_seconden: 40, tekst: afspelen_hint}
+
+  - id: terug
+    tekst: terug
+    klaar_als: {eigenschap: {pad: scene.frame_current, kleiner_dan: 3}}
+    hint: {na_seconden: 30, tekst: terug_hint}
+
+  - id: resolutie
+    tekst: resolutie
+    vereist_scene: {bestaat: {object: Smoke Domain}}
+    klaar_als: {object_eigenschap: {object: Smoke Domain, pad: "modifiers[0].domain_settings.resolution_max", groter_dan: 40}}
+    hint: {na_seconden: 60, tekst: resolutie_hint}
+
+  - id: vloeistof
+    tekst: vloeistof
+    nieuw: menu.quick_liquid
+    nieuwe_scene: true
+    beginbeeld: true
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {bestaat: {object: Liquid Domain}}
+    hint: {na_seconden: 40, tekst: vloeistof_hint}
+
+  - id: water
+    tekst: water
+    vereist_scene: {bestaat: {object: Liquid Domain}}
+    klaar_als: {eigenschap: {pad: scene.frame_current, groter_dan: 15}}
+    hint: {na_seconden: 40, tekst: water_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    nieuwe_scene: true
+    beginbeeld: true
+    scene_erbij:
+      - {soort: bol, naam: Ball, plek: [-3, 0, 2]}
+    vereist_scene: {bestaat: {object: Ball}}
+    klaar_als:
+      alle:
+        - {modifier: {object: Ball, soort: FLUID}}
+        - {eigenschap: {pad: scene.frame_current, groter_dan: 15}}
+    hint: {na_seconden: 120, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: Particles (H55)", hoofdstuk: h55-particles, stap: toevoegen}
+    verdieping:
+      - {titel: "Blender Manual: Fluid", url: "https://docs.blender.org/manual/en/5.2/physics/fluid/index.html"}
+      - {titel: "Blender Manual: Quick Effects", url: "https://docs.blender.org/manual/en/5.2/scene_layout/object/editing/quick_effects.html"}

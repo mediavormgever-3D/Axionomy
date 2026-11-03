@@ -846,3 +846,37 @@ menu.shader_normalmap:
     - {operator: node.add_node, tekst: Normal Map, icoon: NORMALS_FACE, eigenschappen: {type: ShaderNodeNormalMap, use_transform: true}}
   toetsen:
     - {keymap: Node Editor, operator: wm.call_menu, toets: A, shift: true}
+
+# --- Simulaties (H53–H56) -------------------------------------------------------------------
+
+tab.physics:
+  mechanisme: panel
+  naam: Physics Properties
+  tabs: [PHYSICS]
+  panels: []          # de panels van deze tab worden niet gefilterd: het zijn er ruim honderd, per simulatie
+
+toets.terug_naar_begin:
+  mechanisme: toets
+  naam: Jump to the first frame (Shift+Left Arrow)
+  toetsen:
+    - {keymap: Frames, operator: screen.frame_jump, toets: LEFT_ARROW, shift: true}
+
+tab.particles:
+  mechanisme: panel
+  naam: Particle Properties
+  tabs: [PARTICLES]
+  panels: []
+
+menu.quick_smoke:
+  mechanisme: menu
+  naam: Quick Effects ▸ Quick Smoke (rechtsklik)
+  menu: VIEW3D_MT_object_context_menu
+  items:
+    - {operator: object.quick_smoke, tekst: Quick Smoke, icoon: MOD_FLUIDSIM}
+
+menu.quick_liquid:
+  mechanisme: menu
+  naam: Quick Effects ▸ Quick Liquid (rechtsklik)
+  menu: VIEW3D_MT_object_context_menu
+  items:
+    - {operator: object.quick_liquid, tekst: Quick Liquid, icoon: MOD_FLUIDSIM}

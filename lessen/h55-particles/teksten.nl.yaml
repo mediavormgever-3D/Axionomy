@@ -1,0 +1,95 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Vonken, sneeuw, regen, een fontein: dat zijn duizenden kleine dingen die allemaal los bewegen."
+  - "Een particle system stoot ze voor je uit. Jij bepaalt hoeveel, hoe snel, hoe lang ze leven en hoe ze eruitzien."
+
+tab:
+  waarom:
+    - "Deeltjes hebben hun eigen tab: Particles."
+  hoe:
+    - "Klik op de kleine bol, Emitter. Klik in Properties op de tab Particles, met het icoontje van een paar stippen."
+tab_hint:
+  - "De tabs staan links in de Properties-editor. Kies Emitter eventueel in de Outliner. Zie je de tab niet? Dan is de bol nog niet gekozen."
+
+toevoegen:
+  waarom:
+    - "De bol heeft nog geen particle system. Een object kan er ook meer hebben."
+  hoe:
+    - "Klik op het plusje rechts boven in de tab Particles."
+toevoegen_hint:
+  - "Het plusje staat rechts naast de lege lijst, bovenaan in de tab."
+
+afspelen:
+  waarom:
+    - "Ook deeltjes zie je pas als de tijd loopt. De vloer heeft al Collision, dus ze vallen er niet doorheen."
+  hoe:
+    - "Wijs in de viewport en druk op de spatiebalk. Laat hem een paar seconden lopen."
+afspelen_hint:
+  - "De muis moet in de viewport staan. De deeltjes zijn kleine stipjes die uit de bol vallen en op de vloer stuiteren."
+
+terug:
+  waarom:
+    - "Pas de instellingen aan vanaf het begin, dan zie je het hele effect."
+  hoe:
+    - "Druk op de spatiebalk om te stoppen, en dan op Shift en het pijltje naar links."
+terug_hint:
+  - "Eerst de spatiebalk, dan Shift ingedrukt houden en pijltje links."
+
+aantal:
+  waarom:
+    - "Number is het aantal deeltjes in totaal. Meer is mooier, maar zwaarder."
+  hoe:
+    - "Zet in het blok Emission het getal Number op 200."
+aantal_hint:
+  - "Emission staat bovenaan in de tab. Dubbelklik op het getal bij Number, typ 200 en druk op Enter."
+
+snelheid:
+  waarom:
+    - "De deeltjes vallen nu gewoon naar beneden. Met Normal in het blok Velocity spuiten ze weg van het oppervlak."
+  hoe:
+    - "Open het blok Velocity en zet Normal op 5. Speel af om te kijken."
+snelheid_hint:
+  - "Velocity staat onder Emission; klik op de naam om het open te klappen. Dubbelklik op Normal, typ 5 en druk op Enter."
+
+vorm:
+  waarom:
+    - "Deeltjes kunnen er ook uitzien als een object. Net als bij instances maakt dat bijna niets uit voor de snelheid."
+  hoe:
+    - "Open het blok Render. Zet Render As op Object, en Scale op 1: anders zijn ze te klein om te zien. Kies in het blok Object bij Instance Object de kleine bol: Druppel."
+vorm_hint:
+  - "Render staat lager in de tab; scrol omlaag. Klik op het vak Render As en kies Object. Scale staat in hetzelfde blok. Daarna verschijnt het blok Object met het vak Instance Object."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Maak een fontein."
+  hoe:
+    - "Maak een nieuw particle system voor Emitter. Laat de deeltjes omhoog spuiten met Normal, laat ze korter leven met Lifetime, en laat ze eruitzien als Druppel, met Scale op 1. Speel af tot minstens frame 30."
+eindopdracht_hint:
+  - "Plusje. Velocity: Normal op 5. Emission: Lifetime op 30. Render: Render As op Object, Scale op 1, Instance Object op Druppel. Dan de spatiebalk."
+
+terugblik:
+  waarom:
+    - "Prachtig! Dat is een hele fontein, met maar een paar getallen."
+    - "Een particle system stoot deeltjes uit. Number is het aantal, Lifetime hoe lang ze leven, Normal hoe hard ze wegspuiten. Met Render As kies je hoe ze eruitzien."
+  hoe:
+    - "Klik op Verder."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: maak sneeuw, vonken of vuurvliegjes. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Kies zelf hoeveel deeltjes je hebt, hoe snel ze gaan, hoe lang ze leven en hoe ze eruitzien."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_deeltjes:
+  - "Er is nog geen particle system. Klik op de Emitter, open de Particles-tab en klik op het plusje."
+creatief_speel:
+  - "Je hebt nog niet afgespeeld, dus er is nog niets te zien. Druk op de spatiebalk."
+creatief_zichtbaar:
+  - "Ik zie nog weinig deeltjes. Klopt dat? Zet Number hoger, of ga naar een later frame."
+creatief_zelf:
+  - "Kijk zelf: als je het afspeelt, lijkt het dan op sneeuw, vonken of vuurvliegjes?"
+creatief_af:
+  - "Dat is veel beweging met een paar getallen. Geef de deeltjes nu eens een eigen vorm."

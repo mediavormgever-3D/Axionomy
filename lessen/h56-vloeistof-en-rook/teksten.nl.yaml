@@ -1,0 +1,83 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Rook en water bewegen op een manier die je nooit met de hand zou kunnen animeren."
+  - "Blender verdeelt de ruimte in kleine blokjes en rekent per blokje uit wat er gebeurt. Dat is mooi, maar ook het zwaarste wat je pc kan doen."
+
+rook:
+  waarom:
+    - "Quick Effects zet alles in één keer voor je klaar: de bron, de ruimte eromheen en een materiaal."
+  hoe:
+    - "Klik op de kubus. Klik met de rechtermuisknop in de viewport en kies Quick Smoke."
+rook_hint:
+  - "Is de kubus oranje? Wijs in de viewport, rechtsklik en klik op Quick Smoke. Er komt een groter blok omheen: de Smoke Domain."
+
+afspelen:
+  waarom:
+    - "Het grote blok is de domain: de ruimte waar de rook in mag bestaan. Daarbuiten rekent Blender niet. Het kan traag gaan, en dat is normaal: elk frame bouwt voort op het vorige."
+  hoe:
+    - "Wijs in de viewport en druk op de spatiebalk. Laat hem lopen tot er donkere rook omhoog komt."
+afspelen_hint:
+  - "De muis moet in de viewport staan. Rook begint klein; geef het een paar seconden."
+
+terug:
+  waarom:
+    - "Terug naar het begin, want we gaan de instelling aanpassen die het verschil maakt."
+  hoe:
+    - "Druk op de spatiebalk om te stoppen, en dan op Shift en het pijltje naar links."
+terug_hint:
+  - "Eerst de spatiebalk, dan Shift ingedrukt houden en pijltje links."
+
+resolutie:
+  waarom:
+    - "De ruimte is verdeeld in blokjes. Resolution Divisions is hoeveel er op de lange kant passen. Hoger is mooier, maar ook veel trager: twee keer zo hoog is zo'n acht keer zoveel blokjes."
+  hoe:
+    - "Klik op het grote blok, Smoke Domain. Open de tab Physics en zet Resolution Divisions op 48."
+resolutie_hint:
+  - "Kies Smoke Domain eventueel in de Outliner. Het vak Resolution Divisions staat in het blok Settings, boven in de tab Physics."
+
+vloeistof:
+  waarom:
+    - "Water werkt op dezelfde manier, ook met een domain om de bron heen."
+  hoe:
+    - "De scene is weer leeg. Klik op de kubus, klik met de rechtermuisknop in de viewport en kies Quick Liquid."
+vloeistof_hint:
+  - "Klik eerst op de kubus. Rechtsklik in de viewport, en klik op Quick Liquid."
+
+water:
+  waarom:
+    - "Blender heeft zelf de weergave op Wireframe gezet, zodat je de druppels kunt zien."
+  hoe:
+    - "Druk op de spatiebalk. Het water valt uit de kubus en vult de domain van onderaf."
+water_hint:
+  - "De muis moet in de viewport staan. De kubus is nu de bron, en de stipjes zijn het water. Geef het even de tijd."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Kies zelf: rook of water."
+  hoe:
+    - "Klik op de bol en geef hem een Quick Smoke of een Quick Liquid. Speel af tot minstens frame 15."
+eindopdracht_hint:
+  - "Klik op de bol, rechtsklik in de viewport, en kies een van de twee. Dan de spatiebalk. Gaat het traag? Laat het rustig doorlopen."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! Hiermee is de leerfase simulaties klaar."
+    - "Quick Effects maakt rook en vloeistof in een paar klikken. De domain is de ruimte waarin het rekent, en Resolution Divisions bepaalt hoe fijn. In een render ziet het er pas echt uit. Grote simulaties worden eerst een keer helemaal uitgerekend, dat heet baken."
+  hoe:
+    - "Klik op Verder."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: laat rook uit een schoorsteen komen, of water uit een emmer. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Bouw het ding waar het uitkomt, en gebruik Quick Smoke of Quick Liquid. Houd de resolutie laag, anders wordt het erg traag."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_effect:
+  - "Je hebt nog geen rook of water. Selecteer je vorm en kies een Quick Effect in het menu Object."
+creatief_speel:
+  - "Je hebt nog niet afgespeeld. Druk op de spatiebalk en bekijk het in Material Preview."
+creatief_af:
+  - "Je hebt een domain en een bron. Zet de resolutie eens iets hoger: mooier, maar merk je hoeveel trager het wordt?"

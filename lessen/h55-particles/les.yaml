@@ -1,0 +1,86 @@
+id: h55-particles
+nummer: 55
+titel: Particles
+leerdoel: Je kunt een object duizenden kleine deeltjes laten uitstoten met een particle system, en je stelt het aantal, de snelheid, de levensduur en de vorm in.
+vereist: [h54-cloth]
+demo: demo.py
+uit: [editor.shader, editor.uv, editor.graph, editor.geometrie]
+render: {eind_frame: 120}
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [14, 14, 0.1], plek: [0, 0, -0.05], botsing: true}
+  - {soort: bol, naam: Emitter, plek: [0, 0, 1.5], schaal: [0.4, 0.4, 0.4]}
+  - {soort: bol, naam: Druppel, plek: [5, 0, 0.3], schaal: [0.25, 0.25, 0.25]}
+
+stappen:
+  - id: tab
+    tekst: tab
+    nieuw: tab.particles
+    vereist_scene: {bestaat: {object: Emitter}}
+    klaar_als: {alle: [{geselecteerd: {object: Emitter}}, {properties_tab: PARTICLES}]}
+    hint: {na_seconden: 30, tekst: tab_hint}
+
+  - id: toevoegen
+    tekst: toevoegen
+    vereist_scene: {bestaat: {object: Emitter}}
+    klaar_als: {object_eigenschap: {object: Emitter, pad: "particle_systems[0].settings.count", groter_dan: 0}}
+    hint: {na_seconden: 30, tekst: toevoegen_hint}
+
+  - id: afspelen
+    tekst: afspelen
+    klaar_als:
+      alle:
+        - {eigenschap: {pad: scene.frame_current, groter_dan: 30}}
+        - {deeltjes_ver: {object: Emitter, minimaal: 1.0}}
+    hint: {na_seconden: 30, tekst: afspelen_hint}
+
+  - id: terug
+    tekst: terug
+    klaar_als: {eigenschap: {pad: scene.frame_current, kleiner_dan: 3}}
+    hint: {na_seconden: 30, tekst: terug_hint}
+
+  - id: aantal
+    tekst: aantal
+    vereist_scene: {bestaat: {object: Emitter}}
+    klaar_als: {object_eigenschap: {object: Emitter, pad: "particle_systems[0].settings.count", kleiner_dan: 500}}
+    hint: {na_seconden: 45, tekst: aantal_hint}
+
+  - id: snelheid
+    tekst: snelheid
+    vereist_scene: {bestaat: {object: Emitter}}
+    klaar_als: {object_eigenschap: {object: Emitter, pad: "particle_systems[0].settings.normal_factor", groter_dan: 3}}
+    hint: {na_seconden: 45, tekst: snelheid_hint}
+
+  - id: vorm
+    tekst: vorm
+    vereist_scene: {bestaat: {object: Emitter}}
+    klaar_als:
+      alle:
+        - {object_eigenschap: {object: Emitter, pad: "particle_systems[0].settings.render_type", is: OBJECT}}
+        - {object_eigenschap: {object: Emitter, pad: "particle_systems[0].settings.instance_object.name", is: Druppel}}
+        - {object_eigenschap: {object: Emitter, pad: "particle_systems[0].settings.particle_size", groter_dan: 0.5}}
+    hint: {na_seconden: 60, tekst: vorm_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    nieuwe_scene: true
+    beginbeeld: true
+    vereist_scene: {bestaat: {object: Emitter}}
+    klaar_als:
+      alle:
+        - {object_eigenschap: {object: Emitter, pad: "particle_systems[0].settings.normal_factor", groter_dan: 3}}
+        - {object_eigenschap: {object: Emitter, pad: "particle_systems[0].settings.lifetime", kleiner_dan: 50}}
+        - {object_eigenschap: {object: Emitter, pad: "particle_systems[0].settings.instance_object.name", is: Druppel}}
+        - {object_eigenschap: {object: Emitter, pad: "particle_systems[0].settings.particle_size", groter_dan: 0.5}}
+        - {eigenschap: {pad: scene.frame_current, groter_dan: 30}}
+        - {deeltjes_ver: {object: Emitter, minimaal: 1.0}}
+    hint: {na_seconden: 120, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: Instances (H51)", hoofdstuk: h51-instances, stap: instance}
+    verdieping:
+      - {titel: "Blender Manual: Particles", url: "https://docs.blender.org/manual/en/5.2/physics/particles/index.html"}

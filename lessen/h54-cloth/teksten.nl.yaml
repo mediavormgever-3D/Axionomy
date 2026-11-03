@@ -1,0 +1,77 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Een tafelkleed, een vlag, een cape: stof buigt en plooit. Dat doe je niet punt voor punt met de hand."
+  - "Met een Cloth-simulatie valt een vlak als een doek naar beneden, en plooit het over alles wat in de weg zit."
+
+cloth:
+  waarom:
+    - "Stof is geen stijf ding: alle punten bewegen los van elkaar, met draden ertussen. Daarom heeft het doek veel punten."
+  hoe:
+    - "Klik op het doek, het vlak boven de bol. Klik in de tab Physics op Cloth."
+cloth_hint:
+  - "Klik op het vlak, niet op de bol. Staat Properties op een andere tab? Klik op het blauwe rondje: Physics."
+
+vallen:
+  waarom:
+    - "Ook hier zie je pas iets als de tijd loopt."
+  hoe:
+    - "Wijs in de viewport en druk op de spatiebalk. Het doek valt, en gaat dwars door de bol."
+vallen_hint:
+  - "De muis moet in de viewport staan. De bol doet nog niet mee, dus het doek gaat er dwars doorheen."
+
+terug:
+  waarom:
+    - "Net als bij Rigid Body pas je een simulatie het beste aan op het eerste frame."
+  hoe:
+    - "Druk op de spatiebalk om te stoppen, en dan op Shift en het pijltje naar links."
+terug_hint:
+  - "Eerst de spatiebalk, dan Shift ingedrukt houden en pijltje links. De blauwe streep gaat dan naar frame 1."
+
+collision:
+  waarom:
+    - "De bol moet weten dat hij in de weg zit. Dat heet Collision."
+  hoe:
+    - "Klik op de bol. Klik in de tab Physics op Collision."
+collision_hint:
+  - "Klik op de bol, onder het doek. In de tab Physics staat Collision tussen de andere knoppen."
+
+plooien:
+  waarom:
+    - "Nu botst het doek tegen de bol."
+  hoe:
+    - "Druk op de spatiebalk en laat hem even lopen. Kijk hoe het doek over de bol plooit."
+plooien_hint:
+  - "Staat de blauwe streep niet op het begin? Ga dan eerst terug. Op een trage pc gaat het afspelen langzamer; dat hoort bij simulaties."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Leg een kleed over twee dingen."
+  hoe:
+    - "Het doek hangt boven de bol en een kist. Geef het doek Cloth, en de bol en de kist allebei Collision. Speel af tot minstens frame 40."
+eindopdracht_hint:
+  - "Klik op het doek en dan op Cloth. Klik op de bol en dan op Collision. Klik op de kist en dan op Collision. Dan de spatiebalk."
+
+terugblik:
+  waarom:
+    - "Mooi! Dat heb je niet zelf hoeven plooien."
+    - "Cloth maakt van een vlak een stof met veel punten, en Collision laat andere objecten meedoen. Meer punten geeft mooiere plooien, maar rekent ook langer."
+  hoe:
+    - "Klik op Verder."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: maak een spook of een gedekte tafel. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Laat een doek over iets heen vallen dat jij hebt gekozen, en stop de animatie op het mooiste moment."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_doek:
+  - "Je doek is nog geen stof. Klik erop en kies Cloth in de Physics-tab."
+creatief_botsing:
+  - "Het doek valt nu overal doorheen. Geef wat eronder staat Collision in de Physics-tab."
+creatief_speel:
+  - "Je hebt de simulatie nog niet lang genoeg afgespeeld. Druk op de spatiebalk en wacht tot het doek plooit."
+creatief_af:
+  - "Mooie plooien. Geef het doek meer vlakken met een Loop Cut voor het afspelen, en kijk wat er verandert."

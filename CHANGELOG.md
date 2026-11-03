@@ -7,6 +7,16 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Versies
 ### Toegevoegd
 - `tools/feedback`: testset, meetscripts en rapport voor lokale formatieve AI-feedback op renders. Alleen meetgereedschap; er zit nog niets van in de lessen of de motor.
 
+## [0.5.4] – 3-11-2026 – Blok F: simulaties
+
+### Toegevoegd
+- Bouwfase 3, blok F (leerfase 10): H53 *Rigid Body* (Active, Passive, afspelen en terug met Shift+pijl links; een toren die instort), H54 *Cloth* (Cloth en Collision; een kleed over twee voorwerpen), H55 *Particles* (Number, Normal, Lifetime, Render As; een fontein), H56 *Vloeistof en rook* (Quick Smoke, Quick Liquid, domain, Resolution Divisions). In het Nederlands en het Engels.
+- Motor: Physics- en Particles-tab; rechtsklikmenu met Quick Smoke en Quick Liquid; predicaten `rigid_body`, `hoogte`, `simulatie_vervormd`, `mesh_hoogste`, `deeltjes_ver`; beginscene `doek` en `botsing`.
+- Scenariotest H53–H56 (53 controles): de simulaties lopen echt en de uitkomst wordt gemeten aan wat Blender tekent.
+
+### Gewijzigd
+- Een nieuwe scene stopt nu het afspelen en gooit de vorige simulatie weg, zodat de volgende op frame 1 begint. Losse node groups, curves en particle-instellingen worden opgeruimd, dus een nieuw schema heet weer gewoon *Geometry Nodes*.
+
 ## [0.5.3] – 3-11-2026 – Blok E: procedureel
 
 ### Toegevoegd

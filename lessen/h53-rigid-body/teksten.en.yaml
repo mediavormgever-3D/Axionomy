@@ -1,0 +1,91 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Rigid Body
+  leerdoel: You know that in a simulation Blender calculates by itself how things move. You can make objects Active or Passive with Rigid Body, play the simulation and go back to the start.
+_links:
+  "Nog eens: Keyframes (H28)": "Again: Keyframes (H28)"
+  "Blender Manual: Rigid Body": "Blender Manual: Rigid Body"
+
+demo:
+  - "A tower falling over: you can animate that with keyframes, but then you have to drop every block yourself."
+  - "In a simulation you only say what things are. Blender calculates by itself how they fall and collide."
+
+tab:
+  waarom:
+    - "Everything to do with physics is on the Physics tab."
+  hoe:
+    - "Click the cube. Then, in Properties, click the tab with the blue dot with an orbit around it: Physics."
+tab_hint:
+  - "The tabs are on the left of the Properties editor. Physics is a blue dot with a ring around it. Can't see it? Click the cube first."
+
+actief:
+  waarom:
+    - "Rigid Body means a stiff body: a thing that can fall and collide, but doesn't deform."
+  hoe:
+    - "In the Physics tab, click the Rigid Body button. Type then says Active: it's allowed to move."
+actief_hint:
+  - "The Rigid Body button is in the block of buttons at the top, among the other kinds of simulation."
+
+vallen:
+  waarom:
+    - "You only see a simulation when time is running."
+  hoe:
+    - "Point in the viewport and press the spacebar. See what happens to the cube."
+vallen_hint:
+  - "The mouse has to be in the viewport. The cube falls straight through the floor: the floor isn't taking part yet."
+
+terug:
+  waarom:
+    - "The cube falls through the floor, because the floor isn't taking part yet. First back to the start, because changes work best on frame 1."
+  hoe:
+    - "Press the spacebar to stop. Hold Shift and press the left arrow."
+terug_hint:
+  - "Shift and the left arrow jump to the first frame. The blue line is then all the way on the left again."
+
+vloer:
+  waarom:
+    - "The floor has to take part in the collision, but stay where it is. This is called Passive."
+  hoe:
+    - "Click the floor. Click Rigid Body, and set Type to Passive."
+vloer_hint:
+  - "Click the floor next to the cube. The Type field is at the top of the Rigid Body block and still says Active."
+
+botsen:
+  waarom:
+    - "Now it can go right: Active collides with Passive."
+  hoe:
+    - "Press the spacebar and let it run for a while. The cube should now land on the floor."
+botsen_hint:
+  - "Point in the viewport and press the spacebar. Does it keep falling? Check that the floor is set to Passive. First go back with Shift and the left arrow."
+
+eindopdracht:
+  waarom:
+    - "Final task! Make a tower collapse."
+  hoe:
+    - "The floor, three blocks and a ball are ready. The ball will fall on the tower. Make the floor Passive, and the blocks and the ball Active. Then play until at least frame 60."
+eindopdracht_hint:
+  - "Each object separately: click it, then Rigid Body. Is Properties on a different tab? Click Physics. For the floor, also set Type to Passive. Then the spacebar."
+
+terugblik:
+  waarom:
+    - "Well done! You didn't animate anything, and yet everything moves."
+    - "Rigid Body makes an object stiff. Active moves and Passive stays where it is. With the spacebar you play, and with Shift and the left arrow you go back to the start."
+  hoe:
+    - "Click Next."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creative task: build a row of dominoes or a wobbly tower, and make it fall. This does not count, it is for practice."
+  hoe:
+    - "Make at least three falling things. Keep the floor still, press play and see what happens."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
+creatief_vormen:
+  - "You do not have three falling things yet. Give them a Rigid Body in the Physics tab, set to Active."
+creatief_vloer:
+  - "The floor is not taking part yet. Give it a Rigid Body and set Type to Passive, or everything falls through."
+creatief_speel:
+  - "You have not played the simulation yet. Press the spacebar, and Shift+Left to go back to the start."
+creatief_af:
+  - "Blender works all that out by itself. Now tilt one thing and see how everything falls differently."

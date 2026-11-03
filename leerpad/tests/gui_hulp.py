@@ -433,3 +433,24 @@ def outliner_klik(naam):
     namen = sorted((o.name for o in venster().scene.objects if o.parent is None), key=str.lower)
     klik(*outliner_rij(1 + namen.index(naam)))
     yield 0.4
+
+
+def tab(soort):
+    """De Properties-editor op een tab zetten (direct; de tabs zelf zijn getest in H11 en H22)."""
+    area, _ = editor('PROPERTIES')
+    area.spaces.active.context = soort
+    yield 0.5
+
+
+def afspelen(tot, max_s=60):
+    """Spatie in de viewport, wachten tot dit frame, en weer stoppen. `ok = yield from h.afspelen(40)`."""
+    toets('SPACE')
+    ok = yield from wacht_tot(lambda: bpy.context.scene.frame_current >= tot, max_s)
+    return ok
+
+
+def stop_en_terug():
+    toets('SPACE')
+    yield 0.4
+    toets('LEFT_ARROW', shift=True)
+    yield 0.6

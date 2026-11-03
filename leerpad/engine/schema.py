@@ -117,6 +117,12 @@ PREDICATEN = {
     "curve_vervormd": {"verplicht": {"object", "minimaal"}, "optioneel": set()},
     "curve_dikte": {"verplicht": {"object", "minimaal"}, "optioneel": set()},
     "boolean_met": {"verplicht": {"object", "mes"}, "optioneel": set()},
+    # Simulaties
+    "rigid_body": {"verplicht": {"object"}, "optioneel": {"soort"}},
+    "hoogte": {"verplicht": {"object"}, "optioneel": {"minimaal", "maximaal"}},
+    "simulatie_vervormd": {"verplicht": {"object", "minimaal"}, "optioneel": set()},
+    "mesh_hoogste": {"verplicht": {"object", "minimaal"}, "optioneel": set()},
+    "deeltjes_ver": {"verplicht": {"object", "minimaal"}, "optioneel": set()},
 }
 
 # Mechanisme → verplichte velden in het UI-register (§2.4). Elk item mag ook `toetsen` hebben.
@@ -168,7 +174,7 @@ LESVELDEN = {"id", "nummer", "titel", "leerdoel", "vereist", "demo", "beginscene
 # Viewport Shading bij het begin van een hoofdstuk (standaard SOLID; materialen zie je pas in MATERIAL).
 WEERGAVEN = {"SOLID", "MATERIAL", "RENDERED", "WIREFRAME"}
 
-BEGINSCENE_SOORTEN = {"kubus", "pijl", "plank", "bol", "cilinder", "camera", "licht", "buis", "klei"}
+BEGINSCENE_SOORTEN = {"kubus", "pijl", "plank", "bol", "cilinder", "camera", "licht", "buis", "klei", "doek"}
 
 # Een object in de beginscene kan een materiaal krijgen: `materiaal: {kleur: [r, g, b], ...}`.
 MATERIAALVELDEN = {"naam", "kleur", "metallic", "roughness", "textuur"}

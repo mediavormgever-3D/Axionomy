@@ -1,0 +1,85 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Een toren die omvalt: dat kun je animeren met keyframes, maar dan moet je elk blok zelf laten vallen."
+  - "Bij een simulatie vertel je alleen wat de dingen zijn. Blender rekent zelf uit hoe ze vallen en botsen."
+
+tab:
+  waarom:
+    - "Alles wat met natuurkunde te maken heeft, staat op de tab Physics."
+  hoe:
+    - "Klik op de kubus. Klik dan in Properties op de tab met het blauwe rondje met een baan eromheen: Physics."
+tab_hint:
+  - "De tabs staan links in de Properties-editor. Physics is een blauw rondje met een kring eromheen. Zie je hem niet? Klik eerst op de kubus."
+
+actief:
+  waarom:
+    - "Rigid Body betekent een stijf lichaam: een ding dat kan vallen en botsen, maar niet vervormt."
+  hoe:
+    - "Klik in de tab Physics op de knop Rigid Body. Bij Type staat dan Active: hij mag bewegen."
+actief_hint:
+  - "De knop Rigid Body staat in het blok met knoppen bovenaan, tussen de andere soorten simulatie."
+
+vallen:
+  waarom:
+    - "Een simulatie zie je pas als de tijd loopt."
+  hoe:
+    - "Wijs in de viewport en druk op de spatiebalk. Kijk wat er met de kubus gebeurt."
+vallen_hint:
+  - "De muis moet in de viewport staan. De kubus valt dwars door de vloer heen: de vloer doet nog niet mee."
+
+terug:
+  waarom:
+    - "De kubus valt door de vloer, want de vloer doet nog niet mee. Eerst terug naar het begin, want aanpassen gaat het beste op frame 1."
+  hoe:
+    - "Druk op de spatiebalk om te stoppen. Houd Shift ingedrukt en druk op het pijltje naar links."
+terug_hint:
+  - "Shift en pijltje links springen naar het eerste frame. De blauwe streep staat dan weer helemaal links."
+
+vloer:
+  waarom:
+    - "De vloer moet meedoen aan de botsing, maar zelf blijven liggen. Dat heet Passive."
+  hoe:
+    - "Klik op de vloer. Klik op Rigid Body, en zet Type op Passive."
+vloer_hint:
+  - "Klik op de vloer naast de kubus. Het vak Type staat bovenaan in het blok Rigid Body en staat nog op Active."
+
+botsen:
+  waarom:
+    - "Nu kan het goed gaan: Active botst tegen Passive."
+  hoe:
+    - "Druk op de spatiebalk en laat hem even lopen. De kubus moet nu op de vloer landen."
+botsen_hint:
+  - "Wijs in de viewport en druk op de spatiebalk. Blijft hij vallen? Controleer of de vloer op Passive staat. Ga eerst terug met Shift en pijltje links."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Laat een toren instorten."
+  hoe:
+    - "De vloer, drie blokken en een bal staan klaar. De bal valt straks op de toren. Maak de vloer Passive, en de blokken en de bal Active. Speel dan af tot minstens frame 60."
+eindopdracht_hint:
+  - "Elk object apart: klik erop, dan op Rigid Body. Staat Properties op een andere tab? Klik op Physics. Bij de vloer ook Type op Passive. Dan de spatiebalk."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! Je hebt niets geanimeerd, en toch beweegt alles."
+    - "Rigid Body maakt een object stijf. Active beweegt en Passive blijft liggen. Met de spatiebalk speel je af, en met Shift en pijltje links ga je terug naar het begin."
+  hoe:
+    - "Klik op Verder."
+
+# Creatieve opdracht (D-70)
+creatief:
+  waarom:
+    - "Creatieve opdracht: bouw een rij dominostenen of een wankele toren, en laat hem vallen. Dit telt niet mee, het is om te oefenen."
+  hoe:
+    - "Maak minstens drie vallende dingen. Laat de vloer stil liggen, speel af en kijk wat er gebeurt."
+    - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
+creatief_vormen:
+  - "Je hebt nog geen drie vallende dingen. Geef ze in de Physics-tab een Rigid Body, op Active."
+creatief_vloer:
+  - "De vloer doet nog niet mee. Geef hem een Rigid Body en zet Type op Passive, anders valt alles door de vloer."
+creatief_speel:
+  - "Je hebt de simulatie nog niet afgespeeld. Druk op de spatiebalk, en op Shift+Links om terug naar het begin te gaan."
+creatief_af:
+  - "Dat rekent Blender helemaal zelf uit. Zet nu eens een ding scheef en kijk hoe alles anders valt."
