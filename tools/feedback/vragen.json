@@ -1,0 +1,67 @@
+{
+ "robot": {
+  "opdracht": "Build your own robot from basic shapes. It has a head, a body, arms and legs.",
+  "vragen": ["Does the model have a head?", "Does the model have a body (torso)?", "Does the model have two arms?", "Does the model have two legs?",
+             "Are all parts of the model attached to each other, with no parts floating apart?", "Do the parts of the model have colours other than plain grey?"],
+  "waar": {"robot-goed": [1, 1, 1, 1, 1, 1], "robot-grijs": [1, 1, 1, 1, 1, 0], "robot-half": [1, 1, 0, 0, 1, 1], "robot-los": [1, 1, 1, 1, 0, 1],
+           "robot-kubus": [0, null, 0, 0, null, 0], "robot-leeg": [0, 0, 0, 0, null, null]},
+  "criteria": 5,
+  "tips": ["Part of the model is still missing. Check for a head, a body, arms and legs. Add a new shape with Shift+A.",
+           "All parts are there. Give them their own colour: click a part and choose a Base Color in the Material tab.",
+           "All parts are there, but they float apart. Move them together with G so they form one robot.",
+           "Well done. Make it your own: give it something special, like big feet or a second antenna.",
+           "This does not look like a robot yet. Start with a body and a head: Shift+A for a shape, and S to size it."]
+ },
+ "sneeuw": {
+  "opdracht": "Build a snowman from three spheres on top of each other, with a nose and a hat.",
+  "vragen": ["Are there three spheres stacked on top of each other?", "Does the snowman have a nose?", "Does the snowman have a hat?"],
+  "waar": {"sneeuw-goed": [1, 1, 1], "sneeuw-half": [0, 0, 0], "sneeuw-anders": [0, 0, 0]},
+  "criteria": 3,
+  "tips": ["Do you have three spheres on top of each other? Add a sphere with Shift+A and UV Sphere. Make it smaller with S.",
+           "The spheres are there. Now add a nose (Cone) and a hat (Cylinder), both with Shift+A.",
+           "Your snowman is complete. Make it your own, for example with buttons, arms or a scarf.",
+           "This does not look like a snowman yet. Start with a large sphere at the bottom: Shift+A and UV Sphere."]
+ },
+ "materiaal": {
+  "opdracht": "Give the three spheres each their own material: gold, glossy plastic and matte rubber.",
+  "vragen": ["Is one of the spheres shiny gold metal?", "Is one of the spheres glossy plastic?", "Is one of the spheres matte rubber?"],
+  "waar": {"materiaal-goed": [1, 1, 1], "materiaal-kleur": [0, 0, 0], "materiaal-grijs": [0, 0, 0]},
+  "criteria": 3,
+  "tips": ["The spheres are still grey. Click a sphere and choose a Base Color in the Material tab.",
+           "The colours are there. Now make a difference in shine: Metallic at 1 for gold, low Roughness for plastic and high Roughness for rubber.",
+           "Gold, plastic and rubber are easy to tell apart. Try adding a fourth material, such as chrome."]
+ },
+ "huis": {
+  "opdracht": "Make a small house with walls, a roof, a door and windows.",
+  "vragen": ["Does the building have walls?", "Does the building have a roof?", "Does the building have a door?", "Does the building have windows?"],
+  "waar": {"huis-goed": [1, 1, 1, 1], "huis-half": [1, 1, 0, 0], "huis-anders": [0, 0, 0, 0]},
+  "criteria": 4,
+  "tips": ["A door or windows are still missing. Make them from a flat cube: Shift+A, and S to make it thin.",
+           "Your house is complete. Finish it with something of your own, such as a chimney or a path to the door.",
+           "This does not look like a house yet. Start with a cube for the walls and a cone for the roof."]
+ },
+ "sfeer": {
+  "opdracht": "Make a warm evening atmosphere: use lamps with warm colours, not too bright.",
+  "vragen": ["Is the scene lit with warm-coloured light, such as orange or yellow?", "Does the scene look dark and calm, like an evening?"],
+  "waar": {"sfeer-goed": [1, 1], "sfeer-fel": [0, 0]},
+  "criteria": 2,
+  "tips": ["The light is still bright and white. Click the lamp, choose a warm Color and lower the Power.",
+           "Nice warm atmosphere. Add a small extra lamp, for example near the door."]
+ },
+ "textuur": {
+  "opdracht": "Make a wooden crate on a tiled floor, using images as textures.",
+  "vragen": ["Does the crate have a wood texture?", "Does the floor have a tile texture?"],
+  "waar": {"textuur-goed": [1, 1], "textuur-geen": [0, 0]},
+  "criteria": 2,
+  "tips": ["Everything is still plain grey. Add an Image Texture in the Shader Editor and connect it to Base Color.",
+           "The textures are on. Check that the planks and tiles are not stretched."]
+ },
+ "schip": {
+  "opdracht": "Design your own spaceship. It has a hull, a nose, fins and something that gives light.",
+  "vragen": ["Does the spaceship have a hull?", "Does the spaceship have a nose?", "Does the spaceship have fins?", "Does the spaceship have something that gives light?"],
+  "waar": {"schip-goed": [1, 1, 1, 1]},
+  "criteria": 4,
+  "tips": ["Is anything missing? A hull, a nose, fins and something that gives light belong on it.",
+           "Nice spaceship. Make it your own, for example with an antenna or a second window."]
+ }
+}
