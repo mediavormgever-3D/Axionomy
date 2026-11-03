@@ -1,0 +1,29 @@
+titel: Eén scene, drie sferen
+leerdoel: Je ziet hoeveel licht alleen al kan veranderen aan het gevoel van een scene.
+soort: inspiratie
+minuten: 5
+volgorde: 4
+weergave: RENDERED
+voorbeeld: voorbeeld.py
+beginbeeld: {afstand: 15.0, kijkpunt: [0, 0, 1.8]}
+
+stappen:
+  - id: avond
+    tekst: avond
+    klaar_als:
+      alle:
+        - {collectie_verborgen: {naam: Day}}
+        - {niet: {collectie_verborgen: {naam: Evening}}}
+    hint: {na_seconden: 40, tekst: avond_hint}
+
+  - id: griezel
+    tekst: griezel
+    klaar_als:
+      alle:
+        - {collectie_verborgen: {naam: Evening}}
+        - {niet: {collectie_verborgen: {naam: Creepy}}}
+    hint: {na_seconden: 40, tekst: griezel_hint}
+
+  - id: slot
+    tekst: slot
+    klaar_als: {knop: verder}

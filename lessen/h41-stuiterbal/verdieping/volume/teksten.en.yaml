@@ -1,0 +1,38 @@
+_les:
+  titel: The Ball Stays the Same Size
+  leerdoel: You keep the volume during squash, so a flattened ball does not seem to shrink.
+rust:
+  waarom:
+    - "With squash you flatten the ball. If that is all you do, it seems to shrink, as if air is leaking out. People notice that without knowing why."
+    - "First you fix that the ball is normal, just before and just after the impact. Otherwise it stays flat through the whole animation."
+  hoe:
+    - "Click the ball. Go to frame 7, point at the viewport and press I. Do the same on frame 19."
+rust_hint:
+  - "Blue line on 7, mouse in the viewport, I. Then blue line on 19, and I again."
+plat:
+  waarom:
+    - "Now the impact on the ground, on frame 13."
+  hoe:
+    - "Go to frame 13. Press S, Z, type 0.7 and press Enter, and then I."
+plat_hint:
+  - "Blue line on 13. S, Z, 0.7, Enter and I."
+breed:
+  waarom:
+    - "And now the secret: what it loses in height, it gains in width. A ball that flattens also gets wider."
+  hoe:
+    - "Stay on frame 13. Press S, X, type 1.2 and press Enter. Press S, Y, type 1.2 and press Enter. Then press I."
+breed_hint:
+  - "S, X, 1.2, Enter. S, Y, 1.2, Enter. Then I, with the mouse in the viewport."
+kijk:
+  waarom:
+    - "The ball has now stayed the same size, but with a different shape."
+  hoe:
+    - "Play with the spacebar. Does it look softer and heavier?"
+kijk_hint:
+  - "Press the spacebar, with the mouse in the viewport."
+slot:
+  waarom:
+    - "This rule is called preserving volume, and it applies to almost everything soft: a cat landing, a smiling cheek, a jumping figure."
+    - "The rule of thumb: if something gets shorter one way, it gets wider the other way."
+  hoe:
+    - "Click Next."

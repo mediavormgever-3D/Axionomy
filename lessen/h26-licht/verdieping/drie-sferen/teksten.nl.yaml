@@ -1,0 +1,21 @@
+avond:
+  waarom:
+    - "Dit huisje staat in drie groepen lampen klaar. Aan het model veranderen we niets, alleen aan het licht."
+    - "Dit is de collection Day: helder, gewoon en vriendelijk."
+  hoe:
+    - "Verberg de collection Day met het oogje in de Outliner, en maak de collection Evening zichtbaar."
+avond_hint:
+  - "In de Outliner staan Day, Evening en Creepy. Klik bij Day op het oogje om hem uit te zetten, en bij Evening om hem aan te zetten."
+griezel:
+  waarom:
+    - "Hetzelfde huis, maar nu een warme avond. Zoiets heet een lichtstemming."
+  hoe:
+    - "Verberg nu de collection Evening en maak Creepy zichtbaar."
+griezel_hint:
+  - "Klik bij Evening op het oogje, en bij Creepy."
+slot:
+  waarom:
+    - "Licht van onderaf en een koude maan: nu is het hetzelfde huis, maar er klopt iets niet. Niets aan het model is veranderd."
+    - "Probeer dit eens: maak een vierde sfeer met een eigen collection. Bijvoorbeeld een brand, de ochtend of een disco."
+  hoe:
+    - "Klik op Verder."

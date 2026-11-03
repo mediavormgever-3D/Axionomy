@@ -1,0 +1,21 @@
+zacht:
+  waarom:
+    - "Bij licht denk je vaak aan sterkte en kleur. Maar de grootte van de lamp maakt ook veel uit, want die bepaalt hoe scherp de schaduw is."
+    - "Deze lamp heeft Radius 0: hij is piepklein. Kijk maar, de rand van de schaduw is messcherp, zoals bij de zon op een heldere dag."
+  hoe:
+    - "Klik op de lamp, open de groene tab en zet Radius op 1.5. Zie je de rand van de schaduw vervagen?"
+zacht_hint:
+  - "Radius staat in de groene tab onder Power. Dubbelklik op het vak en typ 1.5."
+klein:
+  waarom:
+    - "Een grote lamp geeft een zachte schaduw, zoals op een bewolkte dag of bij een grote softbox in een fotostudio."
+  hoe:
+    - "Zet Radius nu op 0.3. De schaduw wordt weer scherper, maar niet zo hard als eerst."
+klein_hint:
+  - "Dubbelklik op het vak Radius en typ 0.3."
+slot:
+  waarom:
+    - "Harde schaduw voelt spannend en fel, zachte schaduw voelt rustig en vriendelijk. Hetzelfde model krijgt zo een ander gevoel."
+    - "Kijk vandaag eens naar schaduwen om je heen: zijn ze scherp of zacht, en waar komt het licht vandaan?"
+  hoe:
+    - "Klik op Verder."

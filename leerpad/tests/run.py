@@ -626,6 +626,25 @@ def creatieve_opdracht_blijft_formatief():
                 assert not any(w in zin.lower().split() for w in ("cijfer", "voldoende", "onvoldoende")), zin
 
 
+@test
+def verdieping_staat_los_van_de_leerlijn():
+    """Een verdieping telt niet mee, en de controle kent de regels (D-74)."""
+    data = voortgang.nieuw()
+    voortgang.markeer_klaar(data, "h17-extruderen/gang")
+    assert data["verdiepingen"]["h17-extruderen/gang"]["status"] == "klaar" and not data["hoofdstukken"]
+    register, lessen, fouten = lesloader.laad_alles()
+    assert not fouten, fouten[:3]
+    pilot = {les["id"]: [v["id"].split("/")[1] for v in les["_verdiepingen"]] for les in lessen if les["_verdiepingen"]}
+    assert pilot["h17-extruderen"][0] == "onzichtbare-vlakken" and pilot["h17-extruderen"][-1] == "gang", pilot
+    assert all(v.get("_hoofdstuk") == les["id"] and v["nummer"] == les["nummer"] for les in lessen for v in les["_verdiepingen"])
+    v = next(x for les in lessen for x in les["_verdiepingen"])
+    for wijziging, deel in [({"soort": "iets"}, "soort is een van"), ({"minuten": "kort"}, "heel getal"), ({"demo": "demo.py"}, "geen demo"),
+                            ({"stappen": [{**v["stappen"][0], "soort": "eindopdracht"}]}, "alleen gewone stappen")]:
+        f = []
+        validatie._valideer_les({**v, **wijziging}, register, {les["id"] for les in lessen}, f)
+        assert any(deel in regel for regel in f), (wijziging, f[:3])
+
+
 def main():
     mislukt = 0
     for functie in TESTS:

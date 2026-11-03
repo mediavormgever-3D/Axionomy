@@ -1,0 +1,28 @@
+key:
+  waarom:
+    - "Fotografen en filmmakers beginnen bijna altijd met drie lampen. De scene is nu donker: alle lampen staan op nul."
+    - "De eerste heet de Key. Dat is je hoofdlicht, schuin van voren. Hij bepaalt waar het licht vandaan lijkt te komen."
+  hoe:
+    - "Klik in de Outliner op Key en zet Power in de groene tab op 800."
+key_hint:
+  - "Klik in de lijst op Key, open de groene tab, dubbelklik op Power en typ 800."
+fill:
+  waarom:
+    - "De schaduwkant is nu bijna zwart. De Fill maakt die schaduw zachter, zonder hem weg te halen. Daarom is hij veel zwakker dan de Key."
+  hoe:
+    - "Klik op Fill en zet Power op 150."
+fill_hint:
+  - "Klik in de lijst op Fill. Hij moet duidelijk zwakker zijn dan de Key: tussen 40 en 300."
+rim:
+  waarom:
+    - "De figuur gaat nog op in de achtergrond. De Rim staat achter de figuur en geeft een lichte rand, waardoor die loskomt van de achtergrond."
+  hoe:
+    - "Klik op Rim en zet Power op 600. Kijk naar de bovenkant van de schouders en het hoofd."
+rim_hint:
+  - "Klik in de lijst op Rim, en zet Power op 600."
+slot:
+  waarom:
+    - "Key, Fill en Rim: dat zijn de drie lampen. Bijna elk interview op televisie is zo belicht."
+    - "Probeer dit eens: geef de Key een warme kleur en de Rim een koele. Of zet de Fill helemaal uit voor een spannender beeld."
+  hoe:
+    - "Klik op Verder."

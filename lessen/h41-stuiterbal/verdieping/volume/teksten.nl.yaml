@@ -1,0 +1,35 @@
+rust:
+  waarom:
+    - "Bij squash maak je de bal plat. Doe je alleen dat, dan lijkt hij kleiner te worden, alsof er lucht uit loopt. Dat zie je onbewust meteen."
+    - "Eerst leg je vast dat de bal normaal is, vlak voor en vlak na de klap. Anders is hij de hele animatie plat."
+  hoe:
+    - "Klik op de bal. Ga naar frame 7, wijs in de viewport en druk op I. Doe hetzelfde op frame 19."
+rust_hint:
+  - "Blauwe streep op 7, muis in de viewport, I. Daarna blauwe streep op 19, en weer I."
+plat:
+  waarom:
+    - "Nu de klap op de grond, op frame 13."
+  hoe:
+    - "Ga naar frame 13. Druk op S, Z, typ 0.7 en druk op Enter, en dan op I."
+plat_hint:
+  - "Blauwe streep op 13. S, Z, 0.7, Enter en I."
+breed:
+  waarom:
+    - "En nu het geheim: wat er aan hoogte af gaat, komt er aan breedte bij. Een bal die plat wordt, wordt ook breder."
+  hoe:
+    - "Blijf op frame 13. Druk op S, X, typ 1.2 en druk op Enter. Druk op S, Y, typ 1.2 en druk op Enter. Druk daarna op I."
+breed_hint:
+  - "S, X, 1.2, Enter. S, Y, 1.2, Enter. Dan I, met de muis in de viewport."
+kijk:
+  waarom:
+    - "De bal is nu even groot gebleven, maar anders van vorm."
+  hoe:
+    - "Speel af met de spatiebalk. Ziet hij er zachter en zwaarder uit?"
+kijk_hint:
+  - "Druk op de spatiebalk, met de muis in de viewport."
+slot:
+  waarom:
+    - "Deze regel heet behoud van volume, en hij geldt voor bijna alles dat zacht is: een kat die landt, een wang die lacht, een springende figuur."
+    - "De vuistregel: wordt iets één kant op korter, dan wordt het de andere kant op breder."
+  hoe:
+    - "Klik op Verder."

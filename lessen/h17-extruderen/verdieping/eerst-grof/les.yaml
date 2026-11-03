@@ -1,0 +1,35 @@
+titel: Eerst grof, dan fijn
+leerdoel: Je werkt van de grote vorm naar de details, en je kunt met E en daarna S een vorm laten toelopen.
+soort: workflow
+minuten: 8
+volgorde: 2
+beginscene:
+  - {soort: kubus, naam: Cube, plek: [0, 0, 1]}
+
+stappen:
+  - id: grof
+    tekst: grof
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {mesh_breedte: {object: Cube, as: X, minimaal: 3.5}}
+    hint: {na_seconden: 45, tekst: grof_hint}
+
+  - id: omhoog
+    tekst: omhoog
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {hoogste_vertex: {object: Cube, minimaal: 3.5}}
+    hint: {na_seconden: 45, tekst: omhoog_hint}
+
+  - id: punt
+    tekst: punt
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {punt_boven: {object: Cube, hoogte: 3.6, breedte: 0.8}}
+    hint: {na_seconden: 45, tekst: punt_hint}
+
+  - id: kijk
+    tekst: kijk
+    klaar_als: {kijkrichting_veranderd: {minimaal: 30}}
+    hint: {na_seconden: 25, tekst: kijk_hint}
+
+  - id: slot
+    tekst: slot
+    klaar_als: {knop: verder}

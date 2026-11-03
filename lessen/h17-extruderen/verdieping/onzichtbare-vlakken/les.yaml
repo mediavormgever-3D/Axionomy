@@ -1,0 +1,41 @@
+titel: Onzichtbare vlakken
+leerdoel: Je weet waarom een afgebroken Extrude vlakken achterlaat die je niet ziet, en hoe je dat herkent en oplost.
+soort: best_practice
+minuten: 4
+volgorde: 1
+beginscene:
+  - {soort: kubus, naam: Cube, plek: [0, 0, 1]}
+
+stappen:
+  - id: kies
+    tekst: kies
+    nieuw: overlay.statistieken
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als:
+      alle:
+        - {modus_is: EDIT}
+        - {mesh_selectie: {object: Cube, soort: FACE, minimaal: 1, maximaal: 1}}
+    hint: {na_seconden: 30, tekst: kies_hint}
+
+  - id: afbreken
+    tekst: afbreken
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als:
+      alle:
+        - {mesh_gegroeid: {object: Cube, soort: FACE, minimaal: 4}}
+        - {niet: {hoogste_vertex: {object: Cube, minimaal: 2.2}}}
+    hint: {na_seconden: 30, tekst: afbreken_hint}
+
+  - id: zie
+    tekst: zie
+    klaar_als: {knop: verder}
+
+  - id: herstel
+    tekst: herstel
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {mesh_aantal: {object: Cube, soort: FACE, maximaal: 6}}
+    hint: {na_seconden: 25, tekst: herstel_hint}
+
+  - id: slot
+    tekst: slot
+    klaar_als: {knop: verder}

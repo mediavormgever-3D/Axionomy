@@ -25,7 +25,7 @@ from .taal import T
 
 MELDING_SCENE = "Er klopt iets niet meer in de scene. Klik op Reset stap om deze stap opnieuw te doen."
 from . import (ai_feedback, audio, creatief, demo as demomodule, kaart, lesloader, onthulling, predicaten, scene,
-               sneltoetsen, ui_register, vangnet, voortgang)
+               sneltoetsen, ui_register, vangnet, verdieping, voortgang)
 
 TIK = 0.1
 MIN_STAPTIJD = 1.5
@@ -51,6 +51,9 @@ class Motor:
         self.stap_i = 0
         self.modus = "laden"          # laden, demo, stap, goed, vrij, creatief, einde, fout
         self.creatief = creatief.Fase(self)
+        self.verdieping = None         # de lopende verdieping (D-74); les en stap wijzen dan daarheen
+        self.verdieping_nieuw = []     # wat alleen tijdens die verdieping open staat
+        self.verdieping_terug = None   # waar de student vandaan kwam
         self.interface = ui_register.Interface()
         self.omg = predicaten.Omgeving()
         self.stap_begin = 0.0
@@ -71,6 +74,8 @@ class Motor:
 
     @property
     def les(self):
+        if self.verdieping is not None:
+            return self.verdieping
         return self.lessen[self.les_i] if self.lessen else None
 
     @property
@@ -80,7 +85,7 @@ class Motor:
 
     def ontgrendeld(self):
         """In volgorde van ontgrendelen, zodat items in menu's altijd op dezelfde plek staan."""
-        ids = list(self.voortgang["ontgrendeld"])
+        ids = list(self.voortgang["ontgrendeld"]) + self.verdieping_nieuw
         if self.modus in ("stap", "goed") and self.stap and self.stap.get("nieuw"):
             ids.append(self.stap["nieuw"])
         return list(dict.fromkeys(ids))
@@ -110,7 +115,7 @@ class Motor:
         tijdelijk_uit = list((self.stap or {}).get("tijdelijk_uit", [])) if self.modus in ("stap", "goed") else []
         tijdelijk_uit += (self.les or {}).get("uit", []) or []  # bijv. Shader Editor weg tijdens UV: meer ruimte
         self.interface = ui_register.bereken(self.register, self.ontgrendeld(), tijdelijk_uit,
-                                             self.les["id"] if self.les else None)
+                                             self.les.get("_hoofdstuk", self.les["id"]) if self.les else None)
         onthulling.zet_voorkeuren_interface(self.interface)
         for w in bpy.context.window_manager.windows:
             if w.screen.is_temporary:  # bijv. het render-venster (F12): daar valt niets te onthullen
@@ -161,6 +166,7 @@ class Motor:
         self.stop_demo()
         self.creatief.wis()
         self.naar_object_mode(window)
+        self.verdieping, self.verdieping_nieuw, self.verdieping_terug = None, [], None
         self.les_i = i
         self.stap_i = stap
         self.beeld_sleutels = {}
@@ -193,9 +199,13 @@ class Motor:
         self.stap_i = j
         stap = self.stap
         self.modus = "stap"
-        self.voortgang["huidig"] = {"hoofdstuk": self.les["id"], "stap": j}
-        if stap.get("nieuw"):
-            voortgang.ontgrendel(self.voortgang, [stap["nieuw"]])
+        if self.verdieping is not None:  # de leerlijn blijft waar hij was, en wat nieuw is blijft tijdelijk
+            if stap.get("nieuw"):
+                self.verdieping_nieuw.append(stap["nieuw"])
+        else:
+            self.voortgang["huidig"] = {"hoofdstuk": self.les["id"], "stap": j}
+            if stap.get("nieuw"):
+                voortgang.ontgrendel(self.voortgang, [stap["nieuw"]])
         self.bewaar()
         if stap.get("nieuwe_scene") and window is not None and momentopname:
             self.naar_object_mode(window)
@@ -247,6 +257,8 @@ class Motor:
     def volgende(self):
         if self.stap_i + 1 < len(self.les["stappen"]):
             self.start_stap(self.stap_i + 1)
+        elif self.verdieping is not None:
+            self.verdieping_klaar()
         else:
             self.hoofdstuk_klaar()
 
@@ -279,6 +291,81 @@ class Motor:
             from .. import platform
             platform.open_map(pad.parent)
         return pad
+
+    # --- verdieping (D-74) ------------------------------------------------------------------
+
+    def verdieping_hoofdstukken(self):
+        """De hoofdstukken waar de student aan begonnen is en die een verdieping hebben."""
+        return [les for les in self.lessen if les.get("_verdiepingen") and les["id"] in self.voortgang["hoofdstukken"]]
+
+    def _verdieping_pad(self):
+        return vangnet.momentopname_pad().with_name("verdieping-terug.blend")
+
+    def _stop_afspelen(self, window):
+        if window.screen.is_animation_playing:
+            with bpy.context.temp_override(window=window, screen=window.screen):
+                bpy.ops.screen.animation_cancel(restore_frame=False)
+
+    def start_verdieping(self, v_id):
+        window = venster()
+        i = next((i for i, les in enumerate(self.lessen) for x in les.get("_verdiepingen") or [] if x["id"] == v_id), None)
+        if i is None or window is None or self.verdieping is not None or self.modus not in ("stap", "goed", "creatief"):
+            return
+        v = next(x for x in self.lessen[i]["_verdiepingen"] if x["id"] == v_id)
+        self._stop_afspelen(window)
+        self.naar_object_mode(window)
+        with bpy.context.temp_override(window=window, screen=window.screen):
+            bpy.ops.wm.save_as_mainfile(filepath=str(self._verdieping_pad()), copy=True, check_existing=False)
+        self.verdieping_terug = {"modus": self.modus, "stap": self.stap_i, "omg": self.omg, "les_i": self.les_i}
+        self.creatief.stop_ronde()
+        # Alles uit dat hoofdstuk staat tijdelijk open: de student kan hier ook later of vanuit een ander hoofdstuk komen.
+        self.verdieping, self.verdieping_nieuw, self.stap_i, self.les_i = v, self.nieuw_tot(i + 1), 0, i
+        self.melding, self.hint_zinnen = None, []
+        with bpy.context.temp_override(window=window, screen=window.screen):
+            scene.bouw_beginscene(v)
+            verdieping.bouw_voorbeeld(v)
+        scene.zet_render(window.scene, v.get("render"))
+        _, _, space = onthulling.viewport(window)
+        if space is not None:
+            vangnet.zet_beginbeeld(space, v)
+            space.shading.type = v.get("weergave", "SOLID")
+        scene.na_opbouw(window, f"{NAAM}: verdieping")
+        voortgang.hoofdstuk(self.voortgang, v["id"])
+        self.start_stap(0)
+
+    def verdieping_klaar(self):
+        voortgang.markeer_klaar(self.voortgang, self.verdieping["id"])
+        self.bewaar()
+        self.modus = "vrij"  # de student mag nog rondkijken en proberen; terug gaat met de knop
+        self._toon([T("Deze verdieping is klaar. Probeer gerust nog iets uit in deze scene."), T("Klik op Terug naar leerpad als je verder wilt.")])
+        self.hint_zinnen, self.melding = [], None
+        leerpadbalk.ververs()
+
+    def stop_verdieping(self):
+        """Terug naar waar de student was, met diens eigen scene. Alleen vanuit een knop: dit laadt een bestand."""
+        window = venster()
+        self._stop_afspelen(window)
+        self.naar_object_mode(window)
+        self.verdieping, self.verdieping_nieuw = None, []
+        self.stap_i, self.les_i = self.verdieping_terug["stap"], self.verdieping_terug["les_i"]
+        pad = self._verdieping_pad()
+        if pad.exists():
+            self.verwacht_laden = "uit_verdieping"
+            with bpy.context.temp_override(window=window, screen=window.screen):
+                bpy.ops.wm.open_mainfile(filepath=str(pad), load_ui=False)
+        else:
+            self._na_verdieping()
+
+    def _na_verdieping(self):
+        terug, self.verdieping_terug = self.verdieping_terug, None
+        if terug["modus"] == "creatief":
+            self.modus = "creatief"
+            self.omg = terug["omg"]
+            self.pas_ui_toe()
+            self.creatief.herhaal()
+        else:
+            self.start_stap(self.stap_i)
+        leerpadbalk.ververs()
 
     # --- demo ------------------------------------------------------------------------------
 
@@ -517,7 +604,10 @@ class Motor:
         self.verwacht_laden = "reset"
         if not vangnet.laad_momentopname(window):
             self.verwacht_laden = None
-            self.start_hoofdstuk(self.les_i, self.stap_i, met_demo=False)
+            if self.verdieping is not None:
+                self.start_stap(self.stap_i)
+            else:
+                self.start_hoofdstuk(self.les_i, self.stap_i, met_demo=False)
 
     def vorig_hoofdstuk(self):
         if self.les_i > 0:
@@ -545,6 +635,8 @@ class Motor:
         self.voortgang["taal"] = nieuw
         self.bewaar()
         self.lessen = lesloader.laad_lessen(taal=nieuw)
+        if self.verdieping is not None:
+            self.verdieping = next(x for x in self.lessen[self.les_i]["_verdiepingen"] if x["id"] == self.verdieping["id"])
         herbouw = herbouw or bool(self.les and self.les.get("_namen_vertaald"))
         audio.stop()
         if herbouw:
@@ -611,6 +703,9 @@ class Motor:
         leerpadbalk.ververs()
 
     def terug_naar_leerpad(self):
+        if self.verdieping is not None:
+            self.stop_verdieping()
+            return
         window = venster()
         pad = vangnet.momentopname_pad().with_name("vrij-terug.blend")
         self.verwacht_laden = "terug"
@@ -626,6 +721,9 @@ class Motor:
         reden, self.verwacht_laden = self.verwacht_laden, None
         if self.modus in ("laden", "fout"):
             return
+        if reden == "uit_verdieping":
+            self._na_verdieping()
+            return
         if self.modus == "creatief":  # de student opende zijn eigen bestand: de interface moet weer dicht
             self.pas_ui_toe()
             return
@@ -638,7 +736,11 @@ class Motor:
         """Wat ui/ondertitels tekent."""
         les, stap = self.les, self.stap
         kop = NAAM
-        if les and self.modus in ("stap", "goed"):
+        if self.verdieping is not None:
+            kop = f"H{les['nummer']:02d} " + T("Verdieping") + f": {les['titel']}"
+            if self.modus in ("stap", "goed"):
+                kop += T(" · stap {} van {}").format(self.stap_i + 1, len(les["stappen"]))
+        elif les and self.modus in ("stap", "goed"):
             kop = f"H{les['nummer']:02d} {les['titel']}" + T(" · stap {} van {}").format(self.stap_i + 1, len(les["stappen"]))
         elif les and self.modus == "demo":
             kop = f"H{les['nummer']:02d} {les['titel']} · demo"

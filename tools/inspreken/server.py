@@ -104,11 +104,16 @@ def bewaar_register(register):
     os.replace(tijdelijk, REGISTER)
 
 
+def met_verdiepingen(lessen):
+    """Elk hoofdstuk, gevolgd door zijn verdiepingen (D-74)."""
+    return [x for les in lessen for x in [les, *(les.get("_verdiepingen") or [])]]
+
+
 def overzicht(taal="nl", van=None, tot=None):
     """Alle hoofdstukken en unieke zinnen in deze taal, met wat er al ingesproken is."""
     register = laad_register()
     hoofdstukken, zinnen = [], {}
-    for les in lesloader.laad_lessen(LESSEN, taal):
+    for les in met_verdiepingen(lesloader.laad_lessen(LESSEN, taal)):
         if (van is not None and les["nummer"] < van) or (tot is not None and les["nummer"] > tot):
             continue
         sleutels = []
@@ -174,7 +179,7 @@ def synchroniseer():
     verdwijnt een opname uit de les zodra zijn tekst verandert. Ruwe opnames blijven altijd bewaard.
     """
     register = laad_register()
-    per_taal = {taal: lesloader.laad_lessen(LESSEN, taal) for taal in taalmodule.TALEN}
+    per_taal = {taal: met_verdiepingen(lesloader.laad_lessen(LESSEN, taal)) for taal in taalmodule.TALEN}
     for i, nl in enumerate(per_taal["nl"]):
         map_ = nl["_map"] / "audio"
         indexen = {}

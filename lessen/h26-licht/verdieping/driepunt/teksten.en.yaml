@@ -1,0 +1,31 @@
+_les:
+  titel: Three-Point Lighting
+  leerdoel: You can light something with a key light, a fill light and a rim light, the standard method from film and photography.
+key:
+  waarom:
+    - "Photographers and filmmakers almost always start with three lamps. The scene is dark now: all lamps are at zero."
+    - "The first is called the Key. That is your main light, at an angle from the front. It decides where the light seems to come from."
+  hoe:
+    - "Click Key in the Outliner and set Power to 800 in the green tab."
+key_hint:
+  - "Click Key in the list, open the green tab, double-click Power and type 800."
+fill:
+  waarom:
+    - "The shadow side is almost black now. The Fill softens that shadow without removing it. That is why it is much weaker than the Key."
+  hoe:
+    - "Click Fill and set Power to 150."
+fill_hint:
+  - "Click Fill in the list. It should be clearly weaker than the Key: between 40 and 300."
+rim:
+  waarom:
+    - "The figure still blends into the background. The Rim stands behind the figure and gives a bright edge, which lifts it off the background."
+  hoe:
+    - "Click Rim and set Power to 600. Look at the top of the shoulders and the head."
+rim_hint:
+  - "Click Rim in the list, and set Power to 600."
+slot:
+  waarom:
+    - "Key, Fill and Rim: those are the three lamps. Almost every television interview is lit this way."
+    - "Try this: give the Key a warm colour and the Rim a cool one. Or turn the Fill off completely for a more dramatic image."
+  hoe:
+    - "Click Next."

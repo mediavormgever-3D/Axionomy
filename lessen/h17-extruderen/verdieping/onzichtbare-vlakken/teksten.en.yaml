@@ -1,0 +1,38 @@
+_les:
+  titel: Invisible Faces
+  leerdoel: You know why a cancelled Extrude leaves faces you cannot see, and how to spot and fix that.
+kies:
+  waarom:
+    - "This is a mistake almost every beginner makes, and you cannot see it. So first we turn on a counter."
+    - "At the top left of the viewport you now have Statistics: how many faces your model has."
+  hoe:
+    - "Click the cube, press Tab for Edit Mode, press 3 and click the top face. Look at Faces: the cube has 6."
+kies_hint:
+  - "Click the cube, press Tab, then 3, and click the top."
+afbreken:
+  waarom:
+    - "Imagine this: you press E, and you change your mind."
+  hoe:
+    - "Press E, move the mouse a little, and right-click to cancel."
+afbreken_hint:
+  - "Press E, move the mouse a bit, then right-click. The cube looks the same again."
+zie:
+  waarom:
+    - "Your model looks the same, but look at Faces: it now says 10."
+    - "Right-clicking only cancels the movement. The extrude itself did happen, so faces are now lying exactly on top of each other."
+    - "Later that gives strange shadows, and Bevel and Subdivision Surface start to behave oddly."
+  hoe:
+    - "Click Next."
+herstel:
+  waarom:
+    - "The fix is simple, if you notice in time."
+  hoe:
+    - "Press Ctrl+Z and check that Faces says 6 again. Sometimes you need to press it twice."
+herstel_hint:
+  - "Ctrl+Z, with the mouse in the viewport. Then look at Faces."
+slot:
+  waarom:
+    - "Remember this: if you cancelled an Extrude, press Ctrl+Z right away."
+    - "Is your model acting strange later on? First check whether it has more faces than you thought."
+  hoe:
+    - "Click Next."

@@ -1,0 +1,38 @@
+_les:
+  titel: One Lamp at a Time
+  leerdoel: You set up light one lamp at a time, so you can see what each lamp does.
+verberg:
+  waarom:
+    - "All lamps are equally strong, so the image looks flat. Adjusting many lamps at once does not work: you can no longer see what does what."
+    - "That is why professionals turn everything off, except the lamp they are working on."
+  hoe:
+    - "Hide Fill and Rim with the eye icon in the Outliner."
+verberg_hint:
+  - "The eye is to the right of the name. Click the eye for Fill and for Rim."
+key:
+  waarom:
+    - "Now you can see exactly what the Key does."
+  hoe:
+    - "Set the Key to a strength you like, above 500. Also try moving it with G."
+key_hint:
+  - "Click Key, open the green tab and set Power to 800, for example."
+fill:
+  waarom:
+    - "Only when the Key is right does the next lamp join in."
+  hoe:
+    - "Make Fill visible again with the eye and set Power below 200. It should be weaker than the Key."
+fill_hint:
+  - "Click the eye for Fill. Then click Fill and type 150 at Power, for example."
+rim:
+  waarom:
+    - "And then the last one."
+  hoe:
+    - "Make Rim visible again with the eye. Compare it with the flat image from the start."
+rim_hint:
+  - "Click the eye for Rim."
+slot:
+  waarom:
+    - "This rule does not only work for light. Change one thing at a time, and see what it does."
+    - "That way you always know what made something better or worse."
+  hoe:
+    - "Click Next."

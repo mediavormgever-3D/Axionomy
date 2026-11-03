@@ -1,0 +1,33 @@
+_les:
+  titel: More Ways to Extrude
+  leerdoel: You know the Alt+E menu, and you can pull faces out separately and each in its own direction.
+alles:
+  waarom:
+    - "Regular Extrude pulls everything you select as one whole in one direction. Sometimes you want something else."
+    - "To see the difference, first select all faces. There is a shortcut for that: A."
+  hoe:
+    - "Click the cube, press Tab for Edit Mode, press 3 and then A."
+alles_hint:
+  - "Tab, 3, A. All faces turn orange."
+los:
+  waarom:
+    - "Alt+E opens a menu with more kinds of Extrude. Extrude Individual Faces pulls out each face separately, as if the cube grows little boxes."
+  hoe:
+    - "Press Alt+E and choose Extrude Individual Faces. Move the mouse and click."
+los_hint:
+  - "Alt+E, then Extrude Individual Faces. Move a little and left-click."
+normalen:
+  waarom:
+    - "You have a new cube again. If you select two faces that touch, E moves them together in the same direction."
+    - "Extrude Faces Along Normals sends each face its own way, straight out from itself. That is like inflating a shape."
+  hoe:
+    - "Go to Edit Mode and press 3. Click the top face, hold Shift and click a side face next to it."
+    - "Press Alt+E, choose Extrude Faces Along Normals, move the mouse and click."
+normalen_hint:
+  - "Two faces that touch: click, Shift and click. Then Alt+E and Extrude Faces Along Normals."
+slot:
+  waarom:
+    - "Now you know three ways: everything together, each face separately, and each face its own way."
+    - "Extrude Individual Faces is handy for studs, bolts and windows. Along Normals is handy for cushions and bulging shapes."
+  hoe:
+    - "Click Next."

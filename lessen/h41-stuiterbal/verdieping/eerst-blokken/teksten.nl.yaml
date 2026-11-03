@@ -1,0 +1,35 @@
+constant:
+  waarom:
+    - "Animatoren maken eerst alleen de belangrijkste houdingen, zonder vloeiende beweging. Dat heet blocking. Zo beoordeel je de timing voordat je er veel tijd in stopt."
+    - "De keyframes van deze bal staan al klaar. Met Constant springt de bal van keyframe naar keyframe."
+  hoe:
+    - "Klik op de bal. Wijs in de Graph Editor, druk op A en dan op T, en kies Constant. Speel af met de spatiebalk."
+constant_hint:
+  - "Klik op de bal. Muis in de Graph Editor: A, T, Constant."
+timing:
+  waarom:
+    - "Nu zie je alleen de timing. Een stuiterende bal hoort steeds sneller te stuiteren, en de tweede stuiter duurt nu even lang als de eerste."
+  hoe:
+    - "Stop het afspelen. Klik in de Timeline op het keyframe van frame 37 en sleep het naar frame 35."
+timing_hint:
+  - "Klik op het keyframe bij 37 in de Timeline en sleep het twee frames naar links."
+bezier:
+  waarom:
+    - "Pas nu de timing klopt, maak je het vloeiend. Dit noemen animatoren splining."
+  hoe:
+    - "Wijs in de Graph Editor, druk op A en dan op T, en kies Bezier."
+bezier_hint:
+  - "Muis in de Graph Editor: A, T, Bezier."
+knik:
+  waarom:
+    - "Nu poetsen. Je weet nog uit dit hoofdstuk dat de bal bij de grond niet mag afremmen."
+  hoe:
+    - "Klik op het laagste punt van de blauwe lijn bij frame 13, druk op V en kies Vector."
+knik_hint:
+  - "Druk op Home in de Graph Editor als je de lijn niet goed ziet. Klik op het punt bij frame 13, druk op V en klik op Vector."
+slot:
+  waarom:
+    - "Blocking, splining, polish: zo werkt bijna elke animatiestudio."
+    - "Het grote voordeel: je verandert de timing als dat nog weinig kost. Bij een lange animatie scheelt dat uren."
+  hoe:
+    - "Klik op Verder."

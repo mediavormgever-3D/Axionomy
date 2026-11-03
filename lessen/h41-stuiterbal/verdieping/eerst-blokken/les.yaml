@@ -1,0 +1,45 @@
+titel: Eerst blokken, dan bochten
+leerdoel: Je werkt zoals animatoren dat doen. Eerst de timing met Constant, en pas daarna de vloeiende beweging.
+soort: workflow
+minuten: 8
+volgorde: 1
+uit: [editor.shader, editor.uv]
+render: {eind_frame: 60}
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [14, 8, 0.1], plek: [0, 0, -0.55]}
+  - {soort: bol, naam: Ball, plek: [0, 0, 3.5], beweging: [[1, 0, 0, 3.5], [13, 0, 0, 0.5], [25, 0, 0, 3.5], [37, 0, 0, 0.5], [49, 0, 0, 2.5]]}
+
+stappen:
+  - id: constant
+    tekst: constant
+    vereist_scene: {bestaat: {object: Ball}}
+    klaar_als: {interpolatie: {object: Ball, soort: CONSTANT}}
+    hint: {na_seconden: 40, tekst: constant_hint}
+
+  - id: timing
+    tekst: timing
+    vereist_scene: {bestaat: {object: Ball}}
+    klaar_als:
+      alle:
+        - {niet: {keyframe_op: {object: Ball, frame: 37}}}
+        - een_van:
+            - {keyframe_op: {object: Ball, frame: 34}}
+            - {keyframe_op: {object: Ball, frame: 35}}
+            - {keyframe_op: {object: Ball, frame: 36}}
+    hint: {na_seconden: 50, tekst: timing_hint}
+
+  - id: bezier
+    tekst: bezier
+    vereist_scene: {bestaat: {object: Ball}}
+    klaar_als: {interpolatie: {object: Ball, soort: BEZIER}}
+    hint: {na_seconden: 30, tekst: bezier_hint}
+
+  - id: knik
+    tekst: knik
+    vereist_scene: {bestaat: {object: Ball}}
+    klaar_als: {handle_soort: {object: Ball, pad: location, index: 2, frame: 13, soort: VECTOR}}
+    hint: {na_seconden: 45, tekst: knik_hint}
+
+  - id: slot
+    tekst: slot
+    klaar_als: {knop: verder}

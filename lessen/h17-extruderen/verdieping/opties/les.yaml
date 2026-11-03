@@ -1,0 +1,33 @@
+titel: Meer manieren van Extrude
+leerdoel: Je kent het menu Alt+E, en je kunt vlakken los van elkaar en ieder in hun eigen richting uittrekken.
+soort: techniek
+minuten: 6
+volgorde: 3
+beginscene:
+  - {soort: kubus, naam: Cube, plek: [0, 0, 1]}
+
+stappen:
+  - id: alles
+    tekst: alles
+    nieuw: toets.alles
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {mesh_selectie: {object: Cube, soort: FACE, alles: true}}
+    hint: {na_seconden: 30, tekst: alles_hint}
+
+  - id: los
+    tekst: los
+    nieuw: toets.extrude_menu
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {mesh_aantal: {object: Cube, soort: FACE, minimaal: 30}}
+    hint: {na_seconden: 40, tekst: los_hint}
+
+  - id: normalen
+    tekst: normalen
+    nieuwe_scene: true
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {mesh_gegroeid: {object: Cube, soort: FACE, minimaal: 5}}
+    hint: {na_seconden: 45, tekst: normalen_hint}
+
+  - id: slot
+    tekst: slot
+    klaar_als: {knop: verder}

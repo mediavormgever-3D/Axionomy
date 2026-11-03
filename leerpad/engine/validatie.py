@@ -4,7 +4,7 @@
 Geeft een lijst foutmeldingen terug; een lege lijst betekent: alles in orde.
 """
 
-from . import creatief_data, schema
+from . import creatief_data, schema, verdieping
 
 
 def _valideer_register(register, fouten):
@@ -131,13 +131,16 @@ def _valideer_tekst(les, sleutel, plek, fouten, moet_hoe):
 
 def _valideer_les(les, register, alle_ids, fouten):
     map_naam = les["_map"].name if "_map" in les else "?"
-    plek = f"{map_naam}/les.yaml"
-    if les.get("id") != map_naam:
+    mini = "_hoofdstuk" in les  # een verdieping (D-74): dezelfde vorm, zonder eindopdracht en terugblik
+    plek = f"{les.get('id')}/les.yaml" if mini else f"{map_naam}/les.yaml"
+    if mini:
+        verdieping.valideer(les, plek, fouten)
+    elif les.get("id") != map_naam:
         fouten.append(f"{plek}: id {les.get('id')!r} hoort gelijk te zijn aan de mapnaam")
     for veld in ("id", "nummer", "titel", "leerdoel", "stappen"):
         if not les.get(veld):
             fouten.append(f"{plek}: veld {veld!r} ontbreekt")
-    for veld in set(les) - schema.LESVELDEN - {"_map", "_teksten", "_audio", "_namen_vertaald", "_creatief"}:
+    for veld in set(les) - schema.LESVELDEN - {"_map", "_teksten", "_audio", "_namen_vertaald", "_creatief", "_verdiepingen", "_hoofdstuk"} - (verdieping.VELDEN if mini else set()):
         fouten.append(f"{plek}: onbekend veld {veld!r}")
     for nodig in les.get("vereist", []) or []:
         if nodig not in alle_ids:
@@ -166,9 +169,11 @@ def _valideer_les(les, register, alle_ids, fouten):
     if len(stap_ids) != len(set(stap_ids)):
         fouten.append(f"{plek}: stap-id's zijn niet uniek")
     soorten = [s.get("soort", "gewoon") for s in stappen if isinstance(s, dict)]
-    if "eindopdracht" not in soorten:
+    if not mini and "eindopdracht" not in soorten:
         fouten.append(f"{plek}: een hoofdstuk heeft een eindopdracht (soort: eindopdracht)")
-    if not soorten or soorten[-1] != "terugblik":
+    if mini:
+        pass
+    elif not soorten or soorten[-1] != "terugblik":
         fouten.append(f"{plek}: de laatste stap is de terugblik (soort: terugblik)")
     elif "eindopdracht" in soorten and soorten.index("eindopdracht") > soorten.index("terugblik"):
         fouten.append(f"{plek}: de eindopdracht komt vóór de terugblik")
@@ -230,6 +235,8 @@ def valideer(register, lessen):
     for les in lessen:
         _valideer_les(les, register if isinstance(register, dict) else {}, alle_ids, fouten)
         creatief_data.valideer_les(les, fouten)
+        for v in les.get("_verdiepingen") or []:
+            _valideer_les(v, register if isinstance(register, dict) else {}, alle_ids, fouten)
     return fouten
 
 
@@ -241,7 +248,7 @@ def valideer_vertaling(lessen, taal="en"):
     """
     from . import lesloader
     fouten = []
-    for les in lessen:
+    for les in [x for les in lessen for x in [les, *(les.get("_verdiepingen") or [])]]:
         plek = les.get("id", "?")
         pad = les["_map"] / f"teksten.{taal}.yaml"
         if not pad.exists():

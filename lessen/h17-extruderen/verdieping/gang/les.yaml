@@ -1,0 +1,30 @@
+titel: Een hele gang uit één vorm
+leerdoel: Je ziet wat er mogelijk is met alleen Extrude en Scale, en je bouwt verder aan een voorbeeld.
+soort: inspiratie
+minuten: 6
+volgorde: 4
+weergave: MATERIAL
+voorbeeld: voorbeeld.py
+beginbeeld: {rotatie: [0.7071, 0.7071, 0, 0], afstand: 7.0, kijkpunt: [0, 8, 1.7]}
+
+stappen:
+  - id: kijk
+    tekst: kijk
+    klaar_als: {kijkrichting_veranderd: {minimaal: 20}}
+    hint: {na_seconden: 25, tekst: kijk_hint}
+
+  - id: binnen
+    tekst: binnen
+    vereist_scene: {bestaat: {object: Gang}}
+    klaar_als: {modus_is: EDIT}
+    hint: {na_seconden: 25, tekst: binnen_hint}
+
+  - id: verleng
+    tekst: verleng
+    vereist_scene: {bestaat: {object: Gang}}
+    klaar_als: {mesh_gegroeid: {object: Gang, soort: FACE, minimaal: 4}}
+    hint: {na_seconden: 60, tekst: verleng_hint}
+
+  - id: slot
+    tekst: slot
+    klaar_als: {knop: verder}

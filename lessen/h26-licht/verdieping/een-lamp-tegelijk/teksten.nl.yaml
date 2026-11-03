@@ -1,0 +1,35 @@
+verberg:
+  waarom:
+    - "Alle lampen staan even sterk, dus het beeld is vlak. Aan veel lampen tegelijk draaien werkt niet: dan zie je niet meer wat wat doet."
+    - "Vakmensen zetten daarom alles uit, behalve de lamp waar ze aan werken."
+  hoe:
+    - "Verberg Fill en Rim met het oogje in de Outliner."
+verberg_hint:
+  - "Het oogje staat rechts van de naam. Klik bij Fill en bij Rim op het oogje."
+key:
+  waarom:
+    - "Nu zie je precies wat de Key doet."
+  hoe:
+    - "Zet de Key op een sterkte die jou bevalt, boven de 500. Probeer ook hem met G te verplaatsen."
+key_hint:
+  - "Klik op Key, open de groene tab en zet Power op bijvoorbeeld 800."
+fill:
+  waarom:
+    - "Pas als de Key goed staat, komt de volgende lamp erbij."
+  hoe:
+    - "Maak Fill weer zichtbaar met het oogje en zet Power onder de 200. Hij hoort zwakker te zijn dan de Key."
+fill_hint:
+  - "Klik op het oogje bij Fill. Klik dan op Fill en typ bij Power bijvoorbeeld 150."
+rim:
+  waarom:
+    - "En dan de laatste."
+  hoe:
+    - "Maak Rim weer zichtbaar met het oogje. Vergelijk het met het vlakke beeld van het begin."
+rim_hint:
+  - "Klik op het oogje bij Rim."
+slot:
+  waarom:
+    - "Deze regel werkt niet alleen bij licht. Verander één ding tegelijk, en kijk wat het doet."
+    - "Zo weet je altijd waardoor iets beter of slechter werd."
+  hoe:
+    - "Klik op Verder."

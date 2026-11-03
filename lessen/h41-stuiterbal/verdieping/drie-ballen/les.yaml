@@ -1,0 +1,32 @@
+titel: Drie ballen, drie gewichten
+leerdoel: Je ziet dat je het gewicht van iets alleen met timing laat zien, en je leest dat af in de Graph Editor.
+soort: inspiratie
+minuten: 5
+volgorde: 3
+uit: [editor.shader, editor.uv]
+render: {eind_frame: 72}
+weergave: MATERIAL
+voorbeeld: voorbeeld.py
+beginbeeld: {afstand: 17.0, kijkpunt: [0, 0, 1.8]}
+
+stappen:
+  - id: speel
+    tekst: speel
+    klaar_als: {speelt: true}
+    hint: {na_seconden: 25, tekst: speel_hint}
+
+  - id: bowling
+    tekst: bowling
+    vereist_scene: {bestaat: {object: Bowling}}
+    klaar_als: {geselecteerd: {object: Bowling}}
+    hint: {na_seconden: 30, tekst: bowling_hint}
+
+  - id: strand
+    tekst: strand
+    vereist_scene: {bestaat: {object: Beach}}
+    klaar_als: {geselecteerd: {object: Beach}}
+    hint: {na_seconden: 30, tekst: strand_hint}
+
+  - id: slot
+    tekst: slot
+    klaar_als: {knop: verder}

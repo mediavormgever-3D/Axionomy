@@ -9,7 +9,7 @@ keymaps die de whitelist dichtzet.
 import bpy
 
 from .. import NAAM
-from ..engine import taal
+from ..engine import taal, verdieping
 from ..engine.taal import T
 
 _topbar_origineel = None
@@ -43,6 +43,11 @@ class LEERPAD_HT_balk(bpy.types.Header):
         sub = layout.row()
         sub.ui_units_x = 6.5  # anders kapt Blender het label af door het icoon ("Hoofdstukk...")
         sub.menu("LEERPAD_MT_hoofdstukken", text=T("Hoofdstukken"), icon='COLLAPSEMENU')
+        if m.verdieping is None and m.verdieping_hoofdstukken():
+            sub = layout.row()
+            sub.ui_units_x = 5.5
+            sub.enabled = m.modus in ("stap", "goed", "creatief")
+            sub.menu("LEERPAD_MT_verdiepingen", text=T("Verdieping"), icon='BOOKMARKS')
         layout.label(text=f"H{les['nummer']:02d} {les['titel']}")
         if m.modus in ("stap", "goed"):
             layout.label(text=T("Stap {} van {}").format(m.stap_i + 1, len(les["stappen"])))
@@ -50,7 +55,7 @@ class LEERPAD_HT_balk(bpy.types.Header):
         rij = layout.row(align=True)
         if m.modus == "demo":
             rij.operator("leerpad.demo_overslaan", text=T("Demo overslaan"), icon='FF')
-        if m.modus == "vrij":
+        if m.modus == "vrij" or (m.verdieping is not None and m.modus in ("stap", "goed")):
             rij.operator("leerpad.terug_naar_leerpad", text=T("Terug naar leerpad"), icon='LOOP_BACK')
         if m.modus == "creatief":
             sub = rij.row(align=True)
@@ -81,7 +86,9 @@ class LEERPAD_HT_balk(bpy.types.Header):
             layout.separator(type='LINE')
             rij = layout.row(align=True)
             if stap.get("herhaling") or stap.get("verdieping"):
-                rij.menu("LEERPAD_MT_terugblik", text=T("Herhaling en verdieping"), icon='BOOKMARKS')
+                sub = rij.row(align=True)
+                sub.ui_units_x = 10  # anders kapt Blender het label af
+                sub.menu("LEERPAD_MT_terugblik", text=T("Herhaling en verdieping"), icon='BOOKMARKS')
             rij.operator("leerpad.vrij_spelen", text=T("Vrij spelen"), icon='MESH_CUBE')
 
         layout.separator_spacer()
@@ -126,6 +133,23 @@ class LEERPAD_MT_export(bpy.types.Menu):
         for item in _motor().interface.menu.get("LEERPAD_MT_export", []):
             op = self.layout.operator(item["operator"], text=item["tekst"], icon=item.get("icoon", 'NONE'))
             op.filepath = str(platform.afbeeldingenmap() / item["bestand"])  # meteen de map voor Canvas
+
+
+class LEERPAD_MT_verdiepingen(bpy.types.Menu):
+    """Dieper op een onderwerp ingaan: per hoofdstuk waar de student aan begonnen is (D-74)."""
+    bl_label = "Verdieping"
+
+    def draw(self, context):
+        m = _motor()
+        layout = self.layout
+        for i, les in enumerate(m.verdieping_hoofdstukken()):
+            if i:
+                layout.separator()
+            layout.label(text=f"H{les['nummer']:02d} {les['titel']}")
+            for v in les["_verdiepingen"]:
+                klaar = m.voortgang["verdiepingen"].get(v["id"], {}).get("status") == "klaar"
+                tekst = f"{T(verdieping.SOORTEN[v['soort']])}: {v['titel']} ({v['minuten']} min)"
+                layout.operator("leerpad.verdieping", text=tekst, icon='CHECKMARK' if klaar else verdieping.ICONEN[v["soort"]]).verdieping = v["id"]
 
 
 class LEERPAD_MT_taal(bpy.types.Menu):
@@ -246,6 +270,23 @@ class LEERPAD_OT_spring_naar(bpy.types.Operator):
         return {'FINISHED'}
 
 
+class LEERPAD_OT_verdieping(bpy.types.Operator):
+    bl_idname = "leerpad.verdieping"
+    bl_label = "Verdieping"
+    bl_description = "Ga dieper op dit onderwerp in. Je voortgang en je scene blijven bewaard, en je kunt altijd terug"
+
+    verdieping: bpy.props.StringProperty()
+
+    @classmethod
+    def description(cls, context, properties):
+        return T(cls.bl_description)
+
+    def execute(self, context):
+        _motor().start_verdieping(self.verdieping)
+        ververs()
+        return {'FINISHED'}
+
+
 class LEERPAD_OT_voortgangskaart(bpy.types.Operator):
     bl_idname = "leerpad.voortgangskaart"
     bl_label = "Voortgangskaart maken"
@@ -320,8 +361,8 @@ class LEERPAD_OT_demo_esc(bpy.types.Operator):
         return {'PASS_THROUGH'}
 
 
-_klassen = (LEERPAD_HT_balk, LEERPAD_MT_terugblik, LEERPAD_MT_hoofdstukken, LEERPAD_MT_taal, LEERPAD_MT_export, LEERPAD_OT_kies_taal,
-            LEERPAD_OT_ga_naar, LEERPAD_OT_spring_naar, LEERPAD_OT_voortgangskaart,
+_klassen = (LEERPAD_HT_balk, LEERPAD_MT_verdiepingen, LEERPAD_MT_terugblik, LEERPAD_MT_hoofdstukken, LEERPAD_MT_taal, LEERPAD_MT_export, LEERPAD_OT_kies_taal,
+            LEERPAD_OT_ga_naar, LEERPAD_OT_spring_naar, LEERPAD_OT_verdieping, LEERPAD_OT_voortgangskaart,
             LEERPAD_OT_naam, LEERPAD_OT_demo_esc, *_KNOPPEN)
 
 

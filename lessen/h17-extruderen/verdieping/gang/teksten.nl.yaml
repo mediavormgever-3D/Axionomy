@@ -1,0 +1,27 @@
+kijk:
+  waarom:
+    - "Deze gang lijkt ingewikkeld, maar hij is één object. Hij bestaat alleen uit stukjes Extrude, met af en toe een Scale voor de ribbels."
+  hoe:
+    - "Kijk rond met de middelste muisknop. Zoom met je muiswiel de gang in."
+kijk_hint:
+  - "Houd de middelste muisknop ingedrukt en beweeg de muis."
+binnen:
+  waarom:
+    - "Je kunt dit zelf nakijken: in Edit Mode zie je hoe de gang is opgebouwd."
+  hoe:
+    - "Klik op de gang en druk op Tab. Volg de lijnen: elke ring is een Extrude geweest."
+binnen_hint:
+  - "Klik op een wand en druk op Tab."
+verleng:
+  waarom:
+    - "Nu is het jouw gang. Hij mag langer worden."
+  hoe:
+    - "Druk op 3, klik op de blauwe muur aan het eind en trek hem met E verder. Maak ook een ribbel: E, een klein stukje, S, kleiner."
+verleng_hint:
+  - "Tab, 3, klik op de blauwe muur. Dan E, 2 en Enter."
+slot:
+  waarom:
+    - "Veel modellen uit games en films beginnen zo: een vorm die steeds wordt uitgetrokken en geschaald."
+    - "Probeer dit eens: een bochtig tunneltje, een raket, of een telescoop. Je hebt alleen E, S en R nodig."
+  hoe:
+    - "Klik op Verder."

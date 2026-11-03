@@ -28,6 +28,7 @@ def nieuw():
         "ontgrendeld": [],
         "huidig": {"hoofdstuk": None, "stap": 0},
         "hoofdstukken": {},
+        "verdiepingen": {},
     }
 
 
@@ -86,8 +87,11 @@ def bewaar(data):
 
 
 def hoofdstuk(data, les_id):
-    """Gegevens van één hoofdstuk; wordt aangemaakt als het er nog niet is."""
-    return data["hoofdstukken"].setdefault(les_id, {
+    """Gegevens van één hoofdstuk; wordt aangemaakt als het er nog niet is.
+
+    Een verdieping (id met een /) staat apart: die telt niet mee voor de leerlijn of de voortgangskaart.
+    """
+    return data["verdiepingen" if "/" in les_id else "hoofdstukken"].setdefault(les_id, {
         "status": "bezig",
         "voltooide_stappen": [],
         "hints": 0,

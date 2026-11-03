@@ -1,0 +1,30 @@
+alles:
+  waarom:
+    - "Gewone Extrude trekt alles wat je selecteert als één geheel in één richting. Soms wil je juist iets anders."
+    - "Om het verschil te zien, selecteer je eerst alle vlakken. Daar is een sneltoets voor: A."
+  hoe:
+    - "Klik op de kubus, ga met Tab naar Edit Mode, druk op 3 en daarna op A."
+alles_hint:
+  - "Tab, 3, A. Alle vlakken worden oranje."
+los:
+  waarom:
+    - "Met Alt+E open je een menu met meer soorten Extrude. Extrude Individual Faces trekt elk vlak los uit, alsof de kubus kleine doosjes krijgt."
+  hoe:
+    - "Druk op Alt+E en kies Extrude Individual Faces. Beweeg de muis en klik."
+los_hint:
+  - "Alt+E, en dan Extrude Individual Faces. Beweeg een klein stukje en klik met links."
+normalen:
+  waarom:
+    - "Je hebt weer een nieuwe kubus. Selecteer je twee vlakken die aan elkaar zitten, dan gaan die met E samen dezelfde kant op."
+    - "Extrude Faces Along Normals laat elk vlak zijn eigen kant op gaan, recht van zichzelf af. Zo blaas je een vorm als het ware op."
+  hoe:
+    - "Ga naar Edit Mode en druk op 3. Klik op het bovenvlak, houd Shift ingedrukt en klik op een zijvlak ernaast."
+    - "Druk op Alt+E, kies Extrude Faces Along Normals, beweeg de muis en klik."
+normalen_hint:
+  - "Twee vlakken die aan elkaar zitten: klik, Shift en klik. Dan Alt+E en Extrude Faces Along Normals."
+slot:
+  waarom:
+    - "Nu ken je drie manieren: alles samen, elk vlak los, en elk vlak zijn eigen kant op."
+    - "Extrude Individual Faces is handig voor noppen, bouten en ramen. Along Normals is handig voor kussens en opbollende vormen."
+  hoe:
+    - "Klik op Verder."

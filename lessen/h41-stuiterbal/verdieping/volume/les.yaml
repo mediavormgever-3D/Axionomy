@@ -1,0 +1,44 @@
+titel: De bal blijft even groot
+leerdoel: Je behoudt het volume bij squash, zodat een plat gedrukte bal niet kleiner lijkt te worden.
+soort: best_practice
+minuten: 6
+volgorde: 2
+uit: [editor.shader, editor.uv]
+render: {eind_frame: 60}
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [14, 8, 0.1], plek: [0, 0, -0.55]}
+  - {soort: bol, naam: Ball, plek: [0, 0, 3.5], beweging: [[1, 0, 0, 3.5], [13, 0, 0, 0.5], [25, 0, 0, 3.5]]}
+
+stappen:
+  - id: rust
+    tekst: rust
+    vereist_scene: {bestaat: {object: Ball}}
+    klaar_als:
+      alle:
+        - {fcurve_waarde: {object: Ball, pad: scale, index: 2, frame: 7, minimaal: 0.95, maximaal: 1.05}}
+        - {fcurve_waarde: {object: Ball, pad: scale, index: 2, frame: 19, minimaal: 0.95, maximaal: 1.05}}
+    hint: {na_seconden: 45, tekst: rust_hint}
+
+  - id: plat
+    tekst: plat
+    vereist_scene: {bestaat: {object: Ball}}
+    klaar_als: {fcurve_waarde: {object: Ball, pad: scale, index: 2, frame: 13, maximaal: 0.8}}
+    hint: {na_seconden: 45, tekst: plat_hint}
+
+  - id: breed
+    tekst: breed
+    vereist_scene: {bestaat: {object: Ball}}
+    klaar_als:
+      alle:
+        - {fcurve_waarde: {object: Ball, pad: scale, index: 0, frame: 13, minimaal: 1.1}}
+        - {fcurve_waarde: {object: Ball, pad: scale, index: 1, frame: 13, minimaal: 1.1}}
+    hint: {na_seconden: 60, tekst: breed_hint}
+
+  - id: kijk
+    tekst: kijk
+    klaar_als: {speelt: true}
+    hint: {na_seconden: 25, tekst: kijk_hint}
+
+  - id: slot
+    tekst: slot
+    klaar_als: {knop: verder}

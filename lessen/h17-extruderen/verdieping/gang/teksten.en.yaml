@@ -1,0 +1,30 @@
+_les:
+  titel: A Whole Corridor from One Shape
+  leerdoel: You see what is possible with just Extrude and Scale, and you build on an example.
+kijk:
+  waarom:
+    - "This corridor looks complicated, but it is one object. It consists only of bits of Extrude, with an occasional Scale for the ribs."
+  hoe:
+    - "Look around with the middle mouse button. Zoom into the corridor with your mouse wheel."
+kijk_hint:
+  - "Hold the middle mouse button and move the mouse."
+binnen:
+  waarom:
+    - "You can check this yourself: in Edit Mode you can see how the corridor is built."
+  hoe:
+    - "Click the corridor and press Tab. Follow the lines: each ring was once an Extrude."
+binnen_hint:
+  - "Click a wall and press Tab."
+verleng:
+  waarom:
+    - "Now it is your corridor. It may get longer."
+  hoe:
+    - "Press 3, click the blue wall at the end and pull it further with E. Make a rib too: E, a small distance, S, smaller."
+verleng_hint:
+  - "Tab, 3, click the blue wall. Then E, 2 and Enter."
+slot:
+  waarom:
+    - "Many models from games and films start this way: a shape that is pulled out and scaled again and again."
+    - "Try this: a winding tunnel, a rocket or a telescope. You only need E, S and R."
+  hoe:
+    - "Click Next."

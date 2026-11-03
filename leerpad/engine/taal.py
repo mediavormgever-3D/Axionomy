@@ -65,6 +65,15 @@ EN = {
     "Vrij spelen: probeer alles uit wat je tot nu toe hebt geleerd.": "Free play: try out everything you have learned so far.",
     "Klik op Terug naar leerpad als je verder wilt.": "Click Back to Path when you want to continue.",
     "Interne fout: {}": "Internal error: {}",
+    # Verdieping
+    "Verdieping": "Explore",
+    "Meer gereedschap": "More Tools",
+    "Workflow": "Workflow",
+    "Best practice": "Best Practice",
+    "Inspiratie": "Inspiration",
+    "Ga dieper op dit onderwerp in. Je voortgang en je scene blijven bewaard, en je kunt altijd terug":
+        "Go deeper into this topic. Your progress and your scene are kept, and you can always go back",
+    "Deze verdieping is klaar. Probeer gerust nog iets uit in deze scene.": "This part is done. Feel free to try more in this scene.",
     # Creatieve opdracht
     "creatieve opdracht": "creative task",
     "Geef me een tip": "Give Me a Tip",

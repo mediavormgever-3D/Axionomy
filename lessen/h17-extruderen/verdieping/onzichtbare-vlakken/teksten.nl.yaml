@@ -1,0 +1,35 @@
+kies:
+  waarom:
+    - "Dit is een fout die bijna elke beginner maakt, en je ziet hem niet. Daarom zetten we eerst een teller aan."
+    - "Linksboven in de viewport staat nu Statistics: hoeveel vlakken je model heeft."
+  hoe:
+    - "Klik op de kubus, ga met Tab naar Edit Mode, druk op 3 en klik op het bovenste vlak. Kijk bij Faces: de kubus heeft er 6."
+kies_hint:
+  - "Klik op de kubus, druk op Tab, op 3, en klik op de bovenkant."
+afbreken:
+  waarom:
+    - "Stel: je drukt op E, en je bedenkt je."
+  hoe:
+    - "Druk op E, beweeg de muis een klein stukje, en klik met de rechtermuisknop om af te breken."
+afbreken_hint:
+  - "E indrukken, muis een beetje bewegen, dan rechtsklikken. De kubus ziet er weer hetzelfde uit."
+zie:
+  waarom:
+    - "Je model ziet er hetzelfde uit, maar kijk bij Faces: daar staat nu 10."
+    - "Rechtsklikken breekt alleen het bewegen af. De extrude zelf is wel gebeurd, dus er liggen nu vlakken precies op elkaar."
+    - "Later geeft dat rare schaduwen, en dan doen Bevel en Subdivision Surface vreemd."
+  hoe:
+    - "Klik op Verder."
+herstel:
+  waarom:
+    - "De oplossing is eenvoudig, als je het op tijd merkt."
+  hoe:
+    - "Druk op Ctrl+Z en kijk bij Faces of er weer 6 staat. Soms moet je twee keer drukken."
+herstel_hint:
+  - "Ctrl+Z, met de muis in de viewport. Kijk daarna bij Faces."
+slot:
+  waarom:
+    - "Onthoud dit: heb je Extrude afgebroken, druk dan meteen op Ctrl+Z."
+    - "Doet je model later vreemd? Kijk dan eerst of er meer vlakken zijn dan je dacht."
+  hoe:
+    - "Klik op Verder."

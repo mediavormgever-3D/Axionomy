@@ -1,0 +1,27 @@
+titel: Zacht of hard licht
+leerdoel: Je weet dat de grootte van een lamp bepaalt hoe scherp de schaduw is, en je stelt dat in met Radius.
+soort: techniek
+minuten: 5
+volgorde: 1
+weergave: RENDERED
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [12, 12, 0.1], plek: [0, 0, -0.05]}
+  - {soort: kubus, naam: Cube, plek: [0, 0, 1]}
+  - {soort: licht, naam: Light, plek: [3, -3, 5], energie: 1200}
+
+stappen:
+  - id: zacht
+    tekst: zacht
+    vereist_scene: {bestaat: {object: Light}}
+    klaar_als: {object_eigenschap: {object: Light, pad: data.shadow_soft_size, groter_dan: 1.4}}
+    hint: {na_seconden: 40, tekst: zacht_hint}
+
+  - id: klein
+    tekst: klein
+    vereist_scene: {bestaat: {object: Light}}
+    klaar_als: {object_eigenschap: {object: Light, pad: data.shadow_soft_size, kleiner_dan: 0.31}}
+    hint: {na_seconden: 30, tekst: klein_hint}
+
+  - id: slot
+    tekst: slot
+    klaar_als: {knop: verder}

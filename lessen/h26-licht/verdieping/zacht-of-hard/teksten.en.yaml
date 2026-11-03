@@ -1,0 +1,24 @@
+_les:
+  titel: Soft or Hard Light
+  leerdoel: You know that the size of a lamp decides how sharp the shadow is, and you set that with Radius.
+zacht:
+  waarom:
+    - "When you think of light, you often think of strength and colour. But the size of the lamp matters a lot too, because it decides how sharp the shadow is."
+    - "This lamp has Radius 0: it is tiny. Look, the edge of the shadow is razor sharp, like the sun on a clear day."
+  hoe:
+    - "Click the lamp, open the green tab and set Radius to 1.5. Do you see the edge of the shadow fade?"
+zacht_hint:
+  - "Radius is in the green tab under Power. Double-click the box and type 1.5."
+klein:
+  waarom:
+    - "A big lamp gives a soft shadow, like on a cloudy day or with a large softbox in a photo studio."
+  hoe:
+    - "Now set Radius to 0.3. The shadow gets sharper again, but not as hard as before."
+klein_hint:
+  - "Double-click the Radius box and type 0.3."
+slot:
+  waarom:
+    - "A hard shadow feels tense and bright, a soft shadow feels calm and friendly. The same model gets a different feel."
+    - "Look at the shadows around you today: are they sharp or soft, and where does the light come from?"
+  hoe:
+    - "Click Next."

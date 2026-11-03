@@ -1,0 +1,27 @@
+speel:
+  waarom:
+    - "Deze drie ballen doen precies hetzelfde: ze vallen en stuiteren. Toch zie je meteen welke zwaar is en welke licht."
+  hoe:
+    - "Speel af met de spatiebalk, met de muis in de viewport."
+speel_hint:
+  - "Druk op de spatiebalk."
+bowling:
+  waarom:
+    - "De bowlingbal valt snel en komt nauwelijks van de grond. Hij weegt veel, en dat zie je alleen aan de timing."
+  hoe:
+    - "Klik op de zwarte bal, Bowling. Kijk in de Graph Editor naar de blauwe lijn: lage boogjes, heel kort na elkaar."
+bowling_hint:
+  - "Klik in de viewport op de zwarte bal, of in de Outliner op Bowling."
+strand:
+  waarom:
+    - "De strandbal hangt lang in de lucht en wordt plat bij de klap. Hij is groot en licht."
+  hoe:
+    - "Klik op de rode bal, Beach. Kijk naar de blauwe lijn: hoge, brede bogen."
+strand_hint:
+  - "Klik in de viewport op de rode bal, of in de Outliner op Beach."
+slot:
+  waarom:
+    - "Gewicht bestaat niet in Blender. Je laat het zien met timing: hoe snel iets valt, hoe hoog het terugkomt en hoe snel het stilvalt."
+    - "Probeer dit eens: maak van de tennisbal een ballon, of een bal van klei die niet meer terugkomt. Schuif alleen met keyframes."
+  hoe:
+    - "Klik op Verder."

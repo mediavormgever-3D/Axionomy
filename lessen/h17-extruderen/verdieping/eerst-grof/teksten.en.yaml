@@ -1,0 +1,38 @@
+_les:
+  titel: Rough First, Details Later
+  leerdoel: You work from the big shape to the details, and you can taper a shape with E followed by S.
+grof:
+  waarom:
+    - "Experienced modellers never start with the details. They first put down the big shapes, because those decide whether it works."
+    - "That is how you will now build a little house with an extension and a tower. Do not think about windows or doors; they come once the shape is right."
+  hoe:
+    - "Go to Edit Mode, choose a side face on the side of the red X axis, and pull at least one and a half metres out of it with E. That is the extension."
+grof_hint:
+  - "Tab, 3, click the side face that points along the red axis. Then E, 1.5 and Enter."
+omhoog:
+  waarom:
+    - "Now the height. This is still rough too: just a block going up."
+  hoe:
+    - "Choose the top face of the cube and pull it up one and a half metres with E."
+omhoog_hint:
+  - "Click the top of the cube, not of the extension. Then E, 1.5 and Enter."
+punt:
+  waarom:
+    - "Now a move you will use again and again: E followed by S. That makes a shape taper, like a roof or a church tower."
+  hoe:
+    - "The top face is still selected. Press E, type 1 and press Enter. Then press S, type 0.2 and press Enter."
+punt_hint:
+  - "E, 1, Enter. Then S, 0.2, Enter. The top face becomes small."
+kijk:
+  waarom:
+    - "The third part of the method: keep looking from all sides. From one side, almost everything looks right."
+  hoe:
+    - "Turn around your model with the middle mouse button. Do you see anything you want to change?"
+kijk_hint:
+  - "Hold the middle mouse button and move the mouse."
+slot:
+  waarom:
+    - "This is the order you can use for every model: first the big shapes, then the proportions, and only then the details."
+    - "This first rough version is called a blockout. It takes a few minutes, and you can see straight away whether your idea works."
+  hoe:
+    - "Click Next."

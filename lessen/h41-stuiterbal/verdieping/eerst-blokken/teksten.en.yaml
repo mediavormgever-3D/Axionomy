@@ -1,0 +1,38 @@
+_les:
+  titel: Blocks First, Curves Later
+  leerdoel: You work the way animators do. First the timing with Constant, and only then the smooth movement.
+constant:
+  waarom:
+    - "Animators first make only the most important poses, without smooth movement. That is called blocking. It lets you judge the timing before you put a lot of time into it."
+    - "The keyframes of this ball are already there. With Constant the ball jumps from keyframe to keyframe."
+  hoe:
+    - "Click the ball. Point at the Graph Editor, press A and then T, and choose Constant. Play with the spacebar."
+constant_hint:
+  - "Click the ball. Mouse in the Graph Editor: A, T, Constant."
+timing:
+  waarom:
+    - "Now you only see the timing. A bouncing ball should bounce faster and faster, and the second bounce now takes as long as the first."
+  hoe:
+    - "Stop playback. Click the keyframe at frame 37 in the Timeline and drag it to frame 35."
+timing_hint:
+  - "Click the keyframe at 37 in the Timeline and drag it two frames to the left."
+bezier:
+  waarom:
+    - "Only now that the timing is right do you make it smooth. Animators call this splining."
+  hoe:
+    - "Point at the Graph Editor, press A and then T, and choose Bezier."
+bezier_hint:
+  - "Mouse in the Graph Editor: A, T, Bezier."
+knik:
+  waarom:
+    - "Now polish. You remember from this chapter that the ball should not slow down near the ground."
+  hoe:
+    - "Click the lowest point of the blue line at frame 13, press V and choose Vector."
+knik_hint:
+  - "Press Home in the Graph Editor if you cannot see the line well. Click the point at frame 13, press V and click Vector."
+slot:
+  waarom:
+    - "Blocking, splining, polish: almost every animation studio works this way."
+    - "The big advantage: you change the timing while that still costs little. On a long animation that saves hours."
+  hoe:
+    - "Click Next."

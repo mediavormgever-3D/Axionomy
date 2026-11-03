@@ -1,0 +1,30 @@
+_les:
+  titel: Three Balls, Three Weights
+  leerdoel: You see that you show the weight of something with timing alone, and you can read that in the Graph Editor.
+speel:
+  waarom:
+    - "These three balls do exactly the same thing: they fall and bounce. Yet you can see straight away which is heavy and which is light."
+  hoe:
+    - "Play with the spacebar, with the mouse in the viewport."
+speel_hint:
+  - "Press the spacebar."
+bowling:
+  waarom:
+    - "The bowling ball falls fast and hardly leaves the ground. It is heavy, and you see that from the timing alone."
+  hoe:
+    - "Click the black ball, Bowling. Look at the blue line in the Graph Editor: low little arcs, very close together."
+bowling_hint:
+  - "Click the black ball in the viewport, or Bowling in the Outliner."
+strand:
+  waarom:
+    - "The beach ball hangs in the air for a long time and flattens on impact. It is big and light."
+  hoe:
+    - "Click the red ball, Beach. Look at the blue line: high, wide arcs."
+strand_hint:
+  - "Click the red ball in the viewport, or Beach in the Outliner."
+slot:
+  waarom:
+    - "Weight does not exist in Blender. You show it with timing: how fast something falls, how high it comes back and how soon it stops."
+    - "Try this: turn the tennis ball into a balloon, or a ball of clay that does not come back up. Only move keyframes."
+  hoe:
+    - "Click Next."

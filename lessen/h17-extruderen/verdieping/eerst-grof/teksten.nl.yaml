@@ -1,0 +1,35 @@
+grof:
+  waarom:
+    - "Ervaren modelleurs beginnen nooit met de details. Ze zetten eerst de grote vormen neer, want die bepalen of het klopt."
+    - "Zo bouw je zo meteen een huisje met een aanbouw en een toren. Kijk niet naar ramen of deuren, die komen pas als de vorm goed is."
+  hoe:
+    - "Ga naar Edit Mode, kies een zijvlak aan de kant van de rode X-as, en trek daar met E minstens anderhalve meter uit. Dat is de aanbouw."
+grof_hint:
+  - "Tab, 3, klik op het zijvlak dat naar de rode as wijst. Dan E, 1.5 en Enter."
+omhoog:
+  waarom:
+    - "Nu de hoogte. Ook dit is nog grof: gewoon een blok omhoog."
+  hoe:
+    - "Kies het bovenste vlak van de kubus en trek het met E anderhalve meter omhoog."
+omhoog_hint:
+  - "Klik op de bovenkant van de kubus, niet van de aanbouw. Dan E, 1.5 en Enter."
+punt:
+  waarom:
+    - "Nu een handgreep die je steeds weer gaat gebruiken: E en daarna S. Zo loopt een vorm toe, zoals een dak of een kerktoren."
+  hoe:
+    - "Het bovenste vlak is nog geselecteerd. Druk op E, typ 1 en druk op Enter. Druk dan op S, typ 0.2 en druk op Enter."
+punt_hint:
+  - "E, 1, Enter. Daarna S, 0.2, Enter. Het bovenste vlak wordt dan klein."
+kijk:
+  waarom:
+    - "Het derde deel van de werkwijze: kijk steeds van alle kanten. Van één kant klopt bijna alles."
+  hoe:
+    - "Draai om je model heen met de middelste muisknop. Zie je iets dat je anders wilt?"
+kijk_hint:
+  - "Houd de middelste muisknop ingedrukt en beweeg de muis."
+slot:
+  waarom:
+    - "Dit is de volgorde die je bij elk model kunt gebruiken: eerst de grote vormen, dan de verhoudingen, dan pas de details."
+    - "Deze eerste grove versie heet een blockout. Hij kost een paar minuten, en je ziet meteen of je idee werkt."
+  hoe:
+    - "Klik op Verder."

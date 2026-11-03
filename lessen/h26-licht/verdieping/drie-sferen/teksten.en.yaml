@@ -1,0 +1,24 @@
+_les:
+  titel: One Scene, Three Moods
+  leerdoel: You see how much light alone can change the feeling of a scene.
+avond:
+  waarom:
+    - "This little house comes with three groups of lamps. We change nothing on the model, only the light."
+    - "This is the collection Day: bright, ordinary and friendly."
+  hoe:
+    - "Hide the collection Day with the eye icon in the Outliner, and make the collection Evening visible."
+avond_hint:
+  - "The Outliner shows Day, Evening and Creepy. Click the eye at Day to turn it off, and at Evening to turn it on."
+griezel:
+  waarom:
+    - "The same house, but now a warm evening. This is called a lighting mood."
+  hoe:
+    - "Now hide the collection Evening and make Creepy visible."
+griezel_hint:
+  - "Click the eye at Evening, and at Creepy."
+slot:
+  waarom:
+    - "Light from below and a cold moon: it is the same house, but something is off. Nothing on the model has changed."
+    - "Try this: make a fourth mood with its own collection. For example a fire, the morning or a disco."
+  hoe:
+    - "Click Next."

@@ -16,6 +16,11 @@ STARTEN
    Start.bat is niet digitaal ondertekend; dat hoeft alleen de eerste keer.
 3. De eerste keer vraagt Blenama4D je naam en je taal.
 
+VERDIEPING
+Wil je dieper op een onderwerp ingaan? Bovenin staat de knop Verdieping, met bijvoorbeeld
+workflows en voorbeelden om uit elkaar te halen. Dat is niet verplicht, en je kunt altijd
+terug naar waar je was.
+
 NODIG
 - Windows 10 of 11, 64-bit. Geen adminrechten nodig, er wordt niets geinstalleerd.
 - Een muis met scrollwiel. Dat is verplicht: een touchpad werkt niet goed.

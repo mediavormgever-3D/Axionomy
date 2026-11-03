@@ -403,3 +403,15 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 **Status:** Genomen.
 **Keuze:** Blender start `llama-server` pas bij de eerste vraag, op lage prioriteit, alleen bereikbaar op 127.0.0.1 en op een vrije poort. Vragen lopen in een eigen thread; de student kan doorwerken. Na 5 minuten zonder vraag gaat het model uit het geheugen. Een job object laat de server ook stoppen als Blender crasht (geen adminrechten nodig). Bij minder dan 3 GB vrij of een fout krijgt de student een vraag om zelf te kijken. Een hangende verbinding wordt opnieuw geprobeerd (gemeten: WinError 10060).
 **Reden:** Geen admin, geen registry, niets buiten de pakketmap en de gebruikersmap. De lesmotor mag nooit afhangen van het model.
+
+### D-74 Verdieping per onderwerp, los van de leerlijn
+**Status:** Proef in H17, H26 en H41, op verzoek van Kevin ("Ja, werk uit"). Na de proef met studenten beslist Kevin of en hoe dit verder gaat.
+**Keuze:** Een vaste knop Verdieping in de leerpadbalk, met de verdiepingen van elk hoofdstuk waar de student aan begonnen is. Vier soorten: meer gereedschap, workflow, best practice en inspiratie. Een verdieping is een mini-hoofdstuk in hetzelfde formaat, in `lessen/<hoofdstuk>/verdieping/<naam>/`. De proef heeft 11 stukken van 4 tot 8 minuten.
+**Reden:** Kevin wil dat een student na elk hoofdstuk kan kiezen tussen dieper ingaan en doorgaan. Niet alles past in de leerlijn, en workflows en voorbeelden zijn juist wat een onderwerp leuk maakt. Hetzelfde formaat geeft meteen hints, controles, stem, vertaling en de inspreeksite.
+**Regels die de leerlijn beschermen:**
+- Geen enkel hoofdstuk rekent op een verdieping.
+- Wat een verdieping openzet, staat alleen tijdens die verdieping open. `voortgang["huidig"]` blijft op de leerlijn staan.
+- Terug brengt de student precies terug: stap of creatieve opdracht, eigen scene en interface.
+- De voortgang houdt verdiepingen apart bij. Ze tellen niet mee voor het afronden van een hoofdstuk en staan niet op de voortgangskaart.
+**Eigen keuzes die Kevin kan terugdraaien:** de knop staat er altijd, niet alleen na een hoofdstuk, zodat later terugkomen kan; voorbeeldscenes zijn zelf gebouwd; niets op de voortgangskaart.
+**Open voor Kevin:** de inhoud nakijken (workflows en best practices zijn door Claude geschreven, nog niet door een docent gelezen), en of het aantal gedane verdiepingen zichtbaar moet worden voor de docent.

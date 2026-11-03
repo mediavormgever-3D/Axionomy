@@ -59,6 +59,26 @@ def _leg_taal_over(les, map_, taal):
     les["_namen_vertaald"] = bool(namen)
 
 
+def laad_verdiepingen(les, taal="nl"):
+    """De verdiepingen van een hoofdstuk, op volgorde (D-74)."""
+    basis = les["_map"] / "verdieping"
+    if not basis.is_dir():
+        return []
+    uit = []
+    for d in sorted(p for p in basis.iterdir() if (p / "les.yaml").exists()):
+        v = laad_yaml(d / "les.yaml")
+        v.update(_map=d, id=f"{les['id']}/{d.name}", nummer=les["nummer"], _hoofdstuk=les["id"])
+        teksten = d / "teksten.nl.yaml"
+        v["_teksten"] = laad_yaml(teksten) if teksten.exists() else {}
+        if taal != "nl":
+            _leg_taal_over(v, d, taal)
+        index = d / "audio" / f"index.{taal}.json"
+        v["_audio"] = json.loads(index.read_text(encoding="utf-8")) if index.exists() else {}
+        uit.append(v)
+    uit.sort(key=lambda v: (v.get("volgorde", 99), v["id"]))
+    return uit
+
+
 def laad_lessen(map_=LESSENMAP, taal="nl"):
     lessen = []
     for d in sorted(p for p in map_.iterdir() if p.is_dir()):
@@ -75,6 +95,7 @@ def laad_lessen(map_=LESSENMAP, taal="nl"):
         creatief = d / "creatief.yaml"
         if creatief.exists():  # D-70
             les["_creatief"] = laad_yaml(creatief)
+        les["_verdiepingen"] = laad_verdiepingen(les, taal)
         lessen.append(les)
     lessen.sort(key=lambda les: les.get("nummer", 0))
     return lessen
