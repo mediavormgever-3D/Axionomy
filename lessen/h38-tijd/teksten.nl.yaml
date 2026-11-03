@@ -1,0 +1,53 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Een film bestaat uit losse plaatjes, frames. Hoe meer plaatjes per seconde, hoe vloeiender en hoe korter dezelfde beweging duurt."
+  - "In dit hoofdstuk stel je in hoe lang je animatie is, en hoeveel frames er in een seconde gaan."
+
+afspelen:
+  waarom:
+    - "De bal heeft al een beweging van frame 1 tot frame 48. Kijk eerst hoe die eruitziet."
+  hoe:
+    - "Wijs in de viewport en druk op de spatiebalk. Laat hem even spelen; de animatie gaat door tot frame 120."
+afspelen_hint:
+  - "Zet de muis in de viewport en druk één keer op de spatiebalk."
+
+tab:
+  waarom:
+    - "De lengte en de snelheid van je animatie staan op een eigen tab: Output. Dat is alles wat met het eindresultaat te maken heeft."
+  hoe:
+    - "Stop het afspelen met de spatiebalk. Klik in de Properties-editor op de tab met het printertje: Output."
+tab_hint:
+  - "De tabs staan links in de Properties-editor. Het printertje is de tab Output. Zie je hem niet? Klik dan eerst op de bal."
+
+einde:
+  waarom:
+    - "Na frame 48 staat de bal stil, maar de animatie loopt door tot frame 120. Dat is zonde: die frames render je voor niets."
+  hoe:
+    - "Zet in het blok Frame Range het getal End op 48. Dubbelklik op het getal, typ 48 en druk op Enter."
+einde_hint:
+  - "Frame Range staat onder Format. Bij End staat nu 120."
+
+fps:
+  waarom:
+    - "De frame rate is het aantal frames per seconde. Bij 24 fps duren 48 frames twee seconden, bij 60 fps minder dan één seconde. Dezelfde animatie gaat dan veel sneller."
+  hoe:
+    - "Klik in het blok Format bij Frame Rate op 24 fps en kies 60 fps. Speel daarna af met de spatiebalk en kijk hoe snel de bal nu gaat."
+fps_hint:
+  - "Frame Rate staat in het blok Format, onder de resolutie. Klik op de keuzelijst en kies 60 fps."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Reken het zelf uit."
+  hoe:
+    - "Stel de animatie zo in dat hij precies drie seconden duurt, op 24 frames per seconde."
+eindopdracht_hint:
+  - "Zet Frame Rate terug op 24 fps. Drie seconden keer 24 frames: hoeveel is dat? Vul dat in bij End."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! Je kunt nu rekenen met tijd in Blender."
+    - "Seconden keer frame rate is het aantal frames. Film gebruikt meestal 24 frames per seconde, en dat houden we ook aan."
+  hoe:
+    - "Klik op Verder."

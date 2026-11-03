@@ -1,0 +1,59 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Time in Frames
+  leerdoel: You know that an animation consists of frames and that the frame rate decides how many frames go by each second. You can set the length of an animation and the frame rate.
+_links:
+  "Nog eens: je eerste animatie (H28)": "Again: your first animation (H28)"
+  "Blender Manual: Output Properties": "Blender Manual: Output Properties"
+
+demo:
+  - "A film consists of separate pictures, frames. The more pictures per second, the smoother it looks and the shorter the same movement lasts."
+  - "In this chapter you set how long your animation is, and how many frames go into a second."
+
+afspelen:
+  waarom:
+    - "The ball already has a movement from frame 1 to frame 48. First look at what it looks like."
+  hoe:
+    - "Point in the viewport and press the spacebar. Let it play for a while; the animation goes on until frame 120."
+afspelen_hint:
+  - "Put the mouse in the viewport and press the spacebar once."
+
+tab:
+  waarom:
+    - "The length and the speed of your animation are on a tab of their own: Output. That's everything to do with the end result."
+  hoe:
+    - "Stop playback with the spacebar. In the Properties editor, click the tab with the little printer: Output."
+tab_hint:
+  - "The tabs are on the left of the Properties editor. The little printer is the Output tab. Can't see it? Click the ball first."
+
+einde:
+  waarom:
+    - "After frame 48 the ball stands still, but the animation goes on until frame 120. That's a waste: you render those frames for nothing."
+  hoe:
+    - "In the Frame Range block, set the End number to 48. Double-click the number, type 48 and press Enter."
+einde_hint:
+  - "Frame Range is below Format. End now says 120."
+
+fps:
+  waarom:
+    - "The frame rate is the number of frames per second. At 24 fps, 48 frames last two seconds; at 60 fps, less than one second. The same animation then goes much faster."
+  hoe:
+    - "In the Format block, click 24 fps at Frame Rate and choose 60 fps. Then play with the spacebar and see how fast the ball goes now."
+fps_hint:
+  - "Frame Rate is in the Format block, below the resolution. Click the list and choose 60 fps."
+
+eindopdracht:
+  waarom:
+    - "Final task! Work it out yourself."
+  hoe:
+    - "Set the animation so that it lasts exactly three seconds, at 24 frames per second."
+eindopdracht_hint:
+  - "Set Frame Rate back to 24 fps. Three seconds times 24 frames: how much is that? Fill it in at End."
+
+terugblik:
+  waarom:
+    - "Well done! You can now calculate with time in Blender."
+    - "Seconds times frame rate is the number of frames. Film usually uses 24 frames per second, and that's what we'll stick to."
+  hoe:
+    - "Click Next."

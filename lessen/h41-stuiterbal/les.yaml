@@ -1,0 +1,64 @@
+id: h41-stuiterbal
+nummer: 41
+titel: De stuiterbal
+leerdoel: "Je past twee animatieprincipes toe op een stuiterbal. Timing: een bal valt steeds sneller en stopt niet voor hij de grond raakt. Squash and stretch: de bal wordt plat als hij de grond raakt."
+vereist: [h40-graph-editor]
+demo: demo.py
+uit: [editor.shader, editor.uv]
+render: {eind_frame: 60}
+beginscene:
+  # De vloer ligt lager dan z=0: zo is de hoogte van de bal op de grond 0,5, en loopt de blauwe lijn in de
+  # Graph Editor daar los van de andere lijnen (schaal 1, draaiing 0). Op z=1 viel het punt samen met Scale.
+  - {soort: plank, naam: Floor, afmeting: [14, 8, 0.1], plek: [0, 0, -0.55]}
+  - {soort: bol, naam: Ball, plek: [0, 0, 3.5]}
+
+stappen:
+  - id: hoog
+    tekst: hoog
+    vereist_scene: {bestaat: {object: Ball}}
+    klaar_als: {fcurve_waarde: {object: Ball, pad: location, index: 2, frame: 1, minimaal: 3.0}}
+    hint: {na_seconden: 30, tekst: hoog_hint}
+
+  - id: laag
+    tekst: laag
+    vereist_scene: {bestaat: {object: Ball}}
+    klaar_als: {fcurve_waarde: {object: Ball, pad: location, index: 2, frame: 13, maximaal: 0.7}}
+    hint: {na_seconden: 45, tekst: laag_hint}
+
+  - id: omhoog
+    tekst: omhoog
+    vereist_scene: {bestaat: {object: Ball}}
+    klaar_als: {fcurve_waarde: {object: Ball, pad: location, index: 2, frame: 25, minimaal: 3.0}}
+    hint: {na_seconden: 45, tekst: omhoog_hint}
+
+  - id: knik
+    tekst: knik
+    nieuw: toets.handles
+    vereist_scene: {bestaat: {object: Ball}}
+    klaar_als: {handle_soort: {object: Ball, pad: location, index: 2, frame: 13, soort: VECTOR}}
+    hint: {na_seconden: 60, tekst: knik_hint}
+
+  - id: plat
+    tekst: plat
+    vereist_scene: {bestaat: {object: Ball}}
+    klaar_als: {fcurve_waarde: {object: Ball, pad: scale, index: 2, frame: 13, maximaal: 0.8}}
+    hint: {na_seconden: 60, tekst: plat_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    vereist_scene: {bestaat: {object: Ball}}
+    klaar_als:
+      alle:
+        - {fcurve_waarde: {object: Ball, pad: location, index: 2, frame: 37, maximaal: 0.7}}
+        - {fcurve_waarde: {object: Ball, pad: location, index: 2, frame: 49, minimaal: 1.5, maximaal: 3.0}}
+    hint: {na_seconden: 90, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: de Graph Editor (H40)", hoofdstuk: h40-graph-editor, stap: lineair}
+    verdieping:
+      - {titel: "Blender Manual: Handles and Interpolation", url: "https://docs.blender.org/manual/en/5.2/animation/keyframes/editing.html"}

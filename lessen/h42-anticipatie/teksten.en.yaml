@@ -1,0 +1,61 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Anticipation
+  leerdoel: You apply the principle of anticipation, a small counter-movement beforehand, and make a shape crouch, jump and land.
+_links:
+  "Nog eens: de stuiterbal (H41)": "Again: the bouncing ball (H41)"
+  "Blender Manual: Animation": "Blender Manual: Animation"
+_namen:
+  Springer: Jumper
+
+demo:
+  - "Before you jump, you bend your knees. Before you throw, you pull your arm back. That counter-movement is called anticipation."
+  - "It lets the viewer see what's about to happen. Without anticipation a jump seems to come out of nowhere."
+
+start:
+  waarom:
+    - "At first the jumper just stands still. You record that."
+  hoe:
+    - "Click the cube. Put the blue line on frame 1, point in the viewport and press I."
+start_hint:
+  - "Click the cube, blue line on frame 1, and I with the mouse in the viewport."
+
+hurken:
+  waarom:
+    - "This is the anticipation: first it sinks down, the opposite way from where it's going soon."
+  hoe:
+    - "Go to frame 12. Press S, Z, type 0.6 and press Enter, and then I."
+hurken_hint:
+  - "Blue line on 12, then S, Z, 0.6, Enter and I. The cube gets low and wide."
+
+sprong:
+  waarom:
+    - "Only now comes the jump itself: much faster than the crouch, and that's what makes it powerful."
+  hoe:
+    - "Go to frame 20. Press S, Z, type 1.8 and Enter, so that it gets its height back. Press G, Z, type 3 and Enter. Then press I."
+sprong_hint:
+  - "Blue line on 20. First S, Z, 1.8, Enter. Then G, Z, 3, Enter. And then I."
+
+landen:
+  waarom:
+    - "What goes up comes back down."
+  hoe:
+    - "Go to frame 30. Press G, Z, type -3 and Enter, and then I. Play with the spacebar."
+landen_hint:
+  - "Blue line on 30, then G, Z, -3, Enter and I."
+
+eindopdracht:
+  waarom:
+    - "Final task! Make it land softly."
+  hoe:
+    - "Give the landing on frame 30 a squash too: make it lower there. On frame 40 have it at its normal height again, with scale 1."
+eindopdracht_hint:
+  - "Frame 30: S, Z, 0.7, Enter and I. Frame 40: S, Z, type the factor that makes it 1 again (about 1.4), Enter and I. You can see the exact value at Scale in the Object tab."
+
+terugblik:
+  waarom:
+    - "Well done! Your jumper now has a beginning, a jump and a landing."
+    - "Anticipation is a small counter-movement beforehand. That's how you prepare the viewer, and the big movement feels more powerful."
+  hoe:
+    - "Click Next."

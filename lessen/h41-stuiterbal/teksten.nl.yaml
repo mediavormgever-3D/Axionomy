@@ -1,0 +1,61 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "De stuiterbal is de eerste oefening van elke animator. Er zitten al twee van de twaalf animatieprincipes in."
+  - "Een bal valt steeds sneller, klapt op de grond en wordt even plat. Daardoor voel je dat hij gewicht heeft."
+
+hoog:
+  waarom:
+    - "Je begint met de bal hoog in de lucht."
+  hoe:
+    - "Klik op de bal. Zorg dat je op frame 1 staat, wijs in de viewport en druk op I."
+hoog_hint:
+  - "Klik op de bal, zet de blauwe streep op frame 1 en druk op I met de muis in de viewport."
+
+laag:
+  waarom:
+    - "Een val duurt ongeveer een halve seconde. Bij 24 frames per seconde is dat zo'n 12 frames."
+  hoe:
+    - "Ga naar frame 13. Druk op G, Z, typ -3 en druk op Enter, zodat de bal op de grond ligt. Druk daarna op I."
+laag_hint:
+  - "Blauwe streep op 13, dan G, Z, min 3, Enter en I. De onderkant van de bal moet de vloer raken."
+
+omhoog:
+  waarom:
+    - "Omhoog gaat de bal net zo lang als omlaag."
+  hoe:
+    - "Ga naar frame 25. Druk op G, Z, typ 3 en druk op Enter, en dan op I. Speel af met de spatiebalk. Zie je dat de bal bij de grond blijft hangen?"
+omhoog_hint:
+  - "Blauwe streep op 25, dan G, Z, 3, Enter en I."
+
+knik:
+  waarom:
+    - "Dat hangen komt door Bezier: de bal remt af voor hij de grond raakt. Een echte bal doet dat niet. In de Graph Editor is de bocht onderaan rond, en die moet een scherpe knik worden."
+  hoe:
+    - "Stop het afspelen. Klik in de Graph Editor op het onderste punt van de blauwe lijn. Druk op V en kies Vector."
+knik_hint:
+  - "De blauwe lijn is de hoogte, Z. Druk op Home in de Graph Editor als je hem niet goed ziet. Klik op het laagste punt, druk op V en klik op Vector."
+
+plat:
+  waarom:
+    - "Nu de bal hard neerkomt, mag hij ook even plat worden. Dat heet squash, en het geeft gevoel van gewicht."
+  hoe:
+    - "Ga naar frame 13. Druk op S, Z, typ 0.7 en druk op Enter, en dan op I. Speel af."
+plat_hint:
+  - "Blauwe streep op 13, muis in de viewport. S, Z, 0.7, Enter en I."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Laat de bal nog een keer stuiteren, en minder hoog."
+  hoe:
+    - "Zet de bal op frame 37 weer op de grond en op frame 49 weer in de lucht, maar minder hoog dan de eerste keer. Een stuiter verliest energie."
+eindopdracht_hint:
+  - "Frame 37: G, Z, -3 en I. Frame 49: G, Z, 2 en I. Controleer met de spatiebalk of het klopt."
+
+terugblik:
+  waarom:
+    - "Heel goed! Dit is je eerste animatie met echt gewicht."
+    - "Timing en squash and stretch: de bal versnelt tot hij de grond raakt, en wordt daar even plat. Die twee principes gelden voor bijna alles wat beweegt."
+  hoe:
+    - "Klik op Verder."

@@ -1,0 +1,53 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Voordat je springt, zak je door je knieën. Voordat je gooit, haal je uit. Die tegenbeweging heet anticipatie."
+  - "Zo ziet de kijker aankomen wat er gaat gebeuren. Zonder anticipatie lijkt een sprong uit het niets te komen."
+
+start:
+  waarom:
+    - "De springer staat eerst gewoon stil. Dat leg je vast."
+  hoe:
+    - "Klik op de kubus. Zet de blauwe streep op frame 1, wijs in de viewport en druk op I."
+start_hint:
+  - "Klik op de kubus, blauwe streep op frame 1, en I met de muis in de viewport."
+
+hurken:
+  waarom:
+    - "Dit is de anticipatie: hij zakt eerst door, juist de andere kant op dan hij straks gaat."
+  hoe:
+    - "Ga naar frame 12. Druk op S, Z, typ 0.6 en druk op Enter, en dan op I."
+hurken_hint:
+  - "Blauwe streep op 12, dan S, Z, 0.6, Enter en I. De kubus wordt laag en breed."
+
+sprong:
+  waarom:
+    - "Nu pas de sprong zelf: veel sneller dan het hurken, en daardoor krachtig."
+  hoe:
+    - "Ga naar frame 20. Druk op S, Z, typ 1.8 en Enter, zodat hij weer zijn hoogte krijgt. Druk op G, Z, typ 3 en Enter. Druk daarna op I."
+sprong_hint:
+  - "Blauwe streep op 20. Eerst S, Z, 1.8, Enter. Dan G, Z, 3, Enter. En dan I."
+
+landen:
+  waarom:
+    - "Wat omhoog gaat, komt weer naar beneden."
+  hoe:
+    - "Ga naar frame 30. Druk op G, Z, typ -3 en Enter, en dan op I. Speel af met de spatiebalk."
+landen_hint:
+  - "Blauwe streep op 30, dan G, Z, -3, Enter en I."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Laat hem zacht landen."
+  hoe:
+    - "Geef de landing op frame 30 ook een squash: maak hem daar lager. Laat hem op frame 40 weer op zijn gewone hoogte staan, met schaal 1."
+eindopdracht_hint:
+  - "Frame 30: S, Z, 0.7, Enter en I. Frame 40: S, Z, typ de factor die hem weer 1 maakt (ongeveer 1.4), Enter en I. Bij Scale in de Object-tab zie je de precieze waarde."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! Je springer heeft nu een begin, een sprong en een landing."
+    - "Anticipatie is een kleine tegenbeweging vooraf. Zo bereid je de kijker voor, en voelt de grote beweging krachtiger."
+  hoe:
+    - "Klik op Verder."

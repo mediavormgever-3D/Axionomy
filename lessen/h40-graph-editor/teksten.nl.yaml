@@ -1,0 +1,53 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Twee ballen, dezelfde afstand. De ene gaat als een machine: steeds even snel. De andere trekt op en remt af, zoals alles wat echt gewicht heeft."
+  - "Dat verschil zit niet in de keyframes, maar in wat Blender ertussen doet. Dat zie je in de Graph Editor."
+
+editor:
+  waarom:
+    - "Onder de viewport staat nu de Graph Editor. Daar zie je een beweging als een bocht: van links naar rechts de tijd, van onder naar boven de waarde."
+  hoe:
+    - "Klik op de bovenste bal, Auto. De lijnen die verschijnen zijn zijn beweging. Druk in de Graph Editor op Home als je ze niet goed ziet."
+editor_hint:
+  - "Klik op de bal die het dichtst bij je staat, of kies Auto in de Outliner."
+
+kiezen:
+  waarom:
+    - "Elk puntje op een lijn is een keyframe. Om iets aan de overgangen te veranderen, kies je eerst de punten."
+  hoe:
+    - "Wijs in de Graph Editor en druk op A om alle punten te selecteren."
+kiezen_hint:
+  - "De muis moet in de Graph Editor staan, onder de viewport, niet in de viewport zelf."
+
+lineair:
+  waarom:
+    - "De bocht loopt nu als een S: langzaam beginnen, snel in het midden, langzaam stoppen. Dat heet Bezier. Een rechte lijn betekent steeds even snel: Linear."
+  hoe:
+    - "Wijs in de Graph Editor, druk op T en kies Linear. Speel af met de spatiebalk en kijk hoe de bal nu beweegt."
+lineair_hint:
+  - "Alle punten moeten geselecteerd zijn (A). Druk op T met de muis in de Graph Editor en klik op Linear."
+
+bezier:
+  waarom:
+    - "Een robot beweegt zo, maar de meeste dingen niet. Daarom is Bezier de standaard."
+  hoe:
+    - "Druk weer op T en kies Bezier. De bocht is terug."
+bezier_hint:
+  - "Stop eerst het afspelen met de spatiebalk. Druk op T in de Graph Editor en klik op Bezier."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Drie ballen, drie karakters."
+  hoe:
+    - "Geef de bal Robot een beweging met Linear. Geef de bal Hopper Constant: die springt dan van keyframe naar keyframe. Klik steeds eerst op de bal, en dan A en T in de Graph Editor."
+eindopdracht_hint:
+  - "Klik op Robot, wijs in de Graph Editor, A, T, Linear. Klik op Hopper, wijs in de Graph Editor, A, T, Constant. Speel af om het verschil te zien."
+
+terugblik:
+  waarom:
+    - "Mooi! Nu zie je dat dezelfde keyframes heel verschillende bewegingen kunnen geven."
+    - "De Graph Editor toont een beweging als een bocht. Linear is steeds even snel, Bezier trekt op en remt af, en Constant springt."
+  hoe:
+    - "Klik op Verder."

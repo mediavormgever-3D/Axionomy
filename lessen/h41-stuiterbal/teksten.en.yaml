@@ -1,0 +1,67 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: The Bouncing Ball
+  leerdoel: You apply two animation principles to a bouncing ball. Timing, a ball falls faster and faster and doesn't stop before it hits the ground. Squash and stretch, the ball goes flat when it hits the ground.
+_links:
+  "Nog eens: de Graph Editor (H40)": "Again: the Graph Editor (H40)"
+  "Blender Manual: Handles and Interpolation": "Blender Manual: Handles and Interpolation"
+
+demo:
+  - "The bouncing ball is every animator's first exercise. It already has two of the twelve principles of animation in it."
+  - "A ball falls faster and faster, hits the ground and goes flat for a moment. That's why you feel it has weight."
+
+hoog:
+  waarom:
+    - "You start with the ball high in the air."
+  hoe:
+    - "Click the ball. Make sure you are on frame 1, point in the viewport and press I."
+hoog_hint:
+  - "Click the ball, put the blue line on frame 1 and press I with the mouse in the viewport."
+
+laag:
+  waarom:
+    - "A fall takes about half a second. At 24 frames per second, that's about 12 frames."
+  hoe:
+    - "Go to frame 13. Press G, Z, type -3 and press Enter, so that the ball is on the ground. Then press I."
+laag_hint:
+  - "Blue line on 13, then G, Z, minus 3, Enter and I. The bottom of the ball has to touch the floor."
+
+omhoog:
+  waarom:
+    - "The ball goes up for just as long as it goes down."
+  hoe:
+    - "Go to frame 25. Press G, Z, type 3 and press Enter, and then I. Play with the spacebar. Do you see the ball hanging at the ground?"
+omhoog_hint:
+  - "Blue line on 25, then G, Z, 3, Enter and I."
+
+knik:
+  waarom:
+    - "That hanging comes from Bezier: the ball slows down before it hits the ground. A real ball doesn't do that. In the Graph Editor the curve is round at the bottom, and it has to become a sharp corner."
+  hoe:
+    - "Stop playback. In the Graph Editor, click the lowest dot of the blue line. Press V and choose Vector."
+knik_hint:
+  - "The blue line is the height, Z. Press Home in the Graph Editor if you can't see it well. Click the lowest dot, press V and click Vector."
+
+plat:
+  waarom:
+    - "Now that the ball comes down hard, it can also go flat for a moment. This is called squash, and it gives a feeling of weight."
+  hoe:
+    - "Go to frame 13. Press S, Z, type 0.7 and press Enter, and then I. Play it."
+plat_hint:
+  - "Blue line on 13, mouse in the viewport. S, Z, 0.7, Enter and I."
+
+eindopdracht:
+  waarom:
+    - "Final task! Make the ball bounce once more, and less high."
+  hoe:
+    - "Put the ball on the ground again on frame 37 and in the air again on frame 49, but less high than the first time. A bounce loses energy."
+eindopdracht_hint:
+  - "Frame 37: G, Z, -3 and I. Frame 49: G, Z, 2 and I. Check with the spacebar that it's right."
+
+terugblik:
+  waarom:
+    - "Very good! This is your first animation with real weight."
+    - "Timing and squash and stretch: the ball speeds up until it hits the ground, and goes flat there for a moment. These two principles apply to almost everything that moves."
+  hoe:
+    - "Click Next."

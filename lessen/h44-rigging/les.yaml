@@ -1,0 +1,60 @@
+id: h44-rigging
+nummer: 44
+titel: Rigging, de basis
+leerdoel: Je weet wat een armature is, een skelet van bones. Je kunt bones maken, een mesh eraan koppelen met Automatic Weights, en de mesh buigen in Pose Mode.
+vereist: [h43-boog-en-naloop]
+demo: demo.py
+uit: [editor.shader, editor.uv, editor.graph]
+render: {eind_frame: 48}
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [10, 10, 0.1], plek: [0, 0, -0.05]}
+  - {soort: buis, naam: Arm, plek: [0, 0, 0]}
+
+stappen:
+  - id: toevoegen
+    tekst: toevoegen
+    nieuw: menu.armature
+    klaar_als: {aantal: {soort: ARMATURE, minimaal: 1}}
+    hint: {na_seconden: 30, tekst: toevoegen_hint}
+
+  - id: botten
+    tekst: botten
+    nieuw: toets.bot_bewerken
+    vereist_scene: {bestaat: {object: Armature}}
+    klaar_als: {botten: {object: Armature, minimaal: 3}}
+    hint: {na_seconden: 60, tekst: botten_hint}
+
+  - id: koppelen
+    tekst: koppelen
+    vereist_scene: {bestaat: {object: Armature}}
+    klaar_als: {gewichten: {object: Arm, armatuur: Armature}}
+    hint: {na_seconden: 60, tekst: koppelen_hint}
+
+  - id: pose
+    tekst: pose
+    nieuw: toets.pose
+    vereist_scene: {bestaat: {object: Armature}}
+    klaar_als: {modus_is: POSE}
+    hint: {na_seconden: 30, tekst: pose_hint}
+
+  - id: buigen
+    tekst: buigen
+    vereist_scene: {bestaat: {object: Armature}}
+    klaar_als: {pose_gedraaid: {object: Armature, minimaal: 15}}
+    hint: {na_seconden: 45, tekst: buigen_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    vereist_scene: {bestaat: {object: Armature}}
+    klaar_als: {keyframes: {object: Armature, minimaal: 3}}
+    hint: {na_seconden: 90, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: ouders en kinderen (H12)", hoofdstuk: h12-ouders-en-kinderen, stap: eindopdracht}
+    verdieping:
+      - {titel: "Blender Manual: Armatures", url: "https://docs.blender.org/manual/en/5.2/animation/armatures/index.html"}

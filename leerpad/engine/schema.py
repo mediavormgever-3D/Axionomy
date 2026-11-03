@@ -95,6 +95,16 @@ PREDICATEN = {
     "seams": {"verplicht": {"object", "minimaal"}, "optioneel": set()},
     "uv_eilanden": {"verplicht": {"object"}, "optioneel": {"minimaal", "maximaal"}},
     "uv_niet_uitgerekt": {"verplicht": {"object"}, "optioneel": {"marge"}},
+    # Animatie
+    "keyframe_op": {"verplicht": {"object", "frame"}, "optioneel": {"later"}},
+    "fcurve_waarde": {"verplicht": {"object", "pad", "frame"}, "optioneel": {"index", "minimaal", "maximaal"}},
+    "animatie_verandert": {"verplicht": {"object", "pad", "minimaal"}, "optioneel": set()},
+    "interpolatie": {"verplicht": {"object", "soort"}, "optioneel": {"pad"}},
+    "keyframes_geselecteerd": {"verplicht": {"object", "minimaal"}, "optioneel": set()},
+    "handle_soort": {"verplicht": {"object", "pad", "frame", "soort"}, "optioneel": {"index"}},
+    "botten": {"verplicht": {"object", "minimaal"}, "optioneel": set()},
+    "pose_gedraaid": {"verplicht": {"object", "minimaal"}, "optioneel": set()},
+    "gewichten": {"verplicht": {"object", "armatuur"}, "optioneel": set()},
 }
 
 # Mechanisme → verplichte velden in het UI-register (§2.4). Elk item mag ook `toetsen` hebben.
@@ -127,7 +137,7 @@ PROPERTIES_TABS = {
 }
 
 HEADER_ELEMENTEN = {"pivot", "orientatie", "modus", "selectiemodus", "xray", "shading"}
-EDITORS = {"OUTLINER", "PROPERTIES", "TIMELINE", "SHADER", "UV"}
+EDITORS = {"OUTLINER", "PROPERTIES", "TIMELINE", "SHADER", "UV", "GRAPH"}
 
 LEERPADKNOPPEN = {"beginbeeld"}
 
@@ -146,7 +156,7 @@ LESVELDEN = {"id", "nummer", "titel", "leerdoel", "vereist", "demo", "beginscene
 # Viewport Shading bij het begin van een hoofdstuk (standaard SOLID; materialen zie je pas in MATERIAL).
 WEERGAVEN = {"SOLID", "MATERIAL", "RENDERED", "WIREFRAME"}
 
-BEGINSCENE_SOORTEN = {"kubus", "pijl", "plank", "bol", "cilinder", "camera", "licht"}
+BEGINSCENE_SOORTEN = {"kubus", "pijl", "plank", "bol", "cilinder", "camera", "licht", "buis"}
 
 # Een object in de beginscene kan een materiaal krijgen: `materiaal: {kleur: [r, g, b], ...}`.
 MATERIAALVELDEN = {"naam", "kleur", "metallic", "roughness", "textuur"}

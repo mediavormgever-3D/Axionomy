@@ -199,15 +199,15 @@ class Demo:
                 obj.scale = (s, s, s)
         self._actie(begin, duur, zet)
 
-    def schuif(self, naam, begin, duur, naar):
-        """Verplaats vloeiend naar een plek."""
+    def schuif(self, naam, begin, duur, naar, gelijkmatig=False):
+        """Verplaats vloeiend naar een plek (met `gelijkmatig`: met constante snelheid)."""
         basis = {}
 
         def zet(f):
             obj = self._obj(naam)
             if obj is not None:
                 basis.setdefault("plek", obj.location.copy())
-                obj.location = basis["plek"].lerp(Vector(naar), _zacht(f))
+                obj.location = basis["plek"].lerp(Vector(naar), min(1.0, f) if gelijkmatig else _zacht(f))
         self._actie(begin, duur, zet)
 
     def draai_om(self, naam, begin, duur, graden, punt):

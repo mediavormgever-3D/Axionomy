@@ -1,0 +1,61 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: The Graph Editor
+  leerdoel: You can read a movement as a curve (F-Curve) in the Graph Editor, and you choose whether a movement goes evenly, with speeding up and slowing down, or in jumps (Interpolation).
+_links:
+  "Nog eens: keyframes verschuiven (H39)": "Again: moving keyframes (H39)"
+  "Blender Manual: Graph Editor": "Blender Manual: Graph Editor"
+_namen:
+  Auto: Car
+
+demo:
+  - "Two balls, the same distance. One goes like a machine: always the same speed. The other speeds up and slows down, like everything that has real weight."
+  - "That difference isn't in the keyframes, but in what Blender does between them. You can see it in the Graph Editor."
+
+editor:
+  waarom:
+    - "Below the viewport there is now the Graph Editor. There you see a movement as a curve: from left to right the time, from bottom to top the value."
+  hoe:
+    - "Click the ball Car. The lines that appear are its movement. Press Home in the Graph Editor if you can't see them well."
+editor_hint:
+  - "Click the ball closest to you, or choose Car in the Outliner."
+
+kiezen:
+  waarom:
+    - "Each dot on a line is a keyframe. To change something about the transitions, you first choose the dots."
+  hoe:
+    - "Point in the Graph Editor and press A to select all the dots."
+kiezen_hint:
+  - "The mouse has to be in the Graph Editor, below the viewport, not in the viewport itself."
+
+lineair:
+  waarom:
+    - "The curve now runs like an S: starting slowly, fast in the middle, stopping slowly. This is called Bezier. A straight line means always the same speed: Linear."
+  hoe:
+    - "Point in the Graph Editor, press T and choose Linear. Play with the spacebar and see how the ball moves now."
+lineair_hint:
+  - "All the dots have to be selected (A). Press T with the mouse in the Graph Editor and click Linear."
+
+bezier:
+  waarom:
+    - "A robot moves like that, but most things don't. That's why Bezier is the default."
+  hoe:
+    - "Press T again and choose Bezier. The curve is back."
+bezier_hint:
+  - "First stop playback with the spacebar. Press T in the Graph Editor and click Bezier."
+
+eindopdracht:
+  waarom:
+    - "Final task! Three balls, three characters."
+  hoe:
+    - "Give the ball Robot a movement with Linear. Give the ball Hopper Constant: it then jumps from keyframe to keyframe. Each time, first click the ball, and then A and T in the Graph Editor."
+eindopdracht_hint:
+  - "Click Robot, point in the Graph Editor, A, T, Linear. Click Hopper, point in the Graph Editor, A, T, Constant. Play it to see the difference."
+
+terugblik:
+  waarom:
+    - "Nice! Now you can see that the same keyframes can give very different movements."
+    - "The Graph Editor shows a movement as a curve. Linear is always the same speed, Bezier speeds up and slows down, and Constant jumps."
+  hoe:
+    - "Click Next."

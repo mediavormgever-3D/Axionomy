@@ -113,6 +113,12 @@ def zet_scherm(window, interface):
                 space = area.spaces.active
                 for naam in ("show_region_header", "show_region_toolbar", "show_region_ui"):
                     _zet(space, naam, False)
+            elif area.ui_type == 'FCURVES':
+                # De bochten en de kanaallijst; header (menu's) en Sidebar blijven dicht.
+                space = area.spaces.active
+                for naam in ("show_region_header", "show_region_ui", "show_region_footer", "show_region_hud"):
+                    if hasattr(space, naam):
+                        _zet(space, naam, False)
             elif area.ui_type == 'UV':
                 # Alleen de afbeelding met de UV-vorm: de header heeft menu's en keuzes voor later.
                 space = area.spaces.active
@@ -193,6 +199,14 @@ def zet_editors(window, interface):
                 shader.ui_type = 'ShaderNodeTree'
     if "SHADER" not in interface.editors:
         _sluit(window, [a for a in screen.areas if a.ui_type == 'ShaderNodeTree'])
+    if "GRAPH" in interface.editors and not any(a.ui_type == 'FCURVES' for a in screen.areas):
+        area, _, _ = viewport(window)
+        if area is not None:
+            graph = _splits(window, area, 'HORIZONTAL', 0.42, 'GRAPH_EDITOR')
+            with bpy.context.temp_override(window=window, screen=screen):
+                graph.ui_type = 'FCURVES'
+    if "GRAPH" not in interface.editors:
+        _sluit(window, [a for a in screen.areas if a.ui_type == 'FCURVES'])
     if "UV" in interface.editors and not any(a.ui_type == 'UV' for a in screen.areas):
         area, _, _ = viewport(window)
         if area is not None:

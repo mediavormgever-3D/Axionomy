@@ -107,6 +107,39 @@ def maak_cilinder(naam, plek=(0.0, 0.0, 0.0)):
         bm, cap_ends=True, segments=32, radius1=1.0, radius2=1.0, depth=2.0, calc_uvs=True))
 
 
+def maak_buis(naam, plek=(0.0, 0.0, 0.0), hoogte=4.0, ringen=16, straal=0.4):
+    """Een staande buis met veel ringen, die netjes kan buigen. De origin zit onderaan."""
+    def vul(bm):
+        kring = []
+        for r in range(ringen + 1):
+            z = hoogte * r / ringen
+            kring.append([bm.verts.new((straal * math.cos(2 * math.pi * i / 16), straal * math.sin(2 * math.pi * i / 16), z))
+                          for i in range(16)])
+        for r in range(ringen):
+            for i in range(16):
+                j = (i + 1) % 16
+                bm.faces.new((kring[r][i], kring[r][j], kring[r + 1][j], kring[r + 1][i]))
+        bm.faces.new(list(reversed(kring[0])))
+        bm.faces.new(kring[-1])
+    return _maak_mesh(naam, plek, vul)
+
+
+def zet_beweging(obj, beweging):
+    """Keyframes op de plek: [[frame, x, y, z], ...]. Geen enkel keyframe is geselecteerd."""
+    for frame, x, y, z in beweging:
+        obj.location = (x, y, z)
+        obj.keyframe_insert("location", frame=frame)
+    anim = obj.animation_data
+    if anim is None or anim.action is None:
+        return
+    for laag in anim.action.layers:
+        for strip in laag.strips:
+            for bag in strip.channelbags:
+                for fc in bag.fcurves:
+                    for k in fc.keyframe_points:
+                        k.select_control_point = k.select_left_handle = k.select_right_handle = False
+
+
 def laad_textuur(naam):
     """`raster` is Blenders eigen Color Grid; anders een bestand uit lessen/*/textures/."""
     if naam == "raster":
@@ -161,6 +194,8 @@ def bouw_beginscene(les, instellingen_terug=True):
             obj = maak_plank(item["naam"], plek, item.get("afmeting", (2.0, 0.5, 0.1)))
         elif item["soort"] == "bol":
             obj = maak_bol(item["naam"], plek)
+        elif item["soort"] == "buis":
+            obj = maak_buis(item["naam"], plek)
         elif item["soort"] == "camera":
             obj = bpy.data.objects.new(item["naam"], bpy.data.cameras.new(item["naam"]))
             obj.location = plek
@@ -180,6 +215,10 @@ def bouw_beginscene(les, instellingen_terug=True):
             obj.scale = item["schaal"]
         if "materiaal" in item:
             maak_materiaal(obj, **item["materiaal"])
+        if "beweging" in item:
+            zet_beweging(obj, item["beweging"])
+        if "ouder" in item:  # lokaal: `plek` is ten opzichte van de ouder
+            obj.parent = bpy.data.objects[item["ouder"]]
         if item.get("omgedraaid"):  # een paar vlakken binnenstebuiten, om normalen te oefenen (H21)
             bm = bmesh.new()
             bm.from_mesh(obj.data)

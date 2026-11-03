@@ -1,0 +1,67 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Rigging, the Basics
+  leerdoel: You know what an armature is, a skeleton of bones. You can make bones, connect a mesh to them with Automatic Weights, and bend the mesh in Pose Mode.
+_links:
+  "Nog eens: ouders en kinderen (H12)": "Again: parents and children (H12)"
+  "Blender Manual: Armatures": "Blender Manual: Armatures"
+
+demo:
+  - "An arm isn't a stiff rod: it bends at your elbow. In 3D you do that with a skeleton inside the model: an armature, made of bones."
+  - "If you move a bone, the skin around it bends along. That's how characters are animated in films and games."
+
+toevoegen:
+  waarom:
+    - "An armature is a kind of object of its own. It goes inside the model, like the bones in an arm."
+  hoe:
+    - "In the viewport, press Shift+A and choose Armature. One bone appears. It is inside the tube: press Alt+Z to look through."
+toevoegen_hint:
+  - "Shift+A with the mouse in the viewport, and click Armature. Alt+Z is the X-Ray you already know."
+
+botten:
+  waarom:
+    - "The tube has to be able to bend in more places, so more bones are added. Just like with a mesh, you use E for that, in Edit Mode."
+  hoe:
+    - "Make sure Armature is selected and press Tab. Click the little ball at the top of the bone. Press E, Z, type 1.5 and Enter. Do that once more. Press Tab to go back."
+botten_hint:
+  - "Click the top little ball, not the bone itself. E, Z, 1.5, Enter. Then E, Z, 1.5, Enter again. There have to be three bones."
+
+koppelen:
+  waarom:
+    - "The tube has to know which bone moves which part of the tube. Automatic Weights calculates that for you."
+  hoe:
+    - "In Object Mode, click the tube, hold Shift and click the armature. Press Ctrl+P and choose With Automatic Weights."
+koppelen_hint:
+  - "The order matters: first the tube, then the armature with Shift. Choose in the Outliner if clicking is difficult. Ctrl+P, and then under Armature Deform: With Automatic Weights."
+
+pose:
+  waarom:
+    - "You place bones in Edit Mode. You move them in a mode of its own: Pose Mode."
+  hoe:
+    - "Click the armature, if it isn't selected yet. In the header, click the Pose Mode button."
+pose_hint:
+  - "The Pose Mode button is at the top left of the header, next to Edit Mode. It only appears when the armature is selected."
+
+buigen:
+  waarom:
+    - "Here it comes: you rotate a bone and the tube bends along."
+  hoe:
+    - "Click the top bone. Press R, move the mouse and click. The tube bends like an arm."
+buigen_hint:
+  - "Click the top bone, so that it turns blue. Press R, move the mouse and click."
+
+eindopdracht:
+  waarom:
+    - "Final task! Make the arm wave."
+  hoe:
+    - "Make an animation with at least three keyframes, in Pose Mode. For example frame 1 to the left, frame 24 to the right, and frame 48 to the left again."
+eindopdracht_hint:
+  - "In Pose Mode: click a bone, R, move and click, I. Another frame, R, I. And once more. Play with the spacebar."
+
+terugblik:
+  waarom:
+    - "Great work! This is the beginning of character animation. And with this, this learning phase is done too."
+    - "An armature consists of bones. Automatic Weights connects the mesh to them, and in Pose Mode you move and animate them."
+  hoe:
+    - "Click Next."

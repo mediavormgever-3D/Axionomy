@@ -15,7 +15,7 @@ invoer van de Principled BSDF. Blenders Surface-panel toont alle 30 invoeren in 
 import bpy
 
 # Tabs (bl_context) waarvan we de panels filteren. Een nieuwe tab hier toevoegen = één regel.
-GEFILTERDE_CONTEXTEN = {"object", "material"}
+GEFILTERDE_CONTEXTEN = {"object", "material", "output"}
 
 # Shader-nodes waarvan de Material-tab alleen ontgrendelde invoer toont (UI-register, mechanisme invoer).
 # Andere shaders (bijv. Emission) hebben maar een paar invoeren; die tonen we helemaal.

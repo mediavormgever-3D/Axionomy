@@ -378,3 +378,24 @@ def shader_toevoegen(naam, plek=None):
     _event('LEFTMOUSE', 'PRESS', x + 5, y)
     _event('LEFTMOUSE', 'RELEASE', x + 5, y)
     yield 0.4
+
+
+# --- Timeline ---------------------------------------------------------------------------------
+
+def naar_frame(frame):
+    """Met de pijltjes naar een frame, met de muis in de viewport."""
+    muis(*midden())
+    huidig = bpy.context.scene.frame_current
+    for _ in range(abs(frame - huidig)):
+        druk('RIGHT_ARROW' if frame > huidig else 'LEFT_ARROW')
+        yield 0.02
+    yield 0.2
+
+
+def keyframe(frame=None):
+    """Naar een frame en dan I, met de muis in de viewport."""
+    if frame is not None:
+        yield from naar_frame(frame)
+    muis(*midden())
+    druk('I')
+    yield 0.3

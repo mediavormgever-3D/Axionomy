@@ -1,0 +1,62 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Arcs and Follow-Through
+  leerdoel: You apply two more principles. Arcs, movements run in a curve. Follow-through, what hangs loosely on something keeps moving when the whole stops.
+_links:
+  "Nog eens: anticipatie (H42)": "Again: anticipation (H42)"
+  "Blender Manual: Animation": "Blender Manual: Animation"
+_namen:
+  Lijf: Body
+  Staart: Tail
+
+demo:
+  - "Almost nothing in nature moves in a straight line. A thrown ball, an arm, a head turning: they are all arcs."
+  - "And what hangs loosely on something, like a tail or hair, doesn't stop at the same time as the rest. It keeps swinging for a moment."
+
+begin:
+  waarom:
+    - "Soon you'll throw a ball in an arc. First the starting point."
+  hoe:
+    - "Click the ball. Put the blue line on frame 1 and press I."
+begin_hint:
+  - "The ball is on the left. Click it, blue line on frame 1, and I with the mouse in the viewport."
+
+top:
+  waarom:
+    - "An arc has a highest point, about halfway."
+  hoe:
+    - "Go to frame 13. Move the ball with G, X, 4, Enter and then G, Z, 3, Enter. Press I."
+top_hint:
+  - "Blue line on 13. G, X, 4, Enter. Then G, Z, 3, Enter. And then I. The ball now hangs in the middle above the floor."
+
+eind:
+  waarom:
+    - "And the ball comes back to the ground, farther along."
+  hoe:
+    - "Go to frame 25. Move the ball with G, X, 4, Enter and then G, Z, -3, Enter. Press I and play it."
+eind_hint:
+  - "Blue line on 25. G, X, 4, Enter. Then G, Z, -3, Enter. And then I."
+
+staart:
+  waarom:
+    - "Now the follow-through. The block at the back right is already moving, and it has a tail. When the block stops on frame 24, the tail still has to swing on."
+  hoe:
+    - "Click the tail. Go to frame 24, point in the viewport and press I."
+staart_hint:
+  - "The tail is the flat beam on the block. You can also choose it in the Outliner, if you open up the block. Blue line on 24, and then I."
+
+eindopdracht:
+  waarom:
+    - "Final task! Make the tail swing on."
+  hoe:
+    - "Rotate the tail a good way to one side on frame 32, with R, Y, 45, and set a keyframe. On frame 44 have it straight again, with rotation 0, and set another keyframe."
+eindopdracht_hint:
+  - "Frame 32: R, Y, 45, Enter and I. Frame 44: R, Y, -45, Enter and I. Play it: the block stops and the tail swings on for a moment."
+
+terugblik:
+  waarom:
+    - "Beautiful! With this you have applied four principles of animation."
+    - "Movements run in arcs, and loose parts move on. Together with timing and anticipation, that makes an animation come alive."
+  hoe:
+    - "Click Next."

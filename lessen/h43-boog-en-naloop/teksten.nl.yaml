@@ -1,0 +1,53 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Bijna niets in de natuur beweegt in een rechte lijn. Een gegooide bal, een arm, een hoofd dat draait: het zijn allemaal bogen."
+  - "En wat los aan iets vastzit, zoals een staart of haar, stopt niet tegelijk met de rest. Het zwiept nog even door."
+
+begin:
+  waarom:
+    - "Je gooit straks een bal in een boog. Eerst het beginpunt."
+  hoe:
+    - "Klik op de bal. Zet de blauwe streep op frame 1 en druk op I."
+begin_hint:
+  - "De bal staat links. Klik erop, blauwe streep op frame 1, en I met de muis in de viewport."
+
+top:
+  waarom:
+    - "Een boog heeft een hoogste punt, ongeveer halverwege."
+  hoe:
+    - "Ga naar frame 13. Verplaats de bal met G, X, 4, Enter en dan G, Z, 3, Enter. Druk op I."
+top_hint:
+  - "Blauwe streep op 13. G, X, 4, Enter. Dan G, Z, 3, Enter. En dan I. De bal hangt nu midden boven de vloer."
+
+eind:
+  waarom:
+    - "En de bal komt weer op de grond, verderop."
+  hoe:
+    - "Ga naar frame 25. Verplaats de bal met G, X, 4, Enter en dan G, Z, -3, Enter. Druk op I en speel af."
+eind_hint:
+  - "Blauwe streep op 25. G, X, 4, Enter. Dan G, Z, -3, Enter. En dan I."
+
+staart:
+  waarom:
+    - "Nu de follow-through. Het blok rechts achter beweegt al, en heeft een staart. Als het blok op frame 24 stopt, moet de staart nog doorzwiepen."
+  hoe:
+    - "Klik op de staart. Ga naar frame 24, wijs in de viewport en druk op I."
+staart_hint:
+  - "De staart is de platte balk aan het blok. Je kunt hem ook in de Outliner kiezen, als je het blok openklapt. Blauwe streep op 24, en dan I."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Laat de staart nazwiepen."
+  hoe:
+    - "Draai de staart op frame 32 een flink stuk de ene kant op, met R, Y, 45, en zet een keyframe. Laat hem op frame 44 weer rechtuit staan, met rotatie 0, en zet weer een keyframe."
+eindopdracht_hint:
+  - "Frame 32: R, Y, 45, Enter en I. Frame 44: R, Y, -45, Enter en I. Speel af: het blok stopt en de staart zwiept nog even."
+
+terugblik:
+  waarom:
+    - "Prachtig! Hiermee heb je vier animatieprincipes toegepast."
+    - "Bewegingen lopen in bogen, en losse delen bewegen na. Samen met timing en anticipatie maakt dat een animatie levend."
+  hoe:
+    - "Klik op Verder."

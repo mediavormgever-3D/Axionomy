@@ -1,0 +1,55 @@
+id: h42-anticipatie
+nummer: 42
+titel: Anticipatie
+leerdoel: Je past het principe anticipatie toe, een kleine tegenbeweging vooraf, en laat een vorm hurken, springen en landen.
+vereist: [h41-stuiterbal]
+demo: demo.py
+uit: [editor.shader, editor.uv, editor.graph]
+render: {eind_frame: 48}
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [14, 8, 0.1], plek: [0, 0, -0.05]}
+  - {soort: kubus, naam: Springer, plek: [0, 0, 1]}
+
+stappen:
+  - id: start
+    tekst: start
+    vereist_scene: {bestaat: {object: Springer}}
+    klaar_als: {keyframe_op: {object: Springer, frame: 1}}
+    hint: {na_seconden: 30, tekst: start_hint}
+
+  - id: hurken
+    tekst: hurken
+    vereist_scene: {bestaat: {object: Springer}}
+    klaar_als: {fcurve_waarde: {object: Springer, pad: scale, index: 2, frame: 12, maximaal: 0.7}}
+    hint: {na_seconden: 45, tekst: hurken_hint}
+
+  - id: sprong
+    tekst: sprong
+    vereist_scene: {bestaat: {object: Springer}}
+    klaar_als: {fcurve_waarde: {object: Springer, pad: location, index: 2, frame: 20, minimaal: 3.5}}
+    hint: {na_seconden: 45, tekst: sprong_hint}
+
+  - id: landen
+    tekst: landen
+    vereist_scene: {bestaat: {object: Springer}}
+    klaar_als: {fcurve_waarde: {object: Springer, pad: location, index: 2, frame: 30, maximaal: 1.3}}
+    hint: {na_seconden: 45, tekst: landen_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    vereist_scene: {bestaat: {object: Springer}}
+    klaar_als:
+      alle:
+        - {fcurve_waarde: {object: Springer, pad: scale, index: 2, frame: 30, maximaal: 0.8}}
+        - {fcurve_waarde: {object: Springer, pad: scale, index: 2, frame: 40, minimaal: 0.9, maximaal: 1.1}}
+    hint: {na_seconden: 90, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: de stuiterbal (H41)", hoofdstuk: h41-stuiterbal, stap: plat}
+    verdieping:
+      - {titel: "Blender Manual: Animation", url: "https://docs.blender.org/manual/en/5.2/animation/introduction.html"}

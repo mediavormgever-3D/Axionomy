@@ -1,0 +1,61 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Een arm is geen stijve staaf: hij buigt in je elleboog. In 3D lukt dat met een skelet in het model: een armature, gemaakt van bones."
+  - "Beweeg je een bone, dan buigt de huid eromheen mee. Zo worden figuren geanimeerd in films en games."
+
+toevoegen:
+  waarom:
+    - "Een armature is een eigen soort object. Het komt in het model te zitten, net als botten in een arm."
+  hoe:
+    - "Druk in de viewport op Shift+A en kies Armature. Er verschijnt één bone. Hij zit binnen in de buis: druk op Alt+Z om er doorheen te kijken."
+toevoegen_hint:
+  - "Shift+A met de muis in de viewport, en klik op Armature. Alt+Z is de X-Ray die je al kent."
+
+botten:
+  waarom:
+    - "De buis moet op meer plekken kunnen buigen, dus er komen bones bij. Net als bij een mesh gebruik je daarvoor E, in Edit Mode."
+  hoe:
+    - "Zorg dat Armature gekozen is en druk op Tab. Klik op het bolletje bovenaan de bone. Druk op E, Z, typ 1.5 en Enter. Doe dat nog een keer. Druk op Tab om terug te gaan."
+botten_hint:
+  - "Klik op het bovenste bolletje, niet op de bone zelf. E, Z, 1.5, Enter. Daarna nog eens E, Z, 1.5, Enter. Er moeten drie bones zijn."
+
+koppelen:
+  waarom:
+    - "De buis moet weten welke bone welk stuk van de buis beweegt. Automatic Weights rekent dat voor je uit."
+  hoe:
+    - "Klik in Object Mode op de buis, houd Shift ingedrukt en klik op het armature. Druk op Ctrl+P en kies With Automatic Weights."
+koppelen_hint:
+  - "De volgorde telt: eerst de buis, dan met Shift het armature. Kies in de Outliner als klikken lastig is. Ctrl+P, en dan onder Armature Deform: With Automatic Weights."
+
+pose:
+  waarom:
+    - "Bones zet je neer in Edit Mode. Bewegen doe je in een eigen modus: Pose Mode."
+  hoe:
+    - "Klik op het armature, als dat nog niet gekozen is. Klik in de header op de knop Pose Mode."
+pose_hint:
+  - "De knop Pose Mode staat linksboven in de header, naast Edit Mode. Hij verschijnt alleen als het armature gekozen is."
+
+buigen:
+  waarom:
+    - "Nu komt het: je draait een bone en de buis buigt mee."
+  hoe:
+    - "Klik op de bovenste bone. Druk op R, beweeg de muis en klik. De buis buigt als een arm."
+buigen_hint:
+  - "Klik op de bovenste bone, zodat die blauw wordt. Druk op R, beweeg de muis en klik."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Laat de arm zwaaien."
+  hoe:
+    - "Maak een animatie met minstens drie keyframes, in Pose Mode. Bijvoorbeeld frame 1 naar links, frame 24 naar rechts, en frame 48 weer naar links."
+eindopdracht_hint:
+  - "In Pose Mode: klik op een bone, R, beweeg en klik, I. Andere frame, R, I. En nog een keer. Speel af met de spatiebalk."
+
+terugblik:
+  waarom:
+    - "Knap werk! Dit is het begin van character animation. En hiermee is ook deze leerfase klaar."
+    - "Een armature bestaat uit bones. Automatic Weights koppelt de mesh eraan, en in Pose Mode beweeg en animeer je ze."
+  hoe:
+    - "Klik op Verder."

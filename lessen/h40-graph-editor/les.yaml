@@ -1,0 +1,59 @@
+id: h40-graph-editor
+nummer: 40
+titel: De Graph Editor
+leerdoel: Je kunt een beweging lezen als een bocht (F-Curve) in de Graph Editor, en je kiest of een beweging gelijkmatig, met optrekken en afremmen, of in sprongen gaat (Interpolation).
+vereist: [h39-keyframes-verdiept]
+demo: demo.py
+uit: [editor.shader, editor.uv]
+render: {eind_frame: 48}
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [14, 12, 0.1], plek: [0, 0, -0.05]}
+  - {soort: bol, naam: Auto, plek: [-5, -3, 1], beweging: [[1, -5, -3, 1], [48, 5, -3, 1]]}
+  - {soort: bol, naam: Robot, plek: [-5, 0, 1], beweging: [[1, -5, 0, 1], [48, 5, 0, 1]]}
+  - {soort: bol, naam: Hopper, plek: [-5, 3, 1], beweging: [[1, -5, 3, 1], [24, 0, 3, 1], [48, 5, 3, 1]]}
+
+stappen:
+  - id: editor
+    tekst: editor
+    nieuw: editor.graph
+    vereist_scene: {bestaat: {object: Auto}}
+    klaar_als: {actief: {object: Auto}}
+    hint: {na_seconden: 30, tekst: editor_hint}
+
+  - id: kiezen
+    tekst: kiezen
+    vereist_scene: {bestaat: {object: Auto}}
+    klaar_als: {keyframes_geselecteerd: {object: Auto, minimaal: 2}}
+    hint: {na_seconden: 30, tekst: kiezen_hint}
+
+  - id: lineair
+    tekst: lineair
+    nieuw: toets.interpolatie
+    vereist_scene: {bestaat: {object: Auto}}
+    klaar_als: {interpolatie: {object: Auto, soort: LINEAR}}
+    hint: {na_seconden: 40, tekst: lineair_hint}
+
+  - id: bezier
+    tekst: bezier
+    vereist_scene: {bestaat: {object: Auto}}
+    klaar_als: {interpolatie: {object: Auto, soort: BEZIER}}
+    hint: {na_seconden: 40, tekst: bezier_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    vereist_scene: {alle: [{bestaat: {object: Robot}}, {bestaat: {object: Hopper}}]}
+    klaar_als:
+      alle:
+        - {interpolatie: {object: Robot, soort: LINEAR}}
+        - {interpolatie: {object: Hopper, soort: CONSTANT}}
+    hint: {na_seconden: 90, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: keyframes verschuiven (H39)", hoofdstuk: h39-keyframes-verdiept, stap: slepen}
+    verdieping:
+      - {titel: "Blender Manual: Graph Editor", url: "https://docs.blender.org/manual/en/5.2/editors/graph_editor/introduction.html"}

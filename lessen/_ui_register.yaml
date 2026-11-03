@@ -555,3 +555,81 @@ menu.uv_unwrap:
   menu: VIEW3D_MT_uv_map
   items:
     - {operator: uv.unwrap, tekst: Unwrap, icoon: MOD_UVPROJECT}
+
+# --- Animatie (H38–H44) --------------------------------------------------------------------
+
+tab.output:
+  mechanisme: panel
+  naam: Output Properties
+  tabs: [OUTPUT]
+  # Alleen Format (met Frame Rate) en Frame Range; de rest van de tab is voor later.
+  panels: [RENDER_PT_format, RENDER_PT_frame_range]
+
+toets.keyframe_slepen:
+  mechanisme: toets
+  naam: Move keyframes in the Timeline
+  toetsen:
+    - {keymap: Dopesheet, operator: action.clickselect, toets: LEFTMOUSE, waarde: PRESS}
+    - {keymap: Dopesheet, operator: action.select_all, toets: A, waarde: PRESS}
+    - {keymap: Dopesheet, operator: transform.transform, toets: LEFTMOUSE, waarde: CLICK_DRAG}
+    - {keymap: Dopesheet, operator: transform.transform, toets: G}
+
+toets.keyframe_weg:
+  mechanisme: toets
+  naam: Delete Keyframe (Alt+I)
+  toetsen:
+    - {keymap: Object Mode, operator: anim.keyframe_delete_v3d, toets: I, alt: true}
+
+editor.graph:
+  mechanisme: editor
+  naam: Graph Editor
+  soort: GRAPH
+  toetsen:
+    - {keymap: Graph Editor, operator: graph.clickselect, toets: LEFTMOUSE, waarde: PRESS}
+    - {keymap: Graph Editor, operator: graph.select_all, toets: A, waarde: PRESS}
+    - {keymap: Graph Editor, operator: graph.view_all, toets: HOME}
+    - {keymap: Graph Editor, operator: transform.translate, toets: G}
+    - {keymap: Graph Editor, operator: transform.translate, toets: LEFTMOUSE, waarde: CLICK_DRAG}
+    - {keymap: View2D, operator: view2d.pan, toets: MIDDLEMOUSE}
+    - {keymap: View2D, operator: view2d.zoom_in, toets: WHEELINMOUSE}
+    - {keymap: View2D, operator: view2d.zoom_out, toets: WHEELOUTMOUSE}
+
+toets.interpolatie:
+  mechanisme: toets
+  naam: Set Keyframe Interpolation (T)
+  toetsen:
+    - {keymap: Graph Editor, operator: graph.interpolation_type, toets: T}
+
+toets.handles:
+  mechanisme: toets
+  naam: Set Keyframe Handle Type (V)
+  toetsen:
+    - {keymap: Graph Editor, operator: graph.handle_type, toets: V}
+
+menu.armature:
+  mechanisme: menu
+  naam: Add ▸ Armature
+  menu: VIEW3D_MT_add
+  items:
+    - {operator: object.armature_add, tekst: Armature, icoon: OUTLINER_OB_ARMATURE}
+
+toets.bot_bewerken:
+  mechanisme: toets
+  naam: Edit bones (E, G, R, S)
+  toetsen:
+    - {keymap: Armature, operator: armature.extrude_move, toets: E}
+    - {keymap: Armature, operator: armature.select_all, toets: A, waarde: PRESS}
+    - {keymap: Armature, operator: transform.translate, toets: G}
+    - {keymap: Armature, operator: transform.rotate, toets: R}
+    - {keymap: Armature, operator: transform.resize, toets: S}
+    - {keymap: Armature, operator: transform.translate, toets: LEFTMOUSE, waarde: CLICK_DRAG}
+
+toets.pose:
+  mechanisme: toets
+  naam: Pose Mode (R, G, I)
+  toetsen:
+    - {keymap: Pose, operator: transform.rotate, toets: R}
+    - {keymap: Pose, operator: transform.translate, toets: G}
+    - {keymap: Pose, operator: pose.select_all, toets: A, waarde: PRESS}
+    - {keymap: Pose, operator: transform.translate, toets: LEFTMOUSE, waarde: CLICK_DRAG}
+    - {keymap: Pose, operator: anim.keyframe_insert, toets: I}

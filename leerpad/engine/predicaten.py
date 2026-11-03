@@ -682,19 +682,100 @@ def animatie_gerenderd(arg, omg):
 
 def keyframes(arg, omg):
     """Minstens `minimaal` verschillende frames met een keyframe op dit object."""
-    obj = omg.objecten.get(arg["object"])
-    anim = obj.animation_data if obj is not None else None
-    if anim is None or anim.action is None:
-        return False
     frames = set()
-    try:
-        bochten = anim.action.fcurves
-    except AttributeError:  # gelaagde actions (Blender 4.4+): via de kanalen van de slot
-        bochten = [fc for laag in anim.action.layers for strip in laag.strips
-                   for bag in strip.channelbags for fc in bag.fcurves]
-    for fc in bochten:
+    for fc in _bochten(omg.objecten.get(arg["object"])):
         frames.update(round(k.co.x) for k in fc.keyframe_points)
     return len(frames) >= arg["minimaal"]
+
+
+def _bochten(obj):
+    """Alle F-Curves van een object. Blender 5 bewaart ze in lagen, via de kanalen van de slot."""
+    anim = obj.animation_data if obj is not None else None
+    if anim is None or anim.action is None:
+        return []
+    try:
+        return list(anim.action.fcurves)
+    except AttributeError:
+        return [fc for laag in anim.action.layers for strip in laag.strips
+                for bag in strip.channelbags for fc in bag.fcurves]
+
+
+def _bocht(arg, omg):
+    index = arg.get("index", 0)
+    return next((fc for fc in _bochten(omg.objecten.get(arg["object"]))
+                 if fc.data_path == arg["pad"] and fc.array_index == index), None)
+
+
+def keyframe_op(arg, omg):
+    """Een keyframe op dit frame (met `later`: op dit frame of later)."""
+    for fc in _bochten(omg.objecten.get(arg["object"])):
+        for k in fc.keyframe_points:
+            if round(k.co.x) == arg["frame"] or (arg.get("later") and k.co.x >= arg["frame"]):
+                return True
+    return False
+
+
+def fcurve_waarde(arg, omg):
+    """De waarde van een kanaal op een frame, bijv. de hoogte (location, index 2) op frame 13."""
+    fc = _bocht(arg, omg)
+    if fc is None:
+        return False
+    waarde = fc.evaluate(arg["frame"])
+    return arg.get("minimaal", -1e9) <= waarde <= arg.get("maximaal", 1e9)
+
+
+def animatie_verandert(arg, omg):
+    """Een kanaal (bijv. scale) krijgt in de animatie echt verschillende waarden."""
+    for fc in _bochten(omg.objecten.get(arg["object"])):
+        waarden = [k.co.y for k in fc.keyframe_points]
+        if fc.data_path == arg["pad"] and waarden and max(waarden) - min(waarden) >= arg["minimaal"]:
+            return True
+    return False
+
+
+def interpolatie(arg, omg):
+    """Alle keyframes (behalve de laatste per kanaal) hebben dit soort overgang, bijv. LINEAR."""
+    pad = arg.get("pad", "location")
+    bochten = [fc for fc in _bochten(omg.objecten.get(arg["object"])) if fc.data_path == pad]
+    return bool(bochten) and all(k.interpolation == arg["soort"] for fc in bochten for k in fc.keyframe_points[:-1])
+
+
+def keyframes_geselecteerd(arg, omg):
+    aantal = sum(1 for fc in _bochten(omg.objecten.get(arg["object"])) for k in fc.keyframe_points
+                 if k.select_control_point)
+    return aantal >= arg["minimaal"]
+
+
+def handle_soort(arg, omg):
+    """De handles van het keyframe op dit frame zijn van dit soort, bijv. VECTOR (een scherpe knik)."""
+    fc = _bocht(arg, omg)
+    if fc is None:
+        return False
+    return any(round(k.co.x) == arg["frame"] and k.handle_left_type == arg["soort"] and k.handle_right_type == arg["soort"]
+               for k in fc.keyframe_points)
+
+
+def botten(arg, omg):
+    obj = omg.objecten.get(arg["object"])
+    if obj is None or obj.type != 'ARMATURE':
+        return False
+    return len(obj.data.edit_bones if obj.mode == 'EDIT' else obj.data.bones) >= arg["minimaal"]
+
+
+def pose_gedraaid(arg, omg):
+    """Een bot staat in Pose Mode minstens zoveel graden gedraaid ten opzichte van zijn rustpositie."""
+    obj = omg.objecten.get(arg["object"])
+    if obj is None or obj.type != 'ARMATURE':
+        return False
+    return any(math.degrees(b.matrix_basis.to_quaternion().angle) >= arg["minimaal"] for b in obj.pose.bones)
+
+
+def gewichten(arg, omg):
+    """Een mesh volgt het armature: kind ervan, met een Armature-modifier en vertex groups."""
+    obj, arm = omg.objecten.get(arg["object"]), omg.objecten.get(arg["armatuur"])
+    if obj is None or arm is None or obj.parent != arm or not obj.vertex_groups:
+        return False
+    return any(m.type == 'ARMATURE' and m.object == arm for m in obj.modifiers)
 
 
 def bestand_bewaard(arg, omg):

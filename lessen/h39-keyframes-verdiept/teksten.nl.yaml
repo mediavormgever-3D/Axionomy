@@ -1,0 +1,61 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Een keyframe onthoudt meer dan de plek. Ook de draaiing en de grootte kun je animeren."
+  - "En wat je hebt gemaakt, kun je achteraf nog verschuiven in de tijd."
+
+begin:
+  waarom:
+    - "Elke animatie begint met een vastgelegde beginstand. De toets I legt in één keer de plek, de draaiing en de grootte vast."
+  hoe:
+    - "Klik op de kubus. Zorg dat de blauwe streep op frame 1 staat. Wijs in de viewport en druk op I."
+begin_hint:
+  - "Klik op de kubus en druk met de muis in de viewport op I. In de Timeline verschijnt een ruitje."
+
+draaien:
+  waarom:
+    - "Nu laat je hem draaien. Je hebt daarvoor een tweede moment nodig, waarop de draaiing anders is."
+  hoe:
+    - "Ga naar frame 24. Druk op R, Z, typ 90 en druk op Enter. Druk daarna op I."
+draaien_hint:
+  - "Met de pijltjes naar rechts of door in de Timeline te klikken kom je op frame 24. Dan R, Z, 90, Enter, en I."
+
+groeien:
+  waarom:
+    - "Op dezelfde manier animeer je de grootte. Blender rekent de frames ertussen weer zelf uit."
+  hoe:
+    - "Ga naar frame 48. Druk op S, typ 2 en druk op Enter. Druk daarna op I."
+groeien_hint:
+  - "Blauwe streep op 48, dan S, 2, Enter en I. Speel af met de spatiebalk om het te zien."
+
+slepen:
+  waarom:
+    - "Te snel? Een keyframe verschuiven in de Timeline verandert de timing, zonder dat je iets opnieuw hoeft te doen."
+  hoe:
+    - "Pak in de Timeline het ruitje op frame 48 vast en sleep het naar ongeveer frame 72."
+slepen_hint:
+  - "Klik op het ruitje bij 48, houd de muisknop ingedrukt en sleep naar rechts. Het hoeft niet precies: alles vanaf 60 is goed."
+
+weg:
+  waarom:
+    - "Ook een keyframe weghalen hoort erbij. Blender rekent de animatie dan opnieuw uit tussen de keyframes die overblijven."
+  hoe:
+    - "Ga naar frame 24, wijs in de viewport en druk op Alt en I tegelijk."
+weg_hint:
+  - "De blauwe streep moet precies op frame 24 staan. Houd Alt ingedrukt en druk op I, met de muis in de viewport."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Maak een kubus die alles tegelijk doet."
+  hoe:
+    - "De kubus staat weer klaar. Laat hem verplaatsen, draaien en groeien, met minstens vier keyframes op verschillende frames."
+eindopdracht_hint:
+  - "Frame 1: I. Frame 24: G, X, 3 en I. Frame 48: R, Z, 90 en I. Frame 72: S, 2 en I. Vergeet niet op de kubus te klikken."
+
+terugblik:
+  waarom:
+    - "Knap gedaan! Je beheerst nu keyframes voor plek, draaiing en grootte."
+    - "I legt alles vast, Alt+I haalt een keyframe weg, en in de Timeline sleep je een keyframe naar een ander moment."
+  hoe:
+    - "Klik op Verder."

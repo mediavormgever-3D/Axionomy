@@ -1,0 +1,70 @@
+id: h39-keyframes-verdiept
+nummer: 39
+titel: Keyframes verdiept
+leerdoel: Je kunt niet alleen plek, maar ook draaiing en grootte animeren, keyframes in de Timeline verschuiven en keyframes weghalen.
+vereist: [h38-tijd]
+demo: demo.py
+uit: [editor.shader, editor.uv]
+render: {eind_frame: 96}
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [14, 8, 0.1], plek: [0, 0, -0.05]}
+  - {soort: kubus, naam: Cube, plek: [0, 0, 1]}
+
+stappen:
+  - id: begin
+    tekst: begin
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {keyframe_op: {object: Cube, frame: 1}}
+    hint: {na_seconden: 30, tekst: begin_hint}
+
+  - id: draaien
+    tekst: draaien
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {animatie_verandert: {object: Cube, pad: rotation_euler, minimaal: 0.8}}
+    hint: {na_seconden: 45, tekst: draaien_hint}
+
+  - id: groeien
+    tekst: groeien
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {animatie_verandert: {object: Cube, pad: scale, minimaal: 0.5}}
+    hint: {na_seconden: 45, tekst: groeien_hint}
+
+  - id: slepen
+    tekst: slepen
+    nieuw: toets.keyframe_slepen
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als:
+      alle:
+        - {keyframe_op: {object: Cube, frame: 60, later: true}}
+        - {niet: {keyframe_op: {object: Cube, frame: 48}}}
+    hint: {na_seconden: 45, tekst: slepen_hint}
+
+  - id: weg
+    tekst: weg
+    nieuw: toets.keyframe_weg
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {niet: {keyframe_op: {object: Cube, frame: 24}}}
+    hint: {na_seconden: 45, tekst: weg_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    nieuwe_scene: true
+    beginbeeld: true
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als:
+      alle:
+        - {keyframes: {object: Cube, minimaal: 4}}
+        - {animatie_verandert: {object: Cube, pad: location, minimaal: 1.0}}
+        - {animatie_verandert: {object: Cube, pad: rotation_euler, minimaal: 0.5}}
+        - {animatie_verandert: {object: Cube, pad: scale, minimaal: 0.3}}
+    hint: {na_seconden: 120, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: keyframes zetten (H28)", hoofdstuk: h28-eerste-animatie, stap: keyframe}
+    verdieping:
+      - {titel: "Blender Manual: Keyframes", url: "https://docs.blender.org/manual/en/5.2/animation/keyframes/index.html"}

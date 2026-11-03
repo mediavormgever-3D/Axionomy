@@ -31,10 +31,12 @@ def _header_draw(self, context):
     if "modus" in elementen:
         # Twee knoppen in plaats van Blenders modusmenu: dat menu toont ook Sculpt, Paint enz.
         rij = layout.row(align=True)
-        if obj is not None and obj.type == 'MESH':
+        if obj is not None and obj.type in {'MESH', 'ARMATURE'}:
             modus = obj.mode
             rij.operator("object.mode_set", text="Object Mode", icon='OBJECT_DATAMODE', depress=modus == 'OBJECT').mode = 'OBJECT'
             rij.operator("object.mode_set", text="Edit Mode", icon='EDITMODE_HLT', depress=modus == 'EDIT').mode = 'EDIT'
+            if obj.type == 'ARMATURE':
+                rij.operator("object.mode_set", text="Pose Mode", icon='POSE_HLT', depress=modus == 'POSE').mode = 'POSE'
         else:
             # Zonder actieve mesh kent object.mode_set alleen OBJECT; dan tonen we de knoppen grijs.
             rij.enabled = False

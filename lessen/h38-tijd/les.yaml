@@ -1,0 +1,51 @@
+id: h38-tijd
+nummer: 38
+titel: Tijd in frames
+leerdoel: Je weet dat een animatie uit frames bestaat en dat de frame rate bepaalt hoeveel frames er per seconde voorbijkomen. Je kunt de lengte van een animatie en de frame rate instellen.
+vereist: [h37-textuur-controleren]
+demo: demo.py
+uit: [editor.shader, editor.uv]
+render: {eind_frame: 120}
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [14, 8, 0.1], plek: [0, 0, -0.05]}
+  - {soort: bol, naam: Ball, plek: [-4, 0, 1], beweging: [[1, -4, 0, 1], [48, 4, 0, 1]]}
+
+stappen:
+  - id: afspelen
+    tekst: afspelen
+    klaar_als: {speelt: true}
+    hint: {na_seconden: 30, tekst: afspelen_hint}
+
+  - id: tab
+    tekst: tab
+    nieuw: tab.output
+    klaar_als: {properties_tab: OUTPUT}
+    hint: {na_seconden: 30, tekst: tab_hint}
+
+  - id: einde
+    tekst: einde
+    klaar_als: {eigenschap: {pad: scene.frame_end, is: 48}}
+    hint: {na_seconden: 40, tekst: einde_hint}
+
+  - id: fps
+    tekst: fps
+    klaar_als: {eigenschap: {pad: scene.render.fps, is: 60}}
+    hint: {na_seconden: 40, tekst: fps_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    klaar_als:
+      alle:
+        - {eigenschap: {pad: scene.render.fps, is: 24}}
+        - {eigenschap: {pad: scene.frame_end, is: 72}}
+    hint: {na_seconden: 60, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: je eerste animatie (H28)", hoofdstuk: h28-eerste-animatie, stap: keyframe}
+    verdieping:
+      - {titel: "Blender Manual: Output Properties", url: "https://docs.blender.org/manual/en/5.2/render/output/properties/index.html"}

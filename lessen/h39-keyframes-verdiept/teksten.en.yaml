@@ -1,0 +1,67 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: More About Keyframes
+  leerdoel: You can animate not just location but also rotation and size, move keyframes in the Timeline and remove keyframes.
+_links:
+  "Nog eens: keyframes zetten (H28)": "Again: setting keyframes (H28)"
+  "Blender Manual: Keyframes": "Blender Manual: Keyframes"
+
+demo:
+  - "A keyframe remembers more than the location. You can also animate rotation and size."
+  - "And what you have made, you can still move in time afterward."
+
+begin:
+  waarom:
+    - "Every animation starts with a recorded starting pose. The I key records location, rotation and size all at once."
+  hoe:
+    - "Click the cube. Make sure the blue line is on frame 1. Point in the viewport and press I."
+begin_hint:
+  - "Click the cube and press I with the mouse in the viewport. A diamond appears in the Timeline."
+
+draaien:
+  waarom:
+    - "Now you make it rotate. For that you need a second moment, where the rotation is different."
+  hoe:
+    - "Go to frame 24. Press R, Z, type 90 and press Enter. Then press I."
+draaien_hint:
+  - "With the right arrow, or by clicking in the Timeline, you get to frame 24. Then R, Z, 90, Enter, and I."
+
+groeien:
+  waarom:
+    - "You animate size in the same way. Blender again calculates the frames in between by itself."
+  hoe:
+    - "Go to frame 48. Press S, type 2 and press Enter. Then press I."
+groeien_hint:
+  - "Blue line on 48, then S, 2, Enter and I. Play with the spacebar to see it."
+
+slepen:
+  waarom:
+    - "Too fast? Moving a keyframe in the Timeline changes the timing, without having to redo anything."
+  hoe:
+    - "In the Timeline, grab the diamond on frame 48 and drag it to about frame 72."
+slepen_hint:
+  - "Click the diamond at 48, hold the mouse button and drag to the right. It doesn't have to be exact: anything from 60 on is fine."
+
+weg:
+  waarom:
+    - "Removing a keyframe is part of it too. Blender then recalculates the animation between the keyframes that remain."
+  hoe:
+    - "Go to frame 24, point in the viewport and press Alt and I together."
+weg_hint:
+  - "The blue line has to be exactly on frame 24. Hold Alt and press I, with the mouse in the viewport."
+
+eindopdracht:
+  waarom:
+    - "Final task! Make a cube that does everything at once."
+  hoe:
+    - "The cube is ready again. Make it move, rotate and grow, with at least four keyframes on different frames."
+eindopdracht_hint:
+  - "Frame 1: I. Frame 24: G, X, 3 and I. Frame 48: R, Z, 90 and I. Frame 72: S, 2 and I. Don't forget to click the cube."
+
+terugblik:
+  waarom:
+    - "Great job! You now master keyframes for location, rotation and size."
+    - "I records everything, Alt+I removes a keyframe, and in the Timeline you drag a keyframe to a different moment."
+  hoe:
+    - "Click Next."

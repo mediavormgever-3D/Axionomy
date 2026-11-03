@@ -1,0 +1,64 @@
+id: h43-boog-en-naloop
+nummer: 43
+titel: Boog en naloop
+leerdoel: Je past nog twee principes toe. Arcs, bewegingen lopen in een boog. Follow-through, wat los aan iets vastzit beweegt na als het geheel stopt.
+vereist: [h42-anticipatie]
+demo: demo.py
+uit: [editor.shader, editor.uv, editor.graph]
+render: {eind_frame: 48}
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [14, 12, 0.1], plek: [0, 0, -0.05]}
+  - {soort: bol, naam: Ball, plek: [-4, -3, 1]}
+  - {soort: kubus, naam: Lijf, plek: [-4, 3, 1], beweging: [[1, -4, 3, 1], [24, 4, 3, 1]]}
+  - {soort: plank, naam: Staart, afmeting: [1.6, 0.3, 0.2], plek: [-1.8, 0, 0.6], ouder: Lijf}
+
+stappen:
+  - id: begin
+    tekst: begin
+    vereist_scene: {bestaat: {object: Ball}}
+    klaar_als: {keyframe_op: {object: Ball, frame: 1}}
+    hint: {na_seconden: 30, tekst: begin_hint}
+
+  - id: top
+    tekst: top
+    vereist_scene: {bestaat: {object: Ball}}
+    klaar_als:
+      alle:
+        - {fcurve_waarde: {object: Ball, pad: location, index: 2, frame: 13, minimaal: 3.5}}
+        - {fcurve_waarde: {object: Ball, pad: location, index: 0, frame: 13, minimaal: -1.0, maximaal: 1.0}}
+    hint: {na_seconden: 60, tekst: top_hint}
+
+  - id: eind
+    tekst: eind
+    vereist_scene: {bestaat: {object: Ball}}
+    klaar_als:
+      alle:
+        - {fcurve_waarde: {object: Ball, pad: location, index: 2, frame: 25, maximaal: 1.2}}
+        - {fcurve_waarde: {object: Ball, pad: location, index: 0, frame: 25, minimaal: 3.5}}
+    hint: {na_seconden: 60, tekst: eind_hint}
+
+  - id: staart
+    tekst: staart
+    vereist_scene: {bestaat: {object: Staart}}
+    klaar_als: {keyframe_op: {object: Staart, frame: 24}}
+    hint: {na_seconden: 45, tekst: staart_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    vereist_scene: {bestaat: {object: Staart}}
+    klaar_als:
+      alle:
+        - {keyframes: {object: Staart, minimaal: 3}}
+        - {animatie_verandert: {object: Staart, pad: rotation_euler, minimaal: 0.5}}
+        - {fcurve_waarde: {object: Staart, pad: rotation_euler, index: 1, frame: 44, minimaal: -0.2, maximaal: 0.2}}
+    hint: {na_seconden: 90, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: anticipatie (H42)", hoofdstuk: h42-anticipatie, stap: hurken}
+    verdieping:
+      - {titel: "Blender Manual: Animation", url: "https://docs.blender.org/manual/en/5.2/animation/introduction.html"}
