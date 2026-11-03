@@ -297,7 +297,7 @@ Definition of done: jouw lijst in §12 van de opdracht, plus: alle automatische 
 
 Blokken van ongeveer vijf hoofdstukken, poort per blok. Zie vraag 7 over de volgorde.
 
-### Bouwfase 3 – Volledig traject — in aanbouw: blok A (H29–H33, materialen) gebouwd, zie docs/05-bouwfase-3.md
+### Bouwfase 3 – Volledig traject — gebouwd: H29–H60, zie docs/05-bouwfase-3.md
 
 UV, materialen verdiept, sculpting, geometry nodes, simulaties, afwerking. Zonder tussenpoorten gebouwd (D-28); elk blok met tests, checklist en een eigen commit.
 

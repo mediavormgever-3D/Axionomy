@@ -6,17 +6,19 @@ Dit is geen officieel product van de Blender Foundation. Het leerpakket gebruikt
 
 ## Status
 
-**Bouwfase 1 klaar:** de lesmotor met H01 *De ruimte* en H02 *De kubus*, automatisch getest. Nog zonder gesproken uitleg (de stemkeuze volgt).
+**Alle 60 hoofdstukken zijn gebouwd en automatisch getest**, in het Nederlands en het Engels, met een creatieve opdracht aan het eind van elk hoofdstuk. Nog niet: gesproken uitleg, een speelronde met studenten, en macOS.
 
 | Document | Inhoud |
 |---|---|
+| [docs/07-handleiding-student.md](docs/07-handleiding-student.md) | studentenhandleiding, Nederlands en Engels |
+| [docs/08-handleiding-docent.md](docs/08-handleiding-docent.md) | docentenhandleiding: uitrollen, beoordelen, inspreken, een hoofdstuk toevoegen |
+| [docs/09-testprotocol.md](docs/09-testprotocol.md) | testprotocol voor studentlaptops, en de automatische tests |
+| [docs/06-creatieve-opdracht.md](docs/06-creatieve-opdracht.md) | de creatieve opdracht en het optionele AI-pakket |
 | [PLAN.md](PLAN.md) | architectuur, bouwfasen, curriculum, risico's |
 | [DECISIONS.md](DECISIONS.md) | alle ontwerpkeuzes met reden |
-| [docs/03-bouwfase-1.md](docs/03-bouwfase-1.md) | wat er nu is, testresultaten en een speel-checklist |
-| [docs/00-bronanalyse.md](docs/00-bronanalyse.md) | wat er technisch kan in Blender 5.2 |
-| [docs/01-poc-onthulling.md](docs/01-poc-onthulling.md) | proof of concept uit Bouwfase 0 |
-| [docs/02-stemtest.md](docs/02-stemtest.md) | stemtest (luisterpagina in `docs/stemtest/`) |
 | [CHANGELOG.md](CHANGELOG.md) | wijzigingen |
+| [docs/03](docs/03-bouwfase-1.md), [04](docs/04-bouwfase-2.md), [05](docs/05-bouwfase-3.md) | per bouwfase: testresultaten, bevindingen, speel-checklists |
+| [docs/00-bronanalyse.md](docs/00-bronanalyse.md), [01](docs/01-poc-onthulling.md), [02](docs/02-stemtest.md) | bronanalyse, proof of concept, stemtest |
 
 ## Starten (Windows)
 
