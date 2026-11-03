@@ -1,0 +1,58 @@
+{
+ "robot": {
+  "tips": [
+   "Er ontbreekt nog een onderdeel. Kijk of je een hoofd, een lijf, armen en benen hebt. Een nieuwe vorm maak je met Shift+A.",
+   "Alle delen zijn er! Geef ze nu een eigen kleur: klik op een onderdeel en kies in de Material-tab een Base Color.",
+   "Alle delen zijn er, maar ze zweven los van elkaar. Schuif ze met G tegen elkaar, dan wordt het één robot.",
+   "Knap werk. Maak hem nu echt van jou: geef hem iets bijzonders, zoals grote voeten of een tweede antenne.",
+   "Dit lijkt nog niet op een robot. Begin met een lijf en een hoofd: Shift+A voor een vorm, en S om hem de goede maat te geven."
+  ],
+  "goed": {"robot-goed": [3], "robot-grijs": [1], "robot-half": [0], "robot-los": [2], "robot-kubus": [4, 0], "robot-leeg": [4]}
+ },
+ "sneeuw": {
+  "tips": [
+   "Heb je drie bollen op elkaar? Een nieuwe bol maak je met Shift+A en UV Sphere. Met S maak je hem kleiner.",
+   "De bollen staan er. Nu nog een neus (Cone) en een hoed (Cylinder), allebei via Shift+A.",
+   "Je sneeuwpop is compleet! Maak hem van jou, bijvoorbeeld met knopen, armen of een sjaal.",
+   "Dit lijkt nog niet op een sneeuwpop. Begin met een grote bol als onderkant: Shift+A en UV Sphere."
+  ],
+  "goed": {"sneeuw-goed": [2], "sneeuw-half": [0, 1], "sneeuw-anders": [3]}
+ },
+ "materiaal": {
+  "tips": [
+   "De bollen zijn nog grijs. Klik op een bol en kies in de Material-tab een Base Color.",
+   "De kleuren zijn er. Maak nu verschil in glans: Metallic op 1 voor goud, Roughness laag voor plastic en hoog voor rubber.",
+   "Goud, plastic en rubber zijn goed uit elkaar te houden. Probeer er nog een vierde materiaal bij, zoals chroom."
+  ],
+  "goed": {"materiaal-goed": [2], "materiaal-kleur": [1], "materiaal-grijs": [0]}
+ },
+ "huis": {
+  "tips": [
+   "Er ontbreken nog een deur of ramen. Maak ze van een platte kubus: Shift+A, en S om hem dun te maken.",
+   "Je huis is compleet! Maak het af met iets eigens, zoals een schoorsteen of een pad naar de deur.",
+   "Dit lijkt nog niet op een huis. Begin met een kubus als muren en een kegel als dak."
+  ],
+  "goed": {"huis-goed": [1], "huis-half": [0], "huis-anders": [2]}
+ },
+ "sfeer": {
+  "tips": [
+   "Het licht is nog fel en wit. Klik op de lamp, kies een warme kleur bij Color en zet Power lager.",
+   "Mooie warme sfeer! Zet er nog een kleine extra lamp bij, bijvoorbeeld bij de deur."
+  ],
+  "goed": {"sfeer-goed": [1], "sfeer-fel": [0]}
+ },
+ "textuur": {
+  "tips": [
+   "Alles is nog egaal grijs. Voeg in de Shader Editor een Image Texture toe en verbind die met Base Color.",
+   "De texturen zitten erop. Kijk nog of de planken en tegels niet uitgerekt zijn."
+  ],
+  "goed": {"textuur-goed": [1], "textuur-geen": [0]}
+ },
+ "schip": {
+  "tips": [
+   "Ontbreekt er nog iets? Een romp, een neus, vinnen en iets dat licht geeft horen erbij.",
+   "Mooi ruimteschip! Maak het echt van jou, bijvoorbeeld met een antenne of een tweede raam."
+  ],
+  "goed": {"schip-goed": [1]}
+ }
+}

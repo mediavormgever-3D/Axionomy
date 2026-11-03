@@ -1,0 +1,153 @@
+<title>Feedbackmeting Blenama4D</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Meetrapport voor een 3D-docent: samenvatting boven, tabellen in het midden, elke render met antwoord onderaan. */
+:root {
+  --bg: #f1f2f4; --vlak: #ffffff; --tekst: #1d2126; --zacht: #59616b; --lijn: #d3d7dc; --accent: #b4560a;
+  --goed: #1f7a4d; --zwak: #8a6a00; --deels: #b4560a; --fout: #b3261e;
+  --goed-bg: #e2f2ea; --zwak-bg: #f6efd2; --deels-bg: #fbe9da; --fout-bg: #fae3e1;
+  --kop: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --romp: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1f2226; --vlak: #2a2e33; --tekst: #e9ebee; --zacht: #a6aeb8; --lijn: #41474e; --accent: #f0963f;
+  --goed: #6fd19f; --zwak: #e3c65a; --deels: #f0a05f; --fout: #f28b82;
+  --goed-bg: #1e3a2c; --zwak-bg: #3a3315; --deels-bg: #40291a; --fout-bg: #442321; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #1f2226; --vlak: #2a2e33; --tekst: #e9ebee; --zacht: #a6aeb8; --lijn: #41474e; --accent: #f0963f;
+  --goed: #6fd19f; --zwak: #e3c65a; --deels: #f0a05f; --fout: #f28b82;
+  --goed-bg: #1e3a2c; --zwak-bg: #3a3315; --deels-bg: #40291a; --fout-bg: #442321; color-scheme: dark }
+body { background: var(--bg); color: var(--tekst); font: 16px/1.55 var(--romp); }
+.pagina { max-width: 1040px; margin: 0 auto; padding-block: 40px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px; }
+h1, h2, h3 { font-family: var(--kop); text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; }
+h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 12px; }
+h3 { font-size: 1.05rem; font-weight: 600; font-family: var(--mono); }
+p { margin: 0 0 12px; max-width: 68ch; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.intro { font-size: 1.15rem; max-width: 62ch; margin-top: 12px; }
+.meta { font-family: var(--mono); font-size: .8rem; color: var(--zacht); letter-spacing: .02em; }
+ul.uitkomst { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+ul.uitkomst li { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.label { font-family: var(--mono); font-size: .74rem; letter-spacing: .03em; color: var(--zacht); }
+.schuif { overflow-x: auto; background: var(--vlak); border: 1px solid var(--lijn); }
+table { border-collapse: collapse; width: 100%; min-width: 660px; font-size: .94rem; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--lijn); vertical-align: top; }
+tr:last-child th, tr:last-child td { border-bottom: 0; }
+thead th { font-size: .78rem; color: var(--zacht); font-weight: 700; letter-spacing: .02em; }
+tbody th { font-weight: 700; }
+td { font-variant-numeric: tabular-nums; }
+.opm { color: var(--zacht); font-size: .88rem; }
+.voet { font-size: .9rem; color: var(--zacht); margin-top: 10px; }
+.teller { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.chip { display: inline-block; font-size: .78rem; font-weight: 700; padding: 2px 9px; white-space: nowrap; }
+.c-goed { background: var(--goed-bg); color: var(--goed); }
+.c-zwak { background: var(--zwak-bg); color: var(--zwak); }
+.c-deels { background: var(--deels-bg); color: var(--deels); }
+.c-fout { background: var(--fout-bg); color: var(--fout); }
+.kaarten { display: grid; gap: 16px; }
+.kaart { background: var(--vlak); border: 1px solid var(--lijn); display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); }
+.kaart img { width: 100%; height: auto; display: block; }
+.tekst { padding: 14px 16px; min-width: 0; }
+.tekst header { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.opdracht { color: var(--zacht); font-size: .92rem; margin-bottom: 8px; }
+dl { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 3px 10px; margin: 0 0 10px; font-size: .92rem; }
+dt { color: var(--zacht); }
+dd { margin: 0; }
+.raak { color: var(--zacht); font-size: .84rem; white-space: nowrap; }
+.reden { font-weight: 700; font-size: .92rem; margin: 0; }
+@media (max-width: 720px) {
+  .kaart { grid-template-columns: minmax(0, 1fr); }
+  ul.uitkomst li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  dd { margin-bottom: 6px; }
+}
+</style>
+<main class="pagina">
+
+<header>
+<p class="meta">Blenama4D · gemeten op 3 november 2026 · Gemma 4 E2B Q4_0 met llama.cpp b12068</p>
+<h1>Feedbackmeting Blenama4D</h1>
+<p class="intro">Kan een klein model op de laptop een student helpen door naar de render te kijken? Alleen formatief: geen cijfer, geen invloed op de voortgang. Ik mat Gemma 4 E2B op 20 testscènes. De kleine Jev-modellen staan hieronder ook, maar die zijn nog niet gemeten.</p>
+</header>
+
+<section>
+<h2>Uitkomst</h2>
+<ul class="uitkomst">
+<li><span class="label">[ZEKER] gemeten</span><div>Op deze werkplek is snelheid geen probleem: een nieuwe render duurt op de CPU met 4 threads 12 à 13 seconden. Op een echte studentenlaptop is dit nog niet gemeten.</div></li>
+<li><span class="label">[ZEKER] gemeten</span><div>Het oordeel van Gemma is zwak. Bij de vraag of het werk past, klopt {{PAST}} antwoorden. Bij het kiezen van de juiste tip klopt {{KEUZE}}, terwijl gokken er ongeveer {{KANS}} zou halen.</div></li>
+<li><span class="label">[WAARSCHIJNLIJK] mijn lezing</span><div>Van de 20 geschreven antwoorden zijn er {{GOED}} bruikbaar en {{FOUT}} misleidend. Zo zegt het model bij een houten kist op tegels dat er nog geen textuur op zit.</div></li>
+<li><span class="label">[WAARSCHIJNLIJK] niet gemeten</span><div>Een klein Jev-model past beter bij dit doel. Het schrijft geen tekst maar beantwoordt vaste vragen met een kans. De student leest dan alleen tips die jij hebt goedgekeurd.</div></li>
+</ul>
+</section>
+
+<section>
+<h2>Drie routes</h2>
+<div class="schuif"><table>
+<thead><tr><th scope="col">Route</th><th scope="col">Wat de student leest</th><th scope="col">Extra download</th><th scope="col">Risico</th><th scope="col">Stand</th></tr></thead>
+<tbody>
+<tr><th scope="row">A. Gemma schrijft zelf</th><td>Tekst van het model</td><td>3,4 GB</td><td>Onware zinnen, die je vooraf niet kunt nakijken</td><td>Gemeten</td></tr>
+<tr><th scope="row">B. Jev-model kiest</th><td>Tip die jij schreef, in eigen stem in te spreken</td><td>1,8 of 3,2 GB</td><td>Verkeerde tip, onbekend hoe vaak op 3D-renders</td><td>Nog niet gemeten</td></tr>
+<tr><th scope="row">C. Alleen scènecontrole</th><td>Tip die jij schreef</td><td>Geen</td><td>Geen oordeel over hoe het eruitziet</td><td>Niet gebouwd</td></tr>
+</tbody></table></div>
+<p class="voet">Veel van wat misging kan Blender zelf vaststellen: welke objecten er zijn, of ze een materiaal hebben, of delen elkaar raken. Route C vangt dat zonder model. Routes B en C zijn ook samen te gebruiken.</p>
+</section>
+
+<section>
+<h2>Snelheid en geheugen</h2>
+<div class="schuif"><table>
+<thead><tr><th scope="col">Waar</th><th scope="col">Laden</th><th scope="col">Eerste beeld</th><th scope="col">Volgende beelden</th><th scope="col">Tokens/s</th><th scope="col">Piek werkgeheugen</th><th scope="col">Opmerking</th></tr></thead>
+<tbody>
+{{TIJD}}
+</tbody></table></div>
+<p class="voet">Werkplek: Core Ultra 9 285K met 95 GB werkgeheugen. Herhalingen met hetzelfde beeld tellen niet mee, want die komen uit de cache. Een studentenlaptop is trager; twee à drie keer zo traag is <strong>[giswerk]</strong>. De iGPU-reeks draaide terwijl een Blender-test van de andere sessie liep, dus dat getal valt op een rustige machine mogelijk beter uit. Reken Blender zelf er nog bij op het werkgeheugen: op 8 GB wordt dat krap, op 16 GB waarschijnlijk niet.</p>
+</section>
+
+<section>
+<h2>Kwaliteit per variant</h2>
+<div class="schuif"><table>
+<thead><tr><th scope="col">Variant</th><th scope="col">Goed</th><th scope="col">Bij gokken</th><th scope="col">Ja en nee verwisseld</th><th scope="col">Wisselt per herhaling</th><th scope="col">Opmerking</th></tr></thead>
+<tbody>
+{{KWALITEIT}}
+</tbody></table></div>
+<p class="voet">De juiste antwoorden heb ik zelf vastgelegd. De testscènes komen uit een script en zijn geen echt studentenwerk. Twintig gevallen is weinig: deze getallen wijzen een richting aan, meer niet.</p>
+</section>
+
+<section>
+<h2>Jev voor beelden</h2>
+<p>Jev-modellen krijgen een beeld en een getypeerde vraag: ja of nee, een keuze uit opties, of een score. Ze geven in één rekenstap een kans per antwoord en schrijven geen zinnen. Daarmee vervalt de verzonnen tekst. Of het oordeel ook beter is, moet de meting laten zien: het model moet duidelijk boven de {{KEUZE}} van Gemma uitkomen. De grote versies passen niet op een laptop; de kleine misschien wel.</p>
+<div class="schuif"><table>
+<thead><tr><th scope="col">Model</th><th scope="col">Grootte</th><th scope="col">Draait op</th><th scope="col">Voor ons</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://huggingface.co/mindchain/imajev-2b-GGUF">imajev 2B</a></th><td>1,19 + 0,64 GB</td><td>Gewone llama-server</td><td>Meten</td></tr>
+<tr><th scope="row"><a href="https://huggingface.co/mindchain/imajev-4b-GGUF">imajev 4B</a></th><td>2,52 + 0,64 GB</td><td>Gewone llama-server</td><td>Meten</td></tr>
+<tr><th scope="row"><a href="https://huggingface.co/BricksDisplay/jevling-e2b-v1-GGUF">Jevling E2B</a></th><td>3,44 + 0,56 GB</td><td>Eigen llama.cpp-tak; de gewone geeft stil foute kansen</td><td>Overslaan</td></tr>
+<tr><th scope="row"><a href="https://huggingface.co/sidman007/jev-vlm-4b-lite-gguf">jev-vlm 4B lite</a></th><td>2,7 + 0,68 GB</td><td>llama-server; getraind op documenten, bonnen en grafieken</td><td>Overslaan</td></tr>
+<tr><th scope="row"><a href="https://huggingface.co/autotrust/JEV-9B">JEV-9B</a></th><td>±18 GB</td><td>vLLM, gemeten op een B200-kaart</td><td>Te groot</td></tr>
+<tr><th scope="row"><a href="https://huggingface.co/autotrust/JEV-27B-VL">JEV-27B-VL</a></th><td>±52 GB</td><td>Kaart vraagt een GPU met 80 GB</td><td>Te groot</td></tr>
+</tbody></table></div>
+<p class="voet">Op <a href="https://benchmarkheaven.com/image-jev-bench">ImageJevBench</a> scoort imajev 4B 68,0 en een model op basis van Gemma 4 E2B 47,3; Jev 1.13 zelf 72,4. Die test gaat over schermafdrukken, bonnen en grafieken, niet over 3D-renders van beginners, en ik heb de ranglijst niet zelf nagerekend.</p>
+<p><strong>Wat nog onzeker is.</strong> De modelkaarten noemen geen CPU-snelheid. De modellen werken in het Engels; dat hoeft de student niet te merken, omdat de vragen verborgen blijven en de tips uit onze eigen teksten komen. De GGUF-bestanden zijn omzettingen door een derde, en het is niet gedocumenteerd of de kleinere versies even goed oordelen. De Jev van TypeSafe zelf is volgens de bronnen die ik vond gesloten en een gehoste dienst <strong>[waarschijnlijk]</strong>; die valt dan af door de eis dat er geen internet nodig is.</p>
+<p><strong>Licentie en gebruik.</strong> imajev en het basismodel staan onder Apache-2.0, en de maker meldt dat er geen uitvoer van Jev zelf in de training zit. De kaart van imajev 2B sluit beslissingen over mensen zonder menselijke controle uit. Een tip is geen beslissing over de student, maar neem dit wel mee in je vraag aan de privacyfunctionaris.</p>
+<p><strong>Wat ik zou uitzetten.</strong> Deze modellen kunnen ook een score geven. Die zou ik niet gebruiken, want voor een student leest dat als een cijfer.</p>
+</section>
+
+<section>
+<h2>Elke render met het antwoord</h2>
+<p>Het antwoord is de eerste herhaling van de variant Nederlands met scènefeiten. Het oordeel bovenaan de kaart is mijn lezing; kijk vooral of jij het ermee eens bent.</p>
+<div class="teller">
+<span class="chip c-goed">{{GOED}} bruikbaar</span>
+<span class="chip c-zwak">{{ZWAK}} klopt, zwakke tip</span>
+<span class="chip c-deels">{{DEELS}} deels onwaar</span>
+<span class="chip c-fout">{{FOUT}} misleidend</span>
+</div>
+<div class="kaarten">
+{{KAARTEN}}
+</div>
+</section>
+
+</main>

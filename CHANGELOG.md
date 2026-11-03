@@ -4,6 +4,9 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Versies
 
 ## [Onuitgebracht]
 
+### Toegevoegd
+- `tools/feedback`: testset, meetscripts en rapport voor lokale formatieve AI-feedback op renders. Alleen meetgereedschap; er zit nog niets van in de lessen of de motor.
+
 ## [0.4.2] – 3-11-2026 – Blok B (UV-mapping) en crash-reparatie
 
 ### Toegevoegd
