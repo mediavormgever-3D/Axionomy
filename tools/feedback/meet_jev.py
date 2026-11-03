@@ -84,8 +84,10 @@ def rendered(inhoud):
 
 
 def logits_lm(prompt, beeld, aantal):
-    a = post("/completion", {"prompt": {"prompt_string": prompt, "multimodal_data": [beeld]}, "n_predict": 1, "n_probs": 300, "temperature": 0, "cache_prompt": True})
-    top = {t["token"]: t["logprob"] for t in a["completion_probabilities"][0]["top_logprobs"]}
+    inhoud = prompt.split("<__media__>", 1)[1].split("<|im_end|>", 1)[0]
+    a = post("/v1/chat/completions", {"messages": [{"role": "user", "content": [{"type": "image_url", "image_url": {"url": f"data:image/png;base64,{beeld}"}}, {"type": "text", "text": inhoud}]}],
+                                      "max_tokens": 1, "temperature": 0, "logprobs": True, "top_logprobs": 100})
+    top = {t["token"]: t["logprob"] for t in a["choices"][0]["logprobs"]["content"][0]["top_logprobs"]}
     laagste = min(top.values()) - 5
     return [top.get(LETTERS[i], laagste) for i in range(aantal)]
 
@@ -142,7 +144,7 @@ def main():
     temperatuur = json.loads((map_ / "calibration.json").read_text(encoding="utf-8"))["temperatures"]["choice:3-5"]
     matrix = lees_readout(map_ / "decision_readout.safetensors") if args.route == "readout" else None
     uitvoer, opties = CONDITIES[args.conditie]
-    extra = ["--embeddings", "--pooling", "last", "-ub", "2048"] if args.route == "readout" else []
+    extra = ["--embeddings", "--pooling", "last", "-ub", "2048"] if args.route == "readout" else ["--reasoning-budget", "0"]
     logboek = open(ROOT / f"server_jev_{args.conditie}.log", "w", encoding="utf-8")
     begin = time.monotonic()
     server = subprocess.Popen([str(ROOT / uitvoer / "llama-server.exe"), "-m", str(map_ / f"{args.model}-Q4_K_M.gguf"), "--mmproj", str(map_ / f"{args.model}-mmproj-f16.gguf"),
