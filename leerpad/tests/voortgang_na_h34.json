@@ -1,0 +1,385 @@
+{
+ "schema": 1,
+ "naam": "Test Student",
+ "aangemaakt": "2026-10-30T12:00:00",
+ "ontgrendeld": [
+  "toets.orbit",
+  "toets.zoom",
+  "toets.pan",
+  "leerpadknop.beginbeeld",
+  "overlay.as_x",
+  "overlay.as_y",
+  "overlay.as_z",
+  "toets.selecteer_klik",
+  "gizmo.verplaats",
+  "toets.undo",
+  "toets.verplaats_G",
+  "gizmo.navigatie",
+  "toets.draai_R",
+  "toets.schaal_S",
+  "gereedschap.verplaats",
+  "gereedschap.draai",
+  "gereedschap.schaal",
+  "cursor.3d",
+  "header.pivot",
+  "header.orientatie",
+  "menu.toevoegen",
+  "toets.dupliceer",
+  "toets.verwijder",
+  "editor.outliner",
+  "toets.outliner_hernoem",
+  "editor.eigenschappen",
+  "toets.selecteer_extra",
+  "toets.ouder",
+  "toets.ouder_weg",
+  "toets.naar_collectie",
+  "toets.editmode",
+  "toets.selectiemodus",
+  "header.xray",
+  "toets.mesh_grs",
+  "toets.extrude",
+  "toets.loopcut",
+  "toets.inset",
+  "toets.bevel",
+  "toets.alles",
+  "overlay.face_orientation",
+  "toets.normalen",
+  "tab.modifiers",
+  "menu.modifier_subsurf",
+  "menu.shade",
+  "menu.modifier_mirror",
+  "header.shading",
+  "voorkeur.camera_knoppen",
+  "tab.data",
+  "menu.licht",
+  "toets.render",
+  "toets.bestandskiezer",
+  "editor.timeline",
+  "toets.keyframe",
+  "toets.afspelen",
+  "toets.render_animatie",
+  "tab.materiaal",
+  "invoer.base_color",
+  "invoer.roughness",
+  "invoer.metallic",
+  "editor.shader",
+  "toets.node_verbinden",
+  "menu.shader_emission",
+  "menu.shader_image",
+  "menu.shader_noise",
+  "menu.shader_colorramp",
+  "editor.uv"
+ ],
+ "huidig": {
+  "hoofdstuk": "h35-unwrap",
+  "stap": 0
+ },
+ "hoofdstukken": {
+  "h01-ruimte": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  },
+  "h02-kubus": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  },
+  "h03-standpunten": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  },
+  "h04-draaien": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  },
+  "h05-schalen": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  },
+  "h06-toolbar": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  },
+  "h07-draaipunt": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  },
+  "h08-wereld-lokaal": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  },
+  "h09-meer-vormen": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  },
+  "h10-outliner": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  },
+  "h11-exacte-getallen": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  },
+  "h12-ouders-en-kinderen": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  },
+  "h13-groeperen": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  },
+  "h14-mesh": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  },
+  "h15-selecteren-edit": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  },
+  "h16-vervormen": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  },
+  "h17-extruderen": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  },
+  "h18-loop-cuts": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  },
+  "h19-insetten": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  },
+  "h20-bevelen": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  },
+  "h21-normalen": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  },
+  "h22-modifiers": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  },
+  "h23-spiegelen": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  },
+  "h24-shading": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  },
+  "h25-camera": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  },
+  "h26-licht": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  },
+  "h27-eerste-render": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  },
+  "h28-eerste-animatie": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  },
+  "h29-materiaal": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  },
+  "h30-glans-en-metaal": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  },
+  "h31-shader-editor": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  },
+  "h32-image-texture": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  },
+  "h33-procedureel": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  },
+  "h34-waarom-uv": {
+   "status": "klaar",
+   "voltooide_stappen": [],
+   "hints": 0,
+   "resets": 0,
+   "seconden": 300,
+   "gestart": "2026-10-30T12:00:00",
+   "klaar": "2026-10-30T12:05:00"
+  }
+ }
+}

@@ -1,0 +1,52 @@
+id: h34-waarom-uv
+nummer: 34
+titel: Waarom UV's
+leerdoel: Je weet dat een afbeelding plat is en een model niet, en dat een UV-map vastlegt welk stukje afbeelding op welk vlak komt. Je kunt in de UV Editor zien waar een vlak op de afbeelding ligt.
+vereist: [h33-procedureel]
+demo: demo.py
+weergave: MATERIAL
+uit: [editor.shader, editor.timeline]
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [12, 12, 0.1], plek: [0, 0, -0.05], materiaal: {kleur: [0.35, 0.35, 0.38]}}
+  - {soort: kubus, naam: Cube, plek: [0, 0, 1], materiaal: {textuur: raster}}
+
+stappen:
+  - id: uv-editor
+    tekst: uv_editor
+    nieuw: editor.uv
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {alle: [{actief: {object: Cube}}, {modus_is: EDIT}]}
+    hint: {na_seconden: 30, tekst: uv_editor_hint}
+
+  - id: alles
+    tekst: alles
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {mesh_selectie: {object: Cube, soort: FACE, alles: true}}
+    hint: {na_seconden: 30, tekst: alles_hint}
+
+  - id: een-vlak
+    tekst: een_vlak
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {mesh_selectie: {object: Cube, soort: FACE, minimaal: 1, maximaal: 1}}
+    hint: {na_seconden: 40, tekst: een_vlak_hint}
+
+  - id: rondkijken
+    tekst: rondkijken
+    klaar_als: {uv_beeld_veranderd: {minimaal: 0.15}}
+    hint: {na_seconden: 30, tekst: rondkijken_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {mesh_selectie: {object: Cube, soort: FACE, minimaal: 2, maximaal: 2}}
+    hint: {na_seconden: 60, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: Select Mode (H15)", hoofdstuk: h15-selecteren-edit, stap: eindopdracht}
+    verdieping:
+      - {titel: "Blender Manual: UV Editor", url: "https://docs.blender.org/manual/en/5.2/editors/uv/introduction.html"}

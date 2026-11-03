@@ -1,0 +1,72 @@
+id: h36-seams
+nummer: 36
+titel: Seams
+leerdoel: Je weet dat je met seams (naden) bepaalt waar een model openknipt. Je kunt randen als seam markeren en daarna met Unwrap uitvouwen.
+vereist: [h35-unwrap]
+demo: demo.py
+weergave: MATERIAL
+uit: [editor.shader, editor.timeline]
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [14, 12, 0.1], plek: [0, 0, -0.05], materiaal: {kleur: [0.35, 0.35, 0.38]}}
+  - {soort: cilinder, naam: Blik, plek: [0, -2.5, 1], materiaal: {textuur: raster}}
+  - {soort: kubus, naam: Doos, plek: [0, 2.5, 1], materiaal: {textuur: raster}}
+
+stappen:
+  - id: randen
+    tekst: randen
+    vereist_scene: {bestaat: {object: Blik}}
+    klaar_als: {alle: [{actief: {object: Blik}}, {modus_is: EDIT}, {selectiemodus: EDGE}]}
+    hint: {na_seconden: 30, tekst: randen_hint}
+
+  - id: lus
+    tekst: lus
+    nieuw: toets.lus_selecteren
+    vereist_scene: {bestaat: {object: Blik}}
+    klaar_als: {mesh_selectie: {object: Blik, soort: EDGE, minimaal: 30, maximaal: 34}}
+    hint: {na_seconden: 40, tekst: lus_hint}
+
+  - id: naad
+    tekst: naad
+    nieuw: menu.uv_seam
+    vereist_scene: {bestaat: {object: Blik}}
+    klaar_als: {seams: {object: Blik, minimaal: 30}}
+    hint: {na_seconden: 30, tekst: naad_hint}
+
+  - id: onderkant
+    tekst: onderkant
+    vereist_scene: {bestaat: {object: Blik}}
+    klaar_als: {seams: {object: Blik, minimaal: 62}}
+    hint: {na_seconden: 60, tekst: onderkant_hint}
+
+  - id: zijrand
+    tekst: zijrand
+    vereist_scene: {bestaat: {object: Blik}}
+    klaar_als: {seams: {object: Blik, minimaal: 65}}
+    hint: {na_seconden: 45, tekst: zijrand_hint}
+
+  - id: unwrap
+    tekst: unwrap
+    nieuw: menu.uv_unwrap
+    vereist_scene: {bestaat: {object: Blik}}
+    klaar_als: {alle: [{uv_veranderd: {object: Blik}}, {uv_eilanden: {object: Blik, minimaal: 3, maximaal: 3}}]}
+    hint: {na_seconden: 40, tekst: unwrap_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    vereist_scene: {bestaat: {object: Doos}}
+    klaar_als:
+      alle:
+        - {seams: {object: Doos, minimaal: 5}}
+        - {uv_veranderd: {object: Doos}}
+        - {uv_niet_uitgerekt: {object: Doos}}
+    hint: {na_seconden: 90, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: Smart UV Project (H35)", hoofdstuk: h35-unwrap, stap: smart}
+    verdieping:
+      - {titel: "Blender Manual: UV Tools", url: "https://docs.blender.org/manual/en/5.2/modeling/meshes/uv/index.html"}

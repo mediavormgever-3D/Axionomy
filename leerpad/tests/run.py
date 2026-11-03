@@ -475,6 +475,8 @@ def timers_blijven_aan():
     assert sneltoetsen.systeem(_kmi("screen.animation_step", "TIMER0", "ANY", any_=True))
     assert sneltoetsen.systeem(_kmi("view2d.smoothview", "TIMER1", "ANY", any_=True))
     assert not sneltoetsen.systeem(_kmi("view3d.select", "LEFTMOUSE", "CLICK"))
+    # Deze timer is niet nodig en stond altijd dicht; met hem aan zagen we een crash (D-58).
+    assert not sneltoetsen.systeem(_kmi("screen.region_blend", "TIMERREGION", "ANY", any_=True))
 
 
 def main():

@@ -146,6 +146,9 @@ def _valideer_les(les, register, alle_ids, fouten):
         fouten.append(f"{plek}: demo {les['demo']!r} bestaat niet")
     if les.get("demo") and "demo" not in les.get("_teksten", {}):
         fouten.append(f"{plek}: een demo heeft een tekst 'demo' nodig")
+    for ui_id in les.get("uit", []) or []:
+        if ui_id not in register:
+            fouten.append(f"{plek}: uit noemt onbekend UI-ID {ui_id!r}")
     if les.get("weergave", "SOLID") not in schema.WEERGAVEN:
         fouten.append(f"{plek}: weergave is een van {', '.join(sorted(schema.WEERGAVEN))}")
     for i, obj in enumerate(les.get("beginscene", []) or []):

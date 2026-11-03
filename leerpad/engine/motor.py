@@ -39,6 +39,9 @@ class Motor:
     def __init__(self):
         self.register, self.lessen, self.fouten = {}, [], []
         self.leerfasen = []
+        self.beeld_sleutels = {}        # wat de Shader Editor en UV Editor het laatst passend toonden
+        self.beeld_vanaf = None         # wanneer ze opnieuw passend gezet moeten worden
+        self.beeld_te_doen = set()
         self.voortgang = voortgang.nieuw()
         self.les_i = 0
         self.stap_i = 0
@@ -99,7 +102,8 @@ class Motor:
         window = venster()
         if window is None:
             return
-        tijdelijk_uit = (self.stap or {}).get("tijdelijk_uit", []) if self.modus in ("stap", "goed") else []
+        tijdelijk_uit = list((self.stap or {}).get("tijdelijk_uit", [])) if self.modus in ("stap", "goed") else []
+        tijdelijk_uit += (self.les or {}).get("uit", []) or []  # bijv. Shader Editor weg tijdens UV: meer ruimte
         self.interface = ui_register.bereken(self.register, self.ontgrendeld(), tijdelijk_uit,
                                              self.les["id"] if self.les else None)
         onthulling.zet_voorkeuren_interface(self.interface)
@@ -152,6 +156,7 @@ class Motor:
         self.naar_object_mode(window)
         self.les_i = i
         self.stap_i = stap
+        self.beeld_sleutels = {}
         les = self.les
         voortgang.hoofdstuk(self.voortgang, les["id"])
         self.voortgang["huidig"] = {"hoofdstuk": les["id"], "stap": stap}
@@ -338,8 +343,11 @@ class Motor:
         omg.projecteer = lambda punt: view3d_utils.location_3d_to_region_2d(region, rv3d, punt)
         omg.regiogrootte = (max(1, region.width), max(1, region.height))
         omg.node_beeld = onthulling.node_beeld(window)
+        omg.uv_beeld = onthulling.uv_beeld(window)
         if begin:
             omg.start_node_beeld = omg.node_beeld
+            omg.start_uv_beeld = omg.uv_beeld
+            omg.start_uv = {naam: predicaten.uv_coordinaten(obj) for naam, obj in omg.objecten.items()}
             omg.start_nodes = {naam: predicaten.node_toestand(obj) for naam, obj in omg.objecten.items()
                                if getattr(obj, "active_material", None) is not None}
             omg.start_kijk = omg.kijk
@@ -381,7 +389,8 @@ class Motor:
         elif self.modus == "stap":
             self._tik_stap(window, nu, dt)
         elif self.modus == "goed":
-            if nu - self.goed_sinds >= GOED_DUUR:
+            # Niet midden in een operator: de volgende stap meet de mesh (D-62).
+            if nu - self.goed_sinds >= GOED_DUUR and not self._loopt_operator(window):
                 self.volgende()
 
         if self.modus in ("stap", "goed", "vrij") and self.les:
@@ -393,10 +402,40 @@ class Motor:
         area, _, _ = onthulling.viewport(window)
         if area is not None:
             area.tag_redraw()
+        self._pas_beeld_aan(window, nu)
+
+    def _loopt_operator(self, window):
+        return any(not op.bl_idname.startswith("LEERPAD_OT") for op in window.modal_operators)
+
+    def _pas_beeld_aan(self, window, nu):
+        """Een ander materiaal of object gekozen: laat Shader Editor en UV Editor alles passend zien.
+
+        Niet meteen: nodes hebben pas een maat als ze getekend zijn, en na een splitsing kloppen de
+        maten van de editor nog niet. Een student die zelf zoomt, houdt die zoom tot de keuze verandert.
+        """
+        if self._loopt_operator(window):
+            return
+        actief = window.view_layer.objects.active
+        mat = getattr(actief, "active_material", None)
+        sleutels = {"shader": mat.name if mat else None,
+                    "uv": (actief.name, actief.mode) if actief else None}
+        if sleutels != self.beeld_sleutels:
+            veranderd = {k for k, v in sleutels.items() if v != self.beeld_sleutels.get(k)}
+            self.beeld_sleutels = sleutels
+            self.beeld_te_doen |= veranderd
+            self.beeld_vanaf = nu + 0.3
+        if self.beeld_vanaf is not None and nu >= self.beeld_vanaf:
+            onthulling.beeld_passend(window, self.beeld_te_doen)
+            self.beeld_te_doen, self.beeld_vanaf = set(), None
 
     def _tik_stap(self, window, nu, dt):
         stap = self.stap
         if not self._meet(window):
+            return
+        # Tijdens bijv. G in Edit Mode de mesh niet lezen (D-62): Python-toegang tot een bmesh voegt een
+        # hulplaag toe, waardoor Blender de gegevens verplaatst waar de lopende operator nog naar wijst.
+        # Dat gaf een crash bij G in de UV Editor. Afronden gebeurt toch pas als de operator klaar is.
+        if self.omg.modaal and self.omg.modus != "OBJECT":
             return
         vereist = stap.get("vereist_scene")
         if vereist and not predicaten.evalueer(vereist, self.omg):

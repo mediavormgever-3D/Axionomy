@@ -13,6 +13,7 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Versies
 
 ### Gewijzigd
 - De stem is gekozen: Kevin spreekt zelf in (D-60). Hints spelen hun eerste zin af, net als voorheen.
+- Timers: alleen TIMER0 en TIMER1 blijven aan (D-58). De eerdere regel "alle timers aan" kon Blender laten crashen.
 - Menu-items staan nu altijd in dezelfde volgorde (de volgorde kon per start verschillen).
 
 ## [0.4.0] – 31-10-2026 – Bouwfase 3, blok A: H29–H33

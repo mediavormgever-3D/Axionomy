@@ -80,6 +80,12 @@ class Demo:
         self.objecten.append(obj.name)
         return obj.name
 
+    def cilinder(self, plek=(0.0, 0.0, 1.0)):
+        obj = scene.maak_cilinder("Demo-cilinder", plek)
+        obj.scale = (0.0, 0.0, 0.0)
+        self.objecten.append(obj.name)
+        return obj.name
+
     def _obj(self, naam):
         return bpy.data.objects.get(naam)
 
@@ -121,7 +127,7 @@ class Demo:
         self._actie(begin, duur, zet)
 
     def afbeelding(self, naam, begin, bestand):
-        """Op tijdstip `begin` een Image Texture (uit de map textures/ van het hoofdstuk) aan Base Color."""
+        """Op tijdstip `begin` een Image Texture aan Base Color: een bestand uit textures/, of "raster"."""
         def zet(_f):
             bsdf = self._bsdf(naam)
             if bsdf is None or bsdf.inputs["Base Color"].is_linked:
@@ -129,7 +135,7 @@ class Demo:
             boom = bsdf.id_data
             node = boom.nodes.new("ShaderNodeTexImage")
             node.location = (bsdf.location.x - 320, bsdf.location.y)
-            node.image = bpy.data.images.load(str(self.map / "textures" / bestand), check_existing=True)
+            node.image = scene.laad_textuur(bestand)
             self.afbeeldingen.append(node.image.name)
             boom.links.new(node.outputs["Color"], bsdf.inputs["Base Color"])
         self._actie(begin, 0.01, zet)
@@ -218,6 +224,22 @@ class Demo:
             draai = Quaternion((0.0, 0.0, 1.0), hoek)
             obj.location = Vector(punt) + draai @ (basis["plek"] - Vector(punt))
             obj.rotation_euler.z = basis["hoek"] + hoek
+        self._actie(begin, duur, zet)
+
+    def klap(self, naam, begin, duur, graden, punt, as_):
+        """Draai om een as door `punt`, zoals een zijkant van een doos die openklapt."""
+        richting = Vector({"X": (1, 0, 0), "Y": (0, 1, 0), "Z": (0, 0, 1)}[as_])
+        basis = {}
+
+        def zet(f):
+            obj = self._obj(naam)
+            if obj is None:
+                return
+            basis.setdefault("plek", obj.location.copy())
+            basis.setdefault("rot", obj.rotation_euler.to_quaternion())
+            draai = Quaternion(richting, math.radians(graden) * _zacht(f))
+            obj.location = Vector(punt) + draai @ (basis["plek"] - Vector(punt))
+            obj.rotation_euler = (draai @ basis["rot"]).to_euler()
         self._actie(begin, duur, zet)
 
     def rek(self, naam, begin, duur=1.2, as_="Z", factor=2.0):

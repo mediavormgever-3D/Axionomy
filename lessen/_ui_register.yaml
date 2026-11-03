@@ -504,3 +504,54 @@ menu.shader_colorramp:
     - {operator: node.add_node, tekst: Color Ramp, icoon: COLOR, eigenschappen: {type: ShaderNodeValToRGB, use_transform: true}}
   toetsen:
     - {keymap: Node Editor, operator: wm.call_menu, toets: A, shift: true}
+
+# --- UV-mapping (H34–H37) -----------------------------------------------------------------
+
+editor.uv:
+  mechanisme: editor
+  naam: UV Editor
+  soort: UV
+  toetsen:
+    # Rondkijken, UV's kiezen en verplaatsen. Blenders eigen menu's (U, M, Shift+W) blijven dicht.
+    - {keymap: Image, operator: image.view_pan, toets: MIDDLEMOUSE}
+    - {keymap: Image, operator: image.view_zoom_in, toets: WHEELINMOUSE}
+    - {keymap: Image, operator: image.view_zoom_out, toets: WHEELOUTMOUSE}
+    - {keymap: Image, operator: image.view_all, toets: HOME}
+    - {keymap: UV Editor, operator: uv.select, toets: LEFTMOUSE, waarde: CLICK}
+    - {keymap: UV Editor, operator: uv.select_all, toets: A, waarde: PRESS}
+    - {keymap: UV Editor, operator: uv.select_linked_pick, toets: L}
+    - {keymap: UV Editor, operator: transform.translate, toets: G}
+    - {keymap: UV Editor, operator: transform.rotate, toets: R}
+    - {keymap: UV Editor, operator: transform.resize, toets: S}
+    - {keymap: UV Editor, operator: transform.translate, toets: LEFTMOUSE, waarde: CLICK_DRAG}
+
+menu.uv_smart:
+  mechanisme: menu
+  naam: UV Mapping ▸ Smart UV Project (U)
+  menu: VIEW3D_MT_uv_map
+  items:
+    - {operator: uv.smart_project, tekst: Smart UV Project, icoon: MOD_UVPROJECT}
+  toetsen:
+    - {keymap: Mesh, operator: wm.call_menu, toets: U}
+
+toets.lus_selecteren:
+  mechanisme: toets
+  naam: Select Edge Loop (Alt+click)
+  toetsen:
+    - {keymap: Mesh, operator: mesh.loop_select, toets: LEFTMOUSE, waarde: CLICK, alt: true}
+    - {keymap: Mesh, operator: mesh.loop_select, toets: LEFTMOUSE, waarde: CLICK, alt: true, shift: true}
+
+menu.uv_seam:
+  mechanisme: menu
+  naam: UV Mapping ▸ Mark Seam
+  menu: VIEW3D_MT_uv_map
+  items:
+    - {operator: mesh.mark_seam, tekst: Mark Seam, icoon: EDGE_SEAM, eigenschappen: {clear: false}}
+    - {operator: mesh.mark_seam, tekst: Clear Seam, eigenschappen: {clear: true}}
+
+menu.uv_unwrap:
+  mechanisme: menu
+  naam: UV Mapping ▸ Unwrap
+  menu: VIEW3D_MT_uv_map
+  items:
+    - {operator: uv.unwrap, tekst: Unwrap, icoon: MOD_UVPROJECT}

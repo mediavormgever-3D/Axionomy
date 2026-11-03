@@ -1,0 +1,53 @@
+id: h35-unwrap
+nummer: 35
+titel: Unwrap en de UV Editor
+leerdoel: Je kunt een model automatisch laten uitvouwen (Smart UV Project) en de UV-vorm in de UV Editor verplaatsen en schalen. Je weet dat een kleinere UV-vorm een groter patroon op het model geeft.
+vereist: [h34-waarom-uv]
+demo: demo.py
+weergave: MATERIAL
+uit: [editor.shader, editor.timeline]
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [12, 12, 0.1], plek: [0, 0, -0.05], materiaal: {kleur: [0.35, 0.35, 0.38]}}
+  - {soort: plank, naam: Plank, afmeting: [5, 1.5, 0.3], plek: [0, 0, 0.5], materiaal: {textuur: raster}}
+
+stappen:
+  - id: kijk
+    tekst: kijk
+    vereist_scene: {bestaat: {object: Plank}}
+    klaar_als: {mesh_selectie: {object: Plank, soort: FACE, alles: true}}
+    hint: {na_seconden: 30, tekst: kijk_hint}
+
+  - id: smart
+    tekst: smart
+    nieuw: menu.uv_smart
+    vereist_scene: {bestaat: {object: Plank}}
+    klaar_als: {uv_veranderd: {object: Plank}}
+    hint: {na_seconden: 30, tekst: smart_hint}
+
+  - id: verplaatsen
+    tekst: verplaatsen
+    vereist_scene: {bestaat: {object: Plank}}
+    klaar_als: {uv_veranderd: {object: Plank, minimaal: 0.03}}
+    hint: {na_seconden: 40, tekst: verplaatsen_hint}
+
+  - id: kleiner
+    tekst: kleiner
+    vereist_scene: {bestaat: {object: Plank}}
+    klaar_als: {uv_grootte: {object: Plank, kleiner_dan: 0.7}}
+    hint: {na_seconden: 40, tekst: kleiner_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    vereist_scene: {bestaat: {object: Plank}}
+    klaar_als: {uv_grootte: {object: Plank, groter_dan: 2.0}}
+    hint: {na_seconden: 60, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: waarom UV's (H34)", hoofdstuk: h34-waarom-uv, stap: alles}
+    verdieping:
+      - {titel: "Blender Manual: UV Tools", url: "https://docs.blender.org/manual/en/5.2/modeling/meshes/uv/index.html"}

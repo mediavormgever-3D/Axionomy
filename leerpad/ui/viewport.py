@@ -91,7 +91,8 @@ def _maak_menu_draw(menunaam):
     return draw
 
 
-GEFILTERDE_MENUS = ("VIEW3D_MT_add", "OBJECT_MT_modifier_add", "VIEW3D_MT_object_context_menu", "NODE_MT_add")
+GEFILTERDE_MENUS = ("VIEW3D_MT_add", "OBJECT_MT_modifier_add", "VIEW3D_MT_object_context_menu", "NODE_MT_add",
+                    "VIEW3D_MT_uv_map")
 _MENU_CONTEXT = {"NODE_MT_add": 'INVOKE_REGION_WIN'}
 
 

@@ -87,6 +87,14 @@ PREDICATEN = {
     "node_verplaatst": {"verplicht": {"object", "node", "minimaal"}, "optioneel": set()},
     "node_beeld_veranderd": {"verplicht": {"minimaal"}, "optioneel": set()},
     "kleurverloop_gekleurd": {"verplicht": {"object"}, "optioneel": set()},
+    "node_afbeelding": {"verplicht": {"object"}, "optioneel": {"soort", "naam_begint"}},
+    # UV-mapping
+    "uv_veranderd": {"verplicht": {"object"}, "optioneel": {"minimaal"}},
+    "uv_grootte": {"verplicht": {"object"}, "optioneel": {"kleiner_dan", "groter_dan"}},
+    "uv_beeld_veranderd": {"verplicht": {"minimaal"}, "optioneel": set()},
+    "seams": {"verplicht": {"object", "minimaal"}, "optioneel": set()},
+    "uv_eilanden": {"verplicht": {"object"}, "optioneel": {"minimaal", "maximaal"}},
+    "uv_niet_uitgerekt": {"verplicht": {"object"}, "optioneel": {"marge"}},
 }
 
 # Mechanisme → verplichte velden in het UI-register (§2.4). Elk item mag ook `toetsen` hebben.
@@ -119,7 +127,7 @@ PROPERTIES_TABS = {
 }
 
 HEADER_ELEMENTEN = {"pivot", "orientatie", "modus", "selectiemodus", "xray", "shading"}
-EDITORS = {"OUTLINER", "PROPERTIES", "TIMELINE", "SHADER"}
+EDITORS = {"OUTLINER", "PROPERTIES", "TIMELINE", "SHADER", "UV"}
 
 LEERPADKNOPPEN = {"beginbeeld"}
 
@@ -133,7 +141,7 @@ STAPVELDEN = {"id", "tekst", "nieuw", "klaar_als", "hint", "soort", "aanwijzen",
 AANWIJZEN = {"punt", "punten", "doos", "assen"}
 
 LESVELDEN = {"id", "nummer", "titel", "leerdoel", "vereist", "demo", "beginscene", "beginbeeld", "stappen", "render",
-             "weergave"}
+             "weergave", "uit"}
 
 # Viewport Shading bij het begin van een hoofdstuk (standaard SOLID; materialen zie je pas in MATERIAL).
 WEERGAVEN = {"SOLID", "MATERIAL", "RENDERED", "WIREFRAME"}
@@ -141,4 +149,4 @@ WEERGAVEN = {"SOLID", "MATERIAL", "RENDERED", "WIREFRAME"}
 BEGINSCENE_SOORTEN = {"kubus", "pijl", "plank", "bol", "cilinder", "camera", "licht"}
 
 # Een object in de beginscene kan een materiaal krijgen: `materiaal: {kleur: [r, g, b], ...}`.
-MATERIAALVELDEN = {"naam", "kleur", "metallic", "roughness"}
+MATERIAALVELDEN = {"naam", "kleur", "metallic", "roughness", "textuur"}

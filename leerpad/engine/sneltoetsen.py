@@ -11,10 +11,11 @@ gebruikers-keymap opnieuw op; alleen de gebruikers-keymap aanpassen ging soms ve
 (PoC-bevinding B3). Modale keymaps blijven aan: die werken alleen binnen een operator die
 zelf al is toegestaan, bijvoorbeeld X/Y/Z en Esc tijdens G.
 
-Items op een timer-gebeurtenis (TIMER, TIMER0, TIMER1, ...) blijven ook altijd aan. Dat is geen
-invoer van de student maar Blenders eigen motor: `screen.animation_step` laat de frames lopen
-tijdens het afspelen, `view2d.smoothview` en `view3d.smoothview` laten een beeld (bijv. Home)
-vloeiend verspringen. Zonder die items bleef de Shader Editor na Home ver uitgezoomd (gemeten).
+Items op TIMER0 en TIMER1 blijven ook altijd aan. Dat is geen invoer van de student maar Blenders
+eigen motor: `screen.animation_step` laat de frames lopen tijdens het afspelen, `view2d.smoothview`
+en `view3d.smoothview` laten een beeld (bijv. Home) vloeiend verspringen. Zonder die items bleef de
+Shader Editor na Home ver uitgezoomd (gemeten). Andere timers blijven dicht, zoals ze altijd waren:
+we hebben ze niet nodig, en met `screen.region_blend` (TIMERREGION) aan zagen we een crash (D-58).
 """
 
 import bpy
@@ -45,7 +46,7 @@ def _past(km_naam, kmi, toets):
 
 def systeem(kmi):
     """Een item dat Blender zelf afvuurt (timers), geen toets of muisknop van de student."""
-    return kmi.type.startswith("TIMER")
+    return kmi.type in {"TIMER0", "TIMER1"}
 
 
 def toegestaan(km_naam, kmi, toetsen):
@@ -68,7 +69,7 @@ def pas_whitelist_toe(toetsen):
 
 def actieve_items():
     """Alle actieve, niet-modale items in de gebruikers-keymap (die Blender echt gebruikt), zonder
-    de timer-items: die zijn geen invoer van de student."""
+    de timer-items die altijd aan staan: die zijn geen invoer van de student."""
     items = []
     for km in bpy.context.window_manager.keyconfigs.user.keymaps:
         if km.is_modal:

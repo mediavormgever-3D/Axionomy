@@ -1,0 +1,53 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Of je model goed is uitgevouwen, zie je niet altijd aan de textuur zelf: houtnerf verbergt veel."
+  - "Daarom testen makers eerst met een raster. Zijn alle hokjes vierkant en even groot, dan klopt het."
+
+raster:
+  waarom:
+    - "Blender kan zelf een testafbeelding maken met gekleurde hokjes, letters en cijfers. Daarop zie je meteen of iets uitgerekt is."
+  hoe:
+    - "Klik op de plank. Voeg in de Shader Editor een Image Texture toe en klik in de node op New. Kies bij Generated Type voor Color Grid en klik op OK."
+raster_hint:
+  - "Shift+A in de Shader Editor, Image Texture, klik om neer te zetten. Klik in de node op New, niet op Open. In het venster staat Generated Type: kies Color Grid."
+
+verbinden:
+  waarom:
+    - "De afbeelding moet nog aan het materiaal vast."
+  hoe:
+    - "Sleep van het gele bolletje Color naar Base Color op de Principled BSDF."
+verbinden_hint:
+  - "Hetzelfde als in H32: van Color, rechts op de Image Texture, naar het gele bolletje links naast Base Color."
+
+uitvouwen:
+  waarom:
+    - "Kijk naar de plank: de hokjes zijn uitgerekt, dus de UV-map klopt nog niet."
+  hoe:
+    - "Ga met Tab naar Edit Mode. Druk op A en dan op U, en kies Smart UV Project. Kijk of de hokjes nu vierkant zijn."
+uitvouwen_hint:
+  - "De muis in de viewport, Tab, A, U, Smart UV Project. Op elk vlak moeten de hokjes vierkant zijn."
+
+echt:
+  waarom:
+    - "De test is goed, dus nu mag de echte textuur erop. De UV-map blijft gewoon staan."
+  hoe:
+    - "Ga met Tab terug naar Object Mode. Klik in de Image Texture-node op het kruisje naast de naam, dan op Open, en kies hout.png."
+echt_hint:
+  - "Het kruisje staat in de node naast de naam van de afbeelding. Daarna verschijnt de knop Open weer. De map Textures gaat vanzelf open."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Maak de kist helemaal af."
+  hoe:
+    - "Geef de kist hout.png als textuur op Base Color, en vouw hem uit zonder uitrekken. Controleer het eerst met een raster als je wilt."
+eindopdracht_hint:
+  - "Klik op de kist. Shift+A, Image Texture, Open, hout.png, en sleep naar Base Color. Daarna Tab, A, U, Smart UV Project, en weer Tab."
+
+terugblik:
+  waarom:
+    - "Goed werk! Zo doen makers het ook: eerst controleren met een raster, dan de echte textuur."
+    - "Een goede UV-map herken je aan vierkante hokjes. Dan rekt je textuur nergens uit, en dat is de kern van deze hele leerfase."
+  hoe:
+    - "Klik op Verder."

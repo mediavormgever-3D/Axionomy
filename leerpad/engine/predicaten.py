@@ -68,6 +68,9 @@ class Omgeving:
     start_nodes: dict = field(default_factory=dict)     # object → {node: {"plek": Vector, "invoer": {naam: waarde}}}
     node_beeld: tuple = None                            # (x0, y0, x1, y1) van de Shader Editor, of None
     start_node_beeld: tuple = None
+    uv_beeld: tuple = None                              # zoom van de UV Editor, of None
+    start_uv_beeld: tuple = None
+    start_uv: dict = field(default_factory=dict)        # object → [(u, v) per loop] bij stapbegin
 
 
 def operatornaam(naam):
@@ -843,6 +846,150 @@ def kleurverloop_gekleurd(arg, omg):
                for n in boom.nodes if n.bl_idname == "ShaderNodeValToRGB" for e in n.color_ramp.elements)
 
 
+def node_afbeelding(arg, omg):
+    """Een Image Texture met een afbeelding van dit soort (bijv. COLOR_GRID) of met deze naam."""
+    boom = _boom(arg, omg)
+    if boom is None:
+        return False
+    for node in boom.nodes:
+        beeld = getattr(node, "image", None)
+        if node.bl_idname != "ShaderNodeTexImage" or beeld is None:
+            continue
+        if "soort" in arg and (beeld.source != 'GENERATED' or beeld.generated_type not in arg["soort"]):
+            continue
+        if "naam_begint" in arg and not beeld.name.lower().startswith(arg["naam_begint"]):
+            continue
+        return True
+    return False
+
+
+def _bm(obj):
+    """(bmesh, tijdelijk?) van een mesh, ook in Edit Mode; None bij te grote meshes."""
+    if obj is None or obj.type != 'MESH' or len(obj.data.vertices) > 5000:
+        return None, False
+    if obj.mode == 'EDIT':
+        return bmesh.from_edit_mesh(obj.data), False
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    return bm, True
+
+
+def uv_coordinaten(obj):
+    """[(u, v)] per loop van de actieve UV-map, of None als die er niet is."""
+    if obj is None or obj.type != 'MESH' or obj.data.uv_layers.active is None:
+        return None
+    bm, tijdelijk = _bm(obj)
+    if bm is None:
+        return None
+    laag = bm.loops.layers.uv.active
+    uit = [tuple(l[laag].uv) for f in bm.faces for l in f.loops] if laag is not None else None
+    if tijdelijk:
+        bm.free()
+    return uit
+
+
+def uv_veranderd(arg, omg):
+    """De UV-vorm is anders dan bij het begin van de stap (uitgevouwen, verplaatst, geschaald)."""
+    nu = uv_coordinaten(omg.objecten.get(arg["object"]))
+    start = omg.start_uv.get(arg["object"])
+    if nu is None or start is None:
+        return False
+    if len(nu) != len(start):
+        return True
+    grens = arg.get("minimaal", 0.01)
+    return any(abs(a[0] - b[0]) > grens or abs(a[1] - b[1]) > grens for a, b in zip(nu, start))
+
+
+def _breedte(uv):
+    return max(max(u for u, _ in uv) - min(u for u, _ in uv), max(v for _, v in uv) - min(v for _, v in uv))
+
+
+def uv_grootte(arg, omg):
+    """Hoe groot de UV-vorm is op de afbeelding, als factor van de grootte bij het begin van de stap."""
+    nu = uv_coordinaten(omg.objecten.get(arg["object"]))
+    start = omg.start_uv.get(arg["object"])
+    if not nu or not start:
+        return False
+    factor = _breedte(nu) / max(_breedte(start), 1e-6)
+    return factor < arg.get("kleiner_dan", float("inf")) and factor > arg.get("groter_dan", 0.0)
+
+
+def uv_beeld_veranderd(arg, omg):
+    if omg.uv_beeld is None or omg.start_uv_beeld is None:
+        return False
+    return abs(omg.uv_beeld[0] / max(omg.start_uv_beeld[0], 1e-6) - 1.0) >= arg["minimaal"]
+
+
+def seams(arg, omg):
+    obj = omg.objecten.get(arg["object"])
+    bm, tijdelijk = _bm(obj)
+    if bm is None:
+        return False
+    aantal = sum(1 for e in bm.edges if e.seam)
+    if tijdelijk:
+        bm.free()
+    return aantal >= arg["minimaal"]
+
+
+def uv_eilanden(arg, omg):
+    """Aantal losse stukken in de UV-vorm: vlakken horen bij elkaar als hun gedeelde rand ook in UV aansluit."""
+    bm, tijdelijk = _bm(omg.objecten.get(arg["object"]))
+    if bm is None:
+        return False
+    laag = bm.loops.layers.uv.active
+    if laag is None:
+        if tijdelijk:
+            bm.free()
+        return False
+    bm.faces.index_update()
+    ouder = {f.index: f.index for f in bm.faces}
+
+    def wortel(i):
+        while ouder[i] != i:
+            ouder[i] = ouder[ouder[i]]
+            i = ouder[i]
+        return i
+    for f in bm.faces:
+        for l in f.loops:
+            ander = l.link_loop_radial_next
+            if ander == l:
+                continue
+            a0, a1 = l[laag].uv, l.link_loop_next[laag].uv
+            b0, b1 = ander.link_loop_next[laag].uv, ander[laag].uv
+            if (a0 - b0).length < 1e-4 and (a1 - b1).length < 1e-4:
+                ouder[wortel(f.index)] = wortel(ander.face.index)
+    aantal = len({wortel(i) for i in ouder})
+    if tijdelijk:
+        bm.free()
+    return arg.get("minimaal", 1) <= aantal <= arg.get("maximaal", 10 ** 9)
+
+
+def uv_niet_uitgerekt(arg, omg):
+    """Vierkantjes blijven vierkant: per vlak is de verhouding UV-lengte / echte lengte overal gelijk."""
+    bm, tijdelijk = _bm(omg.objecten.get(arg["object"]))
+    if bm is None:
+        return False
+    laag = bm.loops.layers.uv.active
+    goed, totaal = 0, 0
+    marge = arg.get("marge", 0.25)
+    if laag is not None:
+        for f in bm.faces:
+            verhoudingen = []
+            for l in f.loops:
+                lengte = l.edge.calc_length()
+                if lengte > 1e-5:
+                    verhoudingen.append((l[laag].uv - l.link_loop_next[laag].uv).length / lengte)
+            if not verhoudingen:
+                continue
+            totaal += 1
+            klein, groot = min(verhoudingen), max(verhoudingen)
+            if klein > 1e-6 and groot / klein <= 1.0 + marge:
+                goed += 1
+    if tijdelijk:
+        bm.free()
+    return totaal > 0 and goed / totaal >= 0.9
+
+
 def modaal_geannuleerd(arg, omg):
     """De operator liep (bijv. G) en is gestopt zonder dat het object verplaatst is: geannuleerd."""
     geheugen = omg.geheugen.setdefault("modaal", {"bezig": False, "begin": None, "gelukt": False})
@@ -861,7 +1008,7 @@ def modaal_geannuleerd(arg, omg):
 PREDICATEN = {naam: functie for naam, functie in globals().items()
               if callable(functie) and not naam.startswith("_") and naam not in
               {"evalueer", "operatornaam", "Kijk", "Omgeving", "Quaternion", "Vector", "dataclass", "field",
-               "mesh_gegevens", "node_toestand"}}
+               "mesh_gegevens", "node_toestand", "uv_coordinaten"}}
 
 
 def evalueer(pred, omg):

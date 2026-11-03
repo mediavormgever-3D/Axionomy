@@ -308,9 +308,9 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 **Keuze:** Vanaf H31 staat de Shader Editor tussen de viewport en de Timeline (42% van de hoogte van de viewport), zonder header, Toolbar en Sidebar. Nodes toevoegen gaat met Shift+A (gefilterd Add-menu, plat, zonder Blenders submenu's). Nieuwe meshes van de motor hebben een UV-map, zoals Blenders eigen vormen.
 **Reden:** Zo ziet ook Blenders werkruimte *Shading* eruit. De header van de Shader Editor heeft menu's (View, Select, Add, Node) en keuzes die nog niet aan bod komen. Zonder UV-map toont een Image Texture één egale kleur.
 
-### D-58 Timer-items in de keymap blijven altijd aan
+### D-58 Timer-items TIMER0 en TIMER1 blijven altijd aan
 **Status:** Genomen
-**Keuze:** De whitelist laat keymap-items op een timer-gebeurtenis (TIMER, TIMER0, TIMER1, ...) altijd aan, en de audit telt ze niet mee. Het gaat om o.a. `screen.animation_step` (de frames laten lopen tijdens het afspelen), `view2d.smoothview` en `view3d.smoothview` (vloeiend naar een nieuw beeld, bijv. Home) en `file.smoothscroll`.
+**Keuze:** De whitelist laat keymap-items op TIMER0 en TIMER1 altijd aan, en de audit telt ze niet mee. Het gaat om `screen.animation_step` (de frames laten lopen tijdens het afspelen), `view2d.smoothview` en `view3d.smoothview` (vloeiend naar een nieuw beeld, bijv. Home) en `file.smoothscroll`. Andere timers blijven dicht, zoals ze sinds het begin waren. Met `screen.region_blend` (TIMERREGION) aan zagen we een crash in `ED_area_init`; of die los staat van D-62 is niet bewezen [Waarschijnlijk niet], maar de timer is niet nodig.
 **Reden:** Timers zijn geen invoer van de student, maar Blenders eigen motor. De whitelist zette ze uit. Gevolgen [Zeker, gemeten]: afspelen met de spatiebalk in H28 bleef op één frame staan (Blender meldde wel "speelt af"; de test keek alleen daarnaar), en Home in de Shader Editor deed niets, zodat de nodes piepklein bleven. De scenariotest van H28 controleert nu dat de frames echt doorlopen.
 
 ### D-59 Na elke opbouw van de scene meteen tekenen
@@ -329,3 +329,9 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 **Keuze:** In de leerpadbalk staat de knop *Hoofdstukken*: alle hoofdstukken per leerfase, altijd beschikbaar. Springen zet de interface op wat een student daar hoort te kennen, vooruit én terug. Afgeronde hoofdstukken blijven afgerond; een sprong rondt niets af. *Vorig hoofdstuk* en *Herhaling* werken als voorheen (wat je al kon, blijft open).
 **Reden:** Vooruit zonder de eerdere knoppen loopt vast (bijv. H20 zonder Edit Mode). Terug met alles open laat niet zien wat een student daar ziet, en dat is juist waarvoor Kevin de knop wil.
 **Open vraag voor Kevin:** de knop staat er nu ook voor studenten. Die kunnen dus hoofdstukken overslaan. Wil je dat niet, dan is een docentenversie een kleine aanpassing.
+
+### D-62 Tijdens een operator in Edit Mode leest de motor de mesh niet
+**Status:** Genomen
+**Keuze:** Terwijl een operator loopt (bijv. G) en het actieve object niet in Object Mode staat, slaat de motor de controles van de stap over. Hij gaat ook niet door naar de volgende stap zolang er een operator loopt.
+**Reden:** Python-toegang tot een bmesh voegt een hulplaag toe en haalt die weer weg, waardoor Blender de gegevens van alle elementen verplaatst. Een lopende transform wijst dan naar vrijgegeven geheugen. Bij G in de UV Editor gaf dat een crash [Zeker, gemeten: `BM_data_layer_add` vanuit een timer, en daarna vervuild geheugen]. Een stap wordt toch pas afgerond als de operator klaar is (D-29), dus er gaat niets verloren.
+

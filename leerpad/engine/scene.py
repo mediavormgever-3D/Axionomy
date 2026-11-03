@@ -107,10 +107,22 @@ def maak_cilinder(naam, plek=(0.0, 0.0, 0.0)):
         bm, cap_ends=True, segments=32, radius1=1.0, radius2=1.0, depth=2.0, calc_uvs=True))
 
 
-def maak_materiaal(obj, naam=None, kleur=None, metallic=None, roughness=None):
+def laad_textuur(naam):
+    """`raster` is Blenders eigen Color Grid; anders een bestand uit lessen/*/textures/."""
+    if naam == "raster":
+        beeld = bpy.data.images.new("Raster", 1024, 1024)
+        beeld.generated_type = 'COLOR_GRID'
+        return beeld
+    from .lesloader import LESSENMAP
+    pad = next(iter(LESSENMAP.glob(f"*/textures/{naam}")), None)
+    return bpy.data.images.load(str(pad), check_existing=True) if pad else None
+
+
+def maak_materiaal(obj, naam=None, kleur=None, metallic=None, roughness=None, textuur=None):
     """Geef `obj` een nieuw materiaal (Principled BSDF), zoals de knop New in de Material-tab.
 
     Geen node is geselecteerd of actief, zodat een stap "klik op de node" echt een klik vraagt.
+    Met `textuur` hangt er ook een Image Texture aan Base Color.
     """
     mat = bpy.data.materials.new(naam or obj.name)
     bsdf = mat.node_tree.nodes.get("Principled BSDF")
@@ -121,6 +133,12 @@ def maak_materiaal(obj, naam=None, kleur=None, metallic=None, roughness=None):
             bsdf.inputs["Metallic"].default_value = metallic
         if roughness is not None:
             bsdf.inputs["Roughness"].default_value = roughness
+    beeld = laad_textuur(textuur) if textuur else None
+    if beeld is not None and bsdf is not None:
+        node = mat.node_tree.nodes.new("ShaderNodeTexImage")
+        node.image = beeld
+        node.location = (bsdf.location.x - 320, bsdf.location.y)
+        mat.node_tree.links.new(node.outputs["Color"], bsdf.inputs["Base Color"])
     for node in mat.node_tree.nodes:
         node.select = False
     mat.node_tree.nodes.active = None
@@ -199,21 +217,23 @@ def zet_render(scene, instelling):
 
 
 def kopieer_textures(les):
-    """Textures van een hoofdstuk (map `textures/`) naar Afbeeldingen/Blenama4D/Textures.
+    """Textures tot en met dit hoofdstuk (mappen `textures/`) naar Afbeeldingen/Blenama4D/Textures.
 
     Daar opent *Open* in een Image Texture-node (filepaths.texture_directory, zie onthulling).
     Een bestand dat er al staat, blijft staan: de student kan het hebben aangepast.
     """
     import shutil
     from .. import platform
-    bron = les["_map"] / "textures"
-    if not bron.is_dir():
+    from .lesloader import LESSENMAP
+    bronnen = [p for p in LESSENMAP.glob("h*/textures") if p.parent.name[:3] <= les["id"][:3]]
+    if not bronnen:
         return
     doel = platform.texturemap()
     doel.mkdir(parents=True, exist_ok=True)
-    for bestand in bron.iterdir():
-        if bestand.is_file() and not (doel / bestand.name).exists():
-            shutil.copyfile(bestand, doel / bestand.name)
+    for bron in bronnen:  # ook die van eerdere hoofdstukken: met de knop Hoofdstukken sla je ze misschien over
+        for bestand in bron.iterdir():
+            if bestand.is_file() and not (doel / bestand.name).exists():
+                shutil.copyfile(bestand, doel / bestand.name)
 
 
 def na_opbouw(window, bericht):

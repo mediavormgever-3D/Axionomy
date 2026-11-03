@@ -1,0 +1,53 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Een afbeelding is plat, maar een model niet. Hoe krijg je een plaatje netjes om iets hoekigs of ronds heen?"
+  - "Je vouwt het model in gedachten open, zoals een kartonnen doos. Dat platte patroon heet een UV-map."
+
+uv_editor:
+  waarom:
+    - "Rechts staat nu de UV Editor: de platte afbeelding, met daarop het opengevouwen model. U en V zijn de twee richtingen op die afbeelding."
+  hoe:
+    - "Klik op de kubus en druk op Tab om naar Edit Mode te gaan."
+uv_editor_hint:
+  - "Klik eerst op de kubus. Houd de muis in de viewport, links, en druk op Tab."
+
+alles:
+  waarom:
+    - "De UV Editor laat alleen zien wat in de viewport geselecteerd is."
+  hoe:
+    - "Wijs in de viewport en druk op A. Nu verschijnt rechts de hele uitgevouwen kubus, als een kruis."
+alles_hint:
+  - "De muis moet in de viewport staan, niet in de UV Editor, als je op A drukt."
+
+een_vlak:
+  waarom:
+    - "Elk vlak van de kubus heeft zijn eigen stukje op de afbeelding. Zo zie je welk stukje op welk vlak komt."
+  hoe:
+    - "Druk op 3 voor vlakken, en klik in de viewport op de bovenkant van de kubus. Rechts blijft alleen dat ene stukje over."
+een_vlak_hint:
+  - "Druk op de 3 boven je letters. Klik daarna op één vlak van de kubus. Vergelijk de letters en cijfers op dat vlak met het stukje rechts."
+
+rondkijken:
+  waarom:
+    - "Soms wil je een stukje van de afbeelding van dichtbij bekijken."
+  hoe:
+    - "Wijs in de UV Editor en draai aan het scrollwiel om te zoomen. Met de middelste muisknop schuif je, en met Home zie je alles weer."
+rondkijken_hint:
+  - "Zet de muis rechts in de UV Editor en draai een paar tikken aan het scrollwiel."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Zoek twee vlakken op de afbeelding terug."
+  hoe:
+    - "Selecteer in de viewport de bovenkant en een zijkant tegelijk. Kijk dan rechts welke twee stukjes dat zijn."
+eindopdracht_hint:
+  - "Klik op de bovenkant, houd Shift ingedrukt en klik op een zijkant. Er moeten precies twee vlakken geselecteerd zijn."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! Nu weet je waarom een model een UV-map nodig heeft."
+    - "Een UV-map is het opengevouwen model op de platte afbeelding. Elk vlak heeft daar zijn eigen stukje, en de UV Editor laat zien wat je selecteert."
+  hoe:
+    - "Klik op Verder."

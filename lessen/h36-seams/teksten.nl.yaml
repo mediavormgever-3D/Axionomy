@@ -1,0 +1,69 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Om een blik plat te krijgen moet je ergens knippen: de deksels eraf, en een snee langs de zijkant. Dan rolt de wand vanzelf uit tot een rechthoek."
+  - "Die sneden heten seams, naden. Jij bepaalt waar ze komen, dus ook waar straks een naad in je patroon loopt."
+
+randen:
+  waarom:
+    - "Een seam is een rand waar het model openknipt. Daarom werk je nu met randen."
+  hoe:
+    - "Klik op het blik, druk op Tab en daarna op 2 voor Edge Select."
+randen_hint:
+  - "Klik op het blik, wijs in de viewport, druk op Tab, en druk op de 2 boven je letters."
+
+lus:
+  waarom:
+    - "De bovenrand van het blik bestaat uit veel losse randen. Die wil je niet een voor een aanklikken. Een hele ring heet een edge loop."
+  hoe:
+    - "Houd Alt ingedrukt en klik op een rand van de bovenste ring. De hele ring wordt geselecteerd."
+lus_hint:
+  - "Klik precies op een rand van de bovenste ring, niet op een staande rand. Houd Alt ingedrukt tijdens het klikken."
+
+naad:
+  waarom:
+    - "Nu vertel je Blender dat hier geknipt mag worden."
+  hoe:
+    - "Wijs in de viewport, druk op U en kies Mark Seam. De ring wordt rood: dat is de kleur van een seam."
+naad_hint:
+  - "De ring moet nog geselecteerd zijn. Wijs in de viewport, druk op U en klik op Mark Seam."
+
+onderkant:
+  waarom:
+    - "De onderkant moet ook los, anders blijft het deksel aan de wand vastzitten."
+  hoe:
+    - "Kijk onder het blik door met de middelste muisknop. Alt-klik op de onderste ring, en dan U en Mark Seam."
+onderkant_hint:
+  - "Draai het beeld tot je de onderste ring ziet. Alt-klik op een rand ervan en kies dan U, Mark Seam."
+
+zijrand:
+  waarom:
+    - "De wand is nu nog een gesloten ring. Met één snee van boven naar beneden kan hij plat."
+  hoe:
+    - "Klik op één staande rand van het blik. Kies daarna U en Mark Seam."
+zijrand_hint:
+  - "Gewoon klikken, zonder Alt: alleen die ene staande rand moet oranje worden. Daarna U en Mark Seam."
+
+unwrap:
+  waarom:
+    - "Nu is alles geknipt. Unwrap vouwt het model precies langs jouw seams open."
+  hoe:
+    - "Wijs in de viewport, druk op A om alles te selecteren, dan U en Unwrap. Rechts zie je twee rondjes en een rechthoek."
+unwrap_hint:
+  - "Alles moet geselecteerd zijn: druk op A in de viewport. Daarna U en Unwrap."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Vouw de doos zelf open, net als een kartonnen doos."
+  hoe:
+    - "Druk op Tab om terug te gaan naar Object Mode, en klik op de doos. Ga weer naar Edit Mode, markeer minstens vijf randen als seam zodat de doos open kan, selecteer alles en kies Unwrap."
+eindopdracht_hint:
+  - "Een doos open je zoals een kartonnen doos: seams langs drie randen van het deksel, langs de bodem en langs de staande randen die je nodig hebt. Daarna A, U, Unwrap."
+
+terugblik:
+  waarom:
+    - "Knap gedaan! Jij bepaalt nu zelf hoe een model opengaat."
+    - "Seams zijn de naden waarlangs het model openknipt. Alt-klik selecteert een hele ring, U en Mark Seam maakt er een naad van, en Unwrap vouwt langs die naden open."
+  hoe:
+    - "Klik op Verder."

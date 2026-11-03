@@ -177,6 +177,9 @@ def h31():
     yield 1.0  # de viewport is net kleiner geworden; direct na het splitsen klopt zijn maat nog niet (F12)
     yield from h.klik_object("Ball")
     h.check("Bol aangeklikt in de (kleinere) viewport", h.venster().view_layer.objects.active == obj("Ball"))
+    yield 1.0
+    beeld = m.omg.node_beeld
+    h.check("Shader Editor past zich aan: nodes direct leesbaar, zonder Home", beeld and beeld[3] - beeld[1] < 1500, beeld)
     yield from home()
     b = bsdf("Ball")
     h.check("Nog geen node gekozen bij het begin", not b.select)

@@ -113,6 +113,13 @@ def zet_scherm(window, interface):
                 space = area.spaces.active
                 for naam in ("show_region_header", "show_region_toolbar", "show_region_ui"):
                     _zet(space, naam, False)
+            elif area.ui_type == 'UV':
+                # Alleen de afbeelding met de UV-vorm: de header heeft menu's en keuzes voor later.
+                space = area.spaces.active
+                for naam in ("show_region_header", "show_region_toolbar", "show_region_ui", "show_region_tool_header",
+                             "show_region_hud", "show_region_asset_shelf"):
+                    if hasattr(space, naam):
+                        _zet(space, naam, False)
             elif area.ui_type == 'TIMELINE':
                 # Alleen de tijdlijn zelf; zijn header (met Playback-, Keying- en View-menu's) blijft dicht.
                 _zet(area.spaces.active, "show_region_header", False)
@@ -186,6 +193,15 @@ def zet_editors(window, interface):
                 shader.ui_type = 'ShaderNodeTree'
     if "SHADER" not in interface.editors:
         _sluit(window, [a for a in screen.areas if a.ui_type == 'ShaderNodeTree'])
+    if "UV" in interface.editors and not any(a.ui_type == 'UV' for a in screen.areas):
+        area, _, _ = viewport(window)
+        if area is not None:
+            # Factor > 0,5: het nieuwe deel komt rechts. Viewport links en UV Editor rechts, naast elkaar.
+            uv = _splits(window, area, 'VERTICAL', 0.52, 'IMAGE_EDITOR')
+            with bpy.context.temp_override(window=window, screen=screen):
+                uv.ui_type = 'UV'
+    if "UV" not in interface.editors:
+        _sluit(window, [a for a in screen.areas if a.ui_type == 'UV'])
     if "TIMELINE" not in interface.editors:
         _sluit(window, [a for a in screen.areas if a.ui_type == 'TIMELINE'])
     for soort in ("PROPERTIES", "OUTLINER"):
@@ -211,6 +227,33 @@ def node_beeld(window):
     x0, y0 = region.view2d.region_to_view(0, 0)
     x1, y1 = region.view2d.region_to_view(region.width, region.height)
     return (x0, y0, x1, y1)
+
+
+def beeld_passend(window, welke):
+    """Laat de Shader Editor ("shader") of UV Editor ("uv") alles passend zien, als die er zijn."""
+    for area in window.screen.areas:
+        soort = {"ShaderNodeTree": "shader", "UV": "uv"}.get(area.ui_type)
+        if soort not in welke:
+            continue
+        region = next((r for r in area.regions if r.type == 'WINDOW'), None)
+        if region is None or region.width < 2:
+            continue
+        with bpy.context.temp_override(window=window, screen=window.screen, area=area, region=region):
+            try:
+                if soort == "uv":
+                    bpy.ops.image.view_all(fit_view=True)
+                elif bpy.ops.node.view_all.poll():
+                    bpy.ops.node.view_all()
+            except RuntimeError:  # bijv. nog geen boom of afbeelding: dan valt er niets passend te zetten
+                pass
+
+
+def uv_beeld(window):
+    """Zoom van de UV Editor (x, y), of None. Schuiven is hier niet uit te lezen; zoomen wel."""
+    for area in window.screen.areas:
+        if area.ui_type == 'UV':
+            return tuple(area.spaces.active.zoom)
+    return None
 
 
 def viewport(window):

@@ -1,0 +1,53 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Deze plank is uitgerekt: de vierkantjes van het patroon zijn lange strepen geworden."
+  - "Dat komt doordat elk vlak nu een groot stuk van de afbeelding krijgt, hoe smal het ook is. Blender kan het model ook netjes voor je openvouwen."
+
+kijk:
+  waarom:
+    - "Kijk eerst hoe de UV-vorm er nu uitziet."
+  hoe:
+    - "Klik op de plank, druk op Tab en dan op A. Zie je dat de vierkantjes op de lange kant uitgerekt zijn?"
+kijk_hint:
+  - "Klik op de plank in de viewport. Wijs in de viewport, druk op Tab en daarna op A."
+
+smart:
+  waarom:
+    - "Met Smart UV Project vouwt Blender het model zelf open, zonder dat je iets hoeft in te stellen. Dat werkt goed voor veel eenvoudige modellen."
+  hoe:
+    - "Wijs in de viewport en druk op U. Kies Smart UV Project. Kijk wat er met de vierkantjes gebeurt."
+smart_hint:
+  - "Alle vlakken moeten geselecteerd zijn (A). Wijs in de viewport, druk op U en klik op Smart UV Project."
+
+verplaatsen:
+  waarom:
+    - "Het patroon zit nu goed, maar misschien wil je een ander stuk van de afbeelding zien. Dan verschuif je de UV-vorm."
+  hoe:
+    - "Wijs rechts in de UV Editor en druk op A om alles te kiezen. Druk op G, beweeg de muis en klik. Het patroon op de plank schuift mee."
+verplaatsen_hint:
+  - "De muis moet nu in de UV Editor staan, rechts. Dezelfde G als in de viewport: indrukken, muis bewegen, klikken."
+
+kleiner:
+  waarom:
+    - "De UV-vorm groter of kleiner maken verandert de maat van het patroon. Een kleinere vorm beslaat minder van de afbeelding, dus het patroon op het model wordt groter."
+  hoe:
+    - "Wijs in de UV Editor, druk op S, beweeg de muis naar het midden tot de vorm veel kleiner is, en klik."
+kleiner_hint:
+  - "Alles moet geselecteerd zijn in de UV Editor (A). Druk op S, beweeg de muis richting het midden en klik. De vorm moet minstens een derde kleiner worden."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Maak het patroon juist fijner."
+  hoe:
+    - "Maak de UV-vorm minstens twee keer zo groot als hij nu is, zodat het patroon klein wordt. De vorm mag buiten de afbeelding komen: het patroon herhaalt zich gewoon."
+eindopdracht_hint:
+  - "Wijs in de UV Editor, druk op A en dan op S. Beweeg de muis van het midden weg, of typ 2.5, en druk op Enter."
+
+terugblik:
+  waarom:
+    - "Mooi! De plank heeft nu een patroon zonder uitrekken, in de maat die jij kiest."
+    - "Met U en Smart UV Project vouwt Blender een model open. In de UV Editor verplaats en schaal je de vorm met G en S. Een grotere vorm geeft een fijner patroon."
+  hoe:
+    - "Klik op Verder."

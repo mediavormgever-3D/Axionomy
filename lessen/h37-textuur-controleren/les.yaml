@@ -1,0 +1,58 @@
+id: h37-textuur-controleren
+nummer: 37
+titel: Textuur controleren
+leerdoel: Je controleert met een raster-afbeelding of een model goed is uitgevouwen, zonder uitrekken. Daarna zet je er de echte textuur op.
+vereist: [h36-seams]
+demo: demo.py
+weergave: MATERIAL
+uit: [editor.timeline]
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [14, 12, 0.1], plek: [0, 0, -0.05], materiaal: {kleur: [0.35, 0.35, 0.38]}}
+  - {soort: plank, naam: Plank, afmeting: [5, 1.5, 0.3], plek: [0, -2, 0.5], materiaal: {kleur: [0.8, 0.8, 0.8]}}
+  - {soort: kubus, naam: Kist, plek: [0, 2.5, 1], materiaal: {kleur: [0.8, 0.8, 0.8]}}
+
+stappen:
+  - id: raster
+    tekst: raster
+    vereist_scene: {materiaal: {object: Plank}}
+    klaar_als: {node_afbeelding: {object: Plank, soort: [UV_GRID, COLOR_GRID]}}
+    hint: {na_seconden: 60, tekst: raster_hint}
+
+  - id: verbinden
+    tekst: verbinden
+    vereist_scene: {materiaal: {object: Plank}}
+    klaar_als: {shader_invoer: {object: Plank, invoer: Base Color, gekoppeld: ShaderNodeTexImage}}
+    hint: {na_seconden: 40, tekst: verbinden_hint}
+
+  - id: uitvouwen
+    tekst: uitvouwen
+    vereist_scene: {materiaal: {object: Plank}}
+    klaar_als: {uv_niet_uitgerekt: {object: Plank}}
+    hint: {na_seconden: 60, tekst: uitvouwen_hint}
+
+  - id: echt
+    tekst: echt
+    vereist_scene: {materiaal: {object: Plank}}
+    klaar_als: {node_afbeelding: {object: Plank, naam_begint: hout}}
+    hint: {na_seconden: 60, tekst: echt_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    vereist_scene: {materiaal: {object: Kist}}
+    klaar_als:
+      alle:
+        - {shader_invoer: {object: Kist, invoer: Base Color, gekoppeld: ShaderNodeTexImage}}
+        - {node_afbeelding: {object: Kist, naam_begint: hout}}
+        - {uv_niet_uitgerekt: {object: Kist}}
+    hint: {na_seconden: 90, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: Image Texture (H32)", hoofdstuk: h32-image-texture, stap: openen}
+      - {titel: "Nog eens: Seams (H36)", hoofdstuk: h36-seams, stap: naad}
+    verdieping:
+      - {titel: "Blender Manual: UV Tools", url: "https://docs.blender.org/manual/en/5.2/modeling/meshes/uv/index.html"}
