@@ -1,0 +1,76 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Tot nu toe maakte je een vorm met de hand. Met Geometry Nodes schrijf je een recept: eerst dit, dan dat."
+  - "Verander je een getal in het recept, dan rekent Blender de hele vorm opnieuw uit. Daarom maken makers er hele steden en bossen mee."
+
+editor:
+  waarom:
+    - "Onder de viewport staat nu de Geometry Node Editor. Hij lijkt op de Shader Editor, maar deze nodes maken de vorm zelf, niet het materiaal."
+  hoe:
+    - "Klik op de kubus."
+editor_hint:
+  - "De editor blijft nog leeg, want er zijn nog geen nodes. Klik op de kubus in de viewport."
+
+modifier:
+  waarom:
+    - "Geometry Nodes is een modifier. Hij ligt over je model heen en verandert het niet echt."
+  hoe:
+    - "Kies in de Modifiers-tab Add Modifier en dan Geometry Nodes. Klik daarna in de modifier op New."
+modifier_hint:
+  - "De Modifiers-tab is de blauwe moersleutel. New staat in de modifier, in een vak met een plusje."
+
+lezen:
+  waarom:
+    - "Er staan nu twee nodes. Group Input is je kubus. Group Output is wat je in de viewport ziet."
+    - "De vorm stroomt van links naar rechts door de lijn. Nu gebeurt er onderweg nog niets."
+  hoe:
+    - "Zoom in met het scrollwiel als je het klein vindt, of druk op Home. Klik daarna op Verder."
+
+transform:
+  waarom:
+    - "Elke node tussen de twee verandert de vorm. Transform Geometry verplaatst, draait en schaalt."
+  hoe:
+    - "Wijs in de Geometry Node Editor en druk op Shift+A. Kies Transform Geometry. Zet hem op de lijn tussen de twee nodes en klik."
+transform_hint:
+  - "De lijn licht op als de node er precies boven hangt. Lukt het niet? Sleep dan zelf van Geometry naar Geometry, zoals in de Shader Editor."
+
+waarde:
+  waarom:
+    - "Elk getal in een node mag je veranderen, en de vorm volgt meteen."
+  hoe:
+    - "Zet in de node Transform Geometry bij Scale het getal Z op 2. De kubus wordt twee keer zo hoog."
+waarde_hint:
+  - "Scale heeft drie vakken: X, Y en Z. Dubbelklik in het onderste, typ 2 en druk op Enter."
+
+subdiv:
+  waarom:
+    - "Subdivision Surface ken je al als modifier. Als node doet hij hetzelfde, maar nu staat hij in je recept."
+  hoe:
+    - "Voeg met Shift+A Subdivision Surface toe en zet hem op de lijn achter Transform Geometry. Zet Level op 3."
+subdiv_hint:
+  - "Dubbelklik in het vak Level, typ 3 en druk op Enter. Maak eventueel ruimte door Group Output naar rechts te slepen."
+
+glad:
+  waarom:
+    - "De vorm is rond, maar nog facetten. Ook Shade Smooth bestaat als node."
+  hoe:
+    - "Voeg met Shift+A Set Shade Smooth toe en zet hem op de lijn vlak voor Group Output."
+glad_hint:
+  - "De node moet tussen Subdivision Surface en Group Output komen. Zie je het verschil niet? Draai eens om de vorm heen."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Maak een zachte pilaar, met alleen nodes."
+  hoe:
+    - "De kubus is weer gewoon. Geef hem een Geometry Nodes-modifier en maak dit recept: Transform Geometry met een andere Scale, dan Subdivision Surface, dan Set Shade Smooth."
+eindopdracht_hint:
+  - "Add Modifier, Geometry Nodes, New. Dan drie keer Shift+A. Elke node op de lijn zetten, in de goede volgorde, en bij Scale de Z op 3."
+
+terugblik:
+  waarom:
+    - "Knap gedaan! Je hebt een vorm gemaakt met een recept, zonder één punt aan te raken."
+    - "Geometry Nodes is een modifier met een schema. De vorm stroomt van Group Input naar Group Output, en elke node onderweg verandert hem. Getallen kun je altijd nog aanpassen."
+  hoe:
+    - "Klik op Verder."

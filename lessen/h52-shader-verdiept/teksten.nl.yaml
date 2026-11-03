@@ -1,0 +1,85 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Twee bollen met evenveel vlakken. De ene lijkt glad, de andere ruw. Toch is de vorm precies hetzelfde."
+  - "Het enige verschil is hoe het licht erop valt. Daar kun je in een materiaal mee spelen, en dat is veel lichter dan echte vlakken."
+
+ruis:
+  waarom:
+    - "Reliëf begint met een patroon dat zegt waar het hoog en waar het laag is. Ruis is daar goed voor."
+  hoe:
+    - "Klik op de bol. Wijs in de Shader Editor, druk op Shift+A en kies Noise Texture."
+ruis_hint:
+  - "Hetzelfde als in H33. De muis moet in de Shader Editor staan. Klik om de node neer te zetten."
+
+bump:
+  waarom:
+    - "De node Bump maakt van grijswaarden een richting: het oppervlak lijkt op en neer te gaan."
+  hoe:
+    - "Druk op Shift+A en kies Bump. Zet hem tussen de Noise Texture en de Principled BSDF."
+bump_hint:
+  - "Maak ruimte door de Principled BSDF naar rechts te slepen. Laat de Bump los in de lege ruimte, niet op een lijn."
+
+hoogte:
+  waarom:
+    - "De ruis moet de Bump vertellen hoe hoog het oppervlak is."
+  hoe:
+    - "Sleep van Factor op de Noise Texture naar Height op de Bump."
+hoogte_hint:
+  - "Factor is het bovenste bolletje rechts op de Noise Texture. Height is een bolletje links op de Bump."
+
+normaal:
+  waarom:
+    - "Nu moet het materiaal die richting gebruiken. Dat gaat via de ingang Normal, de normaal die je kent uit H21."
+  hoe:
+    - "Sleep van Normal rechts op de Bump naar Normal links op de Principled BSDF. Kijk naar de bol."
+normaal_hint:
+  - "Normal staat op de Principled BSDF onder de andere ingangen. Zoom in als je hem niet kunt raken."
+
+sterkte:
+  waarom:
+    - "Het is nu flink ruw. Met Strength bepaal je hoe sterk het reliëf is."
+  hoe:
+    - "Zet Strength in de Bump op 0.3."
+sterkte_hint:
+  - "Dubbelklik in het vak Strength, typ 0.3 en druk op Enter."
+
+afbeelding:
+  waarom:
+    - "Reliëf kan ook uit een afbeelding komen: een normal map. Die zegt per pixel welke kant het oppervlak op wijst. Daarom ziet hij er paars-blauw uit."
+  hoe:
+    - "Klik op de vloer. Voeg een Image Texture toe, klik op Open en kies tegels-normal.png."
+afbeelding_hint:
+  - "Klik op de vloer in de viewport. Shift+A in de Shader Editor, Image Texture, Open. De map Textures gaat vanzelf open."
+
+gegevens:
+  waarom:
+    - "Een normal map is geen kleur, maar een richting. Blender mag hem dus niet als kleur lezen, anders klopt het licht niet."
+  hoe:
+    - "Klik in de Image Texture bij Color Space op de keuzelijst en kies Non-Color."
+gegevens_hint:
+  - "Color Space staat onderaan in de node en staat nu op sRGB. Zoom in als hij klein is. Non-Color staat ver onderaan in de lijst."
+
+normalmap:
+  waarom:
+    - "Net als de Bump heeft een normal map een eigen node nodig, die de pixels omrekent."
+  hoe:
+    - "Voeg met Shift+A Normal Map toe. Sleep van Color op de afbeelding naar Color op de Normal Map, en van Normal op de Normal Map naar Normal op de Principled BSDF."
+normalmap_hint:
+  - "Twee lijnen dus. Draai rond de vloer of zet de weergave op Rendered: de voegen tussen de tegels lijken nu dieper."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! De vloer is nog grijs, maar heeft wel al reliëf."
+  hoe:
+    - "Voeg nog een Image Texture toe met tegels.png en verbind die met Base Color. Laat de normal map staan: nu heb je kleur én reliëf."
+eindopdracht_hint:
+  - "Shift+A, Image Texture, Open, tegels.png. Zet hem in de lege ruimte: op een lijn wordt hij ertussen gezet, en dan klopt het niet meer. Gebeurde dat? Ctrl+Z. Sleep van Color naar Base Color. Kies hier niet Non-Color: dit is wel een echte kleur."
+
+terugblik:
+  waarom:
+    - "Heel goed! Hiermee is de leerfase procedureel klaar."
+    - "Bump maakt reliëf van grijswaarden en Normal Map van een speciale afbeelding. Het model verandert niet, alleen het licht. Een normal map lees je altijd als Non-Color."
+  hoe:
+    - "Klik op Verder."

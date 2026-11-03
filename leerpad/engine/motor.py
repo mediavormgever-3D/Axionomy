@@ -24,7 +24,7 @@ from . import taal
 from .taal import T
 
 MELDING_SCENE = "Er klopt iets niet meer in de scene. Klik op Reset stap om deze stap opnieuw te doen."
-from . import (audio, demo as demomodule, kaart, lesloader, onthulling, predicaten, scene,
+from . import (ai_feedback, audio, creatief, demo as demomodule, kaart, lesloader, onthulling, predicaten, scene,
                sneltoetsen, ui_register, vangnet, voortgang)
 
 TIK = 0.1
@@ -49,7 +49,8 @@ class Motor:
         self.voortgang = voortgang.nieuw()
         self.les_i = 0
         self.stap_i = 0
-        self.modus = "laden"          # laden, demo, stap, goed, vrij, einde, fout
+        self.modus = "laden"          # laden, demo, stap, goed, vrij, creatief, einde, fout
+        self.creatief = creatief.Fase(self)
         self.interface = ui_register.Interface()
         self.omg = predicaten.Omgeving()
         self.stap_begin = 0.0
@@ -158,6 +159,7 @@ class Motor:
     def start_hoofdstuk(self, i, stap=0, met_demo=True):
         window = venster()
         self.stop_demo()
+        self.creatief.wis()
         self.naar_object_mode(window)
         self.les_i = i
         self.stap_i = stap
@@ -252,6 +254,12 @@ class Motor:
         les = self.les
         voortgang.markeer_klaar(self.voortgang, les["id"])
         self.bewaar()
+        if self.creatief.kan(les):  # het hoofdstuk is al af: de creatieve opdracht houdt niets tegen (D-70)
+            self.creatief.start()
+        else:
+            self.naar_volgend_hoofdstuk()
+
+    def naar_volgend_hoofdstuk(self):
         self.maak_kaart(open_map=True)
         if self.les_i + 1 < len(self.lessen):
             self.start_hoofdstuk(self.les_i + 1)
@@ -397,6 +405,8 @@ class Motor:
                 self.einde_demo()
         elif self.modus == "stap":
             self._tik_stap(window, nu, dt)
+        elif self.modus == "creatief":
+            self.creatief.tik()
         elif self.modus == "goed":
             # Niet midden in een operator: de volgende stap meet de mesh (D-62).
             if nu - self.goed_sinds >= GOED_DUUR and not self._loopt_operator(window):
@@ -408,6 +418,7 @@ class Motor:
             if nu - self.laatste_bewaar >= BEWAAR_ELKE:
                 self.bewaar()
 
+        ai_feedback.ruim_op()
         area, _, _ = onthulling.viewport(window)
         if area is not None:
             area.tag_redraw()
@@ -426,7 +437,8 @@ class Motor:
             return
         actief = window.view_layer.objects.active
         mat = getattr(actief, "active_material", None)
-        sleutels = {"shader": mat.name if mat else None,
+        groep = next((m.node_group.name for m in getattr(actief, "modifiers", ()) if m.type == 'NODES' and m.node_group), None)
+        sleutels = {"shader": (mat.name if mat else None, groep),
                     "uv": (actief.name, actief.mode) if actief else None}
         if sleutels != self.beeld_sleutels:
             veranderd = {k for k, v in sleutels.items() if v != self.beeld_sleutels.get(k)}
@@ -488,6 +500,15 @@ class Motor:
             self._toon(lesloader.zinnen(self.les, self.stap["tekst"]))
         elif self.modus == "demo":
             self.start_demo()
+        elif self.modus == "creatief":
+            self.creatief.herhaal()
+
+    def creatieve_tip(self):
+        self.creatief.geef_tip()
+
+    def creatief_verder(self):
+        if self.modus == "creatief":
+            self.creatief.verder()
 
     def reset_stap(self):
         window = venster()
@@ -536,6 +557,8 @@ class Motor:
         elif self.modus == "vrij":
             self._toon([T("Vrij spelen: probeer alles uit wat je tot nu toe hebt geleerd."),
                         T("Klik op Terug naar leerpad als je verder wilt.")])
+        elif self.modus == "creatief":
+            self.creatief.herhaal()
         leerpadbalk.ververs()
 
     def spring_naar(self, les_id):
@@ -603,6 +626,9 @@ class Motor:
         reden, self.verwacht_laden = self.verwacht_laden, None
         if self.modus in ("laden", "fout"):
             return
+        if self.modus == "creatief":  # de student opende zijn eigen bestand: de interface moet weer dicht
+            self.pas_ui_toe()
+            return
         self.stop_demo()
         if reden == "reset":
             voortgang.hoofdstuk(self.voortgang, self.les["id"])["resets"] += 1
@@ -618,6 +644,8 @@ class Motor:
             kop = f"H{les['nummer']:02d} {les['titel']} · demo"
         elif self.modus == "vrij":
             kop = T("Vrij spelen")
+        elif les and self.modus == "creatief":
+            kop = f"H{les['nummer']:02d} {les['titel']} · " + T("creatieve opdracht")
         return {
             "verberg": self.verberg_tekst,
             "kop": kop,
@@ -626,6 +654,7 @@ class Motor:
             "hint": self.hint_zinnen,
             "melding": self.melding,
             "goed": self.modus == "goed",
+            "creatief": self.creatief.weergave() if self.modus == "creatief" else None,
         }
 
     def markeringen(self):
@@ -736,6 +765,7 @@ def unregister():
         if bpy.app.timers.is_registered(functie):
             bpy.app.timers.unregister(functie)
     M.stop_demo()
+    ai_feedback.stop()
     sneltoetsen.herstel()
     aanwijzen.unregister()
     ondertitels.unregister()

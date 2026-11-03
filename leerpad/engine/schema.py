@@ -81,9 +81,12 @@ PREDICATEN = {
     "shader_invoer": {"verplicht": {"object", "invoer"},
                       "optioneel": {"node", "minimaal", "maximaal", "veranderd", "gekoppeld"}},
     "kleuren_verschillend": {"verplicht": {"objecten"}, "optioneel": {"afstand"}},
-    "node_bestaat": {"verplicht": {"object", "node"}, "optioneel": {"minimaal", "afbeelding"}},
-    "node_verbonden": {"verplicht": {"object", "van", "naar"}, "optioneel": {"uitvoer", "invoer"}},
-    "node_geselecteerd": {"verplicht": {"object", "node"}, "optioneel": set()},
+    "node_bestaat": {"verplicht": {"object", "node"}, "optioneel": {"minimaal", "afbeelding", "boom"}},
+    "node_verbonden": {"verplicht": {"object", "van", "naar"}, "optioneel": {"uitvoer", "invoer", "boom"}},
+    "node_geselecteerd": {"verplicht": {"object", "node"}, "optioneel": {"boom"}},
+    "node_invoer": {"verplicht": {"object", "node", "invoer"}, "optioneel": {"boom", "niet", "groter_dan", "kleiner_dan"}},
+    "instances": {"verplicht": {"object", "minimaal"}, "optioneel": set()},
+    "afbeelding_non_color": {"verplicht": {"object", "naam_begint"}, "optioneel": set()},
     "node_verplaatst": {"verplicht": {"object", "node", "minimaal"}, "optioneel": set()},
     "node_beeld_veranderd": {"verplicht": {"minimaal"}, "optioneel": set()},
     "kleurverloop_gekleurd": {"verplicht": {"object"}, "optioneel": set()},
@@ -146,7 +149,7 @@ PROPERTIES_TABS = {
 }
 
 HEADER_ELEMENTEN = {"pivot", "orientatie", "modus", "selectiemodus", "xray", "shading", "sculpt"}
-EDITORS = {"OUTLINER", "PROPERTIES", "TIMELINE", "SHADER", "UV", "GRAPH"}
+EDITORS = {"OUTLINER", "PROPERTIES", "TIMELINE", "SHADER", "UV", "GRAPH", "GEOMETRIE"}
 
 LEERPADKNOPPEN = {"beginbeeld"}
 

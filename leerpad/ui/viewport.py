@@ -90,6 +90,8 @@ def _maak_menu_draw(menunaam):
         # Zoals Blender: in de viewport meteen op de 3D Cursor, in de Shader Editor aan de muis.
         layout.operator_context = _MENU_CONTEXT.get(menunaam, 'EXEC_REGION_WIN')
         items = _interface().menu.get(menunaam, [])
+        if menunaam == "NODE_MT_add":  # dit menu is er voor elke soort node-editor; `boom` zegt voor welke
+            items = [i for i in items if i.get("boom", "ShaderNodeTree") == context.space_data.tree_type]
         if not items:
             layout.label(text="(nog leeg)")
         for item in items:

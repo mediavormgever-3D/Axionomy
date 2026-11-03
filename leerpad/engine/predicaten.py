@@ -793,8 +793,11 @@ def bestand_bewaard(arg, omg):
 
 
 def _boom(arg, omg):
-    """De node tree van het actieve materiaal van een object, of None."""
+    """De node tree van het actieve materiaal van een object, of (`boom: geometrie`) van zijn Geometry Nodes-modifier."""
     obj = omg.objecten.get(arg["object"])
+    if arg.get("boom") == "geometrie":
+        mod = next((m for m in obj.modifiers if m.type == 'NODES'), None) if obj is not None else None
+        return mod.node_group if mod is not None else None
     mat = obj.active_material if obj is not None else None
     return mat.node_tree if mat is not None else None
 
@@ -894,6 +897,41 @@ def node_verbonden(arg, omg):
                and arg.get("invoer", link.to_socket.name) == link.to_socket.name
                and link.is_valid and not link.is_muted
                for link in boom.links)
+
+
+def node_invoer(arg, omg):
+    """Een getal of vector in een node, als er geen lijn op zit. `niet`: juist niet meer deze waarde."""
+    node = _node(_boom(arg, omg), arg["node"])
+    socket = node.inputs.get(arg["invoer"]) if node is not None else None
+    if socket is None or socket.is_linked:
+        return False
+    waarde = _waarde(socket)
+    if "niet" in arg:
+        niet = tuple(arg["niet"]) if isinstance(arg["niet"], list) else arg["niet"]
+        return _afwijking(waarde, niet) > 1e-3
+    return arg.get("groter_dan", waarde - 1) < waarde < arg.get("kleiner_dan", waarde + 1)
+
+
+def instances(arg, omg):
+    """Minstens `minimaal` instances die dit object maakt met Geometry Nodes."""
+    obj = omg.objecten.get(arg["object"])
+    if obj is None:
+        return False
+    teller = 0
+    for item in bpy.context.evaluated_depsgraph_get().object_instances:
+        if item.is_instance and item.parent is not None and item.parent.original == obj:
+            teller += 1
+            if teller >= arg["minimaal"]:
+                return True
+    return False
+
+
+def afbeelding_non_color(arg, omg):
+    """Een Image Texture met deze afbeelding, gelezen als gegevens en niet als kleur (normal map)."""
+    boom = _boom(arg, omg)
+    return boom is not None and any(
+        n.bl_idname == "ShaderNodeTexImage" and n.image is not None and n.image.name.startswith(arg["naam_begint"])
+        and n.image.colorspace_settings.name == "Non-Color" for n in boom.nodes)
 
 
 def node_geselecteerd(arg, omg):

@@ -1,0 +1,87 @@
+id: h52-shader-verdiept
+nummer: 52
+titel: Shader nodes verdiept
+leerdoel: Je kunt een oppervlak reliëf geven zonder het model te veranderen, met een Bump-node en met een normal map. Je weet waarom dat veel lichter is dan echte vlakken.
+vereist: [h51-instances]
+demo: demo.py
+uit: [editor.geometrie, editor.uv, editor.graph, editor.timeline]
+weergave: MATERIAL
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [12, 12, 0.1], plek: [0, 0, -0.05], materiaal: {kleur: [0.6, 0.6, 0.6], roughness: 0.4}}
+  - {soort: bol, naam: Ball, plek: [0, 0, 1], materiaal: {kleur: [0.7, 0.3, 0.2], roughness: 0.3}}
+
+stappen:
+  - id: ruis
+    tekst: ruis
+    vereist_scene: {materiaal: {object: Ball}}
+    klaar_als: {node_bestaat: {object: Ball, node: ShaderNodeTexNoise}}
+    hint: {na_seconden: 45, tekst: ruis_hint}
+
+  - id: bump
+    tekst: bump
+    nieuw: menu.shader_bump
+    vereist_scene: {materiaal: {object: Ball}}
+    klaar_als: {node_bestaat: {object: Ball, node: ShaderNodeBump}}
+    hint: {na_seconden: 45, tekst: bump_hint}
+
+  - id: hoogte
+    tekst: hoogte
+    vereist_scene: {materiaal: {object: Ball}}
+    klaar_als: {node_verbonden: {object: Ball, van: ShaderNodeTexNoise, naar: ShaderNodeBump, invoer: Height}}
+    hint: {na_seconden: 45, tekst: hoogte_hint}
+
+  - id: normaal
+    tekst: normaal
+    vereist_scene: {materiaal: {object: Ball}}
+    klaar_als: {node_verbonden: {object: Ball, van: ShaderNodeBump, naar: ShaderNodeBsdfPrincipled, invoer: Normal}}
+    hint: {na_seconden: 45, tekst: normaal_hint}
+
+  - id: sterkte
+    tekst: sterkte
+    vereist_scene: {materiaal: {object: Ball}}
+    klaar_als: {node_invoer: {object: Ball, node: ShaderNodeBump, invoer: Strength, kleiner_dan: 0.6}}
+    hint: {na_seconden: 45, tekst: sterkte_hint}
+
+  - id: afbeelding
+    tekst: afbeelding
+    vereist_scene: {materiaal: {object: Floor}}
+    klaar_als: {node_afbeelding: {object: Floor, naam_begint: tegels-normal}}
+    hint: {na_seconden: 60, tekst: afbeelding_hint}
+
+  - id: gegevens
+    tekst: gegevens
+    vereist_scene: {materiaal: {object: Floor}}
+    klaar_als: {afbeelding_non_color: {object: Floor, naam_begint: tegels-normal}}
+    hint: {na_seconden: 45, tekst: gegevens_hint}
+
+  - id: normalmap
+    tekst: normalmap
+    nieuw: menu.shader_normalmap
+    vereist_scene: {materiaal: {object: Floor}}
+    klaar_als:
+      alle:
+        - {node_verbonden: {object: Floor, van: ShaderNodeTexImage, naar: ShaderNodeNormalMap, invoer: Color}}
+        - {node_verbonden: {object: Floor, van: ShaderNodeNormalMap, naar: ShaderNodeBsdfPrincipled, invoer: Normal}}
+    hint: {na_seconden: 60, tekst: normalmap_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    vereist_scene: {materiaal: {object: Floor}}
+    klaar_als:
+      alle:
+        - {node_bestaat: {object: Floor, node: ShaderNodeTexImage, minimaal: 2, afbeelding: true}}
+        - {shader_invoer: {object: Floor, invoer: Base Color, gekoppeld: ShaderNodeTexImage}}
+        - {node_verbonden: {object: Floor, van: ShaderNodeNormalMap, naar: ShaderNodeBsdfPrincipled, invoer: Normal}}
+    hint: {na_seconden: 90, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: Image Texture (H32)", hoofdstuk: h32-image-texture, stap: openen}
+      - {titel: "Nog eens: Procedurele textures (H33)", hoofdstuk: h33-procedureel, stap: noise}
+    verdieping:
+      - {titel: "Blender Manual: Bump Node", url: "https://docs.blender.org/manual/en/5.2/render/shader_nodes/vector/bump.html"}
+      - {titel: "Blender Manual: Normal Map Node", url: "https://docs.blender.org/manual/en/5.2/render/shader_nodes/vector/normal_map.html"}

@@ -1,0 +1,95 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: More Shader Nodes
+  leerdoel: You can give a surface relief without changing the model, with a Bump node and with a normal map. You know why that is much lighter than real faces.
+_links:
+  "Nog eens: Image Texture (H32)": "Again: Image Texture (H32)"
+  "Nog eens: Procedurele textures (H33)": "Again: Procedural Textures (H33)"
+  "Blender Manual: Bump Node": "Blender Manual: Bump Node"
+  "Blender Manual: Normal Map Node": "Blender Manual: Normal Map Node"
+_namen:
+  tegels-normal: tiles-normal
+
+demo:
+  - "Two balls with the same number of faces. One looks smooth, the other rough. Yet the shape is exactly the same."
+  - "The only difference is how the light falls on it. You can play with that in a material, and that's much lighter than real faces."
+
+ruis:
+  waarom:
+    - "Relief starts with a pattern that says where it's high and where it's low. Noise is good for that."
+  hoe:
+    - "Click the ball. Point in the Shader Editor, press Shift+A and choose Noise Texture."
+ruis_hint:
+  - "The same as in H33. The mouse has to be in the Shader Editor. Click to put the node down."
+
+bump:
+  waarom:
+    - "The Bump node turns shades of gray into a direction: the surface seems to go up and down."
+  hoe:
+    - "Press Shift+A and choose Bump. Put it between the Noise Texture and the Principled BSDF."
+bump_hint:
+  - "Make room by dragging the Principled BSDF to the right. Drop the Bump in the empty space, not on a line."
+
+hoogte:
+  waarom:
+    - "The noise has to tell the Bump how high the surface is."
+  hoe:
+    - "Drag from Factor on the Noise Texture to Height on the Bump."
+hoogte_hint:
+  - "Factor is the top dot on the right of the Noise Texture. Height is a dot on the left of the Bump."
+
+normaal:
+  waarom:
+    - "Now the material has to use that direction. That goes through the Normal input, the normal you know from H21."
+  hoe:
+    - "Drag from Normal on the right of the Bump to Normal on the left of the Principled BSDF. Look at the ball."
+normaal_hint:
+  - "Normal is below the other inputs on the Principled BSDF. Zoom in if you can't hit it."
+
+sterkte:
+  waarom:
+    - "It's quite rough now. With Strength you decide how strong the relief is."
+  hoe:
+    - "Set Strength in the Bump to 0.3."
+sterkte_hint:
+  - "Double-click in the Strength field, type 0.3 and press Enter."
+
+afbeelding:
+  waarom:
+    - "Relief can also come from an image: a normal map. It says for each pixel which way the surface points. That's why it looks purple-blue."
+  hoe:
+    - "Click the floor. Add an Image Texture, click Open and choose tiles-normal.png."
+afbeelding_hint:
+  - "Click the floor in the viewport. Shift+A in the Shader Editor, Image Texture, Open. The Textures folder opens by itself."
+
+gegevens:
+  waarom:
+    - "A normal map isn't a color, but a direction. So Blender shouldn't read it as a color, or the light won't be right."
+  hoe:
+    - "In the Image Texture, click the list at Color Space and choose Non-Color."
+gegevens_hint:
+  - "Color Space is at the bottom of the node and now says sRGB. Zoom in if it's small. Non-Color is far down the list."
+
+normalmap:
+  waarom:
+    - "Just like the Bump, a normal map needs a node of its own, which converts the pixels."
+  hoe:
+    - "With Shift+A add Normal Map. Drag from Color on the image to Color on the Normal Map, and from Normal on the Normal Map to Normal on the Principled BSDF."
+normalmap_hint:
+  - "So two lines. Orbit around the floor or set the view to Rendered: the joints between the tiles now seem deeper."
+
+eindopdracht:
+  waarom:
+    - "Final task! The floor is still gray, but already has relief."
+  hoe:
+    - "Add another Image Texture with tiles.png and connect it to Base Color. Leave the normal map in place: now you have color and relief."
+eindopdracht_hint:
+  - "Shift+A, Image Texture, Open, tiles.png. Put it in the empty space: on a line it gets placed in between, and then it's no longer right. Did that happen? Ctrl+Z. Drag from Color to Base Color. Don't choose Non-Color here: this is a real color."
+
+terugblik:
+  waarom:
+    - "Very good! With this the procedural learning phase is done."
+    - "Bump makes relief from shades of gray and Normal Map from a special image. The model doesn't change, only the light. You always read a normal map as Non-Color."
+  hoe:
+    - "Click Next."

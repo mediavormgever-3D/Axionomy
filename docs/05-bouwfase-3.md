@@ -130,3 +130,14 @@ Scenariotest H45–H49 68/68, headless 31/31, validator in orde: 49 hoofdstukken
 
 Speelpunten voor Kevin: voelt de standaard kwastgrootte goed op jullie schermen, en leest H46 duidelijk genoeg?
 
+## 10. Blok E (H50–H52)
+
+Scenariotest H50–H52 44/44, headless 31/31, validator in orde: 52 hoofdstukken, 334 stappen, 105 UI-ID's [Zeker]. Echt met muis en toetsenbord: Add Modifier met zoeken, Shift+A met zoeken, een node neerzetten op een lijn (Blender zet hem er dan tussen), Home. Direct gezet, en zo genoemd in de test: New in de modifier, getallen en keuzes in nodes, een bestand kiezen, en lijnen naar ingangen waarvan de hoogte in de node niet gemeten is.
+
+| # | Bevinding | Gevolg |
+|---|---|---|
+| F37 | Een node die op een lijn valt, zet Blender ertussen. In H50 is dat precies wat we willen, in H52 kan het de normal map stukmaken. [Zeker, schermafdruk] | De hint van H52 noemt dit, met Ctrl+Z als uitweg. |
+| F38 | Bij stenen als instances telt de overlay 205 objecten: elke instance telt mee. Dat is wat Blender laat zien, geen fout. [Zeker] | Geen. |
+
+Restrisico: de lijnen naar de ingangen Instance, Height en Normal zijn in de test direct gelegd. Slepen naar zo'n ingang is in de Shader Editor wel getest (H31–H33), maar niet naar deze ingangen. [Waarschijnlijk dat het werkt.]
+

@@ -1,0 +1,83 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Geometry Nodes
+  leerdoel: You know that with Geometry Nodes you make a shape with a diagram of nodes that you can always adjust. You can make a Geometry Nodes modifier, add nodes and change numbers.
+_links:
+  "Nog eens: de Shader Editor (H31)": "Again: the Shader Editor (H31)"
+  "Nog eens: Modifiers (H22)": "Again: Modifiers (H22)"
+  "Blender Manual: Geometry Nodes": "Blender Manual: Geometry Nodes"
+
+demo:
+  - "So far you made shapes by hand. With Geometry Nodes you write a recipe: first this, then that."
+  - "If you change a number in the recipe, Blender recalculates the whole shape. That's why makers use it for entire cities and forests."
+
+editor:
+  waarom:
+    - "Below the viewport there is now the Geometry Node Editor. It looks like the Shader Editor, but these nodes make the shape itself, not the material."
+  hoe:
+    - "Click the cube."
+editor_hint:
+  - "The editor stays empty for now, because there are no nodes yet. Click the cube in the viewport."
+
+modifier:
+  waarom:
+    - "Geometry Nodes is a modifier. It lies on top of your model and doesn't really change it."
+  hoe:
+    - "In the Modifiers tab, choose Add Modifier and then Geometry Nodes. Then click New in the modifier."
+modifier_hint:
+  - "The Modifiers tab is the blue wrench. New is in the modifier, in a field with a plus."
+
+lezen:
+  waarom:
+    - "There are now two nodes. Group Input is your cube. Group Output is what you see in the viewport."
+    - "The shape flows from left to right through the line. Nothing happens along the way yet."
+  hoe:
+    - "Zoom in with the scroll wheel if it looks small, or press Home. Then click Next."
+
+transform:
+  waarom:
+    - "Each node between the two changes the shape. Transform Geometry moves, rotates and scales."
+  hoe:
+    - "Point in the Geometry Node Editor and press Shift+A. Choose Transform Geometry. Put it on the line between the two nodes and click."
+transform_hint:
+  - "The line lights up when the node hangs exactly above it. Doesn't it work? Then drag from Geometry to Geometry yourself, as in the Shader Editor."
+
+waarde:
+  waarom:
+    - "You can change every number in a node, and the shape follows right away."
+  hoe:
+    - "In the Transform Geometry node, at Scale, set the Z number to 2. The cube gets twice as tall."
+waarde_hint:
+  - "Scale has three fields: X, Y and Z. Double-click the lowest, type 2 and press Enter."
+
+subdiv:
+  waarom:
+    - "You already know Subdivision Surface as a modifier. As a node it does the same, but now it's in your recipe."
+  hoe:
+    - "With Shift+A add Subdivision Surface and put it on the line after Transform Geometry. Set Level to 3."
+subdiv_hint:
+  - "Double-click in the Level field, type 3 and press Enter. If needed, make room by dragging Group Output to the right."
+
+glad:
+  waarom:
+    - "The shape is round, but still has facets. Shade Smooth exists as a node too."
+  hoe:
+    - "With Shift+A add Set Shade Smooth and put it on the line just before Group Output."
+glad_hint:
+  - "The node has to go between Subdivision Surface and Group Output. Can't see the difference? Orbit around the shape."
+
+eindopdracht:
+  waarom:
+    - "Final task! Make a soft pillar, with only nodes."
+  hoe:
+    - "The cube is back to normal. Give it a Geometry Nodes modifier and make this recipe: Transform Geometry with a different Scale, then Subdivision Surface, then Set Shade Smooth."
+eindopdracht_hint:
+  - "Add Modifier, Geometry Nodes, New. Then Shift+A three times. Put each node on the line, in the right order, and set Z at Scale to 3."
+
+terugblik:
+  waarom:
+    - "Great job! You made a shape with a recipe, without touching a single point."
+    - "Geometry Nodes is a modifier with a diagram. The shape flows from Group Input to Group Output, and each node along the way changes it. You can always adjust the numbers."
+  hoe:
+    - "Click Next."

@@ -1,0 +1,91 @@
+id: h50-geometry-nodes
+nummer: 50
+titel: Geometry Nodes
+leerdoel: Je weet dat je met Geometry Nodes een vorm maakt met een schema van nodes, dat je altijd kunt aanpassen. Je kunt een Geometry Nodes-modifier maken, nodes toevoegen en getallen veranderen.
+vereist: [h49-hard-surface]
+demo: demo.py
+uit: [editor.shader, editor.uv, editor.graph, editor.timeline]
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [10, 10, 0.1], plek: [0, 0, -0.05]}
+  - {soort: kubus, naam: Cube, plek: [0, 0, 1]}
+
+stappen:
+  - id: editor
+    tekst: editor
+    nieuw: editor.geometrie
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {geselecteerd: {object: Cube}}
+    hint: {na_seconden: 30, tekst: editor_hint}
+
+  - id: modifier
+    tekst: modifier
+    nieuw: menu.modifier_nodes
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {modifier_eigenschap: {object: Cube, soort: NODES, pad: node_group.name}}
+    hint: {na_seconden: 45, tekst: modifier_hint}
+
+  - id: lezen
+    tekst: lezen
+    klaar_als: {knop: verder}
+
+  - id: transform
+    tekst: transform
+    nieuw: menu.geo_transform
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als:
+      alle:
+        - {node_verbonden: {object: Cube, van: NodeGroupInput, naar: GeometryNodeTransform, boom: geometrie}}
+        - {node_verbonden: {object: Cube, van: GeometryNodeTransform, naar: NodeGroupOutput, boom: geometrie}}
+    hint: {na_seconden: 45, tekst: transform_hint}
+
+  - id: waarde
+    tekst: waarde
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als: {node_invoer: {object: Cube, boom: geometrie, node: GeometryNodeTransform, invoer: Scale, niet: [1, 1, 1]}}
+    hint: {na_seconden: 45, tekst: waarde_hint}
+
+  - id: subdiv
+    tekst: subdiv
+    nieuw: menu.geo_subdiv
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als:
+      alle:
+        - {node_verbonden: {object: Cube, van: GeometryNodeTransform, naar: GeometryNodeSubdivisionSurface, boom: geometrie}}
+        - {node_verbonden: {object: Cube, van: GeometryNodeSubdivisionSurface, naar: NodeGroupOutput, boom: geometrie}}
+        - {node_invoer: {object: Cube, boom: geometrie, node: GeometryNodeSubdivisionSurface, invoer: Level, groter_dan: 1}}
+    hint: {na_seconden: 60, tekst: subdiv_hint}
+
+  - id: glad
+    tekst: glad
+    nieuw: menu.geo_smooth
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als:
+      alle:
+        - {node_verbonden: {object: Cube, van: GeometryNodeSubdivisionSurface, naar: GeometryNodeSetShadeSmooth, boom: geometrie}}
+        - {node_verbonden: {object: Cube, van: GeometryNodeSetShadeSmooth, naar: NodeGroupOutput, boom: geometrie}}
+    hint: {na_seconden: 45, tekst: glad_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    nieuwe_scene: true
+    beginbeeld: true
+    vereist_scene: {bestaat: {object: Cube}}
+    klaar_als:
+      alle:
+        - {node_verbonden: {object: Cube, van: NodeGroupInput, naar: GeometryNodeTransform, boom: geometrie}}
+        - {node_verbonden: {object: Cube, van: GeometryNodeTransform, naar: GeometryNodeSubdivisionSurface, boom: geometrie}}
+        - {node_verbonden: {object: Cube, van: GeometryNodeSubdivisionSurface, naar: GeometryNodeSetShadeSmooth, boom: geometrie}}
+        - {node_verbonden: {object: Cube, van: GeometryNodeSetShadeSmooth, naar: NodeGroupOutput, boom: geometrie}}
+        - {node_invoer: {object: Cube, boom: geometrie, node: GeometryNodeTransform, invoer: Scale, niet: [1, 1, 1]}}
+    hint: {na_seconden: 120, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: de Shader Editor (H31)", hoofdstuk: h31-shader-editor, stap: toevoegen}
+      - {titel: "Nog eens: Modifiers (H22)", hoofdstuk: h22-modifiers, stap: subsurf}
+    verdieping:
+      - {titel: "Blender Manual: Geometry Nodes", url: "https://docs.blender.org/manual/en/5.2/modeling/geometry_nodes/index.html"}

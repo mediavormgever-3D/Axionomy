@@ -7,6 +7,14 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Versies
 ### Toegevoegd
 - `tools/feedback`: testset, meetscripts en rapport voor lokale formatieve AI-feedback op renders. Alleen meetgereedschap; er zit nog niets van in de lessen of de motor.
 
+## [0.5.3] – 3-11-2026 – Blok E: procedureel
+
+### Toegevoegd
+- Bouwfase 3, blok E (leerfase 9): H50 *Geometry Nodes* (modifier, New, nodes op de lijn zetten, Transform Geometry, Subdivision Surface, Set Shade Smooth), H51 *Instances* (Distribute Points on Faces, Instance on Points, Cone, Join Geometry, Object Info), H52 *Shader nodes verdiept* (Bump, normal map, Non-Color). In het Nederlands en het Engels.
+- Motor: Geometry Node Editor; het Add-menu kijkt welke soort node-editor open is (`boom`); controles op de nodes van een modifier (`boom: geometrie`); predicaten `node_invoer`, `instances`, `afbeelding_non_color`; demo-hulp `relief`.
+- `tegels-normal.png` en `tiles-normal.png`, zelf gegenereerd bij de tegels van H32.
+- Scenariotest H50–H52 (44 controles).
+
 ## [0.5.2] – 3-11-2026 – Blok D: geavanceerd modelleren
 
 ### Toegevoegd

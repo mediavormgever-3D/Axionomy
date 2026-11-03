@@ -1,0 +1,85 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Instances
+  leerdoel: With Geometry Nodes you can spread points over a surface and put a copy of a shape on each point (an instance). That way you make a whole forest in a few nodes.
+_links:
+  "Nog eens: Geometry Nodes (H50)": "Again: Geometry Nodes (H50)"
+  "Blender Manual: Instances": "Blender Manual: Instances"
+_namen:
+  Steen: Stone
+
+demo:
+  - "Placing a hundred trees by hand? That's a lot of clicking, and they all end up looking too neat."
+  - "With instances you let Blender scatter points over a surface, and put a copy on each point. Change a number, and you have a completely different forest."
+
+modifier:
+  waarom:
+    - "It starts the same as in the previous chapter, but now on the ground."
+  hoe:
+    - "Click the ground, Ground. Choose Add Modifier, Geometry Nodes and click New in the modifier."
+modifier_hint:
+  - "Click the big flat plate. Isn't the Properties editor on the Modifiers tab? Click the blue wrench."
+
+punten:
+  waarom:
+    - "Distribute Points on Faces scatters points over the surface, like seeds over a field."
+  hoe:
+    - "With Shift+A add Distribute Points on Faces and put it on the line. The ground disappears: now you only see the points."
+punten_hint:
+  - "The mouse has to be in the Geometry Node Editor when you press Shift+A. Put the node on the line and click. The points are small: try zooming in."
+
+dichtheid:
+  waarom:
+    - "Density is the number of points per square meter."
+  hoe:
+    - "Set Density to 1. Fewer are left."
+dichtheid_hint:
+  - "Double-click in the Density field of the new node, type 1 and press Enter."
+
+instance:
+  waarom:
+    - "You want a shape on each point. Instance on Points places it. An instance is a copy that costs almost nothing, because it refers to the original."
+  hoe:
+    - "With Shift+A add Instance on Points and put it on the line after the points. The points disappear, because there's no shape to place yet."
+instance_hint:
+  - "The line has to run from Points to Points. Drag it yourself if the node doesn't land properly."
+
+kegel:
+  waarom:
+    - "Now the shape itself. Cone makes a cone, just like Add, Cone in the viewport, but as a node."
+  hoe:
+    - "With Shift+A add Cone, below the other nodes. Drag from its Mesh output to the Instance input of Instance on Points."
+kegel_hint:
+  - "Mesh is the top dot on the right of Cone. Instance is the third input of Instance on Points. Too big? Instance on Points also has a Scale."
+
+samen:
+  waarom:
+    - "The cones are there, but the ground is gone. Join Geometry merges two streams."
+  hoe:
+    - "With Shift+A add Join Geometry, before Group Output. Connect Instances to it, and also the line from Group Input."
+samen_hint:
+  - "Join Geometry has one long input that fits several lines. Drag from Geometry on Group Input to it, and from Instances too. Then from Join Geometry to Group Output."
+
+eigen:
+  waarom:
+    - "Instead of a cone you can place any object from your scene. That's what Object Info does."
+  hoe:
+    - "With Shift+A add Object Info and choose the stone, Stone, at Object. Check As Instance. Drag from Geometry to the Instance input."
+eigen_hint:
+  - "The new line replaces the one from the cone. The Object field is in the node; click it and choose Stone."
+
+eindopdracht:
+  waarom:
+    - "Final task! Scatter stones over the ground, and keep the ground as well."
+  hoe:
+    - "The ground is empty again. Make the whole diagram yourself: Distribute Points on Faces, Instance on Points with Object Info and Stone, and Join Geometry. Make the stones smaller with Scale in Instance on Points."
+eindopdracht_hint:
+  - "Add Modifier, Geometry Nodes, New. Group Input to Distribute Points on Faces, to Instance on Points, to Join Geometry, to Group Output. Group Input also to Join Geometry. Density at 1, Scale at 0.3."
+
+terugblik:
+  waarom:
+    - "Beautiful! With a few nodes you made a whole field."
+    - "Distribute Points on Faces scatters points, Instance on Points puts a shape on them, and Join Geometry keeps the ground as well. An instance costs almost nothing, and that makes big scenes possible."
+  hoe:
+    - "Click Next."

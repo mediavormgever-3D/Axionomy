@@ -15,6 +15,7 @@ import numpy as np
 
 MAAT = 512
 DOEL = Path(__file__).resolve().parents[2] / "lessen" / "h32-image-texture" / "textures"
+DOEL_NORMAAL = Path(__file__).resolve().parents[2] / "lessen" / "h52-shader-verdiept" / "textures"
 
 
 def schrijf_png(pad, rgb):
@@ -86,6 +87,19 @@ def tegels(rng):
     return kleur
 
 
+def tegels_normaal(rng):
+    """Normal map bij de tegels: de voegen liggen dieper, de tegels zijn een beetje oneffen."""
+    y, x = np.mgrid[0:MAAT, 0:MAAT] / MAAT
+    rand = np.minimum(np.minimum(x * 4 % 1.0, 1 - x * 4 % 1.0), np.minimum(y * 4 % 1.0, 1 - y * 4 % 1.0))
+    hoogte = np.clip((rand - 0.02) / 0.03, 0.0, 1.0) + octaven(rng, 16) * 0.06
+    dx = (np.roll(hoogte, -1, axis=1) - np.roll(hoogte, 1, axis=1)) * 6.0
+    dy = (np.roll(hoogte, -1, axis=0) - np.roll(hoogte, 1, axis=0)) * 6.0
+    # De PNG staat bovenaan beginnend en Blender leest V omhoog: daarom wisselt het teken van dy.
+    richting = np.dstack((-dx, dy, np.ones_like(hoogte)))
+    richting /= np.linalg.norm(richting, axis=2, keepdims=True)
+    return richting * 0.5 + 0.5
+
+
 def main():
     DOEL.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(29)
@@ -95,7 +109,11 @@ def main():
     schrijf_png(DOEL / "wood.png", beeld_hout)
     schrijf_png(DOEL / "tegels.png", beeld_tegels)
     schrijf_png(DOEL / "tiles.png", beeld_tegels)
-    for pad in sorted(DOEL.glob("*.png")):
+    DOEL_NORMAAL.mkdir(parents=True, exist_ok=True)
+    beeld_normaal = tegels_normaal(rng)
+    schrijf_png(DOEL_NORMAAL / "tegels-normal.png", beeld_normaal)
+    schrijf_png(DOEL_NORMAAL / "tiles-normal.png", beeld_normaal)
+    for pad in sorted([*DOEL.glob("*.png"), *DOEL_NORMAAL.glob("*.png")]):
         print(f"{pad.name}: {pad.stat().st_size // 1024} kB")
 
 

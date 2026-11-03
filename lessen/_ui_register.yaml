@@ -731,3 +731,118 @@ menu.modifier_weighted_normal:
   menu: OBJECT_MT_modifier_add
   items:
     - {operator: object.modifier_add, tekst: Weighted Normal, icoon: MOD_NORMALEDIT, eigenschappen: {type: WEIGHTED_NORMAL}}
+
+# --- Procedureel (H50–H52) ------------------------------------------------------------------
+
+editor.geometrie:
+  mechanisme: editor
+  naam: Geometry Node Editor
+  soort: GEOMETRIE
+  toetsen:
+    - {keymap: Node Editor, operator: node.select, toets: LEFTMOUSE, waarde: CLICK}
+    - {keymap: Node Editor, operator: node.select_box, toets: LEFTMOUSE, waarde: CLICK_DRAG}
+    - {keymap: Node Editor, operator: node.translate_attach, toets: LEFTMOUSE, waarde: CLICK_DRAG}
+    - {keymap: Node Editor, operator: node.translate_attach, toets: G}
+    - {keymap: Node Editor, operator: node.delete, toets: X}
+    - {keymap: Node Editor, operator: node.delete, toets: DEL}
+    - {keymap: Node Editor, operator: node.view_all, toets: HOME}
+    - {keymap: View2D, operator: view2d.pan, toets: MIDDLEMOUSE}
+    - {keymap: View2D, operator: view2d.zoom_in, toets: WHEELINMOUSE}
+    - {keymap: View2D, operator: view2d.zoom_out, toets: WHEELOUTMOUSE}
+
+menu.modifier_nodes:
+  mechanisme: menu
+  naam: Add Modifier ▸ Geometry Nodes
+  menu: OBJECT_MT_modifier_add
+  items:
+    - {operator: object.modifier_add, tekst: Geometry Nodes, icoon: GEOMETRY_NODES, eigenschappen: {type: NODES}}
+
+menu.geo_transform:
+  mechanisme: menu
+  naam: Add ▸ Transform Geometry
+  menu: NODE_MT_add
+  items:
+    - {boom: GeometryNodeTree, operator: node.add_node, tekst: Transform Geometry, icoon: ORIENTATION_GLOBAL, eigenschappen: {type: GeometryNodeTransform, use_transform: true}}
+  toetsen:
+    - {keymap: Node Editor, operator: wm.call_menu, toets: A, shift: true}
+
+menu.geo_subdiv:
+  mechanisme: menu
+  naam: Add ▸ Subdivision Surface
+  menu: NODE_MT_add
+  items:
+    - {boom: GeometryNodeTree, operator: node.add_node, tekst: Subdivision Surface, icoon: MOD_SUBSURF, eigenschappen: {type: GeometryNodeSubdivisionSurface, use_transform: true}}
+  toetsen:
+    - {keymap: Node Editor, operator: wm.call_menu, toets: A, shift: true}
+
+menu.geo_smooth:
+  mechanisme: menu
+  naam: Add ▸ Set Shade Smooth
+  menu: NODE_MT_add
+  items:
+    - {boom: GeometryNodeTree, operator: node.add_node, tekst: Set Shade Smooth, icoon: SHADING_RENDERED, eigenschappen: {type: GeometryNodeSetShadeSmooth, use_transform: true}}
+  toetsen:
+    - {keymap: Node Editor, operator: wm.call_menu, toets: A, shift: true}
+
+menu.geo_punten:
+  mechanisme: menu
+  naam: Add ▸ Distribute Points on Faces
+  menu: NODE_MT_add
+  items:
+    - {boom: GeometryNodeTree, operator: node.add_node, tekst: Distribute Points on Faces, icoon: OUTLINER_OB_POINTCLOUD, eigenschappen: {type: GeometryNodeDistributePointsOnFaces, use_transform: true}}
+  toetsen:
+    - {keymap: Node Editor, operator: wm.call_menu, toets: A, shift: true}
+
+menu.geo_instance:
+  mechanisme: menu
+  naam: Add ▸ Instance on Points
+  menu: NODE_MT_add
+  items:
+    - {boom: GeometryNodeTree, operator: node.add_node, tekst: Instance on Points, icoon: OUTLINER_OB_GROUP_INSTANCE, eigenschappen: {type: GeometryNodeInstanceOnPoints, use_transform: true}}
+  toetsen:
+    - {keymap: Node Editor, operator: wm.call_menu, toets: A, shift: true}
+
+menu.geo_kegel:
+  mechanisme: menu
+  naam: Add ▸ Cone
+  menu: NODE_MT_add
+  items:
+    - {boom: GeometryNodeTree, operator: node.add_node, tekst: Cone, icoon: MESH_CONE, eigenschappen: {type: GeometryNodeMeshCone, use_transform: true}}
+  toetsen:
+    - {keymap: Node Editor, operator: wm.call_menu, toets: A, shift: true}
+
+menu.geo_join:
+  mechanisme: menu
+  naam: Add ▸ Join Geometry
+  menu: NODE_MT_add
+  items:
+    - {boom: GeometryNodeTree, operator: node.add_node, tekst: Join Geometry, icoon: AUTOMERGE_ON, eigenschappen: {type: GeometryNodeJoinGeometry, use_transform: true}}
+  toetsen:
+    - {keymap: Node Editor, operator: wm.call_menu, toets: A, shift: true}
+
+menu.geo_objectinfo:
+  mechanisme: menu
+  naam: Add ▸ Object Info
+  menu: NODE_MT_add
+  items:
+    - {boom: GeometryNodeTree, operator: node.add_node, tekst: Object Info, icoon: OBJECT_DATA, eigenschappen: {type: GeometryNodeObjectInfo, use_transform: true}}
+  toetsen:
+    - {keymap: Node Editor, operator: wm.call_menu, toets: A, shift: true}
+
+menu.shader_bump:
+  mechanisme: menu
+  naam: Add ▸ Bump
+  menu: NODE_MT_add
+  items:
+    - {operator: node.add_node, tekst: Bump, icoon: MOD_DISPLACE, eigenschappen: {type: ShaderNodeBump, use_transform: true}}
+  toetsen:
+    - {keymap: Node Editor, operator: wm.call_menu, toets: A, shift: true}
+
+menu.shader_normalmap:
+  mechanisme: menu
+  naam: Add ▸ Normal Map
+  menu: NODE_MT_add
+  items:
+    - {operator: node.add_node, tekst: Normal Map, icoon: NORMALS_FACE, eigenschappen: {type: ShaderNodeNormalMap, use_transform: true}}
+  toetsen:
+    - {keymap: Node Editor, operator: wm.call_menu, toets: A, shift: true}

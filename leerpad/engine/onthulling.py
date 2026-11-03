@@ -22,6 +22,8 @@ GIZMOS = OBJECT_GIZMOS + ("show_gizmo_navigate",)
 _ALTIJD_UIT_GIZMOS = ("show_gizmo_camera_lens", "show_gizmo_camera_dof_distance",
                       "show_gizmo_light_size", "show_gizmo_light_look_at",
                       "show_gizmo_empty_image", "show_gizmo_empty_force_field", "show_gizmo_modifier")
+NODE_EDITORS = {'ShaderNodeTree', 'GeometryNodeTree'}
+
 # Overlays die standaard uit staan; een les kan ze aanzetten (bijv. de 3D Cursor in H07).
 _OVERLAY_BASIS_UIT = ("show_axis_x", "show_axis_y", "show_axis_z", "show_cursor", "show_text", "show_stats",
                       "show_face_orientation")
@@ -109,7 +111,7 @@ def zet_scherm(window, interface):
             if area.type == 'OUTLINER':
                 # Zonder header: geen weergavemodus (zoals Data API) en geen filter.
                 _zet(area.spaces.active, "show_region_header", False)
-            elif area.ui_type == 'ShaderNodeTree':
+            elif area.ui_type in NODE_EDITORS:
                 # Geen header (menu's, materiaalkeuze), geen Toolbar en geen Sidebar: alleen de nodes.
                 space = area.spaces.active
                 for naam in ("show_region_header", "show_region_toolbar", "show_region_ui"):
@@ -205,6 +207,14 @@ def zet_editors(window, interface):
                 shader.ui_type = 'ShaderNodeTree'
     if "SHADER" not in interface.editors:
         _sluit(window, [a for a in screen.areas if a.ui_type == 'ShaderNodeTree'])
+    if "GEOMETRIE" in interface.editors and not any(a.ui_type == 'GeometryNodeTree' for a in screen.areas):
+        area, _, _ = viewport(window)
+        if area is not None:
+            geometrie = _splits(window, area, 'HORIZONTAL', 0.42, 'NODE_EDITOR')
+            with bpy.context.temp_override(window=window, screen=screen):
+                geometrie.ui_type = 'GeometryNodeTree'
+    if "GEOMETRIE" not in interface.editors:
+        _sluit(window, [a for a in screen.areas if a.ui_type == 'GeometryNodeTree'])
     if "GRAPH" in interface.editors and not any(a.ui_type == 'FCURVES' for a in screen.areas):
         area, _, _ = viewport(window)
         if area is not None:
@@ -230,9 +240,9 @@ def zet_editors(window, interface):
 
 
 def shader_editor(window):
-    """(area, region) van de Shader Editor in dit venster, of (None, None)."""
+    """(area, region) van de node-editor in dit venster (er is er altijd hooguit één), of (None, None)."""
     for area in window.screen.areas:
-        if area.ui_type == 'ShaderNodeTree':
+        if area.ui_type in NODE_EDITORS:
             for region in area.regions:
                 if region.type == 'WINDOW':
                     return area, region
@@ -252,7 +262,7 @@ def node_beeld(window):
 def beeld_passend(window, welke):
     """Laat de Shader Editor ("shader") of UV Editor ("uv") alles passend zien, als die er zijn."""
     for area in window.screen.areas:
-        soort = {"ShaderNodeTree": "shader", "UV": "uv"}.get(area.ui_type)
+        soort = "shader" if area.ui_type in NODE_EDITORS else {"UV": "uv"}.get(area.ui_type)
         if soort not in welke:
             continue
         region = next((r for r in area.regions if r.type == 'WINDOW'), None)

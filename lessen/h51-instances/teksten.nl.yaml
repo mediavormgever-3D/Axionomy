@@ -1,0 +1,77 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Honderd bomen neerzetten met de hand? Dat is veel klikken, en ze staan allemaal even netjes."
+  - "Met instances laat je Blender punten over een oppervlak strooien, en op elk punt een kopie zetten. Verschuif een getal, en je hebt een heel ander bos."
+
+modifier:
+  waarom:
+    - "Het begint hetzelfde als in het vorige hoofdstuk, maar nu op de grond."
+  hoe:
+    - "Klik op de grond, Ground. Kies Add Modifier, Geometry Nodes en klik in de modifier op New."
+modifier_hint:
+  - "Klik op de grote vlakke plaat. Staat de Properties-editor niet op de Modifiers-tab? Klik op de blauwe moersleutel."
+
+punten:
+  waarom:
+    - "Distribute Points on Faces strooit punten over het oppervlak, als zaad over een akker."
+  hoe:
+    - "Voeg met Shift+A Distribute Points on Faces toe en zet hem op de lijn. De grond verdwijnt: je ziet nu alleen de punten."
+punten_hint:
+  - "De muis moet in de Geometry Node Editor staan als je Shift+A drukt. Zet de node op de lijn en klik. De punten zijn klein: zoom eens in."
+
+dichtheid:
+  waarom:
+    - "Density is het aantal punten per vierkante meter."
+  hoe:
+    - "Zet Density op 1. Er blijven er minder over."
+dichtheid_hint:
+  - "Dubbelklik in het vak Density van de nieuwe node, typ 1 en druk op Enter."
+
+instance:
+  waarom:
+    - "Op elk punt wil je een vorm. Die plaatst Instance on Points. Een instance is een kopie die bijna niets kost, want hij verwijst naar het origineel."
+  hoe:
+    - "Voeg met Shift+A Instance on Points toe en zet hem op de lijn achter de punten. De punten verdwijnen, want er is nog geen vorm om neer te zetten."
+instance_hint:
+  - "De lijn moet van Points naar Points lopen. Sleep hem zelf als de node er niet goed op valt."
+
+kegel:
+  waarom:
+    - "Nu de vorm zelf. Cone maakt een kegel, net als Add, Cone in de viewport, maar dan als node."
+  hoe:
+    - "Voeg met Shift+A Cone toe, onder de andere nodes. Sleep van zijn uitgang Mesh naar de ingang Instance van Instance on Points."
+kegel_hint:
+  - "Mesh is het bovenste bolletje rechts op Cone. Instance is de derde ingang van Instance on Points. Te groot? Bij Instance on Points staat ook een Scale."
+
+samen:
+  waarom:
+    - "De kegels staan er, maar de grond is weg. Join Geometry voegt twee stromen samen."
+  hoe:
+    - "Voeg met Shift+A Join Geometry toe, voor Group Output. Verbind Instances ermee, en ook de lijn uit Group Input."
+samen_hint:
+  - "Join Geometry heeft één lange ingang waar meer lijnen op passen. Sleep van Geometry op Group Input ernaartoe, en van Instances ook. Dan van Join Geometry naar Group Output."
+
+eigen:
+  waarom:
+    - "In plaats van een kegel kun je elk object uit je scene neerzetten. Dat doet Object Info."
+  hoe:
+    - "Voeg met Shift+A Object Info toe en kies bij Object de steen, Steen. Vink As Instance aan. Sleep van Geometry naar de ingang Instance."
+eigen_hint:
+  - "De nieuwe lijn vervangt die van de kegel. Het vak Object staat in de node; klik erop en kies Steen."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Strooi stenen over de grond, en houd de grond erbij."
+  hoe:
+    - "De grond is weer leeg. Maak het hele schema zelf: Distribute Points on Faces, Instance on Points met Object Info en Steen, en Join Geometry. Maak de stenen kleiner met Scale in Instance on Points."
+eindopdracht_hint:
+  - "Add Modifier, Geometry Nodes, New. Group Input naar Distribute Points on Faces, naar Instance on Points, naar Join Geometry, naar Group Output. Group Input ook naar Join Geometry. Density op 1, Scale op 0.3."
+
+terugblik:
+  waarom:
+    - "Prachtig! Met een paar nodes heb je een heel veld gemaakt."
+    - "Distribute Points on Faces strooit punten, Instance on Points zet er een vorm op, en Join Geometry houdt de grond erbij. Een instance kost bijna niets, en dat maakt grote scenes mogelijk."
+  hoe:
+    - "Klik op Verder."

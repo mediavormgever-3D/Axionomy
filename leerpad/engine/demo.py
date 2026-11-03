@@ -227,6 +227,22 @@ class Demo:
             boom.links.new(verloop.outputs["Color"], bsdf.inputs["Base Color"])
         self._actie(begin, 0.01, zet)
 
+    def relief(self, naam, begin, schaal=12.0, sterkte=0.6):
+        """Op tijdstip `begin` ruis op de Normal van het materiaal: hetzelfde model, ander licht."""
+        def zet(_f):
+            obj = self._obj(naam)
+            mat = obj.active_material if obj is not None else None
+            if mat is None or mat.node_tree.nodes.get("Demo-bump") is not None:
+                return
+            nodes, lijnen = mat.node_tree.nodes, mat.node_tree.links
+            ruis, bump = nodes.new("ShaderNodeTexNoise"), nodes.new("ShaderNodeBump")
+            bump.name = "Demo-bump"
+            ruis.inputs["Scale"].default_value = schaal
+            bump.inputs["Strength"].default_value = sterkte
+            lijnen.new(ruis.outputs["Factor"], bump.inputs["Height"])
+            lijnen.new(bump.outputs["Normal"], self._bsdf(naam).inputs["Normal"])
+        self._actie(begin, 0.01, zet)
+
     def weergave(self, begin, soort):
         """Viewport Shading, bijv. MATERIAL: in Solid zijn materialen niet te zien. Na de demo terug."""
         def zet(_f):

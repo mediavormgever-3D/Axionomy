@@ -1,0 +1,95 @@
+id: h51-instances
+nummer: 51
+titel: Instances
+leerdoel: Je kunt met Geometry Nodes punten over een oppervlak verdelen en op elk punt een kopie van een vorm zetten (een instance). Zo maak je in een paar nodes een heel bos.
+vereist: [h50-geometry-nodes]
+demo: demo.py
+uit: [editor.shader, editor.uv, editor.graph, editor.timeline]
+beginscene:
+  - {soort: plank, naam: Ground, afmeting: [10, 10, 0.1], plek: [0, 0, -0.05]}
+  - {soort: bol, naam: Steen, plek: [7, 0, 0.5], schaal: [0.5, 0.5, 0.5]}
+
+stappen:
+  - id: modifier
+    tekst: modifier
+    vereist_scene: {bestaat: {object: Ground}}
+    klaar_als: {modifier_eigenschap: {object: Ground, soort: NODES, pad: node_group.name}}
+    hint: {na_seconden: 45, tekst: modifier_hint}
+
+  - id: punten
+    tekst: punten
+    nieuw: menu.geo_punten
+    vereist_scene: {bestaat: {object: Ground}}
+    klaar_als:
+      alle:
+        - {node_verbonden: {object: Ground, van: NodeGroupInput, naar: GeometryNodeDistributePointsOnFaces, boom: geometrie}}
+        - {node_verbonden: {object: Ground, van: GeometryNodeDistributePointsOnFaces, naar: NodeGroupOutput, boom: geometrie}}
+    hint: {na_seconden: 45, tekst: punten_hint}
+
+  - id: dichtheid
+    tekst: dichtheid
+    vereist_scene: {bestaat: {object: Ground}}
+    klaar_als: {node_invoer: {object: Ground, boom: geometrie, node: GeometryNodeDistributePointsOnFaces, invoer: Density, kleiner_dan: 5}}
+    hint: {na_seconden: 45, tekst: dichtheid_hint}
+
+  - id: instance
+    tekst: instance
+    nieuw: menu.geo_instance
+    vereist_scene: {bestaat: {object: Ground}}
+    klaar_als:
+      alle:
+        - {node_verbonden: {object: Ground, van: GeometryNodeDistributePointsOnFaces, naar: GeometryNodeInstanceOnPoints, boom: geometrie, invoer: Points}}
+        - {node_verbonden: {object: Ground, van: GeometryNodeInstanceOnPoints, naar: NodeGroupOutput, boom: geometrie}}
+    hint: {na_seconden: 45, tekst: instance_hint}
+
+  - id: kegel
+    tekst: kegel
+    nieuw: menu.geo_kegel
+    vereist_scene: {bestaat: {object: Ground}}
+    klaar_als:
+      alle:
+        - {node_verbonden: {object: Ground, van: GeometryNodeMeshCone, naar: GeometryNodeInstanceOnPoints, boom: geometrie, invoer: Instance}}
+        - {instances: {object: Ground, minimaal: 10}}
+    hint: {na_seconden: 60, tekst: kegel_hint}
+
+  - id: samen
+    tekst: samen
+    nieuw: menu.geo_join
+    vereist_scene: {bestaat: {object: Ground}}
+    klaar_als:
+      alle:
+        - {node_verbonden: {object: Ground, van: GeometryNodeInstanceOnPoints, naar: GeometryNodeJoinGeometry, boom: geometrie}}
+        - {node_verbonden: {object: Ground, van: NodeGroupInput, naar: GeometryNodeJoinGeometry, boom: geometrie}}
+        - {node_verbonden: {object: Ground, van: GeometryNodeJoinGeometry, naar: NodeGroupOutput, boom: geometrie}}
+    hint: {na_seconden: 60, tekst: samen_hint}
+
+  - id: eigen
+    tekst: eigen
+    nieuw: menu.geo_objectinfo
+    vereist_scene: {bestaat: {object: Ground}}
+    klaar_als: {node_verbonden: {object: Ground, van: GeometryNodeObjectInfo, naar: GeometryNodeInstanceOnPoints, boom: geometrie, invoer: Instance}}
+    hint: {na_seconden: 60, tekst: eigen_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    nieuwe_scene: true
+    beginbeeld: true
+    vereist_scene: {bestaat: {object: Ground}}
+    klaar_als:
+      alle:
+        - {node_verbonden: {object: Ground, van: GeometryNodeJoinGeometry, naar: NodeGroupOutput, boom: geometrie}}
+        - {node_verbonden: {object: Ground, van: NodeGroupInput, naar: GeometryNodeJoinGeometry, boom: geometrie}}
+        - {node_verbonden: {object: Ground, van: GeometryNodeObjectInfo, naar: GeometryNodeInstanceOnPoints, boom: geometrie, invoer: Instance}}
+        - {node_invoer: {object: Ground, boom: geometrie, node: GeometryNodeInstanceOnPoints, invoer: Scale, niet: [1, 1, 1]}}
+        - {instances: {object: Ground, minimaal: 20}}
+    hint: {na_seconden: 150, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: Geometry Nodes (H50)", hoofdstuk: h50-geometry-nodes, stap: transform}
+    verdieping:
+      - {titel: "Blender Manual: Instances", url: "https://docs.blender.org/manual/en/5.2/modeling/geometry_nodes/instances.html"}
