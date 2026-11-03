@@ -169,3 +169,7 @@ Scenariotest H57–H60 64/64, headless groen, validator in orde: 60 hoofdstukken
 Niet gemeten: of klikken in het menu Export en dan in het export-venster goed gaat. Het menu en de operators zijn apart getest, maar gesimuleerde klikken in een bestandsvenster worden geen dubbelklik. [Waarschijnlijk dat het werkt; staat op de speel-checklist.]
 
 Zo is de hele reeks nu gebouwd. Wat overblijft: een speelronde door een mens, de stem, en macOS.
+
+## 13. Regressie op zip 1.0.0
+
+Alle scenariotests vanuit de uitgepakte zip: H01–H02 86, H03–H05 36, H06–H10 47, H11–H13 34, H14–H18 39, H19–H23 35, H24–H28 42, H29–H33 66, H34–H37 43, H38–H44 67, H45–H49 68, H50–H52 44, creatieve opdracht 211, H53–H56 53, H57–H60 64, Springen 35, Taal 46 + 8 + 9. Totaal **1033/1033** [Zeker].

@@ -11,6 +11,16 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Versies
 - Creatieve opdrachten voor H57 tot en met H60. Alle tips nagelopen tegen wat de student in dat hoofdstuk al kent; onder meer H17 (een kubus heeft maar één vlak aan de onderkant), H18 (Alt-klik komt pas in H36), H21 (geen Overlays-menu), H34 en H35 (geen Shader Editor) en H56.
 - `tools/feedback`: testset, meetscripts en trainscripts (D-72). `docs/06-creatieve-opdracht.md` beschrijft de opzet. Scenariotest `gui_creatief.py`.
 
+## [1.0.0] – 3-11-2026 – Alle 60 hoofdstukken
+
+### Toegevoegd
+- Studentenhandleiding (NL en EN), docentenhandleiding, testprotocol voor studentlaptops en een tweetalige LEESMIJ in de zip (`docs/07`, `08`, `09`).
+- `tools/zip/maak_zip.py --schoon`: de zip uit de laatste commit, zodat onaf werk uit de werkmap niet meegaat. `tools/zip/publiceer_release.ps1`: de zip als bijlage bij een GitHub Release.
+- Volledige regressie vanuit de uitgepakte zip: 19 runs, **1033 controles, 0 fouten** [Zeker]. Zip: `Blenama4D-1.0.0.zip`, 414 MB, gebouwd uit commit ad87654, met H01–H60, zonder AI-pakket en zonder verdieping (D-74).
+
+### Nog niet
+Gesproken uitleg, een speelronde met studenten, snelheid op studentlaptops, een echte microfoon op de inspreeksite, macOS.
+
 ## [0.6.0] – 3-11-2026 – Blok G: alle 60 hoofdstukken
 
 ### Toegevoegd
