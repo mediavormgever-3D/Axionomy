@@ -317,3 +317,15 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 **Status:** Genomen
 **Keuze:** Na elke keer dat de motor de scene opnieuw opbouwt (nieuw hoofdstuk, einde demo, verse scene, vrij spelen) volgen een undo-stap én meteen een tekenronde van het venster (`scene.na_opbouw`).
 **Reden:** De Outliner bouwt zijn regels pas opnieuw op als hij tekent. Een klik in de Outliner tussen het weggooien van de objecten en de volgende tekenronde liet Blender crashen: de regel wees nog naar het weggegooide object [Zeker, gemeten: EXCEPTION_ACCESS_VIOLATION in `BKE_scene_object_base_flag_sync_from_base`, via `outliner.item_activate`]. De test klikte snel genoeg om dat te raken; een student kan het raken door precies bij het einde van een demo in de Outliner te klikken.
+
+### D-60 Eigen stem: Kevin spreekt in via een lokale website
+**Status:** Genomen door Kevin (3-11-2026). Dit is de stemkeuze uit D-28; de TTS-pipeline in `tools/stem` is niet meer nodig voor het eindproduct, maar blijft staan.
+**Keuze:** `tools\inspreken\Inspreken.bat` start een website op deze pc. Die toont alle zinnen uit de lessen; **Spatie** neemt op, **Enter** stopt en gaat door. Elke opname wordt meteen schoongemaakt (toetsklik en stilte eraf, even hard als de rest), als Ogg Opus in `lessen/<hoofdstuk>/audio/` gezet en in `index.json` geregistreerd, zodat de lesmotor hem bij de volgende start afspeelt. Voor iemand anders maakt de site een los HTML-bestand met de zinnen van een paar hoofdstukken; die spreekt in en stuurt een zip terug, die Kevin op de site toevoegt.
+**Waarom lokaal:** gehoste pagina's mogen in deze omgeving de microfoon niet gebruiken, en audio is daar geen toegestane upload [Zeker, de lijst met mogelijkheden gelezen]. Lokaal is er ook geen account of limiet nodig, en stemopnames gaan de deur niet uit. Geen installatie: de server draait in Blenders eigen Python, die ook Opus kan maken.
+**Hoe het blijft kloppen:** een zin is herkenbaar aan de hash van zijn tekst. Verandert een tekst, dan staat de zin weer open en verdwijnt de oude opname uit de les (de ruwe opname blijft bewaard in `tools/inspreken/opnames/`, buiten git). Dezelfde zin in meer hoofdstukken hoeft maar één keer. Nieuwe hoofdstukken verschijnen vanzelf op de site.
+
+### D-61 Knop Hoofdstukken: springen geeft precies de interface van dat hoofdstuk
+**Status:** Genomen (op verzoek van Kevin)
+**Keuze:** In de leerpadbalk staat de knop *Hoofdstukken*: alle hoofdstukken per leerfase, altijd beschikbaar. Springen zet de interface op wat een student daar hoort te kennen, vooruit én terug. Afgeronde hoofdstukken blijven afgerond; een sprong rondt niets af. *Vorig hoofdstuk* en *Herhaling* werken als voorheen (wat je al kon, blijft open).
+**Reden:** Vooruit zonder de eerdere knoppen loopt vast (bijv. H20 zonder Edit Mode). Terug met alles open laat niet zien wat een student daar ziet, en dat is juist waarvoor Kevin de knop wil.
+**Open vraag voor Kevin:** de knop staat er nu ook voor studenten. Die kunnen dus hoofdstukken overslaan. Wil je dat niet, dan is een docentenversie een kleine aanpassing.

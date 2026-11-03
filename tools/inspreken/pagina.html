@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blenama4D inspreken</title>
+<style>
+/* Opnamecabine: Blender-grijs met zijn eigen oranje; rood betekent alleen "de opname loopt". */
+:root {
+  --bg: #1d1e20; --paneel: #26282b; --lijn: #3a3d41; --tekst: #eceae6; --zacht: #a3a5a8;
+  --accent: #e8913a; --opname: #e5484d; --goed: #5fb37a; --let-op: #e0b03a;
+  --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --groot: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--tekst); font: 15px/1.45 var(--sans); }
+#app { display: grid; grid-template-columns: 300px minmax(0, 1fr); height: 100%; }
+aside { background: var(--paneel); border-right: 1px solid var(--lijn); display: flex; flex-direction: column; min-height: 0; }
+.kop { padding: 16px 16px 12px; border-bottom: 1px solid var(--lijn); display: grid; gap: 10px; }
+.kop h1 { margin: 0; font: 600 17px var(--groot); }
+.totaal { display: flex; justify-content: space-between; gap: 8px; color: var(--zacht); font-size: 13px; font-variant-numeric: tabular-nums; }
+.balk { height: 4px; background: var(--lijn); border-radius: 2px; overflow: hidden; }
+.balk i { display: block; height: 100%; background: var(--accent); width: 0; }
+.veld { display: grid; gap: 3px; font-size: 12.5px; color: var(--zacht); }
+input[type=text], select { width: 100%; background: var(--bg); color: var(--tekst); border: 1px solid var(--lijn); border-radius: 5px; padding: 6px 8px; font: inherit; font-size: 14px; }
+#lijst { overflow-y: auto; flex: 1; min-height: 0; padding: 6px; }
+.hst { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; width: 100%; text-align: left; background: none; border: 0; color: inherit; font: inherit; padding: 7px 10px; border-radius: 5px; cursor: pointer; }
+.hst:hover { background: #303337; }
+.hst.actief { background: #3a3d41; }
+.hst small { color: var(--zacht); font-variant-numeric: tabular-nums; }
+.hst.af small { color: var(--goed); }
+.hst .balk { grid-column: 1 / -1; height: 2px; }
+.alle { font-weight: 600; }
+.onder { border-top: 1px solid var(--lijn); padding: 10px 16px 14px; display: grid; gap: 8px; font-size: 13.5px; }
+details summary { cursor: pointer; color: var(--zacht); }
+details[open] summary { color: var(--tekst); margin-bottom: 6px; }
+details p { margin: 0 0 6px; color: var(--zacht); font-size: 13px; }
+.rij { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.rij select { width: auto; }
+
+main { display: grid; grid-template-rows: auto 1fr auto; min-height: 0; min-width: 0; }
+#melding { padding: 8px 28px; background: #3a2f1a; color: var(--let-op); }
+#context { padding: 18px 40px 0; color: var(--accent); font-size: 14px; font-weight: 600; }
+#context span { color: var(--zacht); font-weight: 400; }
+#tekstvak { display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 12px 40px; min-height: 0; overflow-y: auto; }
+#tekstvak p { margin: 0; max-width: 62ch; }
+.buur { color: var(--zacht); font-size: 16px; }
+#huidig { font: 500 clamp(26px, 3.1vw, 40px)/1.28 var(--groot); max-width: 34ch !important; text-wrap: pretty; }
+#huidig.klaar { color: var(--goed); }
+
+#paneel { border-top: 1px solid var(--lijn); background: var(--paneel); padding: 14px 40px 12px; display: grid; gap: 10px; }
+.knoppen { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+#opname { width: 148px; height: 48px; border-radius: 24px; border: 2px solid var(--opname); background: none; color: var(--tekst); font: 600 15px var(--sans); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 9px; }
+#opname::before { content: ""; width: 13px; height: 13px; border-radius: 50%; background: var(--opname); }
+#opname.loopt { background: var(--opname); color: #fff; }
+#opname.loopt::before { background: #fff; border-radius: 2px; }
+#opname:disabled { opacity: .55; cursor: default; }
+button.knop { background: #3a3d41; color: var(--tekst); border: 0; border-radius: 5px; padding: 8px 12px; font: inherit; cursor: pointer; }
+button.knop:hover:not(:disabled) { background: #474b50; }
+button.knop:disabled { opacity: .45; cursor: default; }
+button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+#tijd { font-variant-numeric: tabular-nums; min-width: 3.2em; color: var(--zacht); }
+#meter { flex: 1 1 160px; min-width: 120px; height: 10px; background: var(--bg); border-radius: 5px; overflow: hidden; }
+#meter i { display: block; height: 100%; width: 0; background: var(--goed); }
+#meter i.hard { background: var(--opname); }
+#golf { width: 100%; height: 52px; display: block; background: var(--bg); border-radius: 5px; }
+#status { min-height: 1.45em; }
+#status.goed { color: var(--goed); }
+#status.fout { color: var(--let-op); }
+.toetsen { color: var(--zacht); font-size: 12.5px; }
+kbd { font: 12px var(--sans); background: var(--bg); border: 1px solid var(--lijn); border-radius: 3px; padding: 0 5px; color: var(--tekst); }
+a { color: var(--accent); }
+@media (max-width: 800px) {
+  #app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; height: auto; min-height: 100%; }
+  aside { border-right: 0; border-bottom: 1px solid var(--lijn); }
+  #lijst { max-height: 200px; }
+  #context, #tekstvak, #paneel { padding-left: 16px; padding-right: 16px; }
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside>
+    <div class="kop">
+      <h1>Blenama4D inspreken</h1>
+      <div class="totaal"><span id="totaal">Laden…</span><span id="rest"></span></div>
+      <div class="balk"><i id="totaalbalk"></i></div>
+      <label class="veld">Wie spreekt er in?<input id="spreker" type="text" autocomplete="name" placeholder="Je naam"></label>
+      <label class="veld">Microfoon<select id="microfoon"><option value="">Standaardmicrofoon</option></select></label>
+    </div>
+    <div id="lijst"></div>
+    <div class="onder">
+      <details id="meeneem-paneel">
+        <summary>Iemand anders laten inspreken</summary>
+        <p>Maak een los bestand met de zinnen van een paar hoofdstukken. Stuur het op; de ander opent het in Chrome of Edge, spreekt in en stuurt een zip terug.</p>
+        <div class="rij"><select id="van" aria-label="Van hoofdstuk"></select> t/m <select id="tot" aria-label="Tot en met hoofdstuk"></select> <button class="knop" id="maak-meeneem">Maak bestand</button></div>
+        <p style="margin-top:10px">Zip teruggekregen? Voeg hem hier toe; alles komt vanzelf op de juiste plek.</p>
+        <input id="zip" type="file" accept=".zip" aria-label="Zip met opnames">
+      </details>
+      <div id="bewaar-paneel" hidden>
+        <p style="margin:0 0 6px;color:var(--zacht)">Klaar? Sla je opnames op als één zip en stuur die terug. Tussendoor stoppen mag: je opnames blijven in deze browser staan.</p>
+        <button class="knop" id="bewaar">Opnames opslaan als zip</button>
+      </div>
+      <details>
+        <summary>Tips voor een goede opname</summary>
+        <p>Zit in een stille kamer met zachte spullen (geen kale wanden). Praat op een vaste afstand, een hand breed van de microfoon, en net naast de microfoon in plaats van er recht in.</p>
+        <p>Vertel het alsof je naast iemand zit die dit voor het eerst doet. Rustig tempo; de stilte voor en na de zin haalt de site er zelf af.</p>
+        <p>Engelse Blender-woorden zeg je gewoon Engels. Ctrl zeg je als "control", Shift+A als "shift A", en een getal als 0,1 als "nul komma één".</p>
+        <label class="rij"><input id="ruis" type="checkbox"> Ruisonderdrukking van de browser (alleen bij veel achtergrondgeluid)</label>
+      </details>
+    </div>
+  </aside>
+  <main>
+    <div id="boven">
+      <div id="melding" hidden></div>
+      <div id="context"></div>
+    </div>
+    <div id="tekstvak">
+      <p class="buur" id="vorige"></p>
+      <p id="huidig"></p>
+      <p class="buur" id="volgende"></p>
+    </div>
+    <div id="paneel">
+      <canvas id="golf" height="104" aria-label="Golfvorm van de opname"></canvas>
+      <div class="knoppen">
+        <button id="opname">Opnemen</button>
+        <span id="tijd">0:00</span>
+        <div id="meter" role="img" aria-label="Geluidsniveau"><i></i></div>
+        <button class="knop" id="luister" disabled>Luisteren</button>
+        <button class="knop" id="terug" aria-label="Vorige zin">←</button>
+        <button class="knop" id="verder">Volgende zin →</button>
+      </div>
+      <div id="status" role="status"></div>
+      <div class="toetsen"><kbd>Spatie</kbd> opnemen en stoppen · <kbd>Enter</kbd> stoppen en door (of: volgende open zin) · <kbd>P</kbd> luisteren · <kbd>←</kbd> <kbd>→</kbd> andere zin · <kbd>Esc</kbd> opname weggooien</div>
+    </div>
+  </main>
+</div>
+<audio id="speler" hidden></audio>
+<script id="meeneem-data" type="application/json"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const ingebed = (() => { const t = $("meeneem-data").textContent.trim(); return t ? JSON.parse(t) : null; })();
+const MEENEEM = ingebed !== null;
+const WAARSCHUWING = {
+  te_hard: "Te hard: de opname is vervormd. Ga iets verder van de microfoon af en neem opnieuw op.",
+  te_zacht: "Erg zacht. Ga dichter bij de microfoon of zet hem harder, en neem opnieuw op.",
+  te_kort: "Dit is veel korter dan de zin lang is. Is de hele zin erop gekomen? Luister even terug.",
+  te_lang: "Dit is veel langer dan verwacht. Luister even terug.",
+  geen_stem: "Geen stem gehoord. Staat de goede microfoon aan? De meter hierboven hoort mee te bewegen als je praat.",
+};
+const S = { data: null, zinnen: new Map(), hoofdstuk: null, lijst: [], i: 0, stream: null, rec: null, stukken: [], door: false, weg: false,
+            ctx: null, meter: null, start: 0, bezig: false, klik: null };
+
+const opslag = {
+  lees(k, a) { try { return localStorage.getItem(k) ?? a; } catch { return a; } },
+  schrijf(k, w) { try { localStorage.setItem(k, w); } catch { /* alleen gemak */ } },
+};
+
+/* --- Meeneembestand: opnames blijven in de browser staan tot ze als zip worden opgeslagen --- */
+const lokaal = {
+  db: null,
+  open() {
+    return new Promise((ok, nee) => {
+      const v = indexedDB.open("blenama4d-inspreken", 1);
+      v.onupgradeneeded = () => v.result.createObjectStore("opnames");
+      v.onsuccess = () => { this.db = v.result; ok(); };
+      v.onerror = () => nee(v.error);
+    });
+  },
+  _doe(soort, f) {
+    return new Promise((ok, nee) => {
+      const t = this.db.transaction("opnames", soort);
+      const v = f(t.objectStore("opnames"));
+      t.oncomplete = () => ok(v.result);
+      t.onerror = () => nee(t.error);
+    });
+  },
+  zet(s, blob) { return this._doe("readwrite", o => o.put(blob, s)); },
+  haal(s) { return this._doe("readonly", o => o.get(s)); },
+  sleutels() { return this._doe("readonly", o => o.getAllKeys()); },
+};
+
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(b) { let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+
+/* Een zip zonder compressie (opus is al klein): genoeg, en geen bibliotheek nodig. */
+async function maakZip(bestanden) {
+  const delen = [], centraal = []; let plek = 0;
+  const kop = n => new DataView(new ArrayBuffer(n));
+  for (const { naam, data } of bestanden) {
+    const nb = new TextEncoder().encode(naam), crc = crc32(data);
+    const h = kop(30);
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint32(14, crc, true);
+    h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, nb.length, true);
+    delen.push(h.buffer, nb, data);
+    const c = kop(46);
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint32(16, crc, true);
+    c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, nb.length, true); c.setUint32(42, plek, true);
+    centraal.push(c.buffer, nb);
+    plek += 30 + nb.length + data.length;
+  }
+  const grootte = centraal.reduce((s, d) => s + d.byteLength, 0);
+  const e = kop(22);
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, bestanden.length, true); e.setUint16(10, bestanden.length, true);
+  e.setUint32(12, grootte, true); e.setUint32(16, plek, true);
+  return new Blob([...delen, ...centraal, e.buffer], { type: "application/zip" });
+}
+
+function extensie(soort) { return soort.includes("ogg") ? ".ogg" : soort.includes("mp4") ? ".m4a" : soort.includes("wav") ? ".wav" : ".webm"; }
+
+async function bewaarZip() {
+  const sleutels = await lokaal.sleutels();
+  if (!sleutels.length) return status("Er zijn nog geen opnames om op te slaan.", "fout");
+  const bestanden = [{ naam: "meta.json", data: new TextEncoder().encode(JSON.stringify({ spreker: $("spreker").value.trim(), gemaakt: new Date().toISOString(), aantal: sleutels.length })) }];
+  for (const s of sleutels) {
+    const blob = await lokaal.haal(s);
+    bestanden.push({ naam: s + extensie(blob.type), data: new Uint8Array(await blob.arrayBuffer()) });
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(await maakZip(bestanden));
+  a.download = `Blenama4D-opnames-${($("spreker").value.trim() || "spreker").replace(/[^\w-]+/g, "_")}.zip`;
+  a.click();
+  status(`${sleutels.length} opnames opgeslagen in ${a.download}. Stuur dat bestand terug.`, "goed");
+}
+
+/* --- gegevens en overzicht ----------------------------------------------------------------- */
+async function laad() {
+  if (MEENEEM) {
+    S.data = ingebed;
+    await lokaal.open();
+    for (const s of await lokaal.sleutels()) { const z = S.data.zinnen.find(x => x.sleutel === s); if (z) z.klaar = true; }
+  } else {
+    const a = await fetch("/api/zinnen");
+    if (!a.ok) throw new Error("De server gaf geen zinnen terug.");
+    S.data = await a.json();
+  }
+  S.zinnen = new Map(S.data.zinnen.map(z => [z.sleutel, z]));
+  vulLijst(); kiesHoofdstuk(null); tekenKeuzes();
+}
+
+function tekenKeuzes() {
+  if (MEENEEM) return;
+  for (const id of ["van", "tot"]) {
+    $(id).innerHTML = "";
+    for (const h of S.data.hoofdstukken) $(id).add(new Option(`H${String(h.nummer).padStart(2, "0")}`, h.nummer));
+  }
+  $("tot").selectedIndex = $("tot").options.length - 1;
+}
+
+function tel(sleutels) { return sleutels.filter(s => S.zinnen.get(s).klaar).length; }
+
+function vulLijst() {
+  const alle = S.data.zinnen.map(z => z.sleutel);
+  const lijst = $("lijst"); lijst.innerHTML = "";
+  const rij = (id, label, sleutels, extra) => {
+    const b = document.createElement("button"), n = tel(sleutels);
+    b.className = "hst" + extra + (S.hoofdstuk === id ? " actief" : "") + (n === sleutels.length && sleutels.length ? " af" : "");
+    b.innerHTML = `<span></span><small>${n}/${sleutels.length}</small><div class="balk"><i style="width:${sleutels.length ? 100 * n / sleutels.length : 0}%"></i></div>`;
+    b.firstChild.textContent = label;
+    b.onclick = () => { kiesHoofdstuk(id); b.blur(); };
+    lijst.append(b);
+  };
+  rij(null, "Alle zinnen", alle, " alle");
+  for (const h of S.data.hoofdstukken) rij(h.id, `H${String(h.nummer).padStart(2, "0")} ${h.titel}`, h.zinnen, "");
+  const n = tel(alle), open = S.data.zinnen.filter(z => !z.klaar);
+  const woorden = open.reduce((s, z) => s + z.tekst.split(/\s+/).length, 0);
+  $("totaal").textContent = `${n} van ${alle.length} zinnen`;
+  $("rest").textContent = open.length ? `nog ± ${Math.ceil(woorden / 2.6 / 60)} min spreektijd` : "alles ingesproken";
+  $("totaalbalk").style.width = `${alle.length ? 100 * n / alle.length : 0}%`;
+}
+
+function kiesHoofdstuk(id) {
+  S.hoofdstuk = id;
+  S.lijst = id ? S.data.hoofdstukken.find(h => h.id === id).zinnen : S.data.zinnen.map(z => z.sleutel);
+  const open = S.lijst.findIndex(s => !S.zinnen.get(s).klaar);
+  S.i = open >= 0 ? open : 0;
+  vulLijst(); toon();
+}
+
+function plek(z) { return z.plekken.find(p => p.les === S.hoofdstuk) || z.plekken[0]; }
+
+function toon() {
+  const s = S.lijst[S.i];
+  if (!s) { $("huidig").textContent = "Geen zinnen in dit hoofdstuk."; return; }
+  const z = S.zinnen.get(s), p = plek(z);
+  const ook = z.plekken.filter(q => q !== p).map(q => `H${String(q.nummer).padStart(2, "0")}`);
+  $("context").innerHTML = "";
+  $("context").append(`H${String(p.nummer).padStart(2, "0")} ${p.titel}`);
+  const uitleg = document.createElement("span");
+  uitleg.textContent = `  ·  ${p.stap ? `stap ${p.stap}  ·  ` : ""}${p.rol}${ook.length ? `  ·  komt ook voor in ${[...new Set(ook)].slice(0, 6).join(", ")}${ook.length > 6 ? " en verder" : ""}` : ""}`;
+  $("context").append(uitleg);
+  $("vorige").textContent = z.vorige || "";
+  $("volgende").textContent = z.volgende || "";
+  $("huidig").textContent = z.tekst;
+  $("huidig").classList.toggle("klaar", !!z.klaar);
+  $("luister").disabled = !z.klaar;
+  if (z.klaar) {
+    const stukken = [];
+    if (z.spreker) stukken.push(`Ingesproken door ${z.spreker}`);
+    if (z.duur) stukken.push(`${String(z.duur).replace(".", ",")} s`);
+    const w = (z.waarschuwingen || []).map(c => WAARSCHUWING[c]).filter(Boolean);
+    if (w.length) status(w.join(" "), "fout"); else status(stukken.join(", ") || "Ingesproken.", "goed");
+    tekenGolf(s);
+  } else { status(""); wisGolf(); }
+}
+
+function status(tekst, soort) { $("status").textContent = tekst; $("status").className = soort || ""; }
+
+/* --- golfvorm ------------------------------------------------------------------------------- */
+function wisGolf() { const c = $("golf"); c.width = c.clientWidth * 2 || 800; c.getContext("2d").clearRect(0, 0, c.width, c.height); }
+
+async function audioVan(s) {
+  if (MEENEEM) return await lokaal.haal(s);
+  const a = await fetch(`/audio/${s}.ogg`);
+  return a.ok ? await a.blob() : null;
+}
+
+async function tekenGolf(s) {
+  wisGolf();
+  try {
+    const blob = await audioVan(s);
+    if (!blob || S.lijst[S.i] !== s) return;
+    const ctx = S.ctx || (S.ctx = new AudioContext());
+    const b = await ctx.decodeAudioData(await blob.arrayBuffer());
+    if (S.lijst[S.i] !== s) return;
+    const d = b.getChannelData(0), c = $("golf"), g = c.getContext("2d"), m = c.height / 2;
+    const stap = Math.max(1, Math.floor(d.length / c.width));
+    g.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--accent");
+    for (let x = 0; x < c.width; x++) {
+      let p = 0;
+      for (let i = x * stap, e = Math.min(d.length, i + stap); i < e; i += 8) p = Math.max(p, Math.abs(d[i]));
+      const h = Math.max(1, p * m);
+      g.fillRect(x, m - h, 1, h * 2);
+    }
+  } catch { /* zonder golfvorm kan het ook */ }
+}
+
+/* --- microfoon en meter --------------------------------------------------------------------- */
+async function openMicrofoon() {
+  if (S.stream) return true;
+  if (!navigator.mediaDevices?.getUserMedia) {
+    status("Deze browser geeft geen toegang tot de microfoon. Gebruik Chrome of Edge.", "fout");
+    return false;
+  }
+  const ruis = $("ruis").checked, gekozen = $("microfoon").value;
+  try {
+    S.stream = await navigator.mediaDevices.getUserMedia({ audio: {
+      deviceId: gekozen ? { exact: gekozen } : undefined, channelCount: 1,
+      echoCancellation: false, autoGainControl: false, noiseSuppression: ruis } });
+  } catch (fout) {
+    status(fout.name === "NotAllowedError"
+      ? "De browser mag de microfoon niet gebruiken. Klik op het slotje links van het adres en sta de microfoon toe."
+      : `De microfoon doet het niet: ${fout.message}`, "fout");
+    return false;
+  }
+  await vulMicrofoons();
+  const ctx = S.ctx || (S.ctx = new AudioContext());
+  if (ctx.state === "suspended") await ctx.resume();
+  const a = ctx.createAnalyser(); a.fftSize = 2048;
+  ctx.createMediaStreamSource(S.stream).connect(a);
+  S.meter = a;
+  const d = new Float32Array(a.fftSize), i = $("meter").firstElementChild;
+  const teken = () => {
+    if (S.meter !== a) return;
+    a.getFloatTimeDomainData(d);
+    let p = 0; for (const v of d) p = Math.max(p, Math.abs(v));
+    i.style.width = `${Math.min(100, Math.max(0, (20 * Math.log10(p + 1e-6) + 60) / 60 * 100))}%`;
+    i.classList.toggle("hard", p > 0.9);
+    requestAnimationFrame(teken);
+  };
+  teken();
+  return true;
+}
+
+async function vulMicrofoons() {
+  const lijst = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "audioinput");
+  const s = $("microfoon"), nu = s.value;
+  s.innerHTML = '<option value="">Standaardmicrofoon</option>';
+  for (const d of lijst) if (d.deviceId && d.deviceId !== "default") s.add(new Option(d.label || "Microfoon", d.deviceId));
+  s.value = nu;
+}
+
+function sluitMicrofoon() {
+  S.stream?.getTracks().forEach(t => t.stop());
+  S.stream = null; S.meter = null;
+  $("meter").firstElementChild.style.width = "0";
+}
+
+/* --- opnemen -------------------------------------------------------------------------------- */
+function soort() {
+  for (const t of ["audio/webm;codecs=opus", "audio/ogg;codecs=opus", "audio/mp4"]) if (MediaRecorder.isTypeSupported(t)) return t;
+  return "";
+}
+
+async function start() {
+  if (S.bezig || S.rec) return;
+  if (!S.lijst[S.i]) return;
+  if (!$("spreker").value.trim()) { status("Vul eerst links in wie er inspreekt.", "fout"); $("spreker").focus(); return; }
+  S.bezig = true;
+  const ok = await openMicrofoon();
+  S.bezig = false;
+  if (!ok) return;
+  $("speler").pause();
+  S.stukken = []; S.door = false; S.weg = false;
+  const t = soort();
+  S.rec = new MediaRecorder(S.stream, { mimeType: t || undefined, audioBitsPerSecond: 128000 });
+  S.rec.ondataavailable = e => { if (e.data.size) S.stukken.push(e.data); };
+  S.rec.onstop = klaarMetOpnemen;
+  S.rec.start();
+  S.start = performance.now();
+  $("opname").textContent = "Stoppen"; $("opname").classList.add("loopt");
+  status("De opname loopt. Spreek de zin in.");
+  S.klik = setInterval(() => {
+    const s = Math.floor((performance.now() - S.start) / 1000);
+    $("tijd").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  }, 200);
+}
+
+function stop(door) { if (S.rec && S.rec.state === "recording") { S.door = door; S.rec.stop(); } }
+function gooiWeg() { if (S.rec && S.rec.state === "recording") { S.weg = true; S.rec.stop(); } }
+
+async function klaarMetOpnemen() {
+  const rec = S.rec; S.rec = null;
+  clearInterval(S.klik);
+  $("opname").textContent = "Opnemen"; $("opname").classList.remove("loopt");
+  $("tijd").textContent = "0:00";
+  if (S.weg) return status("Opname weggegooid.");
+  const s = S.lijst[S.i], z = S.zinnen.get(s);
+  const blob = new Blob(S.stukken, { type: rec.mimeType || "audio/webm" });
+  S.bezig = true; $("opname").disabled = true;
+  status("Opslaan…");
+  try {
+    const u = await bewaar(z, blob);
+    if (!u.ok) {
+      if (!z.klaar) z.klaar = false;
+      return status(u.fout || (u.waarschuwingen || []).map(c => WAARSCHUWING[c]).join(" ") || "Opslaan lukte niet.", "fout");
+    }
+    z.klaar = true; z.spreker = $("spreker").value.trim(); z.duur = u.duur; z.waarschuwingen = u.waarschuwingen || [];
+    vulLijst();
+    if (S.door && !z.waarschuwingen.length) volgendeOpen(); else toon();
+  } catch (fout) {
+    status(`Opslaan lukte niet: ${fout.message}. Loopt het zwarte venster nog?`, "fout");
+  } finally {
+    S.bezig = false; $("opname").disabled = false;
+  }
+}
+
+async function bewaar(z, blob) {
+  if (MEENEEM) {
+    // Hier is geen server die meeluistert: controleer zelf meteen of er een stem op staat.
+    const ctx = S.ctx || (S.ctx = new AudioContext());
+    const d = (await ctx.decodeAudioData(await blob.arrayBuffer())).getChannelData(0);
+    let piek = 0; for (let i = 0; i < d.length; i += 16) piek = Math.max(piek, Math.abs(d[i]));
+    if (piek < 0.02) return { ok: false, waarschuwingen: ["geen_stem"] };
+    await lokaal.zet(z.sleutel, blob);
+    return { ok: true, duur: Math.round(d.length / ctx.sampleRate * 10) / 10, waarschuwingen: piek > 0.985 ? ["te_hard"] : [] };
+  }
+  const a = await fetch(`/api/opname?sleutel=${z.sleutel}&spreker=${encodeURIComponent($("spreker").value.trim())}`,
+    { method: "POST", headers: { "Content-Type": blob.type.split(";")[0] }, body: blob });
+  return await a.json();
+}
+
+function volgendeOpen() {
+  for (let n = 1; n <= S.lijst.length; n++) {
+    const j = (S.i + n) % S.lijst.length;
+    if (!S.zinnen.get(S.lijst[j]).klaar) { S.i = j; return toon(); }
+  }
+  toon(); status("Alle zinnen hier zijn ingesproken.", "goed");
+}
+function ga(richting) { if (S.rec) return; S.i = Math.max(0, Math.min(S.lijst.length - 1, S.i + richting)); toon(); }
+
+async function luister() {
+  const s = S.lijst[S.i];
+  if (!S.zinnen.get(s)?.klaar || S.rec) return;
+  const blob = await audioVan(s);
+  if (!blob) return;
+  const speler = $("speler");
+  if (speler.src.startsWith("blob:")) URL.revokeObjectURL(speler.src);
+  speler.src = URL.createObjectURL(blob);
+  speler.play();
+}
+
+/* --- bediening ------------------------------------------------------------------------------ */
+$("opname").onclick = e => { e.currentTarget.blur(); S.rec ? stop(false) : start(); };
+$("luister").onclick = e => { e.currentTarget.blur(); luister(); };
+$("verder").onclick = e => { e.currentTarget.blur(); ga(1); };
+$("terug").onclick = e => { e.currentTarget.blur(); ga(-1); };
+document.addEventListener("keydown", e => {
+  if (e.target.closest("input, select, textarea, summary") || e.ctrlKey || e.altKey || e.metaKey || e.repeat) return;
+  if (e.code === "Space") { e.preventDefault(); S.rec ? stop(false) : start(); }
+  else if (e.key === "Enter") { e.preventDefault(); S.rec ? stop(true) : volgendeOpen(); }
+  else if (e.key === "Escape") gooiWeg();
+  else if (e.key === "p" || e.key === "P") luister();
+  else if (e.key === "ArrowRight") { e.preventDefault(); ga(1); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); ga(-1); }
+});
+$("spreker").value = opslag.lees("spreker", "");
+$("spreker").onchange = () => opslag.schrijf("spreker", $("spreker").value.trim());
+$("microfoon").onchange = () => { sluitMicrofoon(); openMicrofoon(); };
+$("ruis").onchange = () => { sluitMicrofoon(); };
+window.addEventListener("beforeunload", e => { if (S.rec) e.preventDefault(); });
+
+if (MEENEEM) {
+  $("meeneem-paneel").hidden = true;
+  $("bewaar-paneel").hidden = false;
+  $("bewaar").onclick = e => { e.currentTarget.blur(); bewaarZip(); };
+  $("melding").hidden = false;
+  $("melding").textContent = "Fijn dat je meehelpt. Vul links je naam in, druk op Spatie, spreek de zin in en druk op Enter voor de volgende.";
+} else {
+  $("maak-meeneem").onclick = e => { e.currentTarget.blur(); location.href = `/meeneem?van=${$("van").value}&tot=${$("tot").value}`; };
+  $("zip").onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    status("Opnames toevoegen… dit kan even duren.");
+    try {
+      const u = await (await fetch("/api/import", { method: "POST", body: f })).json();
+      if (!u.ok) throw new Error(u.fout || "onbekende fout");
+      await laad();
+      status(`${u.toegevoegd} opnames toegevoegd.${u.overgeslagen ? ` ${u.overgeslagen} overgeslagen: die zinnen zijn intussen veranderd.` : ""}${u.problemen.length ? ` Geen stem gehoord in ${u.problemen.length} opnames.` : ""}`, "goed");
+    } catch (fout) { status(`Toevoegen lukte niet: ${fout.message}`, "fout"); }
+    e.target.value = "";
+  };
+}
+laad().catch(fout => { $("huidig").textContent = "De zinnen konden niet geladen worden."; status(fout.message, "fout"); });
+</script>
+</body>
+</html>

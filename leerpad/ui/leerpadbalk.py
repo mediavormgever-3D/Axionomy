@@ -38,6 +38,9 @@ class LEERPAD_HT_balk(bpy.types.Header):
         if les is None:
             return
 
+        sub = layout.row()
+        sub.ui_units_x = 6.5  # anders kapt Blender het label af door het icoon ("Hoofdstukk...")
+        sub.menu("LEERPAD_MT_hoofdstukken", text="Hoofdstukken", icon='COLLAPSEMENU')
         layout.label(text=f"H{les['nummer']:02d} {les['titel']}")
         if m.modus in ("stap", "goed"):
             layout.label(text=f"Stap {m.stap_i + 1} van {len(les['stappen'])}")
@@ -98,6 +101,33 @@ class LEERPAD_MT_terugblik(bpy.types.Menu):
                 op.url = item["url"]
 
 
+class LEERPAD_MT_hoofdstukken(bpy.types.Menu):
+    """Alle hoofdstukken in één beeld, per leerfase in kolommen; op een laptop past één lange lijst niet."""
+    bl_label = "Hoofdstukken"
+    KOLOMMEN = 4
+
+    def draw(self, context):
+        m = _motor()
+        groepen = []
+        for fase in m.leerfasen:
+            lessen = [les for les in m.lessen if fase["van"] <= les["nummer"] <= fase["tot"]]
+            if lessen:
+                groepen.append((fase["naam"], lessen))
+        per_kolom = (sum(len(lessen) + 1 for _, lessen in groepen) + self.KOLOMMEN - 1) // self.KOLOMMEN
+        rij = self.layout.row()
+        kolom, gevuld = rij.column(), 0
+        for naam, lessen in groepen:
+            if gevuld and gevuld + len(lessen) + 1 > per_kolom + 3:  # een leerfase blijft bij elkaar
+                kolom, gevuld = rij.column(), 0
+            kolom.label(text=naam)
+            for les in lessen:
+                status = m.voortgang["hoofdstukken"].get(les["id"], {}).get("status")
+                icoon = 'RADIOBUT_ON' if les is m.les else 'CHECKMARK' if status == "klaar" else 'BLANK1'
+                op = kolom.operator("leerpad.spring_naar", text=f"H{les['nummer']:02d} {les['titel']}", icon=icoon)
+                op.hoofdstuk = les["id"]
+            gevuld += len(lessen) + 1
+
+
 def _knop(idname, label, beschrijving, actie):
     """Maak een eenvoudige operator die alleen een functie van de motor aanroept."""
     def execute(self, context):
@@ -136,6 +166,19 @@ class LEERPAD_OT_ga_naar(bpy.types.Operator):
 
     def execute(self, context):
         _motor().ga_naar(self.hoofdstuk, self.stap or None)
+        ververs()
+        return {'FINISHED'}
+
+
+class LEERPAD_OT_spring_naar(bpy.types.Operator):
+    bl_idname = "leerpad.spring_naar"
+    bl_label = "Ga naar dit hoofdstuk"
+    bl_description = "Ga naar dit hoofdstuk, met precies de knoppen die je daar hoort te kennen. Je voortgang blijft bewaard"
+
+    hoofdstuk: bpy.props.StringProperty()
+
+    def execute(self, context):
+        _motor().spring_naar(self.hoofdstuk)
         ververs()
         return {'FINISHED'}
 
@@ -204,7 +247,8 @@ class LEERPAD_OT_demo_esc(bpy.types.Operator):
         return {'PASS_THROUGH'}
 
 
-_klassen = (LEERPAD_HT_balk, LEERPAD_MT_terugblik, LEERPAD_OT_ga_naar, LEERPAD_OT_voortgangskaart,
+_klassen = (LEERPAD_HT_balk, LEERPAD_MT_terugblik, LEERPAD_MT_hoofdstukken, LEERPAD_OT_ga_naar,
+            LEERPAD_OT_spring_naar, LEERPAD_OT_voortgangskaart,
             LEERPAD_OT_naam, LEERPAD_OT_demo_esc, *_KNOPPEN)
 
 

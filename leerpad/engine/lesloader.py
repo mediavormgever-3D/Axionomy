@@ -20,6 +20,12 @@ def laad_register(map_=LESSENMAP):
     return laad_yaml(map_ / "_ui_register.yaml")
 
 
+def laad_leerfasen(map_=LESSENMAP):
+    """De groepen in het menu Hoofdstukken: [{naam, van, tot}]."""
+    pad = map_ / "_leerfasen.yaml"
+    return laad_yaml(pad) if pad.exists() else []
+
+
 def laad_lessen(map_=LESSENMAP):
     lessen = []
     for d in sorted(p for p in map_.iterdir() if p.is_dir()):

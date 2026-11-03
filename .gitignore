@@ -17,6 +17,7 @@
 /tools/stem/.venv-*/
 /tools/stem/modellen/
 /tools/stem/tmp/
+/tools/inspreken/opnames/
 .env
 *.key
 

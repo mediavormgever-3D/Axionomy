@@ -413,6 +413,63 @@ def whitelist_let_op_modifiers():
 
 
 @test
+def opname_wordt_netjes_gemaakt():
+    import numpy as np
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools" / "inspreken"))
+    import verwerk
+    sr, rng = 48000, np.random.default_rng(1)
+    t = np.arange(sr * 5) / sr
+    x = rng.normal(0, 0.0005, len(t))                      # zachte kamerruis
+    x[:300] += 0.5                                         # de toetsaanslag bij het starten
+    spraak = (t > 1.0) & (t < 3.0)
+    x[spraak] += 0.05 * np.sin(2 * np.pi * 200 * t[spraak])  # 2 s "spraak", vrij zacht
+    u = verwerk.verwerk(x, sr, "Een zin van ongeveer vijf woorden")
+    assert u["audio"] is not None and not u["waarschuwingen"], u["waarschuwingen"]
+    assert 2.2 < u["duur"] < 2.5, u["duur"]                # 2 s plus de marges; stilte en klik zijn weg
+    rms = float(np.sqrt(np.mean(u["audio"] ** 2)))
+    assert abs(20 * np.log10(rms) - verwerk.DOEL_DB) < 1.5, rms   # even hard als de rest
+    assert float(np.max(np.abs(u["audio"]))) <= 10 ** (verwerk.PIEK_DB / 20) + 1e-3
+    # Stilte: geen stem. Te hard: melding. Een lange zin in 2 s: melding.
+    assert verwerk.verwerk(rng.normal(0, 0.0005, sr * 3), sr)["waarschuwingen"] == ["geen_stem"]
+    hard = np.clip(x * 40, -1, 1)
+    assert "te_hard" in verwerk.verwerk(hard, sr)["waarschuwingen"]
+    lang = " ".join(["woord"] * 40)
+    assert "te_kort" in verwerk.verwerk(x, sr, lang)["waarschuwingen"]
+    assert verwerk.verwerk(np.zeros(100), sr)["waarschuwingen"] == ["geen_stem"]
+
+
+@test
+def motor_speelt_een_opname_af():
+    import aud
+    import wave
+    import numpy as np
+    from leerpad.engine import audio
+    with tempfile.TemporaryDirectory() as map_:
+        map_ = Path(map_)
+        (map_ / "audio").mkdir()
+        wav = map_ / "t.wav"
+        t = np.arange(96000) / 48000
+        with wave.open(str(wav), "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(48000)
+            w.writeframes((np.sin(2 * np.pi * 220 * t) * 9000).astype(np.int16).tobytes())
+        aud.Sound(str(wav)).write(str(map_ / "audio" / "a.ogg"), 48000, aud.CHANNELS_MONO, aud.FORMAT_S16,
+                                  aud.CONTAINER_OGG, aud.CODEC_OPUS, 64000, 4096)
+        les = {"_map": map_, "_audio": {"Een zin.": "a.ogg", "Weg.": "bestaat-niet.ogg"}}
+        assert audio.bestand(les, "Een zin.") is not None
+        assert abs(audio.duur(les, "Een zin.") - 2.4) < 0.15, audio.duur(les, "Een zin.")  # 2 s plus 0,4 s rust
+        assert audio.bestand(les, "Weg.") is None and audio.duur(les, "Weg.") == audio.leesduur("Weg.")
+
+
+@test
+def elk_hoofdstuk_hoort_bij_een_leerfase():
+    fasen = lesloader.laad_leerfasen()
+    for les in _echte()[1]:
+        assert any(f["van"] <= les["nummer"] <= f["tot"] for f in fasen), les["id"]
+
+
+@test
 def timers_blijven_aan():
     # Afspelen (TIMER0) en vloeiende beeldovergangen (TIMER1) zijn geen invoer van de student.
     assert sneltoetsen.systeem(_kmi("screen.animation_step", "TIMER0", "ANY", any_=True))

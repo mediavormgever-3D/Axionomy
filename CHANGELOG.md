@@ -4,6 +4,17 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Versies
 
 ## [Onuitgebracht]
 
+## [0.4.1] – 3-11-2026 – Knop Hoofdstukken en eigen stem
+
+### Toegevoegd
+- Knop *Hoofdstukken* in de leerpadbalk: alle hoofdstukken per leerfase, en springen geeft precies de interface van dat hoofdstuk, vooruit en terug (D-61). Scenariotest `gui_spring.py`.
+- Inspreeksite `tools/inspreken` (D-60): alle zinnen uit de lessen, opnemen met Spatie en Enter, automatisch schoonmaken en in de juiste lesmap zetten, meeneembestand en zip voor andere sprekers. Getest met een kunstmatig signaal via de echte `MediaRecorder`; een echte microfoon nog niet.
+- Headless tests voor het schoonmaken van opnames, het afspelen door de motor en de leerfasen (27 tests).
+
+### Gewijzigd
+- De stem is gekozen: Kevin spreekt zelf in (D-60). Hints spelen hun eerste zin af, net als voorheen.
+- Menu-items staan nu altijd in dezelfde volgorde (de volgorde kon per start verschillen).
+
 ## [0.4.0] – 31-10-2026 – Bouwfase 3, blok A: H29–H33
 
 ### Toegevoegd

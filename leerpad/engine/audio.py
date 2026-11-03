@@ -2,8 +2,8 @@
 """Stem afspelen via aud (D-10): één audiobestand per zin.
 
 Het audiobestand bij een zin staat in lessen/<hoofdstuk>/audio/index.json (zin → bestand).
-Dat bestand maakt de stem-pipeline in tools/stem; zolang er geen stem gekozen is (D-28),
-zijn er geen bestanden en toont de motor alleen ondertitels.
+Dat bestand maakt de inspreeksite in tools/inspreken (D-60). Een zin zonder opname toont alleen
+de ondertitel, zo lang als hij duurt om te lezen.
 """
 
 import aud

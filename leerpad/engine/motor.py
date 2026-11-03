@@ -38,6 +38,7 @@ def venster():
 class Motor:
     def __init__(self):
         self.register, self.lessen, self.fouten = {}, [], []
+        self.leerfasen = []
         self.voortgang = voortgang.nieuw()
         self.les_i = 0
         self.stap_i = 0
@@ -70,10 +71,16 @@ class Motor:
         return les["stappen"][self.stap_i] if les and self.stap_i < len(les["stappen"]) else None
 
     def ontgrendeld(self):
-        ids = set(self.voortgang["ontgrendeld"])
+        """In volgorde van ontgrendelen, zodat items in menu's altijd op dezelfde plek staan."""
+        ids = list(self.voortgang["ontgrendeld"])
         if self.modus in ("stap", "goed") and self.stap and self.stap.get("nieuw"):
-            ids.add(self.stap["nieuw"])
-        return ids
+            ids.append(self.stap["nieuw"])
+        return list(dict.fromkeys(ids))
+
+    def nieuw_tot(self, i):
+        """Alles wat een student kent bij het begin van hoofdstuk i: de `nieuw` van alle stappen ervoor."""
+        ids = [stap["nieuw"] for les in self.lessen[:i] for stap in les["stappen"] if stap.get("nieuw")]
+        return list(dict.fromkeys(ids))
 
     def bewaar(self):
         try:
@@ -116,6 +123,7 @@ class Motor:
             self._toon(["Er zit een fout in de lessen; vraag je docent om hulp."] + self.fouten[:5])
             self.pas_ui_toe()
             return
+        self.leerfasen = lesloader.laad_leerfasen()
         self.voortgang, melding = voortgang.laad()
         self.melding = melding
         huidig = self.voortgang["huidig"]
@@ -454,6 +462,20 @@ class Motor:
         stap_ids = [s["id"] for s in self.lessen[i]["stappen"]]
         j = stap_ids.index(stap_id) if stap_id in stap_ids else 0
         self.start_hoofdstuk(i, j, met_demo=False)
+
+    def spring_naar(self, les_id):
+        """De knop Hoofdstukken (D-61): precies de interface die bij dat hoofdstuk hoort, vooruit én terug."""
+        ids = [les["id"] for les in self.lessen]
+        if les_id not in ids:
+            return
+        i = ids.index(les_id)
+        window = venster()
+        if window is not None and window.screen.is_animation_playing:
+            with bpy.context.temp_override(window=window, screen=window.screen):
+                bpy.ops.screen.animation_cancel(restore_frame=False)
+        al_begonnen = les_id in self.voortgang["hoofdstukken"]
+        self.voortgang["ontgrendeld"] = self.nieuw_tot(i)
+        self.start_hoofdstuk(i, 0, met_demo=not al_begonnen)
 
     def beginbeeld(self):
         window = venster()

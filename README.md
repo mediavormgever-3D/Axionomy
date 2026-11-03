@@ -27,6 +27,10 @@ Er is geen installatie en er zijn geen adminrechten nodig; alleen `%APPDATA%\Ble
 
 Een portable zip voor studenten maak je met een dubbelklik op `tools\zip\Maak-Zip.bat` (gebruikt de Python in Blender). De zip komt in `dist\` (± 410 MB).
 
+## Inspreken
+
+Dubbelklik op `tools\inspreken\Inspreken.bat`; de site opent in de browser (D-60). Links staan de hoofdstukken, in het midden de zin. **Spatie** neemt op, **Enter** stopt en gaat door, **P** luistert terug. Elke opname komt meteen in de juiste lesmap. Iemand anders laten inspreken: maak op de site een meeneembestand, en voeg de zip die terugkomt daar weer toe. De ruwe opnames staan in `tools/inspreken/opnames/` (niet in git): maak daar zelf een reservekopie van.
+
 ## Lessen en tests
 
 - Lessen zijn alleen data: `lessen/<hoofdstuk>/les.yaml`, `teksten.nl.yaml`, `demo.py`; het UI-register staat in `lessen/_ui_register.yaml`.
