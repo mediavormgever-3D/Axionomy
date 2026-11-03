@@ -24,6 +24,7 @@ $lijst = @(
     @('gui_h24_h28.py', 'voortgang_na_h23.json'),
     @('gui_h29_h33.py', 'voortgang_na_h28.json'),
     @('gui_h34_h37.py', 'voortgang_na_h33.json'),
+    @('gui_h38_h44.py', 'voortgang_na_h37.json'),
     @('gui_spring.py', 'voortgang_nieuw.json'),
     @('gui_taal.py', 'voortgang_nieuw.json'),
     @('gui_taal.py', 'voortgang_na_h35_en.json'),

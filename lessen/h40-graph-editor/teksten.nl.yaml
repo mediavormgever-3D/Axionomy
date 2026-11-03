@@ -9,9 +9,9 @@ editor:
   waarom:
     - "Onder de viewport staat nu de Graph Editor. Daar zie je een beweging als een bocht: van links naar rechts de tijd, van onder naar boven de waarde."
   hoe:
-    - "Klik op de bovenste bal, Auto. De lijnen die verschijnen zijn zijn beweging. Druk in de Graph Editor op Home als je ze niet goed ziet."
+    - "Klik op de linker bal, Auto. De lijnen die verschijnen zijn zijn beweging. Druk in de Graph Editor op Home als je ze niet goed ziet."
 editor_hint:
-  - "Klik op de bal die het dichtst bij je staat, of kies Auto in de Outliner."
+  - "Klik op de linker bal, of kies Auto in de Outliner."
 
 kiezen:
   waarom:

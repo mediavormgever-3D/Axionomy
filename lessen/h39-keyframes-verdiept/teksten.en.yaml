@@ -47,9 +47,9 @@ weg:
   waarom:
     - "Removing a keyframe is part of it too. Blender then recalculates the animation between the keyframes that remain."
   hoe:
-    - "Go to frame 24, point in the viewport and press Alt and I together."
+    - "Go to frame 24, point in the viewport and press Alt and I together. Blender asks you to confirm: click Delete."
 weg_hint:
-  - "The blue line has to be exactly on frame 24. Hold Alt and press I, with the mouse in the viewport."
+  - "The blue line has to be exactly on frame 24. Hold Alt and press I, with the mouse in the viewport. Then click Delete."
 
 eindopdracht:
   waarom:

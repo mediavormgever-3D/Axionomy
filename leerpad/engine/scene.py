@@ -217,6 +217,8 @@ def bouw_beginscene(les, instellingen_terug=True):
             maak_materiaal(obj, **item["materiaal"])
         if "beweging" in item:
             zet_beweging(obj, item["beweging"])
+        if "oorsprong" in item:  # draaipunt: de mesh schuift, `plek` blijft de plek van het draaipunt
+            obj.data.transform(Matrix.Translation([-w for w in item["oorsprong"]]))
         if "ouder" in item:  # lokaal: `plek` is ten opzichte van de ouder
             obj.parent = bpy.data.objects[item["ouder"]]
         if item.get("omgedraaid"):  # een paar vlakken binnenstebuiten, om normalen te oefenen (H21)

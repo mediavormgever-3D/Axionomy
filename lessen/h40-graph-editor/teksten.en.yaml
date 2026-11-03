@@ -17,9 +17,9 @@ editor:
   waarom:
     - "Below the viewport there is now the Graph Editor. There you see a movement as a curve: from left to right the time, from bottom to top the value."
   hoe:
-    - "Click the ball Car. The lines that appear are its movement. Press Home in the Graph Editor if you can't see them well."
+    - "Click the ball on the left, Car. The lines that appear are its movement. Press Home in the Graph Editor if you can't see them well."
 editor_hint:
-  - "Click the ball closest to you, or choose Car in the Outliner."
+  - "Click the ball on the left, or choose Car in the Outliner."
 
 kiezen:
   waarom:

@@ -8,9 +8,10 @@ uit: [editor.shader, editor.uv, editor.graph]
 render: {eind_frame: 48}
 beginscene:
   - {soort: plank, naam: Floor, afmeting: [14, 12, 0.1], plek: [0, 0, -0.05]}
-  - {soort: bol, naam: Ball, plek: [-4, -3, 1]}
-  - {soort: kubus, naam: Lijf, plek: [-4, 3, 1], beweging: [[1, -4, 3, 1], [24, 4, 3, 1]]}
-  - {soort: plank, naam: Staart, afmeting: [1.6, 0.3, 0.2], plek: [-1.8, 0, 0.6], ouder: Lijf}
+  - {soort: bol, naam: Ball, plek: [-4, 3, 1]}
+  - {soort: kubus, naam: Lijf, plek: [3, -4, 1], beweging: [[1, 3, -4, 1], [24, 3, 1, 1]]}
+  # Het draaipunt zit aan het blok; zo zwiept de staart echt, en je ziet hem naast het blok.
+  - {soort: plank, naam: Staart, afmeting: [0.3, 1.6, 0.2], plek: [0, -1, 0.6], ouder: Lijf, oorsprong: [0, 0.8, 0]}
 
 stappen:
   - id: begin
@@ -51,7 +52,7 @@ stappen:
       alle:
         - {keyframes: {object: Staart, minimaal: 3}}
         - {animatie_verandert: {object: Staart, pad: rotation_euler, minimaal: 0.5}}
-        - {fcurve_waarde: {object: Staart, pad: rotation_euler, index: 1, frame: 44, minimaal: -0.2, maximaal: 0.2}}
+        - {fcurve_waarde: {object: Staart, pad: rotation_euler, index: 0, frame: 44, minimaal: -0.2, maximaal: 0.2}}
     hint: {na_seconden: 90, tekst: eindopdracht_hint}
 
   - id: terugblik

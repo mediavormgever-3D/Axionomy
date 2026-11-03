@@ -11,7 +11,7 @@ begin:
   hoe:
     - "Klik op de bal. Zet de blauwe streep op frame 1 en druk op I."
 begin_hint:
-  - "De bal staat links. Klik erop, blauwe streep op frame 1, en I met de muis in de viewport."
+  - "De bal staat achteraan. Klik erop, blauwe streep op frame 1, en I met de muis in de viewport."
 
 top:
   waarom:
@@ -31,19 +31,19 @@ eind_hint:
 
 staart:
   waarom:
-    - "Nu de follow-through. Het blok rechts achter beweegt al, en heeft een staart. Als het blok op frame 24 stopt, moet de staart nog doorzwiepen."
+    - "Nu de follow-through. Het blok vooraan beweegt al, en heeft een staart. Als het blok op frame 24 stopt, moet de staart nog doorzwiepen."
   hoe:
     - "Klik op de staart. Ga naar frame 24, wijs in de viewport en druk op I."
 staart_hint:
-  - "De staart is de platte balk aan het blok. Je kunt hem ook in de Outliner kiezen, als je het blok openklapt. Blauwe streep op 24, en dan I."
+  - "De staart is de platte balk links aan het blok. Je kunt hem ook in de Outliner kiezen, als je het blok openklapt. Blauwe streep op 24, en dan I."
 
 eindopdracht:
   waarom:
     - "Eindopdracht! Laat de staart nazwiepen."
   hoe:
-    - "Draai de staart op frame 32 een flink stuk de ene kant op, met R, Y, 45, en zet een keyframe. Laat hem op frame 44 weer rechtuit staan, met rotatie 0, en zet weer een keyframe."
+    - "Draai de staart op frame 32 een flink stuk de ene kant op, met R, X, 45, en zet een keyframe. Laat hem op frame 44 weer rechtuit staan, met rotatie 0, en zet weer een keyframe."
 eindopdracht_hint:
-  - "Frame 32: R, Y, 45, Enter en I. Frame 44: R, Y, -45, Enter en I. Speel af: het blok stopt en de staart zwiept nog even."
+  - "Frame 32: R, X, 45, Enter en I. Frame 44: R, X, -45, Enter en I. Speel af: het blok stopt en de staart zwiept nog even."
 
 terugblik:
   waarom:

@@ -20,7 +20,7 @@ begin:
   hoe:
     - "Click the ball. Put the blue line on frame 1 and press I."
 begin_hint:
-  - "The ball is on the left. Click it, blue line on frame 1, and I with the mouse in the viewport."
+  - "The ball is at the back. Click it, blue line on frame 1, and I with the mouse in the viewport."
 
 top:
   waarom:
@@ -40,19 +40,19 @@ eind_hint:
 
 staart:
   waarom:
-    - "Now the follow-through. The block at the back right is already moving, and it has a tail. When the block stops on frame 24, the tail still has to swing on."
+    - "Now the follow-through. The block at the front is already moving, and it has a tail. When the block stops on frame 24, the tail still has to swing on."
   hoe:
     - "Click the tail. Go to frame 24, point in the viewport and press I."
 staart_hint:
-  - "The tail is the flat beam on the block. You can also choose it in the Outliner, if you open up the block. Blue line on 24, and then I."
+  - "The tail is the flat beam on the left of the block. You can also choose it in the Outliner, if you open up the block. Blue line on 24, and then I."
 
 eindopdracht:
   waarom:
     - "Final task! Make the tail swing on."
   hoe:
-    - "Rotate the tail a good way to one side on frame 32, with R, Y, 45, and set a keyframe. On frame 44 have it straight again, with rotation 0, and set another keyframe."
+    - "Rotate the tail a good way to one side on frame 32, with R, X, 45, and set a keyframe. On frame 44 have it straight again, with rotation 0, and set another keyframe."
 eindopdracht_hint:
-  - "Frame 32: R, Y, 45, Enter and I. Frame 44: R, Y, -45, Enter and I. Play it: the block stops and the tail swings on for a moment."
+  - "Frame 32: R, X, 45, Enter and I. Frame 44: R, X, -45, Enter and I. Play it: the block stops and the tail swings on for a moment."
 
 terugblik:
   waarom:

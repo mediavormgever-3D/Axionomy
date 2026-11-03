@@ -41,9 +41,9 @@ weg:
   waarom:
     - "Ook een keyframe weghalen hoort erbij. Blender rekent de animatie dan opnieuw uit tussen de keyframes die overblijven."
   hoe:
-    - "Ga naar frame 24, wijs in de viewport en druk op Alt en I tegelijk."
+    - "Ga naar frame 24, wijs in de viewport en druk op Alt en I tegelijk. Blender vraagt het nog een keer: klik op Delete."
 weg_hint:
-  - "De blauwe streep moet precies op frame 24 staan. Houd Alt ingedrukt en druk op I, met de muis in de viewport."
+  - "De blauwe streep moet precies op frame 24 staan. Houd Alt ingedrukt en druk op I, met de muis in de viewport. Klik daarna op Delete."
 
 eindopdracht:
   waarom:

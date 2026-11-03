@@ -7,6 +7,13 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Versies
 ### Toegevoegd
 - `tools/feedback`: testset, meetscripts en rapport voor lokale formatieve AI-feedback op renders. Alleen meetgereedschap; er zit nog niets van in de lessen of de motor.
 
+## [0.5.1] – 3-11-2026 – Blok C: animatie en rigging
+
+### Toegevoegd
+- Bouwfase 3, blok C (leerfase 7, animatie): H38 *Tijd in frames* (Output-tab, End, Frame Rate), H39 *Keyframes verdiept* (draaiing en grootte, slepen in de Timeline, Alt+I), H40 *De Graph Editor* (Bezier, Linear, Constant), H41 *De stuiterbal* (Vector-handles, squash), H42 *Anticipatie*, H43 *Boog en naloop*, H44 *Rigging, de basis* (armature, bones met E, Automatic Weights, Pose Mode). In het Nederlands en het Engels.
+- Motor: Graph Editor als editor onder de viewport; Pose Mode-knop in de header; predicaten `keyframe_op`, `fcurve_waarde`, `animatie_verandert`, `interpolatie`, `keyframes_geselecteerd`, `handle_soort`, `botten`, `pose_gedraaid`, `gewichten`; in de beginscene `buis`, `beweging`, `ouder` en `oorsprong` (eigen draaipunt).
+- Scenariotest H38–H44 (67 controles) en `leerpad/tests/regressie.ps1`: de volledige regressie vanuit een zip met één opdracht.
+
 ## [0.5.0] – 3-11-2026 – Engelse versie
 
 ### Toegevoegd

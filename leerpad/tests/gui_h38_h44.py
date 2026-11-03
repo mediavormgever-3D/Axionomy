@@ -126,6 +126,9 @@ def h39():
     yield from h.naar_frame(24)
     h.muis(*h.midden())
     h.druk('I', alt=True)
+    yield 0.6
+    h.schermafdruk("h39_alt_i")  # Blender vraagt om bevestiging
+    h.druk('RET')
     ok = yield from h.wacht_op_stap("eindopdracht", "h39-keyframes-verdiept")
     h.check("Frame 24, Alt+I ▸ Eindopdracht", ok)
     yield 0.6
@@ -294,7 +297,9 @@ def h43():
     h.check("Frame 25, G X 4, G Z -3, I ▸ Staart", ok)
     yield from h.naar_frame(24)
     yield 0.3
-    plek = obj("Staart").matrix_world.translation.copy()
+    h.schermafdruk("h43_staart")
+    # Het midden van de staart, niet zijn draaipunt: dat zit tegen het blok aan.
+    plek = obj("Staart").matrix_world @ Vector((0, -0.8, 0))
     h.klik(*h.scherm(plek))
     yield 0.4
     h.check("Staart aangeklikt in de viewport", h.venster().view_layer.objects.active == obj("Staart"))
@@ -302,10 +307,10 @@ def h43():
     ok = yield from h.wacht_op_stap("eindopdracht", "h43-boog-en-naloop")
     h.check("Staart, I op frame 24 ▸ Eindopdracht", ok)
     yield from h.naar_frame(32)
-    yield from h.g_typ('R', 'Y', "45")
+    yield from h.g_typ('R', 'X', "45")
     yield from h.keyframe()
     yield from h.naar_frame(44)
-    yield from h.g_typ('R', 'Y', "-45")
+    yield from h.g_typ('R', 'X', "-45")
     yield from h.keyframe()
     ok = yield from h.wacht_op_stap("terugblik", "h43-boog-en-naloop")
     h.check("Staart zwiept na ▸ Terugblik", ok)

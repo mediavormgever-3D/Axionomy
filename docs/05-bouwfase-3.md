@@ -104,3 +104,15 @@ Beoordeeld op schermafdruk: leerpadbalk, ondertitels, menu Hoofdstukken met Enge
 De Engelse teksten zijn door mij vertaald en niet door een moedertaalspreker nagelezen [Giswerk of de toon overal goed is]. Termen zijn wel overal dezelfde. Kevin kan ze per hoofdstuk aanpassen in `teksten.en.yaml`; de validator bewaakt dat er niets ontbreekt.
 
 "H01" blijft ook in het Engels H01, zodat een docent met twee talen in de klas hetzelfde nummer bedoelt.
+
+## 8. Regressie op zip 0.5.0 en blok C (H38–H44)
+
+**Regressie vanuit de uitgepakte zip 0.5.0:** twaalf van de dertien runs in één keer groen. H06–H10 faalde één keer op de gizmo-sleep in H08: de test wachtte 0,15 s op de lopende operator terwijl een andere meting de pc belastte. Opnieuw gedraaid vanuit de repo: 47/47; de test wacht nu tot 1,5 s [Waarschijnlijk dat het de drukte was: niet opnieuw vanuit de zip gedraaid, wel daarna vanuit de repo]. Totaal met die herhaling 526/526: H01–H02 86, H03–H05 36, H06–H10 47, H11–H13 34, H14–H18 39, H19–H23 35, H24–H28 42, H29–H33 66, H34–H37 43, Springen 35, Taal 46 + 8 + 9.
+
+**Blok C:** scenariotest H38–H44 67/67 [Zeker]. Direct gezet, en zo genoemd in de test: velden in de Output-tab, Ctrl+P ▸ With Automatic Weights (keuze in een menu) en de knop Pose Mode.
+
+| # | Bevinding | Gevolg |
+|---|---|---|
+| F30 | Alt+I vraagt in Blender 5.2 om bevestiging ("Delete keyframes from selected objects?"). [Zeker, schermafdruk] | De tekst van H39 zegt nu: klik op Delete. |
+| F31 | In H43 zat de staart bijna helemaal achter het blok en draaide hij rond zijn eigen midden. [Zeker, schermafdruk] | Het blok beweegt nu dwars door beeld, de staart is zichtbaar en draait aan het blok (`oorsprong`). De opdracht is R, X, 45. |
+| F32 | In H40 stond "de bovenste bal" terwijl Auto de linker bal is. [Zeker] | Tekst aangepast. |

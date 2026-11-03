@@ -249,6 +249,8 @@ def h08():
             for i in range(1, 6):
                 h.muis(*(start + richting * 12 * i))
                 yield 0.03
+            # Op een drukke pc kan de gizmo trager reageren: wacht even in plaats van meteen op te geven.
+            yield from h.wacht_tot(lambda: h.venster().modal_operators, 1.5)
             if h.venster().modal_operators:
                 yield from h.typ(meters)
                 h._event('LEFTMOUSE', 'RELEASE', *(start + richting * 60))
