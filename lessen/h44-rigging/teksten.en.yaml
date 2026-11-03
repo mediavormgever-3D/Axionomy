@@ -69,15 +69,15 @@ terugblik:
 # Creatieve opdracht (D-70)
 creatief:
   waarom:
-    - "Creative task: give something its own skeleton and make it wave. This does not count, it is for practice."
+    - "Creative task: give the tube its own skeleton and make it wave. This does not count, it is for practice."
   hoe:
-    - "Make at least three bones and parent your shape to them. Then bend it in Pose Mode, as if it is waving or bowing."
+    - "Make at least three bones and parent the tube to them. Then bend it in Pose Mode, as if it is waving or bowing."
     - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
 creatief_botten:
-  - "Your skeleton has fewer than three bones. Select the tip of a bone in Edit Mode and pull out a new one with E."
+  - "Your skeleton has fewer than three bones. Add an Armature with Shift+A if needed. Press Tab, click the dot at the top of a bone and pull out a new one with E."
 creatief_koppel:
-  - "Your shape is not attached to the skeleton yet. Select the shape, then the skeleton, press Ctrl+P and choose Automatic Weights."
+  - "The tube is not attached to the skeleton yet. In Object Mode, click the tube, hold Shift, click the armature, press Ctrl+P and choose With Automatic Weights."
 creatief_pose:
-  - "The skeleton is still straight. Go to Pose Mode, click a bone and turn it with R."
+  - "The skeleton is still straight. Click the armature, choose Pose Mode in the header, click a bone and turn it with R."
 creatief_af:
   - "It bends. Try making a pose of your own, like waving or taking a bow."

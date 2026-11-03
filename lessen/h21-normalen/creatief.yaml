@@ -4,13 +4,8 @@ weergave: SOLID
 controles:
 - id: extrude
   scene:
-    bewerkt:
-      minimaal_vertices: 12
-- id: kleur
-  scene:
-    eigenschap:
-      pad: space.overlay.show_face_orientation
-      is: true
+    vervormd:
+      minimaal: 0.3
 - id: normalen
   scene:
     normalen_goed: {}

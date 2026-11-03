@@ -73,11 +73,11 @@ creatief:
   waarom:
     - "Creative task: a small puzzle. This does not count, it is for practice."
   hoe:
-    - "In Edit Mode, select exactly the four top points of the cube. Turn around it to check you are not missing a point at the back."
+    - "In Edit Mode, select seven of the eight corner points: every corner except one. See which faces turn orange and which do not."
     - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
 creatief_edit:
   - "You are not in Edit Mode yet. Click the cube and press Tab."
-creatief_vier:
-  - "You do not have exactly four points yet. Click a point, and hold Shift for the next one."
+creatief_zeven:
+  - "You do not have exactly seven points yet. Click a point, hold Shift for the next one, and turn around the cube for the back."
 creatief_af:
-  - "Exactly four. Together those four points form the top of the cube."
+  - "Exactly seven. Do you see that only the faces with all four corners selected change colour?"

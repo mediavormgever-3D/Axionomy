@@ -83,10 +83,10 @@ creatief:
   waarom:
     - "Creative task: how light can it get? This does not count, it is for practice."
   hoe:
-    - "Make your model as light as possible with Decimate or Remesh, without anyone seeing it has fewer faces."
+    - "Make the rock as light as possible with Decimate or Remesh, without anyone seeing it has fewer faces."
     - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
 creatief_lichter:
-  - "Your model has no Decimate or Remesh yet. Choose one in the Modifiers tab and check the statistics to see how many faces remain."
+  - "Your model still has as many faces. Click the rock, choose Add Modifier and then Decimate or Remesh in the Modifiers tab, and see how many Faces remain."
 creatief_vorm:
   - "It looks like your model is breaking. Is that right? Raise Ratio on Decimate a bit."
 creatief_zelf:

@@ -1,9 +1,6 @@
 # Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
 scene: begin
 controles:
-- id: afbeelding
-  scene:
-    afbeelding_op_object: {}
 - id: edit
   scene:
     modus_is: EDIT

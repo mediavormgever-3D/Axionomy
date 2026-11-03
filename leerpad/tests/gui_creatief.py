@@ -17,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import bmesh  # noqa: E402
 import bpy  # noqa: E402
 
 import gui_hulp as h  # noqa: E402
@@ -186,6 +187,61 @@ def test():
         yield 0.1
         h.check(f"{les['id']}: eerste tip", bool(m.creatief.tip_zinnen()), m.creatief.tip_sleutel)
     h.check("geen enkele controle gaf een fout", not fouten, fouten[:6])
+
+    # --- controles die anders stil verkeerd zouden staan --------------------------------------------
+    def klopt(pred):
+        m._meet(h.venster())
+        return creatief.waar(pred, m.omg)
+
+    def opdracht_van(les_id):
+        yield from spring(les_id)
+        m.hoofdstuk_klaar()
+        yield 0.3
+
+    yield from opdracht_van("h46-retopologie")
+    rots = bpy.data.objects["Rots"]
+    h.check("H46: bij het begin nog niet lichter", not klopt({"minder_vlakken": {}}))
+    decimate = rots.modifiers.new("Decimate", 'DECIMATE')
+    decimate.ratio = 0.1
+    yield 0.2
+    h.check("H46: Decimate telt als lichter", klopt({"minder_vlakken": {}}))
+    window = h.venster()
+    with bpy.context.temp_override(window=window, screen=window.screen, object=rots):
+        bpy.ops.object.modifier_apply(modifier="Decimate")
+    yield 0.2
+    h.check("H46: na Apply is er geen onterechte tip", klopt({"minder_vlakken": {}}))
+
+    yield from opdracht_van("h39-keyframes-verdiept")
+    kubus = bpy.data.objects["Cube"]
+
+    def sleutel(frame, plek=None, schaal=None):
+        h.venster().scene.frame_set(frame)  # eerst naar het frame: dat zet de waarden terug uit de animatie
+        if plek:
+            kubus.location = plek
+        if schaal:
+            kubus.scale = schaal
+        for pad in ("location", "rotation_euler", "scale"):  # net als I in Blender: alles tegelijk
+            kubus.keyframe_insert(pad)
+
+    sleutel(1)
+    sleutel(24, plek=(2, 0, 1))
+    h.check("H39: alleen verplaatst telt niet als kloppen", not klopt({"animatie_van": {"pad": "scale"}}))
+    h.check("H39: de plek telt wel", klopt({"animatie_van": {"pad": "location"}}))
+    sleutel(24, schaal=(2, 2, 2))
+    h.check("H39: een andere grootte telt wel", klopt({"animatie_van": {"pad": "scale"}}))
+
+    yield from opdracht_van("h21-normalen")
+    h.check("H21: binnenstebuiten wordt gezien", not klopt({"normalen_goed": {}}))
+    for obj in h.venster().scene.objects:
+        if obj.type == 'MESH':
+            bm = bmesh.new()
+            bm.from_mesh(obj.data)
+            bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+            bm.to_mesh(obj.data)
+            bm.free()
+    yield 0.2
+    h.check("H21: rechtgezet is goed", klopt({"normalen_goed": {}}))
+    h.check("ook hierna geen fouten", not fouten, fouten[:6])
     h.rapporteer()
     bpy.ops.wm.quit_blender()
 

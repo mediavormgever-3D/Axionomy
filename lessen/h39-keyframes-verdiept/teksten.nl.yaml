@@ -63,13 +63,13 @@ terugblik:
 # Creatieve opdracht (D-70)
 creatief:
   waarom:
-    - "Creatieve opdracht: laat een bal kloppen en tollen, als een levend hart. Dit telt niet mee, het is om te oefenen."
+    - "Creatieve opdracht: laat de kubus kloppen en tollen, als een levend hart. Dit telt niet mee, het is om te oefenen."
   hoe:
     - "Animeer de grootte en de draaiing, niet alleen de plek."
     - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
 creatief_schaal:
-  - "De grootte is nog niet geanimeerd. Ga naar een frame, verander de grootte met S, en zet een keyframe met I."
+  - "De grootte verandert nog niet. Zet een keyframe met I, ga naar een ander frame, verander de grootte met S en druk weer op I."
 creatief_draai:
-  - "De draaiing is nog niet geanimeerd. Ga naar een frame, draai met R, en zet een keyframe met I."
+  - "De draaiing verandert nog niet. Ga naar een ander frame, draai met R en zet een keyframe met I."
 creatief_af:
   - "Dat leeft. Sleep eens een keyframe in de Timeline en kijk hoe het ritme verandert."

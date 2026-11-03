@@ -76,10 +76,10 @@ creatief:
     - "Maak minstens drie vallende dingen. Laat de vloer stil liggen, speel af en kijk wat er gebeurt."
     - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
 creatief_vormen:
-  - "Je hebt nog geen drie vallende dingen. Geef ze in de Physics-tab een Rigid Body, op Active."
+  - "Je hebt nog geen drie vallende dingen. Klik op een vorm en klik in de tab Physics op Rigid Body: Type staat dan op Active. Meer vormen maak je met Shift+D."
 creatief_vloer:
-  - "De vloer doet nog niet mee. Geef hem een Rigid Body en zet Type op Passive, anders valt alles door de vloer."
+  - "De vloer doet nog niet mee. Klik erop, klik op Rigid Body en zet Type op Passive, anders valt alles door de vloer."
 creatief_speel:
-  - "Je hebt de simulatie nog niet afgespeeld. Druk op de spatiebalk, en op Shift+Links om terug naar het begin te gaan."
+  - "Je staat nog aan het begin van de simulatie. Druk op de spatiebalk en stop pas als er iets is gevallen."
 creatief_af:
-  - "Dat rekent Blender helemaal zelf uit. Zet nu eens een ding scheef en kijk hoe alles anders valt."
+  - "Dat rekent Blender helemaal zelf uit. Zet nu eens een ding scheef, ga terug met Shift en het pijltje naar links, en kijk hoe alles anders valt."

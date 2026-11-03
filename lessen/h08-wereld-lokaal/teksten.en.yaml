@@ -58,10 +58,10 @@ creatief:
   hoe:
     - "Tilt the plank and then let it slide along its own length, without it drifting sideways."
     - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
-creatief_draai:
-  - "The plank is still flat. Click it and tilt it with R and an axis."
+creatief_schuin:
+  - "The plank is still flat on the floor. Click it and tilt it with R and Y."
 creatief_lokaal:
-  - "You are moving along the axes of the world now. Choose Local under Orientation at the top."
+  - "You are moving along the axes of the world now. Click the Orientation button at the top and choose Local."
 creatief_weg:
   - "The plank has not moved yet. Drag the red arrow: it now runs along its own length."
 creatief_af:

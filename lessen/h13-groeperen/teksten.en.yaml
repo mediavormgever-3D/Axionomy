@@ -64,7 +64,7 @@ creatief:
 creatief_vormen:
   - "Your robot does not have five parts yet. Add shapes with Shift+A."
 creatief_map:
-  - "Your robot is not in its own collection yet. Select all parts and press M."
+  - "Your robot is not in its own collection yet. Select all parts with Shift and click, press M and choose New Collection."
 creatief_robot:
   - "I do not see a robot yet. Is that right? Start with a body and a head, and size them with S."
 creatief_hoofd:

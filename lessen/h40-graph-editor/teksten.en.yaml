@@ -68,6 +68,6 @@ creatief:
     - "Make one accelerate and slow down gently, and another move like a robot or in jumps."
     - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
 creatief_soorten:
-  - "Everything still moves the same way. Select keyframes in the Graph Editor, press T and choose Linear or Constant."
+  - "Everything still moves the same way. Click a ball, point in the Graph Editor, press A and then T, and choose Linear or Constant."
 creatief_af:
   - "Same distance, different character. That is the power of the curves in the Graph Editor."

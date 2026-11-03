@@ -295,10 +295,12 @@ def _uv_anders(arg, omg):
 
 
 def _animatie_van(arg, omg):
+    """De waarde verandert echt: I zet bij Blender standaard plek, draaiing en grootte tegelijk vast."""
     for obj in omg.objecten.values():
-        frames = {round(k.co.x) for b in predicaten._bochten(obj) if b.data_path == arg["pad"] for k in b.keyframe_points}
-        if len(frames) >= 2:
-            return True
+        for b in predicaten._bochten(obj):
+            waarden = [k.co.y for k in b.keyframe_points]
+            if b.data_path == arg["pad"] and len(waarden) >= 2 and max(waarden) - min(waarden) >= 0.02:
+                return True
     return False
 
 
@@ -334,6 +336,21 @@ def _rigid_bodies(arg, omg):
 
 def _deeltjes(arg, omg):
     return any(len(o.particle_systems) for o in _meshes(omg))
+
+
+def _minder_vlakken(arg, omg):
+    """Minder vlakken dan bij het begin, met een modifier of na Apply: wat je ziet telt, net als in de statistieken."""
+    graaf = bpy.context.evaluated_depsgraph_get()
+    for obj in _meshes(omg):
+        begin = omg.start_mesh_aantal.get(obj.name, {}).get("FACE")
+        if begin and len(obj.evaluated_get(graaf).data.polygons) <= begin * arg.get("factor", 0.9):
+            return True
+    return False
+
+
+def _compositor_node(arg, omg):
+    boom = omg.scene.compositing_node_group
+    return boom is not None and any(k.bl_idname == arg["soort"] and any(u.is_linked for u in k.outputs) for k in boom.nodes)
 
 
 EIGEN = {naam: globals()[f"_{naam}"] for naam in creatief_data.SCENEPREDICATEN}
@@ -449,6 +466,12 @@ class Fase:
         m.stap_begin = time.monotonic()
         m._meet(window, begin=True)
         m._toon(lesloader.zinnen(m.les, "creatief"))
+
+    def stop_ronde(self):
+        """Niet meer wachten op het model; de laatste tip blijft staan."""
+        if self.ronde is not None:
+            self.ronde.stop()
+            self.ronde = None
 
     def wis(self):
         if self.ronde is not None:

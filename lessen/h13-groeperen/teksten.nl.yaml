@@ -54,7 +54,7 @@ creatief:
 creatief_vormen:
   - "Je robot heeft nog geen vijf onderdelen. Voeg vormen toe met Shift+A."
 creatief_map:
-  - "Je robot zit nog niet in een eigen collection. Selecteer alle delen en druk op M."
+  - "Je robot zit nog niet in een eigen collection. Selecteer alle delen met Shift en klik, druk op M en kies New Collection."
 creatief_robot:
   - "Ik zie nog geen robot. Klopt dat? Begin met een lijf en een hoofd, en maak ze met S de goede maat."
 creatief_hoofd:

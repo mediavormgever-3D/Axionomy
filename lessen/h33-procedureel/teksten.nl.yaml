@@ -71,17 +71,17 @@ terugblik:
 # Creatieve opdracht (D-70)
 creatief:
   waarom:
-    - "Creatieve opdracht: maak marmer of lava, zonder afbeelding. Dit telt niet mee, het is om te oefenen."
+    - "Creatieve opdracht: maak van de bol marmer of lava, zonder afbeelding. Dit telt niet mee, het is om te oefenen."
   hoe:
     - "Verbind een Noise Texture via een Color Ramp met Base Color, en kies de kleuren zelf."
     - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
 creatief_noise:
-  - "Er is nog geen Noise Texture verbonden. Voeg die toe in de Shader Editor."
+  - "Er is nog geen Noise Texture verbonden. Klik op de bol, wijs in de Shader Editor, druk op Shift+A en kies Noise Texture."
 creatief_ramp:
-  - "Er is nog geen Color Ramp verbonden. Zet die tussen de Noise Texture en Base Color."
+  - "Er is nog geen Color Ramp verbonden. Voeg die toe met Shift+A en zet hem tussen de Noise Texture en Base Color."
 creatief_patroon:
-  - "Ik zie nog geen vlekkenpatroon. Klopt dat? Schuif de pijltjes in de Color Ramp dichter naar elkaar voor scherpere vlekken."
+  - "Ik zie nog geen vlekkenpatroon. Klopt dat? Schuif de vlaggetjes in de Color Ramp dichter naar elkaar voor scherpere vlekken."
 creatief_zelf:
   - "Kijk zelf in Material Preview: lijkt het patroon op wat je wilde maken? Verander Scale eens bij de Noise Texture."
 creatief_af:
-  - "Dat is uitgerekend, niet gefotografeerd. Maak nu eens een derde kleur in de Color Ramp."
+  - "Dat is uitgerekend, niet gefotografeerd. Kies nu eens heel andere kleuren in de Color Ramp."

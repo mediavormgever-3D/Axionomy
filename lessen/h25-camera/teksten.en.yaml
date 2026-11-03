@@ -59,8 +59,8 @@ creatief:
     - "Choose a different focal length and make the cube big in the frame, as if it were a film star."
     - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
 creatief_lens:
-  - "The camera still has the default lens. Click the camera and change Focal Length in the Data tab."
+  - "The camera still has the default lens. Click the camera and change Focal Length in the green camera tab."
 creatief_beeld:
-  - "The cube is not in the frame yet. Look through the camera and move the camera until you see it."
+  - "The cube is not in the frame yet. Click the button with the film camera, and move and turn the camera until you see it."
 creatief_af:
   - "Well framed. Try a very long and a very short lens: the cube really changes character."

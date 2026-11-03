@@ -116,33 +116,33 @@ h07-draaipunt:
     - {id: pivot, scene: {eigenschap: {pad: scene.tool_settings.transform_pivot_point, is: CURSOR}}}
     - {id: draai, scene: {gedraaid_object: {}}}
   nl:
-    creatief: {waarom: ["Creatieve opdracht: maak een slagboom. Dit telt niet mee, het is om te oefenen."], hoe: ["Laat de plank omhoog klappen om één uiteinde, net als de boom bij een overweg.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
-    creatief_pivot: ["De plank draait nu om zijn midden. Zet de 3D Cursor met Shift en de rechtermuisknop op een uiteinde, en kies bij Pivot Point de 3D Cursor."]
-    creatief_draai: ["De plank staat nog plat. Klik erop, druk op R en dan op de as waar hij omheen moet klappen."]
-    creatief_af: ["Zo werkt een scharnier. Kijk maar: het uiteinde bij de 3D Cursor blijft op zijn plek."]
+    creatief: {waarom: ["Creatieve opdracht: maak een ophaalbrug. Dit telt niet mee, het is om te oefenen."], hoe: ["Laat de plank naar voren neerklappen om zijn onderrand, zoals de brug van een kasteel omlaag gaat.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
+    creatief_pivot: ["De plank draait nu om zijn midden. Zet de 3D Cursor met Shift en de rechtermuisknop op de onderrand, en kies bij Pivot Point de 3D Cursor."]
+    creatief_draai: ["De plank staat nog rechtop. Klik erop, druk op R en dan op X, en beweeg de muis."]
+    creatief_af: ["Zo werkt een scharnier. Kijk maar: de onderrand bij de 3D Cursor blijft op zijn plek."]
   en:
-    creatief: {waarom: ["Creative task: make a barrier arm. This does not count, it is for practice."], hoe: ["Make the plank swing up around one end, like the barrier at a level crossing.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
-    creatief_pivot: ["The plank is turning around its centre now. Put the 3D Cursor on one end with Shift and the right mouse button, and choose 3D Cursor under Pivot Point."]
-    creatief_draai: ["The plank is still flat. Click it, press R and then the axis it should swing around."]
-    creatief_af: ["That is how a hinge works. Look: the end at the 3D Cursor stays in its place."]
+    creatief: {waarom: ["Creative task: make a drawbridge. This does not count, it is for practice."], hoe: ["Make the plank fold forward and down around its bottom edge, like the bridge of a castle coming down.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
+    creatief_pivot: ["The plank is turning around its centre now. Put the 3D Cursor on the bottom edge with Shift and the right mouse button, and choose 3D Cursor under Pivot Point."]
+    creatief_draai: ["The plank is still upright. Click it, press R and then X, and move the mouse."]
+    creatief_af: ["That is how a hinge works. Look: the bottom edge at the 3D Cursor stays in its place."]
 
 h08-wereld-lokaal:
   scene: begin
   weergave: SOLID
   controles:
-    - {id: draai, scene: {gedraaid_object: {}}}
+    - {id: schuin, scene: {schuin_object: {}}}
     - {id: lokaal, scene: {eigenschap: {pad: "scene.transform_orientation_slots[0].type", is: LOCAL}}}
     - {id: weg, scene: {verplaatst_object: {minimaal: 1}}}
   nl:
-    creatief: {waarom: ["Creatieve opdracht: maak een glijbaan. Dit telt niet mee, het is om te oefenen."], hoe: ["Zet de plank schuin en laat hem dan langs zijn eigen lengte glijden, zonder dat hij zijwaarts wegschuift.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
-    creatief_draai: ["De plank ligt nog plat. Klik erop en draai hem schuin met R en een as."]
-    creatief_lokaal: ["Je verplaatst nu langs de assen van de wereld. Kies bovenin bij Orientation voor Local."]
+    creatief: {waarom: ["Creatieve opdracht: maak een glijbaan. Dit telt niet mee, het is om te oefenen."], hoe: ["Kantel de plank en laat hem dan langs zijn eigen lengte glijden, zonder dat hij zijwaarts wegschuift.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
+    creatief_schuin: ["De plank ligt nog plat op de vloer. Klik erop en kantel hem met R en Y."]
+    creatief_lokaal: ["Je verplaatst nu langs de assen van de wereld. Klik bovenin op de knop Orientation en kies Local."]
     creatief_weg: ["De plank is nog niet verschoven. Sleep aan de rode pijl: die loopt nu langs zijn eigen lengte."]
     creatief_af: ["Goed gezien: de pijlen draaien mee met de plank. Daarvoor is Local bedoeld."]
   en:
     creatief: {waarom: ["Creative task: make a slide. This does not count, it is for practice."], hoe: ["Tilt the plank and then let it slide along its own length, without it drifting sideways.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
-    creatief_draai: ["The plank is still flat. Click it and tilt it with R and an axis."]
-    creatief_lokaal: ["You are moving along the axes of the world now. Choose Local under Orientation at the top."]
+    creatief_schuin: ["The plank is still flat on the floor. Click it and tilt it with R and Y."]
+    creatief_lokaal: ["You are moving along the axes of the world now. Click the Orientation button at the top and choose Local."]
     creatief_weg: ["The plank has not moved yet. Drag the red arrow: it now runs along its own length."]
     creatief_af: ["Well spotted: the arrows turn with the plank. That is what Local is for."]
 
@@ -243,7 +243,7 @@ h13-groeperen:
   nl:
     creatief: {waarom: ["Creatieve opdracht: bouw je eigen robot van basisvormen. Dit telt niet mee, het is om te oefenen."], hoe: ["Hij heeft een hoofd, een lijf, twee armen en twee benen. Zet alles in een collection, zodat je hem in één keer kunt verbergen.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
     creatief_vormen: ["Je robot heeft nog geen vijf onderdelen. Voeg vormen toe met Shift+A."]
-    creatief_map: ["Je robot zit nog niet in een eigen collection. Selecteer alle delen en druk op M."]
+    creatief_map: ["Je robot zit nog niet in een eigen collection. Selecteer alle delen met Shift en klik, druk op M en kies New Collection."]
     creatief_robot: ["Ik zie nog geen robot. Klopt dat? Begin met een lijf en een hoofd, en maak ze met S de goede maat."]
     creatief_hoofd: ["Ik zie nog geen hoofd. Klopt dat? Zet een vorm bovenop het lijf."]
     creatief_armen: ["Ik zie nog geen twee armen. Klopt dat? Maak er een en kopieer die met Shift+D naar de andere kant."]
@@ -254,7 +254,7 @@ h13-groeperen:
   en:
     creatief: {waarom: ["Creative task: build your own robot from basic shapes. This does not count, it is for practice."], hoe: ["It has a head, a body, two arms and two legs. Put everything in a collection, so you can hide it all at once.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
     creatief_vormen: ["Your robot does not have five parts yet. Add shapes with Shift+A."]
-    creatief_map: ["Your robot is not in its own collection yet. Select all parts and press M."]
+    creatief_map: ["Your robot is not in its own collection yet. Select all parts with Shift and click, press M and choose New Collection."]
     creatief_robot: ["I do not see a robot yet. Is that right? Start with a body and a head, and size them with S."]
     creatief_hoofd: ["I do not see a head yet. Is that right? Put a shape on top of the body."]
     creatief_armen: ["I do not see two arms yet. Is that right? Make one and copy it to the other side with Shift+D."]
@@ -268,17 +268,17 @@ h14-mesh:
   weergave: SOLID
   controles:
     - {id: edit, scene: {modus_is: EDIT}}
-    - {id: vier, scene: {punten_geselecteerd: {minimaal: 4, maximaal: 4}}}
+    - {id: zeven, scene: {punten_geselecteerd: {minimaal: 7, maximaal: 7}}}
   nl:
-    creatief: {waarom: ["Creatieve opdracht: een kleine puzzel. Dit telt niet mee, het is om te oefenen."], hoe: ["Selecteer in Edit Mode precies de vier bovenste punten van de kubus. Draai eromheen om te controleren of je geen punt aan de achterkant mist.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
+    creatief: {waarom: ["Creatieve opdracht: een kleine puzzel. Dit telt niet mee, het is om te oefenen."], hoe: ["Selecteer in Edit Mode zeven van de acht hoekpunten: alle hoeken behalve één. Kijk welke vlakken oranje kleuren en welke niet.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
     creatief_edit: ["Je bent nog niet in Edit Mode. Klik op de kubus en druk op Tab."]
-    creatief_vier: ["Je hebt nog niet precies vier punten. Klik op een punt, en houd Shift ingedrukt voor de volgende."]
-    creatief_af: ["Precies vier. Die vier punten samen vormen de bovenkant van de kubus."]
+    creatief_zeven: ["Je hebt nog niet precies zeven punten. Klik op een punt, houd Shift ingedrukt voor de volgende, en draai om de kubus heen voor de achterkant."]
+    creatief_af: ["Precies zeven. Zie je dat alleen de vlakken kleuren waarvan alle vier de hoeken zijn geselecteerd?"]
   en:
-    creatief: {waarom: ["Creative task: a small puzzle. This does not count, it is for practice."], hoe: ["In Edit Mode, select exactly the four top points of the cube. Turn around it to check you are not missing a point at the back.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
+    creatief: {waarom: ["Creative task: a small puzzle. This does not count, it is for practice."], hoe: ["In Edit Mode, select seven of the eight corner points: every corner except one. See which faces turn orange and which do not.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
     creatief_edit: ["You are not in Edit Mode yet. Click the cube and press Tab."]
-    creatief_vier: ["You do not have exactly four points yet. Click a point, and hold Shift for the next one."]
-    creatief_af: ["Exactly four. Together those four points form the top of the cube."]
+    creatief_zeven: ["You do not have exactly seven points yet. Click a point, hold Shift for the next one, and turn around the cube for the back."]
+    creatief_af: ["Exactly seven. Do you see that only the faces with all four corners selected change colour?"]
 
 h15-selecteren-edit:
   scene: begin
@@ -325,19 +325,19 @@ h17-extruderen:
   scene: begin
   controles:
     - {id: extrude, scene: {bewerkt: {minimaal_vertices: 12}}}
-    - {id: delen, beeld: "Does the object have parts sticking out, like a table with legs or a chair?"}
+    - {id: delen, beeld: "Does the object have sections of different widths stacked on top of each other?"}
   nl:
-    creatief: {waarom: ["Creatieve opdracht: trek een tafel of stoel uit één kubus. Dit telt niet mee, het is om te oefenen."], hoe: ["Maak de kubus eerst plat met S. Selecteer dan vlakken aan de onderkant en trek er poten uit met E.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
-    creatief_extrude: ["Je model heeft nog geen nieuwe vorm. Ga naar Edit Mode, kies een vlak en druk op E."]
-    creatief_delen: ["Ik zie nog geen delen die uitsteken. Klopt dat? Trek nog een keer met E, en maak het vlak daarna kleiner met S."]
-    creatief_zelf: ["Kijk zelf: is het duidelijk een tafel of stoel, en staan de poten op de vloer?"]
-    creatief_af: ["Daar kun je aan zitten. Trek er nu nog een rugleuning uit, of leg er iets op."]
+    creatief: {waarom: ["Creatieve opdracht: trek een paddenstoel, een vaas of een raket uit één kubus. Dit telt niet mee, het is om te oefenen."], hoe: ["Selecteer in Edit Mode het bovenvlak en trek het omhoog met E. Maak het nieuwe vlak daarna breder of smaller met S, en trek weer verder.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
+    creatief_extrude: ["Je model is nog de gewone kubus. Ga naar Edit Mode, druk op 3, klik op het bovenvlak en druk op E."]
+    creatief_delen: ["Ik zie nog geen stukken met een andere breedte. Klopt dat? Druk na E op S om het nieuwe vlak breder of smaller te maken."]
+    creatief_zelf: ["Kijk zelf van opzij: zie je duidelijk stukken die breder en smaller zijn, zoals je bedoelde?"]
+    creatief_af: ["Knap, dat was één kubus. Trek nu ook eens een zijvlak opzij: dan krijgt je vorm een arm of een tak."]
   en:
-    creatief: {waarom: ["Creative task: pull a table or chair out of one cube. This does not count, it is for practice."], hoe: ["First flatten the cube with S. Then select faces at the bottom and pull legs out with E.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
-    creatief_extrude: ["Your model has no new shape yet. Go to Edit Mode, choose a face and press E."]
-    creatief_delen: ["I do not see parts sticking out yet. Is that right? Pull again with E, then make the face smaller with S."]
-    creatief_zelf: ["Check it yourself: is it clearly a table or chair, and do the legs stand on the floor?"]
-    creatief_af: ["You could sit at that. Now pull out a backrest, or put something on top."]
+    creatief: {waarom: ["Creative task: pull a mushroom, a vase or a rocket out of one cube. This does not count, it is for practice."], hoe: ["In Edit Mode, select the top face and pull it up with E. Then make the new face wider or narrower with S, and keep pulling.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
+    creatief_extrude: ["Your model is still the plain cube. Go to Edit Mode, press 3, click the top face and press E."]
+    creatief_delen: ["I do not see sections with a different width yet. Is that right? After E, press S to make the new face wider or narrower."]
+    creatief_zelf: ["Check it yourself from the side: do you clearly see wider and narrower sections, as you intended?"]
+    creatief_af: ["Impressive, that was one cube. Now also pull a side face outwards: that gives your shape an arm or a branch."]
 
 h18-loop-cuts:
   scene: begin
@@ -345,17 +345,17 @@ h18-loop-cuts:
     - {id: cuts, scene: {bewerkt: {minimaal_vertices: 16}}}
     - {id: smal, beeld: "Does the tower get narrower towards the top?"}
   nl:
-    creatief: {waarom: ["Creatieve opdracht: bouw een toren die naar boven smaller wordt. Dit telt niet mee, het is om te oefenen."], hoe: ["Rek de kubus omhoog, maak er ringen in met Ctrl+R en maak elke ring met S iets kleiner dan die eronder.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
-    creatief_cuts: ["Je toren heeft nog geen extra ringen. Ga naar Edit Mode en druk op Ctrl+R, wijs een rand aan, scroll voor meer ringen en klik twee keer."]
-    creatief_smal: ["Ik zie nog geen toren die smaller wordt. Klopt dat? Selecteer een ring met Alt en klik, en maak hem kleiner met S."]
+    creatief: {waarom: ["Creatieve opdracht: bouw een toren die naar boven smaller wordt. Dit telt niet mee, het is om te oefenen."], hoe: ["Maak de kubus hoog met S en Z. Ga naar Edit Mode en maak met Ctrl+R een ring. Die is na het plaatsen nog oranje: druk meteen op S en maak hem kleiner. Doe dat een paar keer.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
+    creatief_cuts: ["Je toren heeft nog geen extra ringen. Ga naar Edit Mode, druk op Ctrl+R, wijs op een staande rand, klik en klik nog een keer."]
+    creatief_smal: ["Ik zie nog geen toren die smaller wordt. Klopt dat? Druk meteen na het plaatsen van een ring op S, zolang die nog oranje is."]
     creatief_zelf: ["Kijk zelf van opzij: wordt de toren stap voor stap smaller naar boven?"]
-    creatief_af: ["Dat is een mooie toren. Maak nu eens één ring juist breder: dan krijgt hij een balkon."]
+    creatief_af: ["Dat is een mooie toren. Maak de volgende ring eens juist breder: dan krijgt hij een balkon."]
   en:
-    creatief: {waarom: ["Creative task: build a tower that gets narrower towards the top. This does not count, it is for practice."], hoe: ["Stretch the cube upwards, add rings with Ctrl+R and make each ring a bit smaller than the one below with S.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
-    creatief_cuts: ["Your tower has no extra rings yet. Go to Edit Mode and press Ctrl+R, point at an edge, scroll for more rings and click twice."]
-    creatief_smal: ["I do not see a tower getting narrower yet. Is that right? Select a ring with Alt and click, and make it smaller with S."]
+    creatief: {waarom: ["Creative task: build a tower that gets narrower towards the top. This does not count, it is for practice."], hoe: ["Make the cube tall with S and Z. Go to Edit Mode and make a ring with Ctrl+R. After placing it, it is still orange: press S right away and make it smaller. Do that a few times.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
+    creatief_cuts: ["Your tower has no extra rings yet. Go to Edit Mode, press Ctrl+R, point at an upright edge, click and click again."]
+    creatief_smal: ["I do not see a tower getting narrower yet. Is that right? Press S right after placing a ring, while it is still orange."]
     creatief_zelf: ["Check it yourself from the side: does the tower get narrower step by step towards the top?"]
-    creatief_af: ["That is a nice tower. Now make one ring wider instead: that gives it a balcony."]
+    creatief_af: ["That is a nice tower. Make the next ring wider instead: that gives it a balcony."]
 
 h19-insetten:
   scene: begin
@@ -397,20 +397,17 @@ h21-normalen:
   scene: begin
   weergave: SOLID
   controles:
-    - {id: extrude, scene: {bewerkt: {minimaal_vertices: 12}}}
-    - {id: kleur, scene: {eigenschap: {pad: space.overlay.show_face_orientation, is: true}}}
+    - {id: extrude, scene: {vervormd: {minimaal: 0.3}}}
     - {id: normalen, scene: {normalen_goed: {}}}
   nl:
-    creatief: {waarom: ["Creatieve opdracht: wees je eigen controleur. Dit telt niet mee, het is om te oefenen."], hoe: ["Maak iets met Extrude. Zet Face Orientation aan en zorg dat alles blauw is: blauw is buiten, rood is binnen.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
-    creatief_extrude: ["Je model is nog de gewone kubus. Trek er in Edit Mode iets uit met E."]
-    creatief_kleur: ["Face Orientation staat nog uit. Zet die aan in het menu Overlays bovenin de viewport."]
-    creatief_normalen: ["Er staan nog vlakken binnenstebuiten. Druk in Edit Mode op A en dan op Shift+N om ze recht te zetten."]
+    creatief: {waarom: ["Creatieve opdracht: wees je eigen controleur. Dit telt niet mee, het is om te oefenen."], hoe: ["Trek iets uit de kubus met E. In dit hoofdstuk zie je meteen of het goed zit: blauw is buiten, rood is binnen. Zorg dat er nergens rood overblijft.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
+    creatief_extrude: ["Je model heeft nog geen nieuw deel. Klik op de kubus, ga naar Edit Mode, kies een vlak en druk op E."]
+    creatief_normalen: ["Er staan nog rode vlakken: die zitten binnenstebuiten. Klik op dat object, ga naar Edit Mode, druk op A en dan op Shift+N."]
     creatief_af: ["Alles wijst naar buiten. Maak hier een gewoonte van: even controleren voordat je verder gaat."]
   en:
-    creatief: {waarom: ["Creative task: be your own inspector. This does not count, it is for practice."], hoe: ["Make something with Extrude. Turn on Face Orientation and make sure everything is blue: blue is outside, red is inside."]}
-    creatief_extrude: ["Your model is still the plain cube. Pull something out in Edit Mode with E."]
-    creatief_kleur: ["Face Orientation is still off. Turn it on in the Overlays menu at the top of the viewport."]
-    creatief_normalen: ["Some faces are still inside out. In Edit Mode, press A and then Shift+N to fix them."]
+    creatief: {waarom: ["Creative task: be your own inspector. This does not count, it is for practice."], hoe: ["Pull something out of the cube with E. In this chapter you see right away if it is correct: blue is outside, red is inside. Make sure no red is left.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
+    creatief_extrude: ["Your model has no new part yet. Click the cube, go to Edit Mode, choose a face and press E."]
+    creatief_normalen: ["There are still red faces: they are inside out. Click that object, go to Edit Mode, press A and then Shift+N."]
     creatief_af: ["Everything points outwards. Make a habit of this: a quick check before you go on."]
 
 h22-modifiers:
@@ -435,20 +432,20 @@ h22-modifiers:
     creatief_af: ["Nice and soft. Turn the modifier off for a moment: your old shape is still there."]
 
 h23-spiegelen:
-  scene: begin
+  scene: leeg
   controles:
     - {id: mirror, scene: {modifiers: {soort: MIRROR}}}
     - {id: gelijk, beeld: "Is the object symmetrical, with the left and right side mirrored?"}
   nl:
-    creatief: {waarom: ["Creatieve opdracht: maak iets dat links en rechts gelijk is. Dit telt niet mee, het is om te oefenen."], hoe: ["Jij kiest: een vliegtuig, een masker of een vlinder. Modelleer één helft en laat de Mirror-modifier de andere helft maken.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
-    creatief_mirror: ["Er staat nog geen Mirror op je model. Kies die in de Modifiers-tab."]
-    creatief_gelijk: ["Ik zie nog geen duidelijke linker- en rechterkant. Klopt dat? Trek met E iets uit één kant: de andere kant doet mee."]
+    creatief: {waarom: ["Creatieve opdracht: maak iets dat links en rechts gelijk is. Dit telt niet mee, het is om te oefenen."], hoe: ["Jij kiest: een vliegtuig, een masker of een vlinder. Begin met een kubus, modelleer één helft en laat de Mirror-modifier de andere helft maken.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
+    creatief_mirror: ["Er staat nog geen Mirror op je model. Voeg een kubus toe met Shift+A, en kies in de Modifiers-tab Add Modifier en dan Mirror."]
+    creatief_gelijk: ["Ik zie nog geen duidelijke linker- en rechterkant. Klopt dat? Ga naar Edit Mode en trek met E iets uit één kant: de andere kant doet mee."]
     creatief_zelf: ["Kijk zelf recht van voren: zijn links en rechts gelijk, en sluit het midden netjes aan?"]
     creatief_af: ["Mooi symmetrisch. Zo hoef je maar het halve werk te doen. Waar in je klas zie je nog meer symmetrie?"]
   en:
-    creatief: {waarom: ["Creative task: make something that is the same left and right. This does not count, it is for practice."], hoe: ["You choose: a plane, a mask or a butterfly. Model one half and let the Mirror modifier make the other.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
-    creatief_mirror: ["There is no Mirror on your model yet. Choose it in the Modifiers tab."]
-    creatief_gelijk: ["I do not see a clear left and right side yet. Is that right? Pull something out of one side with E: the other side follows."]
+    creatief: {waarom: ["Creative task: make something that is the same left and right. This does not count, it is for practice."], hoe: ["You choose: a plane, a mask or a butterfly. Start with a cube, model one half and let the Mirror modifier make the other.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
+    creatief_mirror: ["There is no Mirror on your model yet. Add a cube with Shift+A, and choose Add Modifier and then Mirror in the Modifiers tab."]
+    creatief_gelijk: ["I do not see a clear left and right side yet. Is that right? Go to Edit Mode and pull something out of one side with E: the other side follows."]
     creatief_zelf: ["Check it yourself straight from the front: are left and right the same, and does the middle join neatly?"]
     creatief_af: ["Nicely symmetrical. That way you only do half the work. Where else do you see symmetry around you?"]
 
@@ -477,13 +474,13 @@ h25-camera:
     - {id: beeld, scene: {camera_kijkt: {}}}
   nl:
     creatief: {waarom: ["Creatieve opdracht: maak een portret van de kubus. Dit telt niet mee, het is om te oefenen."], hoe: ["Kies een andere brandpuntsafstand en zet de kubus groot in beeld, alsof het een filmster is.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
-    creatief_lens: ["De camera heeft nog de standaardlens. Klik op de camera en verander Focal Length in de Data-tab."]
-    creatief_beeld: ["De kubus staat nog niet in beeld. Kijk door de camera en verplaats de camera tot je hem ziet."]
+    creatief_lens: ["De camera heeft nog de standaardlens. Klik op de camera en verander Focal Length in de groene camera-tab."]
+    creatief_beeld: ["De kubus staat nog niet in beeld. Klik op het knopje met de filmcamera, en verplaats en draai de camera tot je hem ziet."]
     creatief_af: ["Goed in beeld. Probeer eens een heel lange en een heel korte lens: de kubus verandert echt van karakter."]
   en:
     creatief: {waarom: ["Creative task: make a portrait of the cube. This does not count, it is for practice."], hoe: ["Choose a different focal length and make the cube big in the frame, as if it were a film star.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
-    creatief_lens: ["The camera still has the default lens. Click the camera and change Focal Length in the Data tab."]
-    creatief_beeld: ["The cube is not in the frame yet. Look through the camera and move the camera until you see it."]
+    creatief_lens: ["The camera still has the default lens. Click the camera and change Focal Length in the green camera tab."]
+    creatief_beeld: ["The cube is not in the frame yet. Click the button with the film camera, and move and turn the camera until you see it."]
     creatief_af: ["Well framed. Try a very long and a very short lens: the cube really changes character."]
 
 h26-licht:
@@ -496,16 +493,16 @@ h26-licht:
     - {id: donker, beeld: "Does the scene look dark and calm, like an evening?"}
   nl:
     creatief: {waarom: ["Creatieve opdracht: maak een warme avondsfeer. Dit telt niet mee, het is om te oefenen."], hoe: ["Gebruik minstens twee lampen met warme kleuren, niet te fel. Bekijk het in Rendered.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
-    creatief_warm: ["Je licht is nog niet warm. Klik op de lamp en kies in de Data-tab bij Color een oranje of gele kleur."]
-    creatief_twee: ["Je hebt nog maar één lamp. Voeg er een toe met Shift+A, onder Light."]
+    creatief_warm: ["Je licht is nog niet warm. Klik op de lamp en kies in de groene tab bij Color een oranje of gele kleur."]
+    creatief_twee: ["Je hebt nog maar één lamp. Voeg er een toe met Shift+A, bijvoorbeeld een Point Light."]
     creatief_warmbeeld: ["Het licht ziet er nog niet warm uit. Klopt dat? Kies bij Color meer oranje."]
     creatief_donker: ["Het ziet er nog niet uit als de avond. Klopt dat? Zet Power bij de lampen lager."]
     creatief_zelf: ["Kijk zelf in Rendered: voelt dit als een warme avond? Is het licht zacht en niet te fel?"]
     creatief_af: ["Mooie sfeer. Zet er nog één klein lampje bij, als een kaars of lantaarn."]
   en:
     creatief: {waarom: ["Creative task: create a warm evening mood. This does not count, it is for practice."], hoe: ["Use at least two lamps with warm colours, not too bright. Look at it in Rendered.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
-    creatief_warm: ["Your light is not warm yet. Click the lamp and choose an orange or yellow Color in the Data tab."]
-    creatief_twee: ["You still have only one lamp. Add one with Shift+A, under Light."]
+    creatief_warm: ["Your light is not warm yet. Click the lamp and choose an orange or yellow Color in the green tab."]
+    creatief_twee: ["You still have only one lamp. Add one with Shift+A, for example a Point Light."]
     creatief_warmbeeld: ["The light does not look warm yet. Is that right? Choose more orange at Color."]
     creatief_donker: ["It does not look like evening yet. Is that right? Lower the Power of the lamps."]
     creatief_zelf: ["Check it yourself in Rendered: does this feel like a warm evening? Is the light soft and not too bright?"]
@@ -574,39 +571,39 @@ h30-glans-en-metaal:
     - {id: glans, scene: {glans_verschilt: {minimaal: 0.4}}}
     - {id: goud, beeld: "Is one of the objects shiny gold metal?"}
   nl:
-    creatief: {waarom: ["Creatieve opdracht: maak goud, plastic en rubber. Dit telt niet mee, het is om te oefenen."], hoe: ["Maak drie vormen. Geef ze elk een eigen materiaal: glimmend goud, glanzend plastic en dof rubber.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
+    creatief: {waarom: ["Creatieve opdracht: maak goud, plastic en rubber op je eigen voorwerpen. Dit telt niet mee, het is om te oefenen."], hoe: ["Maak drie vormen. Geef ze elk een eigen materiaal: glimmend goud, glanzend plastic en dof rubber.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
     creatief_vormen: ["Je hebt nog minder dan drie vormen. Voeg er meer toe met Shift+A."]
-    creatief_metaal: ["Er is nog geen metaal. Zet bij één vorm Metallic op 1."]
+    creatief_metaal: ["Er is nog geen metaal. Klik op een vorm, klik in de Material-tab op New en zet Metallic op 1."]
     creatief_glans: ["Alles heeft bijna dezelfde glans. Zet Roughness laag voor plastic en hoog voor rubber."]
     creatief_goud: ["Ik zie nog geen goud. Klopt dat? Kies bij het metaal een warme gele Base Color en een lage Roughness."]
     creatief_zelf: ["Kijk zelf in Material Preview: herken je goud, plastic en rubber zonder te weten welke welke is?"]
     creatief_af: ["Goed uit elkaar te houden. Probeer er nog een vierde bij, zoals chroom of ijs."]
   en:
-    creatief: {waarom: ["Creative task: make gold, plastic and rubber. This does not count, it is for practice."], hoe: ["Make three shapes. Give each its own material: shiny gold, glossy plastic and matte rubber.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
+    creatief: {waarom: ["Creative task: make gold, plastic and rubber on your own objects. This does not count, it is for practice."], hoe: ["Make three shapes. Give each its own material: shiny gold, glossy plastic and matte rubber.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
     creatief_vormen: ["You have fewer than three shapes. Add more with Shift+A."]
-    creatief_metaal: ["There is no metal yet. Set Metallic to 1 on one shape."]
+    creatief_metaal: ["There is no metal yet. Click a shape, click New in the Material tab and set Metallic to 1."]
     creatief_glans: ["Everything has almost the same shine. Set Roughness low for plastic and high for rubber."]
     creatief_goud: ["I do not see gold yet. Is that right? Give the metal a warm yellow Base Color and a low Roughness."]
     creatief_zelf: ["Check it yourself in Material Preview: can you recognise gold, plastic and rubber without knowing which is which?"]
     creatief_af: ["Easy to tell apart. Try a fourth one, such as chrome or ice."]
 
 h31-shader-editor:
-  scene: leeg
+  scene: begin
   controles:
     - {id: emission, scene: {nodes: {soort: ShaderNodeEmission}}}
     - {id: gloed, beeld: "Is part of the object glowing with bright light?"}
   nl:
-    creatief: {waarom: ["Creatieve opdracht: laat iets gloeien, zoals een neonbord of een lavalamp. Dit telt niet mee, het is om te oefenen."], hoe: ["Maak een vorm met een materiaal en verbind in de Shader Editor een Emission-node.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
-    creatief_emission: ["Er is nog geen werkende Emission-node. Voeg er een toe in de Shader Editor en sleep een lijn naar Surface van Material Output."]
+    creatief: {waarom: ["Creatieve opdracht: maak van de bol een lamp of een lavabal. Dit telt niet mee, het is om te oefenen."], hoe: ["Laat hem gloeien met een Emission-node in de Shader Editor, en kies zelf de kleur en hoe fel.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
+    creatief_emission: ["Er is nog geen werkende Emission-node. Klik op de bol, wijs in de Shader Editor, druk op Shift+A en kies Emission. Sleep dan van Emission naar Surface op Material Output."]
     creatief_gloed: ["Ik zie nog geen gloed. Klopt dat? Zet Strength bij de Emission-node hoger, op 5 of meer."]
     creatief_zelf: ["Kijk zelf: geeft je vorm echt licht? Zet Strength eens hoger en kijk wat er gebeurt."]
-    creatief_af: ["Dat straalt. Zet de scene eens op Rendered en kijk of het licht ook op andere dingen valt."]
+    creatief_af: ["Dat straalt. Zet de scene eens op Rendered en kijk of het licht ook op de vloer valt."]
   en:
-    creatief: {waarom: ["Creative task: make something glow, like a neon sign or a lava lamp. This does not count, it is for practice."], hoe: ["Make a shape with a material and connect an Emission node in the Shader Editor.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
-    creatief_emission: ["There is no working Emission node yet. Add one in the Shader Editor and drag a line to Surface of Material Output."]
+    creatief: {waarom: ["Creative task: turn the ball into a lamp or a lava ball. This does not count, it is for practice."], hoe: ["Make it glow with an Emission node in the Shader Editor, and choose the colour and how bright yourself.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
+    creatief_emission: ["There is no working Emission node yet. Click the ball, point in the Shader Editor, press Shift+A and choose Emission. Then drag from Emission to Surface on Material Output."]
     creatief_gloed: ["I do not see a glow yet. Is that right? Raise Strength on the Emission node to 5 or more."]
     creatief_zelf: ["Check it yourself: does your shape really give off light? Raise Strength and see what happens."]
-    creatief_af: ["That shines. Set the scene to Rendered and see whether the light also falls on other things."]
+    creatief_af: ["That shines. Set the scene to Rendered and see whether the light also falls on the floor."]
 
 h32-image-texture:
   scene: leeg
@@ -615,56 +612,53 @@ h32-image-texture:
     - {id: texturen, scene: {afbeelding_op_object: {minimaal: 2}}}
     - {id: hout, beeld: "Does at least one object have a visible image texture, such as wood or tiles?"}
   nl:
-    creatief: {waarom: ["Creatieve opdracht: maak een houten kist op een tegelvloer. Dit telt niet mee, het is om te oefenen."], hoe: ["Maak een kubus en een platte vloer. Geef ze elk een Image Texture, en kies de afbeeldingen uit de map Textures.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
-    creatief_vormen: ["Je hebt nog niet zowel een kist als een vloer. Voeg ze toe met Shift+A."]
-    creatief_texturen: ["Nog niet alles heeft een afbeelding. Voeg in de Shader Editor een Image Texture toe, kies Open en verbind Color met Base Color."]
+    creatief: {waarom: ["Creatieve opdracht: maak een eigen hoekje met echte materialen, zoals een kist op een vloer of een muur met een deur. Dit telt niet mee, het is om te oefenen."], hoe: ["Maak minstens twee vormen en geef ze elk een Image Texture. De afbeeldingen staan in de map Textures.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
+    creatief_vormen: ["Je hebt nog geen twee vormen. Voeg ze toe met Shift+A. Een Plane is een goede vloer."]
+    creatief_texturen: ["Nog niet alles heeft een afbeelding. Klik op de vorm en op New in de Material-tab. Voeg dan in de Shader Editor een Image Texture toe, kies Open en verbind Color met Base Color."]
     creatief_hout: ["Ik zie nog geen texture. Klopt dat? Zet je beeld op Material Preview: in Solid zie je geen afbeeldingen."]
-    creatief_zelf: ["Kijk zelf in Material Preview: herken je het hout en de tegels? Zijn ze niet uitgerekt?"]
+    creatief_zelf: ["Kijk zelf in Material Preview: herken je de materialen? Zijn ze niet uitgerekt?"]
     creatief_af: ["Dat lijkt op echt materiaal. Leg er nu eens een afbeelding op die je zelf hebt gefotografeerd."]
   en:
-    creatief: {waarom: ["Creative task: make a wooden crate on a tiled floor. This does not count, it is for practice."], hoe: ["Make a cube and a flat floor. Give each an Image Texture, and choose the images from the Textures folder.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
-    creatief_vormen: ["You do not have both a crate and a floor yet. Add them with Shift+A."]
-    creatief_texturen: ["Not everything has an image yet. Add an Image Texture in the Shader Editor, choose Open and connect Color to Base Color."]
+    creatief: {waarom: ["Creative task: make your own corner with real materials, such as a crate on a floor or a wall with a door. This does not count, it is for practice."], hoe: ["Make at least two shapes and give each an Image Texture. The images are in the Textures folder.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
+    creatief_vormen: ["You do not have two shapes yet. Add them with Shift+A. A Plane makes a good floor."]
+    creatief_texturen: ["Not everything has an image yet. Click the shape and New in the Material tab. Then add an Image Texture in the Shader Editor, choose Open and connect Color to Base Color."]
     creatief_hout: ["I do not see a texture yet. Is that right? Set your view to Material Preview: Solid does not show images."]
-    creatief_zelf: ["Check it yourself in Material Preview: do you recognise the wood and the tiles? Are they not stretched?"]
+    creatief_zelf: ["Check it yourself in Material Preview: do you recognise the materials? Are they not stretched?"]
     creatief_af: ["That looks like real material. Now try an image you photographed yourself."]
 
 h33-procedureel:
-  scene: leeg
+  scene: begin
   controles:
     - {id: noise, scene: {nodes: {soort: ShaderNodeTexNoise}}}
     - {id: ramp, scene: {nodes: {soort: ShaderNodeValToRGB}}}
     - {id: patroon, beeld: "Does the object have a blotchy pattern, like marble or lava?"}
   nl:
-    creatief: {waarom: ["Creatieve opdracht: maak marmer of lava, zonder afbeelding. Dit telt niet mee, het is om te oefenen."], hoe: ["Verbind een Noise Texture via een Color Ramp met Base Color, en kies de kleuren zelf.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
-    creatief_noise: ["Er is nog geen Noise Texture verbonden. Voeg die toe in de Shader Editor."]
-    creatief_ramp: ["Er is nog geen Color Ramp verbonden. Zet die tussen de Noise Texture en Base Color."]
-    creatief_patroon: ["Ik zie nog geen vlekkenpatroon. Klopt dat? Schuif de pijltjes in de Color Ramp dichter naar elkaar voor scherpere vlekken."]
+    creatief: {waarom: ["Creatieve opdracht: maak van de bol marmer of lava, zonder afbeelding. Dit telt niet mee, het is om te oefenen."], hoe: ["Verbind een Noise Texture via een Color Ramp met Base Color, en kies de kleuren zelf.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
+    creatief_noise: ["Er is nog geen Noise Texture verbonden. Klik op de bol, wijs in de Shader Editor, druk op Shift+A en kies Noise Texture."]
+    creatief_ramp: ["Er is nog geen Color Ramp verbonden. Voeg die toe met Shift+A en zet hem tussen de Noise Texture en Base Color."]
+    creatief_patroon: ["Ik zie nog geen vlekkenpatroon. Klopt dat? Schuif de vlaggetjes in de Color Ramp dichter naar elkaar voor scherpere vlekken."]
     creatief_zelf: ["Kijk zelf in Material Preview: lijkt het patroon op wat je wilde maken? Verander Scale eens bij de Noise Texture."]
-    creatief_af: ["Dat is uitgerekend, niet gefotografeerd. Maak nu eens een derde kleur in de Color Ramp."]
+    creatief_af: ["Dat is uitgerekend, niet gefotografeerd. Kies nu eens heel andere kleuren in de Color Ramp."]
   en:
-    creatief: {waarom: ["Creative task: make marble or lava, without an image. This does not count, it is for practice."], hoe: ["Connect a Noise Texture through a Color Ramp to Base Color, and choose the colours yourself.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
-    creatief_noise: ["There is no Noise Texture connected yet. Add one in the Shader Editor."]
-    creatief_ramp: ["There is no Color Ramp connected yet. Put one between the Noise Texture and Base Color."]
+    creatief: {waarom: ["Creative task: turn the ball into marble or lava, without an image. This does not count, it is for practice."], hoe: ["Connect a Noise Texture through a Color Ramp to Base Color, and choose the colours yourself.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
+    creatief_noise: ["There is no Noise Texture connected yet. Click the ball, point in the Shader Editor, press Shift+A and choose Noise Texture."]
+    creatief_ramp: ["There is no Color Ramp connected yet. Add one with Shift+A and put it between the Noise Texture and Base Color."]
     creatief_patroon: ["I do not see a blotchy pattern yet. Is that right? Move the sliders in the Color Ramp closer together for sharper blotches."]
     creatief_zelf: ["Check it yourself in Material Preview: does the pattern look like what you wanted? Change Scale on the Noise Texture."]
-    creatief_af: ["That is calculated, not photographed. Now add a third colour in the Color Ramp."]
+    creatief_af: ["That is calculated, not photographed. Now choose very different colours in the Color Ramp."]
 
 h34-waarom-uv:
   scene: begin
   controles:
-    - {id: afbeelding, scene: {afbeelding_op_object: {}}}
     - {id: edit, scene: {modus_is: EDIT}}
     - {id: vlak, scene: {punten_geselecteerd: {minimaal: 3}}}
   nl:
-    creatief: {waarom: ["Creatieve opdracht: speel detective met een afbeelding. Dit telt niet mee, het is om te oefenen."], hoe: ["Geef de kubus een afbeelding. Selecteer in Edit Mode een vlak en zoek in de UV Editor op welk stukje van de afbeelding dat vlak ligt.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
-    creatief_afbeelding: ["De kubus heeft nog geen afbeelding. Voeg een Image Texture toe en verbind die met Base Color."]
+    creatief: {waarom: ["Creatieve opdracht: speel detective met de afbeelding. Dit telt niet mee, het is om te oefenen."], hoe: ["Kies op de kubus een vlak met een opvallend stuk van de afbeelding. Zoek in de UV Editor waar dat stukje ligt.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
     creatief_edit: ["Je bent nog niet in Edit Mode. Klik op de kubus en druk op Tab."]
     creatief_vlak: ["Er is nog geen vlak geselecteerd. Druk op 3 en klik op een vlak."]
     creatief_af: ["Nu zie je hoe het vlak en de afbeelding bij elkaar horen. Kies een ander vlak: het stukje in de UV Editor verspringt mee."]
   en:
-    creatief: {waarom: ["Creative task: play detective with an image. This does not count, it is for practice."], hoe: ["Give the cube an image. In Edit Mode, select a face and find which part of the image it sits on in the UV Editor.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
-    creatief_afbeelding: ["The cube has no image yet. Add an Image Texture and connect it to Base Color."]
+    creatief: {waarom: ["Creative task: play detective with the image. This does not count, it is for practice."], hoe: ["Choose a face on the cube with a striking part of the image. Find where that patch is in the UV Editor.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
     creatief_edit: ["You are not in Edit Mode yet. Click the cube and press Tab."]
     creatief_vlak: ["No face is selected yet. Press 3 and click a face."]
     creatief_af: ["Now you can see how the face and the image belong together. Choose another face: the patch in the UV Editor jumps with it."]
@@ -672,18 +666,15 @@ h34-waarom-uv:
 h35-unwrap:
   scene: begin
   controles:
-    - {id: afbeelding, scene: {afbeelding_op_object: {}}}
     - {id: uv, scene: {uv_anders: {}}}
   nl:
-    creatief: {waarom: ["Creatieve opdracht: kies zelf hoe groot je tegels zijn. Dit telt niet mee, het is om te oefenen."], hoe: ["Leg een afbeelding op de plank en vouw hem uit met Smart UV Project. Maak de UV-vorm dan kleiner of groter en kijk wat er gebeurt.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
-    creatief_afbeelding: ["De plank heeft nog geen afbeelding. Voeg een Image Texture toe en verbind die met Base Color."]
-    creatief_uv: ["De UV-vorm is nog niet veranderd. Selecteer in Edit Mode alles, druk op U en kies Smart UV Project. Schaal daarna met S in de UV Editor."]
-    creatief_af: ["Precies: een grotere UV-vorm geeft kleinere tegels. Probeer de vorm ook eens te verplaatsen met G."]
+    creatief: {waarom: ["Creatieve opdracht: kies zelf hoe groot het patroon op de plank is. Dit telt niet mee, het is om te oefenen."], hoe: ["Vouw de plank uit met Smart UV Project. Maak de UV-vorm dan kleiner of groter en kijk wat er gebeurt.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
+    creatief_uv: ["De UV-vorm is nog niet veranderd. Klik op de plank, druk op Tab en A, dan op U, en kies Smart UV Project. Schaal daarna met S in de UV Editor."]
+    creatief_af: ["Precies: een grotere UV-vorm geeft een kleiner patroon. Probeer de vorm ook eens te verplaatsen met G."]
   en:
-    creatief: {waarom: ["Creative task: choose how big your tiles are. This does not count, it is for practice."], hoe: ["Put an image on the plank and unfold it with Smart UV Project. Then make the UV shape smaller or bigger and see what happens.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
-    creatief_afbeelding: ["The plank has no image yet. Add an Image Texture and connect it to Base Color."]
-    creatief_uv: ["The UV shape has not changed yet. In Edit Mode, select everything, press U and choose Smart UV Project. Then scale with S in the UV Editor."]
-    creatief_af: ["Exactly: a bigger UV shape gives smaller tiles. Also try moving the shape with G."]
+    creatief: {waarom: ["Creative task: choose how big the pattern on the plank is. This does not count, it is for practice."], hoe: ["Unfold the plank with Smart UV Project. Then make the UV shape smaller or bigger and see what happens.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
+    creatief_uv: ["The UV shape has not changed yet. Click the plank, press Tab and A, then U, and choose Smart UV Project. Then scale with S in the UV Editor."]
+    creatief_af: ["Exactly: a bigger UV shape gives a smaller pattern. Also try moving the shape with G."]
 
 h36-seams:
   scene: begin
@@ -746,14 +737,14 @@ h39-keyframes-verdiept:
     - {id: schaal, scene: {animatie_van: {pad: scale}}}
     - {id: draai, scene: {animatie_van: {pad: rotation_euler}}}
   nl:
-    creatief: {waarom: ["Creatieve opdracht: laat een bal kloppen en tollen, als een levend hart. Dit telt niet mee, het is om te oefenen."], hoe: ["Animeer de grootte en de draaiing, niet alleen de plek.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
-    creatief_schaal: ["De grootte is nog niet geanimeerd. Ga naar een frame, verander de grootte met S, en zet een keyframe met I."]
-    creatief_draai: ["De draaiing is nog niet geanimeerd. Ga naar een frame, draai met R, en zet een keyframe met I."]
+    creatief: {waarom: ["Creatieve opdracht: laat de kubus kloppen en tollen, als een levend hart. Dit telt niet mee, het is om te oefenen."], hoe: ["Animeer de grootte en de draaiing, niet alleen de plek.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
+    creatief_schaal: ["De grootte verandert nog niet. Zet een keyframe met I, ga naar een ander frame, verander de grootte met S en druk weer op I."]
+    creatief_draai: ["De draaiing verandert nog niet. Ga naar een ander frame, draai met R en zet een keyframe met I."]
     creatief_af: ["Dat leeft. Sleep eens een keyframe in de Timeline en kijk hoe het ritme verandert."]
   en:
-    creatief: {waarom: ["Creative task: make a ball pulse and spin, like a living heart. This does not count, it is for practice."], hoe: ["Animate the size and the rotation, not just the location.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
-    creatief_schaal: ["The size is not animated yet. Go to a frame, change the size with S, and set a keyframe with I."]
-    creatief_draai: ["The rotation is not animated yet. Go to a frame, turn with R, and set a keyframe with I."]
+    creatief: {waarom: ["Creative task: make the cube pulse and spin, like a living heart. This does not count, it is for practice."], hoe: ["Animate the size and the rotation, not just the location.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
+    creatief_schaal: ["The size is not changing yet. Set a keyframe with I, go to another frame, change the size with S and press I again."]
+    creatief_draai: ["The rotation is not changing yet. Go to another frame, turn with R and set a keyframe with I."]
     creatief_af: ["That is alive. Drag a keyframe in the Timeline and see how the rhythm changes."]
 
 h40-graph-editor:
@@ -762,12 +753,12 @@ h40-graph-editor:
   controles:
     - {id: soorten, scene: {interpolaties: {minimaal: 2}}}
   nl:
-    creatief: {waarom: ["Creatieve opdracht: geef elke bol een eigen karakter. Dit telt niet mee, het is om te oefenen."], hoe: ["Laat er een rustig optrekken en afremmen, en een andere als een robot of met sprongen bewegen.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
-    creatief_soorten: ["Alles beweegt nog op dezelfde manier. Selecteer keyframes in de Graph Editor, druk op T en kies Linear of Constant."]
+    creatief: {waarom: ["Creatieve opdracht: geef elke bal een eigen karakter. Dit telt niet mee, het is om te oefenen."], hoe: ["Laat er een rustig optrekken en afremmen, en een andere als een robot of met sprongen bewegen.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
+    creatief_soorten: ["Alles beweegt nog op dezelfde manier. Klik op een bal, wijs in de Graph Editor, druk op A en dan op T, en kies Linear of Constant."]
     creatief_af: ["Zelfde afstand, ander karakter. Dat is de kracht van de bochten in de Graph Editor."]
   en:
     creatief: {waarom: ["Creative task: give each ball its own character. This does not count, it is for practice."], hoe: ["Make one accelerate and slow down gently, and another move like a robot or in jumps.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
-    creatief_soorten: ["Everything still moves the same way. Select keyframes in the Graph Editor, press T and choose Linear or Constant."]
+    creatief_soorten: ["Everything still moves the same way. Click a ball, point in the Graph Editor, press A and then T, and choose Linear or Constant."]
     creatief_af: ["Same distance, different character. That is the power of the curves in the Graph Editor."]
 
 h41-stuiterbal:
@@ -779,12 +770,12 @@ h41-stuiterbal:
   nl:
     creatief: {waarom: ["Creatieve opdracht: wat voor bal is jouw bal? Dit telt niet mee, het is om te oefenen."], hoe: ["Een bowlingbal stuitert anders dan een strandbal. Kies er een en laat hem minstens twee keer stuiteren, met squash and stretch.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
     creatief_stuiter: ["Je bal heeft nog te weinig keyframes voor twee stuiters: hoog, laag, minder hoog, laag. Zet er meer met I."]
-    creatief_plet: ["Je bal blijft nog overal even rond. Maak hem bij de grond platter met S en zet ook daar een keyframe."]
+    creatief_plet: ["Je bal blijft nog overal even rond. Ga naar het frame waarop hij de grond raakt, maak hem platter met S en Z, en druk op I."]
     creatief_af: ["Laat het aan iemand zien zonder te zeggen wat voor bal het is. Raden ze het?"]
   en:
     creatief: {waarom: ["Creative task: what kind of ball is yours? This does not count, it is for practice."], hoe: ["A bowling ball bounces differently from a beach ball. Choose one and make it bounce at least twice, with squash and stretch.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
     creatief_stuiter: ["Your ball has too few keyframes for two bounces: high, low, less high, low. Add more with I."]
-    creatief_plet: ["Your ball stays equally round everywhere. Make it flatter near the ground with S and set a keyframe there too."]
+    creatief_plet: ["Your ball stays equally round everywhere. Go to the frame where it hits the ground, flatten it with S and Z, and press I."]
     creatief_af: ["Show it to someone without saying what kind of ball it is. Can they guess?"]
 
 h42-anticipatie:
@@ -810,13 +801,13 @@ h43-boog-en-naloop:
   controles:
     - {id: twee, scene: {animatie: {minimaal_keyframes: 3, objecten: 2}}}
   nl:
-    creatief: {waarom: ["Creatieve opdracht: laat iets wegzwaaien en iets losjes naslingeren. Dit telt niet mee, het is om te oefenen."], hoe: ["Bijvoorbeeld een hond met een staart, of een bal met een lint. Laat het ene deel in een boog bewegen, en het andere iets later stoppen.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
-    creatief_twee: ["Er bewegen nog geen twee delen met elk drie keyframes. Animeer het tweede deel ook, en laat het een paar frames later stoppen."]
-    creatief_af: ["Kijk maar: wat los zit, komt later tot rust. Schuif de keyframes van dat deel eens nog een paar frames op."]
+    creatief: {waarom: ["Creatieve opdracht: laat iets wegvliegen en iets losjes naslingeren. Dit telt niet mee, het is om te oefenen."], hoe: ["Laat de bal op jouw manier in een boog vliegen. Laat de staart van het blok naslingeren als het blok stopt, en kies zelf hoe lang.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
+    creatief_twee: ["Er bewegen nog geen twee delen met elk drie keyframes. Klik op de bal of de staart, ga naar een frame, verander de stand en druk op I."]
+    creatief_af: ["Kijk maar: wat los zit, komt later tot rust. Schuif de keyframes van de staart eens nog een paar frames op."]
   en:
-    creatief: {waarom: ["Creative task: make something swing away and something loose trail behind. This does not count, it is for practice."], hoe: ["For example a dog with a tail, or a ball with a ribbon. Move one part in an arc, and let the other stop a little later.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
-    creatief_twee: ["Two parts with three keyframes each are not moving yet. Animate the second part too, and make it stop a few frames later."]
-    creatief_af: ["See: what is loose settles later. Shift the keyframes of that part a few more frames."]
+    creatief: {waarom: ["Creative task: make something fly off and something loose trail behind. This does not count, it is for practice."], hoe: ["Make the ball fly in an arc your way. Make the tail of the block swing on when the block stops, and choose for how long.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
+    creatief_twee: ["Two parts with three keyframes each are not moving yet. Click the ball or the tail, go to a frame, change its pose and press I."]
+    creatief_af: ["See: what is loose settles later. Shift the keyframes of the tail a few more frames."]
 
 h44-rigging:
   scene: begin
@@ -826,16 +817,16 @@ h44-rigging:
     - {id: koppel, scene: {kinderen: {minimaal: 1}}}
     - {id: pose, scene: {pose_veranderd: {}}}
   nl:
-    creatief: {waarom: ["Creatieve opdracht: geef iets een eigen skelet en laat het zwaaien. Dit telt niet mee, het is om te oefenen."], hoe: ["Maak minstens drie bones en koppel je vorm eraan. Buig hem daarna in Pose Mode, alsof hij zwaait of buigt.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
-    creatief_botten: ["Je skelet heeft nog minder dan drie bones. Selecteer het uiteinde van een bone in Edit Mode en trek er een nieuwe uit met E."]
-    creatief_koppel: ["Je vorm zit nog niet aan het skelet. Selecteer de vorm, dan het skelet, druk op Ctrl+P en kies Automatic Weights."]
-    creatief_pose: ["Het skelet staat nog recht. Ga naar Pose Mode, klik op een bone en draai hem met R."]
+    creatief: {waarom: ["Creatieve opdracht: geef de buis een eigen skelet en laat hem zwaaien. Dit telt niet mee, het is om te oefenen."], hoe: ["Maak minstens drie bones en koppel de buis eraan. Buig hem daarna in Pose Mode, alsof hij zwaait of buigt.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
+    creatief_botten: ["Je skelet heeft nog minder dan drie bones. Voeg zo nodig een Armature toe met Shift+A. Druk op Tab, klik op het bolletje bovenaan een bone en trek een nieuwe uit met E."]
+    creatief_koppel: ["De buis zit nog niet aan het skelet. Klik in Object Mode op de buis, houd Shift ingedrukt, klik op het armature, druk op Ctrl+P en kies With Automatic Weights."]
+    creatief_pose: ["Het skelet staat nog recht. Klik op het armature, kies in de header Pose Mode, klik op een bone en draai hem met R."]
     creatief_af: ["Hij buigt. Probeer er een eigen pose mee te maken, zoals zwaaien of een buiging."]
   en:
-    creatief: {waarom: ["Creative task: give something its own skeleton and make it wave. This does not count, it is for practice."], hoe: ["Make at least three bones and parent your shape to them. Then bend it in Pose Mode, as if it is waving or bowing.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
-    creatief_botten: ["Your skeleton has fewer than three bones. Select the tip of a bone in Edit Mode and pull out a new one with E."]
-    creatief_koppel: ["Your shape is not attached to the skeleton yet. Select the shape, then the skeleton, press Ctrl+P and choose Automatic Weights."]
-    creatief_pose: ["The skeleton is still straight. Go to Pose Mode, click a bone and turn it with R."]
+    creatief: {waarom: ["Creative task: give the tube its own skeleton and make it wave. This does not count, it is for practice."], hoe: ["Make at least three bones and parent the tube to them. Then bend it in Pose Mode, as if it is waving or bowing.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
+    creatief_botten: ["Your skeleton has fewer than three bones. Add an Armature with Shift+A if needed. Press Tab, click the dot at the top of a bone and pull out a new one with E."]
+    creatief_koppel: ["The tube is not attached to the skeleton yet. In Object Mode, click the tube, hold Shift, click the armature, press Ctrl+P and choose With Automatic Weights."]
+    creatief_pose: ["The skeleton is still straight. Click the armature, choose Pose Mode in the header, click a bone and turn it with R."]
     creatief_af: ["It bends. Try making a pose of your own, like waving or taking a bow."]
 
 h45-sculpting:
@@ -859,17 +850,17 @@ h45-sculpting:
 h46-retopologie:
   scene: begin
   controles:
-    - {id: lichter, scene: {een_van: [{modifiers: {soort: DECIMATE}}, {modifiers: {soort: REMESH}}]}}
+    - {id: lichter, scene: {minder_vlakken: {}}}
     - {id: vorm, beeld: "Does the object still look like a recognisable shape, not broken or collapsed?"}
   nl:
-    creatief: {waarom: ["Creatieve opdracht: hoe licht kan het? Dit telt niet mee, het is om te oefenen."], hoe: ["Maak je model zo licht mogelijk met Decimate of Remesh, zonder dat je ziet dat het minder vlakken heeft.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
-    creatief_lichter: ["Je model heeft nog geen Decimate of Remesh. Kies er een in de Modifiers-tab en kijk bij de statistieken hoeveel vlakken er overblijven."]
+    creatief: {waarom: ["Creatieve opdracht: hoe licht kan het? Dit telt niet mee, het is om te oefenen."], hoe: ["Maak de rots zo licht mogelijk met Decimate of Remesh, zonder dat je ziet dat hij minder vlakken heeft.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
+    creatief_lichter: ["Je model heeft nog evenveel vlakken. Klik op de rots, kies in de Modifiers-tab Add Modifier en dan Decimate of Remesh, en kijk hoeveel Faces er overblijven."]
     creatief_vorm: ["Het lijkt erop dat je model kapotgaat. Klopt dat? Zet Ratio bij Decimate iets hoger."]
     creatief_zelf: ["Kijk zelf: bij welk aantal vlakken gaat het er slechter uitzien? Daar net boven zit je goede keuze."]
     creatief_af: ["Goede keuze. Een lichter model werkt prettiger en rendert sneller."]
   en:
-    creatief: {waarom: ["Creative task: how light can it get? This does not count, it is for practice."], hoe: ["Make your model as light as possible with Decimate or Remesh, without anyone seeing it has fewer faces.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
-    creatief_lichter: ["Your model has no Decimate or Remesh yet. Choose one in the Modifiers tab and check the statistics to see how many faces remain."]
+    creatief: {waarom: ["Creative task: how light can it get? This does not count, it is for practice."], hoe: ["Make the rock as light as possible with Decimate or Remesh, without anyone seeing it has fewer faces.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
+    creatief_lichter: ["Your model still has as many faces. Click the rock, choose Add Modifier and then Decimate or Remesh in the Modifiers tab, and see how many Faces remain."]
     creatief_vorm: ["It looks like your model is breaking. Is that right? Raise Ratio on Decimate a bit."]
     creatief_zelf: ["Check it yourself: at what number of faces does it start to look worse? Your good choice is just above that."]
     creatief_af: ["Good choice. A lighter model is nicer to work with and renders faster."]
@@ -882,18 +873,18 @@ h47-curves:
     - {id: buis, beeld: "Does the image show a tube or wire following a curved path?"}
   nl:
     creatief: {waarom: ["Creatieve opdracht: schrijf je naam of teken een achtbaan met één lijn. Dit telt niet mee, het is om te oefenen."], hoe: ["Gebruik een Bezier-curve, verleng hem en verplaats de punten. Geef hem daarna dikte met Bevel.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
-    creatief_curve: ["Er staat nog geen curve. Voeg een Bezier toe met Shift+A, onder Curve."]
-    creatief_dik: ["Je curve heeft nog geen dikte. Zet Depth onder Bevel hoger in de Data-tab."]
+    creatief_curve: ["Er staat nog geen curve. Druk op Shift+A en kies Bezier."]
+    creatief_dik: ["Je curve heeft nog geen dikte. Open in Object Mode de groene tab en zet onder Geometry, Bevel, het getal Depth hoger."]
     creatief_buis: ["Ik zie nog geen buis die een bocht volgt. Klopt dat? Verplaats in Edit Mode de punten en trek er meer uit met E."]
     creatief_zelf: ["Kijk zelf van verschillende kanten: loopt de lijn vloeiend, zonder knikken?"]
-    creatief_af: ["Mooie lijn. Zet Resolution eens hoger of lager en kijk wat er met de bochten gebeurt."]
+    creatief_af: ["Mooie lijn. Geef hem nu een andere dikte, of maak er een tweede lijn bij."]
   en:
     creatief: {waarom: ["Creative task: write your name or draw a rollercoaster with one line. This does not count, it is for practice."], hoe: ["Use a Bezier curve, extend it and move its points. Then give it thickness with Bevel.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
-    creatief_curve: ["There is no curve yet. Add a Bezier with Shift+A, under Curve."]
-    creatief_dik: ["Your curve has no thickness yet. Raise Depth under Bevel in the Data tab."]
+    creatief_curve: ["There is no curve yet. Press Shift+A and choose Bezier."]
+    creatief_dik: ["Your curve has no thickness yet. In Object Mode, open the green tab and raise Depth under Geometry, Bevel."]
     creatief_buis: ["I do not see a tube following a bend yet. Is that right? In Edit Mode, move the points and pull out more with E."]
     creatief_zelf: ["Check it yourself from different sides: does the line flow smoothly, without kinks?"]
-    creatief_af: ["Nice line. Raise or lower Resolution and see what happens to the bends."]
+    creatief_af: ["Nice line. Now give it a different thickness, or add a second line."]
 
 h48-boolean:
   scene: leeg
@@ -991,17 +982,17 @@ h52-shader-verdiept:
     - {id: relief, scene: {een_van: [{nodes: {soort: ShaderNodeBump}}, {nodes: {soort: ShaderNodeNormalMap}}]}}
     - {id: zichtbaar, beeld: "Does the surface of the object have visible bumps or relief?"}
   nl:
-    creatief: {waarom: ["Creatieve opdracht: maak een sinaasappel, een golfbal of een stenen muur. Dit telt niet mee, het is om te oefenen."], hoe: ["Geef het oppervlak reliëf met een Bump-node of een normal map, zonder het model zelf te veranderen.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
-    creatief_relief: ["Er is nog geen reliëf verbonden. Voeg een Bump-node toe en verbind Normal met Normal van het materiaal."]
+    creatief: {waarom: ["Creatieve opdracht: maak van de bol een sinaasappel, een golfbal of een steen. Dit telt niet mee, het is om te oefenen."], hoe: ["Geef het oppervlak reliëf met een Bump-node of een normal map, zonder het model zelf te veranderen.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
+    creatief_relief: ["Er is nog geen reliëf verbonden. Voeg een Noise Texture en een Bump toe. Sleep van Factor naar Height, en van Normal op de Bump naar Normal op de Principled BSDF."]
     creatief_zichtbaar: ["Ik zie nog weinig reliëf. Klopt dat? Zet Strength bij de Bump-node hoger, of verander Scale bij de Noise Texture."]
-    creatief_zelf: ["Kijk zelf van opzij: de rand van je vorm blijft glad, want het reliëf is gezichtsbedrog. Zie je dat?"]
-    creatief_af: ["Dat lijkt echt, en het kost bijna geen rekenkracht. Probeer hetzelfde met echte vlakken en voel het verschil."]
+    creatief_zelf: ["Kijk zelf naar de rand van de bol: die blijft glad, want het reliëf is gezichtsbedrog. Zie je dat?"]
+    creatief_af: ["Dat lijkt echt, en het kost bijna geen rekenkracht. Probeer ook eens een andere Scale."]
   en:
-    creatief: {waarom: ["Creative task: make an orange, a golf ball or a stone wall. This does not count, it is for practice."], hoe: ["Give the surface relief with a Bump node or a normal map, without changing the model itself.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
-    creatief_relief: ["There is no relief connected yet. Add a Bump node and connect Normal to Normal of the material."]
+    creatief: {waarom: ["Creative task: turn the ball into an orange, a golf ball or a stone. This does not count, it is for practice."], hoe: ["Give the surface relief with a Bump node or a normal map, without changing the model itself.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
+    creatief_relief: ["There is no relief connected yet. Add a Noise Texture and a Bump. Drag from Factor to Height, and from Normal on the Bump to Normal on the Principled BSDF."]
     creatief_zichtbaar: ["I see little relief yet. Is that right? Raise Strength on the Bump node, or change Scale on the Noise Texture."]
-    creatief_zelf: ["Check it yourself from the side: the edge of your shape stays smooth, because the relief is an illusion. Do you see that?"]
-    creatief_af: ["That looks real, and it takes almost no computing power. Try the same with real faces and feel the difference."]
+    creatief_zelf: ["Check it yourself at the edge of the ball: it stays smooth, because the relief is an illusion. Do you see that?"]
+    creatief_af: ["That looks real, and it takes almost no computing power. Also try a different Scale."]
 
 h53-rigid-body:
   scene: begin
@@ -1011,16 +1002,16 @@ h53-rigid-body:
     - {id: speel, scene: {eigenschap: {pad: scene.frame_current, groter_dan: 20}}}
   nl:
     creatief: {waarom: ["Creatieve opdracht: bouw een rij dominostenen of een wankele toren, en laat hem vallen. Dit telt niet mee, het is om te oefenen."], hoe: ["Maak minstens drie vallende dingen. Laat de vloer stil liggen, speel af en kijk wat er gebeurt.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
-    creatief_vormen: ["Je hebt nog geen drie vallende dingen. Geef ze in de Physics-tab een Rigid Body, op Active."]
-    creatief_vloer: ["De vloer doet nog niet mee. Geef hem een Rigid Body en zet Type op Passive, anders valt alles door de vloer."]
-    creatief_speel: ["Je hebt de simulatie nog niet afgespeeld. Druk op de spatiebalk, en op Shift+Links om terug naar het begin te gaan."]
-    creatief_af: ["Dat rekent Blender helemaal zelf uit. Zet nu eens een ding scheef en kijk hoe alles anders valt."]
+    creatief_vormen: ["Je hebt nog geen drie vallende dingen. Klik op een vorm en klik in de tab Physics op Rigid Body: Type staat dan op Active. Meer vormen maak je met Shift+D."]
+    creatief_vloer: ["De vloer doet nog niet mee. Klik erop, klik op Rigid Body en zet Type op Passive, anders valt alles door de vloer."]
+    creatief_speel: ["Je staat nog aan het begin van de simulatie. Druk op de spatiebalk en stop pas als er iets is gevallen."]
+    creatief_af: ["Dat rekent Blender helemaal zelf uit. Zet nu eens een ding scheef, ga terug met Shift en het pijltje naar links, en kijk hoe alles anders valt."]
   en:
     creatief: {waarom: ["Creative task: build a row of dominoes or a wobbly tower, and make it fall. This does not count, it is for practice."], hoe: ["Make at least three falling things. Keep the floor still, press play and see what happens.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
-    creatief_vormen: ["You do not have three falling things yet. Give them a Rigid Body in the Physics tab, set to Active."]
-    creatief_vloer: ["The floor is not taking part yet. Give it a Rigid Body and set Type to Passive, or everything falls through."]
-    creatief_speel: ["You have not played the simulation yet. Press the spacebar, and Shift+Left to go back to the start."]
-    creatief_af: ["Blender works all that out by itself. Now tilt one thing and see how everything falls differently."]
+    creatief_vormen: ["You do not have three falling things yet. Click a shape and click Rigid Body in the Physics tab: Type is then Active. Make more shapes with Shift+D."]
+    creatief_vloer: ["The floor is not taking part yet. Click it, click Rigid Body and set Type to Passive, or everything falls through."]
+    creatief_speel: ["You are still at the start of the simulation. Press the spacebar and only stop once something has fallen."]
+    creatief_af: ["Blender works all that out by itself. Now tilt one thing, go back with Shift and the left arrow, and see how everything falls differently."]
 
 h54-cloth:
   scene: begin
@@ -1029,17 +1020,17 @@ h54-cloth:
     - {id: botsing, scene: {modifiers: {soort: COLLISION}}}
     - {id: speel, scene: {eigenschap: {pad: scene.frame_current, groter_dan: 30}}}
   nl:
-    creatief: {waarom: ["Creatieve opdracht: maak een spook of een gedekte tafel. Dit telt niet mee, het is om te oefenen."], hoe: ["Laat een doek over iets heen vallen dat jij hebt gekozen, en stop de animatie op het mooiste moment.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
-    creatief_doek: ["Je doek is nog geen stof. Klik erop en kies Cloth in de Physics-tab."]
-    creatief_botsing: ["Het doek valt nu overal doorheen. Geef wat eronder staat Collision in de Physics-tab."]
-    creatief_speel: ["Je hebt de simulatie nog niet lang genoeg afgespeeld. Druk op de spatiebalk en wacht tot het doek plooit."]
-    creatief_af: ["Mooie plooien. Geef het doek meer vlakken met een Loop Cut voor het afspelen, en kijk wat er verandert."]
+    creatief: {waarom: ["Creatieve opdracht: maak een spook of een gedekte tafel. Dit telt niet mee, het is om te oefenen."], hoe: ["Laat het doek over iets heen vallen dat jij hebt gekozen, en stop de animatie op het mooiste moment.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
+    creatief_doek: ["Je doek is nog geen stof. Klik erop en klik in de tab Physics op Cloth."]
+    creatief_botsing: ["Het doek valt nu overal doorheen. Klik op wat eronder staat en klik in de tab Physics op Collision."]
+    creatief_speel: ["Je hebt nog niet lang genoeg afgespeeld. Druk op de spatiebalk en wacht tot het doek plooit."]
+    creatief_af: ["Mooie plooien. Zet er eens iets anders onder, met Shift+A en Collision, en kijk wat er verandert."]
   en:
-    creatief: {waarom: ["Creative task: make a ghost or a set table. This does not count, it is for practice."], hoe: ["Let a cloth fall over something you chose, and stop the animation at the best moment.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
-    creatief_doek: ["Your cloth is not fabric yet. Click it and choose Cloth in the Physics tab."]
-    creatief_botsing: ["The cloth falls straight through everything. Give what is underneath Collision in the Physics tab."]
-    creatief_speel: ["You have not played the simulation long enough. Press the spacebar and wait for the cloth to fold."]
-    creatief_af: ["Nice folds. Give the cloth more faces with a Loop Cut before playing, and see what changes."]
+    creatief: {waarom: ["Creative task: make a ghost or a set table. This does not count, it is for practice."], hoe: ["Let the cloth fall over something you chose, and stop the animation at the best moment.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
+    creatief_doek: ["Your cloth is not fabric yet. Click it and click Cloth in the Physics tab."]
+    creatief_botsing: ["The cloth falls straight through everything. Click what is underneath and click Collision in the Physics tab."]
+    creatief_speel: ["You have not played it long enough. Press the spacebar and wait for the cloth to fold."]
+    creatief_af: ["Nice folds. Put something else underneath, with Shift+A and Collision, and see what changes."]
 
 h55-particles:
   scene: begin
@@ -1049,18 +1040,18 @@ h55-particles:
     - {id: zichtbaar, beeld: "Are there many small particles visible in the image?"}
   nl:
     creatief: {waarom: ["Creatieve opdracht: maak sneeuw, vonken of vuurvliegjes. Dit telt niet mee, het is om te oefenen."], hoe: ["Kies zelf hoeveel deeltjes je hebt, hoe snel ze gaan, hoe lang ze leven en hoe ze eruitzien.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
-    creatief_deeltjes: ["Er is nog geen particle system. Klik op de Emitter, open de Particles-tab en klik op het plusje."]
-    creatief_speel: ["Je hebt nog niet afgespeeld, dus er is nog niets te zien. Druk op de spatiebalk."]
-    creatief_zichtbaar: ["Ik zie nog weinig deeltjes. Klopt dat? Zet Number hoger, of ga naar een later frame."]
+    creatief_deeltjes: ["Er is nog geen particle system. Klik op de kleine bol, Emitter, open de tab Particles en klik op het plusje."]
+    creatief_speel: ["Je staat nog aan het begin, dus er is nog niets te zien. Druk op de spatiebalk en stop als er deeltjes zijn."]
+    creatief_zichtbaar: ["Ik zie nog weinig deeltjes. Klopt dat? Zet Number hoger, of laat de animatie langer lopen."]
     creatief_zelf: ["Kijk zelf: als je het afspeelt, lijkt het dan op sneeuw, vonken of vuurvliegjes?"]
-    creatief_af: ["Dat is veel beweging met een paar getallen. Geef de deeltjes nu eens een eigen vorm."]
+    creatief_af: ["Dat is veel beweging met een paar getallen. Geef de deeltjes nu eens een eigen vorm, in het blok Render."]
   en:
     creatief: {waarom: ["Creative task: make snow, sparks or fireflies. This does not count, it is for practice."], hoe: ["Choose how many particles you have, how fast they go, how long they live and what they look like.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
-    creatief_deeltjes: ["There is no particle system yet. Click the Emitter, open the Particles tab and click the plus."]
-    creatief_speel: ["You have not played it yet, so there is nothing to see. Press the spacebar."]
-    creatief_zichtbaar: ["I see few particles yet. Is that right? Raise Number, or go to a later frame."]
+    creatief_deeltjes: ["There is no particle system yet. Click the small ball, Emitter, open the Particles tab and click the plus."]
+    creatief_speel: ["You are still at the start, so there is nothing to see yet. Press the spacebar and stop when there are particles."]
+    creatief_zichtbaar: ["I see few particles yet. Is that right? Raise Number, or let the animation run longer."]
     creatief_zelf: ["Check it yourself: when you play it, does it look like snow, sparks or fireflies?"]
-    creatief_af: ["That is a lot of movement with a few numbers. Now give the particles a shape of their own."]
+    creatief_af: ["That is a lot of movement with a few numbers. Now give the particles a shape of their own, in the Render panel."]
 
 h56-vloeistof-en-rook:
   scene: begin
@@ -1069,11 +1060,105 @@ h56-vloeistof-en-rook:
     - {id: speel, scene: {eigenschap: {pad: scene.frame_current, groter_dan: 15}}}
   nl:
     creatief: {waarom: ["Creatieve opdracht: laat rook uit een schoorsteen komen, of water uit een emmer. Dit telt niet mee, het is om te oefenen."], hoe: ["Bouw het ding waar het uitkomt, en gebruik Quick Smoke of Quick Liquid. Houd de resolutie laag, anders wordt het erg traag.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
-    creatief_effect: ["Je hebt nog geen rook of water. Selecteer je vorm en kies een Quick Effect in het menu Object."]
-    creatief_speel: ["Je hebt nog niet afgespeeld. Druk op de spatiebalk en bekijk het in Material Preview."]
+    creatief_effect: ["Je hebt nog geen rook of water. Klik op je vorm, klik met de rechtermuisknop in de viewport en kies Quick Smoke of Quick Liquid."]
+    creatief_speel: ["Je staat nog aan het begin. Druk op de spatiebalk."]
     creatief_af: ["Je hebt een domain en een bron. Zet de resolutie eens iets hoger: mooier, maar merk je hoeveel trager het wordt?"]
   en:
     creatief: {waarom: ["Creative task: let smoke come out of a chimney, or water out of a bucket. This does not count, it is for practice."], hoe: ["Build the thing it comes out of, and use Quick Smoke or Quick Liquid. Keep the resolution low, or it gets very slow.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
-    creatief_effect: ["You have no smoke or water yet. Select your shape and choose a Quick Effect in the Object menu."]
-    creatief_speel: ["You have not played it yet. Press the spacebar and look at it in Material Preview."]
+    creatief_effect: ["You have no smoke or water yet. Click your shape, right-click in the viewport and choose Quick Smoke or Quick Liquid."]
+    creatief_speel: ["You are still at the start. Press the spacebar."]
     creatief_af: ["You have a domain and a source. Raise the resolution a little: nicer, but do you notice how much slower it gets?"]
+
+h57-eevee-en-cycles:
+  scene: begin
+  controles:
+    - {id: nieuw, scene: {nieuwe_objecten: {minimaal: 1}}}
+    - {id: cycles, scene: {eigenschap: {pad: scene.render.engine, is: CYCLES}}}
+    - {id: samples, scene: {eigenschap: {pad: scene.cycles.samples, kleiner_dan: 64}}}
+    - {id: render, scene: {gerenderd: true}}
+    - {id: bewaard, scene: {bestand_bewaard: {extensies: [.png, .jpg, .jpeg]}}}
+  nl:
+    creatief: {waarom: ["Creatieve opdracht: zoek je eigen grens tussen snel en mooi. Dit telt niet mee, het is om te oefenen."], hoe: ["Zet er iets glanzends bij en render met Cycles. Hoe weinig samples kun je gebruiken voordat de ruis je stoort? Bewaar het beeld dat jij nog goed genoeg vindt.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
+    creatief_nieuw: ["Dit is nog de scene van het hoofdstuk. Voeg iets toe met Shift+A, en geef het een glanzend materiaal."]
+    creatief_cycles: ["Je rendert nog niet met Cycles. Kies het bovenaan de tab Render, bij Render Engine."]
+    creatief_samples: ["Je hebt nog veel samples. Open in de tab Render het blok Sampling, en zet onder Render het getal Max Samples lager."]
+    creatief_render: ["Je hebt nog niet gerenderd. Druk op F12 en wacht tot hij klaar is."]
+    creatief_bewaard: ["Je beeld is nog niet bewaard. Kies in het rendervenster Image en dan Save As."]
+    creatief_af: ["Nu weet je wat jij goed genoeg vindt. Render hetzelfde eens met Eevee en leg de twee beelden naast elkaar."]
+  en:
+    creatief: {waarom: ["Creative task: find your own balance between fast and beautiful. This does not count, it is for practice."], hoe: ["Add something shiny and render with Cycles. How few samples can you use before the noise bothers you? Save the image you still find good enough.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
+    creatief_nieuw: ["This is still the scene from the chapter. Add something with Shift+A, and give it a shiny material."]
+    creatief_cycles: ["You are not rendering with Cycles yet. Choose it at the top of the Render tab, at Render Engine."]
+    creatief_samples: ["You still have a lot of samples. Open the Sampling panel in the Render tab, and lower Max Samples under Render."]
+    creatief_render: ["You have not rendered yet. Press F12 and wait until it is done."]
+    creatief_bewaard: ["Your image is not saved yet. In the render window, choose Image and then Save As."]
+    creatief_af: ["Now you know what you find good enough. Render the same with Eevee and put the two images side by side."]
+
+h58-compositing:
+  scene: begin
+  controles:
+    - {id: gloed, scene: {compositor_node: {soort: CompositorNodeGlare}}}
+    - {id: contrast, scene: {compositor_node: {soort: CompositorNodeBrightContrast}}}
+    - {id: render, scene: {gerenderd: true}}
+    - {id: bewaard, scene: {bestand_bewaard: {extensies: [.png, .jpg, .jpeg]}}}
+  nl:
+    creatief: {waarom: ["Creatieve opdracht: geef je beeld een eigen stijl, zoals een droom of een filmposter. Dit telt niet mee, het is om te oefenen."], hoe: ["Kies een stijl, en stel Glare en Bright/Contrast daarop in. Render en bewaar je beeld.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
+    creatief_gloed: ["Er is nog geen werkende Glare. Wijs in de Compositor, druk op Shift+A en kies Glare. Zet hem op de lijn tussen Render Layers en de uitvoer."]
+    creatief_contrast: ["Er is nog geen werkende Bright/Contrast. Voeg die toe met Shift+A en zet hem op de lijn achter Glare."]
+    creatief_render: ["Je hebt nog niet gerenderd. Druk op F12: pas dan zie je het resultaat."]
+    creatief_bewaard: ["Je beeld is nog niet bewaard. Kies in het rendervenster Image en dan Save As."]
+    creatief_af: ["Dat is jouw stijl. Maak nu eens het tegenovergestelde: veel gloed wordt geen gloed, en zacht wordt hard."]
+  en:
+    creatief: {waarom: ["Creative task: give your image its own style, like a dream or a film poster. This does not count, it is for practice."], hoe: ["Choose a style, and set Glare and Bright/Contrast to fit it. Render and save your image.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
+    creatief_gloed: ["There is no working Glare yet. Point in the Compositor, press Shift+A and choose Glare. Put it on the line between Render Layers and the output."]
+    creatief_contrast: ["There is no working Bright/Contrast yet. Add it with Shift+A and put it on the line after Glare."]
+    creatief_render: ["You have not rendered yet. Press F12: only then do you see the result."]
+    creatief_bewaard: ["Your image is not saved yet. In the render window, choose Image and then Save As."]
+    creatief_af: ["That is your style. Now make the opposite: a lot of glow becomes none, and soft becomes hard."]
+
+h59-video-editor:
+  scene: begin
+  weergave: SOLID
+  controles:
+    - {id: stukken, scene: {strips: {minimaal: 3}}}
+    - {id: rij, scene: {strips_op_rij: true}}
+    - {id: bewaard, scene: {bestand_bewaard: {extensies: [.mp4]}}}
+  nl:
+    creatief: {waarom: ["Creatieve opdracht: maak je eigen montage. Dit telt niet mee, het is om te oefenen."], hoe: ["Knip de clips in stukken en zet ze in een andere volgorde, zodat er iets verrassends gebeurt. Bewaar je video.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
+    creatief_stukken: ["Je hebt nog minder dan drie stukken. Voeg een clip toe met Shift+A en Movie, of knip er een met K op de blauwe streep."]
+    creatief_rij: ["Er staan nog stukken over elkaar heen. Sleep ze, of gebruik G, zodat elk stuk begint waar het vorige ophoudt."]
+    creatief_bewaard: ["Je video is nog niet bewaard. Druk op Ctrl+F12: Blender bewaart hem in Pictures, Blenama4D."]
+    creatief_af: ["Dat is montage: dezelfde beelden, een ander verhaal. Maak een stuk eens veel korter en kijk wat dat doet met het ritme."]
+  en:
+    creatief: {waarom: ["Creative task: make your own edit. This does not count, it is for practice."], hoe: ["Cut the clips into pieces and put them in a different order, so something surprising happens. Save your video.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
+    creatief_stukken: ["You have fewer than three pieces. Add a clip with Shift+A and Movie, or cut one with K at the blue line."]
+    creatief_rij: ["Some pieces still overlap. Drag them, or use G, so each piece starts where the previous one ends."]
+    creatief_bewaard: ["Your video is not saved yet. Press Ctrl+F12: Blender saves it in Pictures, Blenama4D."]
+    creatief_af: ["That is editing: the same images, a different story. Make one piece much shorter and see what that does to the rhythm."]
+
+h60-exporteren:
+  scene: houden
+  controles:
+    - {id: vormen, scene: {objecten: {soort: MESH, minimaal: 5}}}
+    - {id: render, scene: {gerenderd: true}}
+    - {id: bewaard, scene: {bestand_bewaard: {extensies: [.png, .jpg, .jpeg]}}}
+    - {id: export, scene: {bestand_bewaard: {extensies: [.glb, .gltf, .fbx, .obj]}}}
+    - {id: geheel, beeld: "Does the image show a scene with several different objects that belong together?"}
+  nl:
+    creatief: {waarom: ["Laatste creatieve opdracht: laat zien wat jij het leukst vond. Dit telt niet mee, het is voor jezelf."], hoe: ["Werk je scene verder uit tot je hem aan iemand wilt laten zien. Gebruik wat jij het mooist vond in het leerpad, render het beeld en exporteer je model.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
+    creatief_vormen: ["Je scene heeft nog weinig voorwerpen. Voeg er meer toe met Shift+A."]
+    creatief_render: ["Je hebt je laatste versie nog niet gerenderd. Druk op F12."]
+    creatief_bewaard: ["Je beeld is nog niet bewaard. Kies in het rendervenster Image en dan Save As."]
+    creatief_export: ["Je model is nog niet geëxporteerd. Klik op de knop Export en kies een formaat."]
+    creatief_geheel: ["Ik zie nog geen scene die bij elkaar hoort. Klopt dat? Zet de voorwerpen wat dichter bij elkaar, en geef ze materialen die bij elkaar passen."]
+    creatief_zelf: ["Kijk zelf: als je dit aan iemand laat zien, begrijpt die dan wat het voorstelt? Wat zou je nog één keer verbeteren?"]
+    creatief_af: ["Dit is echt jouw werk, gemaakt in de echte Blender. Je kunt nu verder zonder leerpad. Veel plezier!"]
+  en:
+    creatief: {waarom: ["Last creative task: show what you enjoyed most. This does not count, it is for yourself."], hoe: ["Work on your scene until you want to show it to someone. Use what you liked best in the learning path, render the image and export your model.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
+    creatief_vormen: ["Your scene still has few objects. Add more with Shift+A."]
+    creatief_render: ["You have not rendered your latest version yet. Press F12."]
+    creatief_bewaard: ["Your image is not saved yet. In the render window, choose Image and then Save As."]
+    creatief_export: ["Your model has not been exported yet. Click the Export button and choose a format."]
+    creatief_geheel: ["I do not see a scene that belongs together yet. Is that right? Move the objects closer together, and give them materials that go together."]
+    creatief_zelf: ["Check it yourself: if you showed this to someone, would they understand what it is? What would you improve one more time?"]
+    creatief_af: ["This is truly your work, made in the real Blender. You can now continue without the learning path. Have fun!"]

@@ -42,12 +42,12 @@ creatief:
   waarom:
     - "Creatieve opdracht: maak iets dat links en rechts gelijk is. Dit telt niet mee, het is om te oefenen."
   hoe:
-    - "Jij kiest: een vliegtuig, een masker of een vlinder. Modelleer één helft en laat de Mirror-modifier de andere helft maken."
+    - "Jij kiest: een vliegtuig, een masker of een vlinder. Begin met een kubus, modelleer één helft en laat de Mirror-modifier de andere helft maken."
     - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
 creatief_mirror:
-  - "Er staat nog geen Mirror op je model. Kies die in de Modifiers-tab."
+  - "Er staat nog geen Mirror op je model. Voeg een kubus toe met Shift+A, en kies in de Modifiers-tab Add Modifier en dan Mirror."
 creatief_gelijk:
-  - "Ik zie nog geen duidelijke linker- en rechterkant. Klopt dat? Trek met E iets uit één kant: de andere kant doet mee."
+  - "Ik zie nog geen duidelijke linker- en rechterkant. Klopt dat? Ga naar Edit Mode en trek met E iets uit één kant: de andere kant doet mee."
 creatief_zelf:
   - "Kijk zelf recht van voren: zijn links en rechts gelijk, en sluit het midden netjes aan?"
 creatief_af:

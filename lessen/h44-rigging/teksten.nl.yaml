@@ -63,15 +63,15 @@ terugblik:
 # Creatieve opdracht (D-70)
 creatief:
   waarom:
-    - "Creatieve opdracht: geef iets een eigen skelet en laat het zwaaien. Dit telt niet mee, het is om te oefenen."
+    - "Creatieve opdracht: geef de buis een eigen skelet en laat hem zwaaien. Dit telt niet mee, het is om te oefenen."
   hoe:
-    - "Maak minstens drie bones en koppel je vorm eraan. Buig hem daarna in Pose Mode, alsof hij zwaait of buigt."
+    - "Maak minstens drie bones en koppel de buis eraan. Buig hem daarna in Pose Mode, alsof hij zwaait of buigt."
     - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
 creatief_botten:
-  - "Je skelet heeft nog minder dan drie bones. Selecteer het uiteinde van een bone in Edit Mode en trek er een nieuwe uit met E."
+  - "Je skelet heeft nog minder dan drie bones. Voeg zo nodig een Armature toe met Shift+A. Druk op Tab, klik op het bolletje bovenaan een bone en trek een nieuwe uit met E."
 creatief_koppel:
-  - "Je vorm zit nog niet aan het skelet. Selecteer de vorm, dan het skelet, druk op Ctrl+P en kies Automatic Weights."
+  - "De buis zit nog niet aan het skelet. Klik in Object Mode op de buis, houd Shift ingedrukt, klik op het armature, druk op Ctrl+P en kies With Automatic Weights."
 creatief_pose:
-  - "Het skelet staat nog recht. Ga naar Pose Mode, klik op een bone en draai hem met R."
+  - "Het skelet staat nog recht. Klik op het armature, kies in de header Pose Mode, klik op een bone en draai hem met R."
 creatief_af:
   - "Hij buigt. Probeer er een eigen pose mee te maken, zoals zwaaien of een buiging."

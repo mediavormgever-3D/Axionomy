@@ -55,12 +55,10 @@ terugblik:
 # Creatieve opdracht (D-70)
 creatief:
   waarom:
-    - "Creatieve opdracht: speel detective met een afbeelding. Dit telt niet mee, het is om te oefenen."
+    - "Creatieve opdracht: speel detective met de afbeelding. Dit telt niet mee, het is om te oefenen."
   hoe:
-    - "Geef de kubus een afbeelding. Selecteer in Edit Mode een vlak en zoek in de UV Editor op welk stukje van de afbeelding dat vlak ligt."
+    - "Kies op de kubus een vlak met een opvallend stuk van de afbeelding. Zoek in de UV Editor waar dat stukje ligt."
     - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
-creatief_afbeelding:
-  - "De kubus heeft nog geen afbeelding. Voeg een Image Texture toe en verbind die met Base Color."
 creatief_edit:
   - "Je bent nog niet in Edit Mode. Klik op de kubus en druk op Tab."
 creatief_vlak:

@@ -65,13 +65,13 @@ creatief:
   waarom:
     - "Creatieve opdracht: maak een spook of een gedekte tafel. Dit telt niet mee, het is om te oefenen."
   hoe:
-    - "Laat een doek over iets heen vallen dat jij hebt gekozen, en stop de animatie op het mooiste moment."
+    - "Laat het doek over iets heen vallen dat jij hebt gekozen, en stop de animatie op het mooiste moment."
     - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
 creatief_doek:
-  - "Je doek is nog geen stof. Klik erop en kies Cloth in de Physics-tab."
+  - "Je doek is nog geen stof. Klik erop en klik in de tab Physics op Cloth."
 creatief_botsing:
-  - "Het doek valt nu overal doorheen. Geef wat eronder staat Collision in de Physics-tab."
+  - "Het doek valt nu overal doorheen. Klik op wat eronder staat en klik in de tab Physics op Collision."
 creatief_speel:
-  - "Je hebt de simulatie nog niet lang genoeg afgespeeld. Druk op de spatiebalk en wacht tot het doek plooit."
+  - "Je hebt nog niet lang genoeg afgespeeld. Druk op de spatiebalk en wacht tot het doek plooit."
 creatief_af:
-  - "Mooie plooien. Geef het doek meer vlakken met een Loop Cut voor het afspelen, en kijk wat er verandert."
+  - "Mooie plooien. Zet er eens iets anders onder, met Shift+A en Collision, en kijk wat er verandert."

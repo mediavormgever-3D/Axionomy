@@ -7,6 +7,7 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Versies
 ### Toegevoegd
 - Creatieve opdracht aan het eind van elk hoofdstuk, in twee talen (D-70): zelf iets maken en om een tip vragen. Alleen formatief: het hoofdstuk is al af, de student kan altijd verder en er gaat niets naar de voortgang. Het werk wordt bewaard in Afbeeldingen\Blenama4D\Eigen werk.
 - Optioneel AI-pakket (D-71, D-73): een klein lokaal model kijkt mee en beantwoordt vaste ja/nee-vragen; de tips schreef een mens. Geen internet en geen admin nodig; zonder pakket krijgt de student vragen om zelf te kijken. `Meet-snelheid.bat` meet de snelheid op een laptop.
+- Creatieve opdrachten voor H57 tot en met H60. Alle tips nagelopen tegen wat de student in dat hoofdstuk al kent; onder meer H17 (een kubus heeft maar één vlak aan de onderkant), H18 (Alt-klik komt pas in H36), H21 (geen Overlays-menu), H34 en H35 (geen Shader Editor) en H56.
 - `tools/feedback`: testset, meetscripts en trainscripts (D-72). `docs/06-creatieve-opdracht.md` beschrijft de opzet. Scenariotest `gui_creatief.py`.
 
 ## [0.6.0] – 3-11-2026 – Blok G: alle 60 hoofdstukken

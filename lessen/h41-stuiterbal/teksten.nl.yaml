@@ -70,6 +70,6 @@ creatief:
 creatief_stuiter:
   - "Je bal heeft nog te weinig keyframes voor twee stuiters: hoog, laag, minder hoog, laag. Zet er meer met I."
 creatief_plet:
-  - "Je bal blijft nog overal even rond. Maak hem bij de grond platter met S en zet ook daar een keyframe."
+  - "Je bal blijft nog overal even rond. Ga naar het frame waarop hij de grond raakt, maak hem platter met S en Z, en druk op I."
 creatief_af:
   - "Laat het aan iemand zien zonder te zeggen wat voor bal het is. Raden ze het?"

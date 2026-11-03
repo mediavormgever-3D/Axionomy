@@ -39,15 +39,15 @@ terugblik:
 # Creatieve opdracht (D-70)
 creatief:
   waarom:
-    - "Creatieve opdracht: trek een tafel of stoel uit één kubus. Dit telt niet mee, het is om te oefenen."
+    - "Creatieve opdracht: trek een paddenstoel, een vaas of een raket uit één kubus. Dit telt niet mee, het is om te oefenen."
   hoe:
-    - "Maak de kubus eerst plat met S. Selecteer dan vlakken aan de onderkant en trek er poten uit met E."
+    - "Selecteer in Edit Mode het bovenvlak en trek het omhoog met E. Maak het nieuwe vlak daarna breder of smaller met S, en trek weer verder."
     - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
 creatief_extrude:
-  - "Je model heeft nog geen nieuwe vorm. Ga naar Edit Mode, kies een vlak en druk op E."
+  - "Je model is nog de gewone kubus. Ga naar Edit Mode, druk op 3, klik op het bovenvlak en druk op E."
 creatief_delen:
-  - "Ik zie nog geen delen die uitsteken. Klopt dat? Trek nog een keer met E, en maak het vlak daarna kleiner met S."
+  - "Ik zie nog geen stukken met een andere breedte. Klopt dat? Druk na E op S om het nieuwe vlak breder of smaller te maken."
 creatief_zelf:
-  - "Kijk zelf: is het duidelijk een tafel of stoel, en staan de poten op de vloer?"
+  - "Kijk zelf van opzij: zie je duidelijk stukken die breder en smaller zijn, zoals je bedoelde?"
 creatief_af:
-  - "Daar kun je aan zitten. Trek er nu nog een rugleuning uit, of leg er iets op."
+  - "Knap, dat was één kubus. Trek nu ook eens een zijvlak opzij: dan krijgt je vorm een arm of een tak."

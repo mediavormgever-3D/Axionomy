@@ -49,12 +49,12 @@ creatief:
   waarom:
     - "Creatieve opdracht: maak een glijbaan. Dit telt niet mee, het is om te oefenen."
   hoe:
-    - "Zet de plank schuin en laat hem dan langs zijn eigen lengte glijden, zonder dat hij zijwaarts wegschuift."
+    - "Kantel de plank en laat hem dan langs zijn eigen lengte glijden, zonder dat hij zijwaarts wegschuift."
     - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
-creatief_draai:
-  - "De plank ligt nog plat. Klik erop en draai hem schuin met R en een as."
+creatief_schuin:
+  - "De plank ligt nog plat op de vloer. Klik erop en kantel hem met R en Y."
 creatief_lokaal:
-  - "Je verplaatst nu langs de assen van de wereld. Kies bovenin bij Orientation voor Local."
+  - "Je verplaatst nu langs de assen van de wereld. Klik bovenin op de knop Orientation en kies Local."
 creatief_weg:
   - "De plank is nog niet verschoven. Sleep aan de rode pijl: die loopt nu langs zijn eigen lengte."
 creatief_af:

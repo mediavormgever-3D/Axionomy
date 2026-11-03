@@ -73,10 +73,10 @@ creatief:
   waarom:
     - "Creatieve opdracht: hoe licht kan het? Dit telt niet mee, het is om te oefenen."
   hoe:
-    - "Maak je model zo licht mogelijk met Decimate of Remesh, zonder dat je ziet dat het minder vlakken heeft."
+    - "Maak de rots zo licht mogelijk met Decimate of Remesh, zonder dat je ziet dat hij minder vlakken heeft."
     - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
 creatief_lichter:
-  - "Je model heeft nog geen Decimate of Remesh. Kies er een in de Modifiers-tab en kijk bij de statistieken hoeveel vlakken er overblijven."
+  - "Je model heeft nog evenveel vlakken. Klik op de rots, kies in de Modifiers-tab Add Modifier en dan Decimate of Remesh, en kijk hoeveel Faces er overblijven."
 creatief_vorm:
   - "Het lijkt erop dat je model kapotgaat. Klopt dat? Zet Ratio bij Decimate iets hoger."
 creatief_zelf:

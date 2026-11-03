@@ -55,14 +55,14 @@ terugblik:
 # Creatieve opdracht (D-70)
 creatief:
   waarom:
-    - "Creatieve opdracht: maak goud, plastic en rubber. Dit telt niet mee, het is om te oefenen."
+    - "Creatieve opdracht: maak goud, plastic en rubber op je eigen voorwerpen. Dit telt niet mee, het is om te oefenen."
   hoe:
     - "Maak drie vormen. Geef ze elk een eigen materiaal: glimmend goud, glanzend plastic en dof rubber."
     - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
 creatief_vormen:
   - "Je hebt nog minder dan drie vormen. Voeg er meer toe met Shift+A."
 creatief_metaal:
-  - "Er is nog geen metaal. Zet bij één vorm Metallic op 1."
+  - "Er is nog geen metaal. Klik op een vorm, klik in de Material-tab op New en zet Metallic op 1."
 creatief_glans:
   - "Alles heeft bijna dezelfde glans. Zet Roughness laag voor plastic en hoog voor rubber."
 creatief_goud:

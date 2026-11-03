@@ -41,13 +41,13 @@ creatief:
   waarom:
     - "Creatieve opdracht: bouw een toren die naar boven smaller wordt. Dit telt niet mee, het is om te oefenen."
   hoe:
-    - "Rek de kubus omhoog, maak er ringen in met Ctrl+R en maak elke ring met S iets kleiner dan die eronder."
+    - "Maak de kubus hoog met S en Z. Ga naar Edit Mode en maak met Ctrl+R een ring. Die is na het plaatsen nog oranje: druk meteen op S en maak hem kleiner. Doe dat een paar keer."
     - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
 creatief_cuts:
-  - "Je toren heeft nog geen extra ringen. Ga naar Edit Mode en druk op Ctrl+R, wijs een rand aan, scroll voor meer ringen en klik twee keer."
+  - "Je toren heeft nog geen extra ringen. Ga naar Edit Mode, druk op Ctrl+R, wijs op een staande rand, klik en klik nog een keer."
 creatief_smal:
-  - "Ik zie nog geen toren die smaller wordt. Klopt dat? Selecteer een ring met Alt en klik, en maak hem kleiner met S."
+  - "Ik zie nog geen toren die smaller wordt. Klopt dat? Druk meteen na het plaatsen van een ring op S, zolang die nog oranje is."
 creatief_zelf:
   - "Kijk zelf van opzij: wordt de toren stap voor stap smaller naar boven?"
 creatief_af:
-  - "Dat is een mooie toren. Maak nu eens één ring juist breder: dan krijgt hij een balkon."
+  - "Dat is een mooie toren. Maak de volgende ring eens juist breder: dan krijgt hij een balkon."

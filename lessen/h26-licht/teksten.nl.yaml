@@ -52,9 +52,9 @@ creatief:
     - "Gebruik minstens twee lampen met warme kleuren, niet te fel. Bekijk het in Rendered."
     - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
 creatief_warm:
-  - "Je licht is nog niet warm. Klik op de lamp en kies in de Data-tab bij Color een oranje of gele kleur."
+  - "Je licht is nog niet warm. Klik op de lamp en kies in de groene tab bij Color een oranje of gele kleur."
 creatief_twee:
-  - "Je hebt nog maar één lamp. Voeg er een toe met Shift+A, onder Light."
+  - "Je hebt nog maar één lamp. Voeg er een toe met Shift+A, bijvoorbeeld een Point Light."
 creatief_warmbeeld:
   - "Het licht ziet er nog niet warm uit. Klopt dat? Kies bij Color meer oranje."
 creatief_donker:

@@ -53,17 +53,17 @@ terugblik:
 # Creatieve opdracht (D-70)
 creatief:
   waarom:
-    - "Creative task: make a wooden crate on a tiled floor. This does not count, it is for practice."
+    - "Creative task: make your own corner with real materials, such as a crate on a floor or a wall with a door. This does not count, it is for practice."
   hoe:
-    - "Make a cube and a flat floor. Give each an Image Texture, and choose the images from the Textures folder."
+    - "Make at least two shapes and give each an Image Texture. The images are in the Textures folder."
     - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
 creatief_vormen:
-  - "You do not have both a crate and a floor yet. Add them with Shift+A."
+  - "You do not have two shapes yet. Add them with Shift+A. A Plane makes a good floor."
 creatief_texturen:
-  - "Not everything has an image yet. Add an Image Texture in the Shader Editor, choose Open and connect Color to Base Color."
+  - "Not everything has an image yet. Click the shape and New in the Material tab. Then add an Image Texture in the Shader Editor, choose Open and connect Color to Base Color."
 creatief_hout:
   - "I do not see a texture yet. Is that right? Set your view to Material Preview: Solid does not show images."
 creatief_zelf:
-  - "Check it yourself in Material Preview: do you recognise the wood and the tiles? Are they not stretched?"
+  - "Check it yourself in Material Preview: do you recognise the materials? Are they not stretched?"
 creatief_af:
   - "That looks like real material. Now try an image you photographed yourself."

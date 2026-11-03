@@ -59,6 +59,8 @@ SCENEPREDICATEN = {
     "geo_node": {"verplicht": {"soort"}, "optioneel": {"minimaal"}},
     "rigid_bodies": {"verplicht": {"soort"}, "optioneel": {"minimaal"}},
     "deeltjes": {"verplicht": set(), "optioneel": set()},
+    "minder_vlakken": {"verplicht": set(), "optioneel": {"factor"}},
+    "compositor_node": {"verplicht": {"soort"}, "optioneel": set()},
 }
 
 SCENEKEUZES = {"leeg", "begin", "houden"}

@@ -61,13 +61,11 @@ terugblik:
 # Creatieve opdracht (D-70)
 creatief:
   waarom:
-    - "Creative task: choose how big your tiles are. This does not count, it is for practice."
+    - "Creative task: choose how big the pattern on the plank is. This does not count, it is for practice."
   hoe:
-    - "Put an image on the plank and unfold it with Smart UV Project. Then make the UV shape smaller or bigger and see what happens."
+    - "Unfold the plank with Smart UV Project. Then make the UV shape smaller or bigger and see what happens."
     - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
-creatief_afbeelding:
-  - "The plank has no image yet. Add an Image Texture and connect it to Base Color."
 creatief_uv:
-  - "The UV shape has not changed yet. In Edit Mode, select everything, press U and choose Smart UV Project. Then scale with S in the UV Editor."
+  - "The UV shape has not changed yet. Click the plank, press Tab and A, then U, and choose Smart UV Project. Then scale with S in the UV Editor."
 creatief_af:
-  - "Exactly: a bigger UV shape gives smaller tiles. Also try moving the shape with G."
+  - "Exactly: a bigger UV shape gives a smaller pattern. Also try moving the shape with G."

@@ -76,8 +76,8 @@ creatief:
     - "Bouw het ding waar het uitkomt, en gebruik Quick Smoke of Quick Liquid. Houd de resolutie laag, anders wordt het erg traag."
     - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
 creatief_effect:
-  - "Je hebt nog geen rook of water. Selecteer je vorm en kies een Quick Effect in het menu Object."
+  - "Je hebt nog geen rook of water. Klik op je vorm, klik met de rechtermuisknop in de viewport en kies Quick Smoke of Quick Liquid."
 creatief_speel:
-  - "Je hebt nog niet afgespeeld. Druk op de spatiebalk en bekijk het in Material Preview."
+  - "Je staat nog aan het begin. Druk op de spatiebalk."
 creatief_af:
   - "Je hebt een domain en een bron. Zet de resolutie eens iets hoger: mooier, maar merk je hoeveel trager het wordt?"

@@ -68,12 +68,12 @@ creatief:
     - "Gebruik een Bezier-curve, verleng hem en verplaats de punten. Geef hem daarna dikte met Bevel."
     - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
 creatief_curve:
-  - "Er staat nog geen curve. Voeg een Bezier toe met Shift+A, onder Curve."
+  - "Er staat nog geen curve. Druk op Shift+A en kies Bezier."
 creatief_dik:
-  - "Je curve heeft nog geen dikte. Zet Depth onder Bevel hoger in de Data-tab."
+  - "Je curve heeft nog geen dikte. Open in Object Mode de groene tab en zet onder Geometry, Bevel, het getal Depth hoger."
 creatief_buis:
   - "Ik zie nog geen buis die een bocht volgt. Klopt dat? Verplaats in Edit Mode de punten en trek er meer uit met E."
 creatief_zelf:
   - "Kijk zelf van verschillende kanten: loopt de lijn vloeiend, zonder knikken?"
 creatief_af:
-  - "Mooie lijn. Zet Resolution eens hoger of lager en kijk wat er met de bochten gebeurt."
+  - "Mooie lijn. Geef hem nu een andere dikte, of maak er een tweede lijn bij."

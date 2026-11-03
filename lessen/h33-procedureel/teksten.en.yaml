@@ -79,17 +79,17 @@ terugblik:
 # Creatieve opdracht (D-70)
 creatief:
   waarom:
-    - "Creative task: make marble or lava, without an image. This does not count, it is for practice."
+    - "Creative task: turn the ball into marble or lava, without an image. This does not count, it is for practice."
   hoe:
     - "Connect a Noise Texture through a Color Ramp to Base Color, and choose the colours yourself."
     - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
 creatief_noise:
-  - "There is no Noise Texture connected yet. Add one in the Shader Editor."
+  - "There is no Noise Texture connected yet. Click the ball, point in the Shader Editor, press Shift+A and choose Noise Texture."
 creatief_ramp:
-  - "There is no Color Ramp connected yet. Put one between the Noise Texture and Base Color."
+  - "There is no Color Ramp connected yet. Add one with Shift+A and put it between the Noise Texture and Base Color."
 creatief_patroon:
   - "I do not see a blotchy pattern yet. Is that right? Move the sliders in the Color Ramp closer together for sharper blotches."
 creatief_zelf:
   - "Check it yourself in Material Preview: does the pattern look like what you wanted? Change Scale on the Noise Texture."
 creatief_af:
-  - "That is calculated, not photographed. Now add a third colour in the Color Ramp."
+  - "That is calculated, not photographed. Now choose very different colours in the Color Ramp."

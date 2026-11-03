@@ -84,12 +84,12 @@ creatief:
     - "Kies zelf hoeveel deeltjes je hebt, hoe snel ze gaan, hoe lang ze leven en hoe ze eruitzien."
     - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
 creatief_deeltjes:
-  - "Er is nog geen particle system. Klik op de Emitter, open de Particles-tab en klik op het plusje."
+  - "Er is nog geen particle system. Klik op de kleine bol, Emitter, open de tab Particles en klik op het plusje."
 creatief_speel:
-  - "Je hebt nog niet afgespeeld, dus er is nog niets te zien. Druk op de spatiebalk."
+  - "Je staat nog aan het begin, dus er is nog niets te zien. Druk op de spatiebalk en stop als er deeltjes zijn."
 creatief_zichtbaar:
-  - "Ik zie nog weinig deeltjes. Klopt dat? Zet Number hoger, of ga naar een later frame."
+  - "Ik zie nog weinig deeltjes. Klopt dat? Zet Number hoger, of laat de animatie langer lopen."
 creatief_zelf:
   - "Kijk zelf: als je het afspeelt, lijkt het dan op sneeuw, vonken of vuurvliegjes?"
 creatief_af:
-  - "Dat is veel beweging met een paar getallen. Geef de deeltjes nu eens een eigen vorm."
+  - "Dat is veel beweging met een paar getallen. Geef de deeltjes nu eens een eigen vorm, in het blok Render."

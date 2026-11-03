@@ -47,17 +47,17 @@ terugblik:
 # Creatieve opdracht (D-70)
 creatief:
   waarom:
-    - "Creatieve opdracht: maak een houten kist op een tegelvloer. Dit telt niet mee, het is om te oefenen."
+    - "Creatieve opdracht: maak een eigen hoekje met echte materialen, zoals een kist op een vloer of een muur met een deur. Dit telt niet mee, het is om te oefenen."
   hoe:
-    - "Maak een kubus en een platte vloer. Geef ze elk een Image Texture, en kies de afbeeldingen uit de map Textures."
+    - "Maak minstens twee vormen en geef ze elk een Image Texture. De afbeeldingen staan in de map Textures."
     - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
 creatief_vormen:
-  - "Je hebt nog niet zowel een kist als een vloer. Voeg ze toe met Shift+A."
+  - "Je hebt nog geen twee vormen. Voeg ze toe met Shift+A. Een Plane is een goede vloer."
 creatief_texturen:
-  - "Nog niet alles heeft een afbeelding. Voeg in de Shader Editor een Image Texture toe, kies Open en verbind Color met Base Color."
+  - "Nog niet alles heeft een afbeelding. Klik op de vorm en op New in de Material-tab. Voeg dan in de Shader Editor een Image Texture toe, kies Open en verbind Color met Base Color."
 creatief_hout:
   - "Ik zie nog geen texture. Klopt dat? Zet je beeld op Material Preview: in Solid zie je geen afbeeldingen."
 creatief_zelf:
-  - "Kijk zelf in Material Preview: herken je het hout en de tegels? Zijn ze niet uitgerekt?"
+  - "Kijk zelf in Material Preview: herken je de materialen? Zijn ze niet uitgerekt?"
 creatief_af:
   - "Dat lijkt op echt materiaal. Leg er nu eens een afbeelding op die je zelf hebt gefotografeerd."

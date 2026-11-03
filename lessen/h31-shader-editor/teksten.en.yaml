@@ -85,15 +85,15 @@ terugblik:
 # Creatieve opdracht (D-70)
 creatief:
   waarom:
-    - "Creative task: make something glow, like a neon sign or a lava lamp. This does not count, it is for practice."
+    - "Creative task: turn the ball into a lamp or a lava ball. This does not count, it is for practice."
   hoe:
-    - "Make a shape with a material and connect an Emission node in the Shader Editor."
+    - "Make it glow with an Emission node in the Shader Editor, and choose the colour and how bright yourself."
     - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
 creatief_emission:
-  - "There is no working Emission node yet. Add one in the Shader Editor and drag a line to Surface of Material Output."
+  - "There is no working Emission node yet. Click the ball, point in the Shader Editor, press Shift+A and choose Emission. Then drag from Emission to Surface on Material Output."
 creatief_gloed:
   - "I do not see a glow yet. Is that right? Raise Strength on the Emission node to 5 or more."
 creatief_zelf:
   - "Check it yourself: does your shape really give off light? Raise Strength and see what happens."
 creatief_af:
-  - "That shines. Set the scene to Rendered and see whether the light also falls on other things."
+  - "That shines. Set the scene to Rendered and see whether the light also falls on the floor."

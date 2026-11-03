@@ -41,13 +41,11 @@ creatief:
   waarom:
     - "Creatieve opdracht: wees je eigen controleur. Dit telt niet mee, het is om te oefenen."
   hoe:
-    - "Maak iets met Extrude. Zet Face Orientation aan en zorg dat alles blauw is: blauw is buiten, rood is binnen."
+    - "Trek iets uit de kubus met E. In dit hoofdstuk zie je meteen of het goed zit: blauw is buiten, rood is binnen. Zorg dat er nergens rood overblijft."
     - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
 creatief_extrude:
-  - "Je model is nog de gewone kubus. Trek er in Edit Mode iets uit met E."
-creatief_kleur:
-  - "Face Orientation staat nog uit. Zet die aan in het menu Overlays bovenin de viewport."
+  - "Je model heeft nog geen nieuw deel. Klik op de kubus, ga naar Edit Mode, kies een vlak en druk op E."
 creatief_normalen:
-  - "Er staan nog vlakken binnenstebuiten. Druk in Edit Mode op A en dan op Shift+N om ze recht te zetten."
+  - "Er staan nog rode vlakken: die zitten binnenstebuiten. Klik op dat object, ga naar Edit Mode, druk op A en dan op Shift+N."
 creatief_af:
   - "Alles wijst naar buiten. Maak hier een gewoonte van: even controleren voordat je verder gaat."

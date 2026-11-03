@@ -74,13 +74,13 @@ creatief:
   waarom:
     - "Creative task: make a ghost or a set table. This does not count, it is for practice."
   hoe:
-    - "Let a cloth fall over something you chose, and stop the animation at the best moment."
+    - "Let the cloth fall over something you chose, and stop the animation at the best moment."
     - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
 creatief_doek:
-  - "Your cloth is not fabric yet. Click it and choose Cloth in the Physics tab."
+  - "Your cloth is not fabric yet. Click it and click Cloth in the Physics tab."
 creatief_botsing:
-  - "The cloth falls straight through everything. Give what is underneath Collision in the Physics tab."
+  - "The cloth falls straight through everything. Click what is underneath and click Collision in the Physics tab."
 creatief_speel:
-  - "You have not played the simulation long enough. Press the spacebar and wait for the cloth to fold."
+  - "You have not played it long enough. Press the spacebar and wait for the cloth to fold."
 creatief_af:
-  - "Nice folds. Give the cloth more faces with a Loop Cut before playing, and see what changes."
+  - "Nice folds. Put something else underneath, with Shift+A and Collision, and see what changes."

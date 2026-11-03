@@ -3,10 +3,6 @@ scene: begin
 controles:
 - id: lichter
   scene:
-    een_van:
-    - modifiers:
-        soort: DECIMATE
-    - modifiers:
-        soort: REMESH
+    minder_vlakken: {}
 - id: vorm
   beeld: Does the object still look like a recognisable shape, not broken or collapsed?

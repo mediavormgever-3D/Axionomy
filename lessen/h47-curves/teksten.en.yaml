@@ -74,12 +74,12 @@ creatief:
     - "Use a Bezier curve, extend it and move its points. Then give it thickness with Bevel."
     - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
 creatief_curve:
-  - "There is no curve yet. Add a Bezier with Shift+A, under Curve."
+  - "There is no curve yet. Press Shift+A and choose Bezier."
 creatief_dik:
-  - "Your curve has no thickness yet. Raise Depth under Bevel in the Data tab."
+  - "Your curve has no thickness yet. In Object Mode, open the green tab and raise Depth under Geometry, Bevel."
 creatief_buis:
   - "I do not see a tube following a bend yet. Is that right? In Edit Mode, move the points and pull out more with E."
 creatief_zelf:
   - "Check it yourself from different sides: does the line flow smoothly, without kinks?"
 creatief_af:
-  - "Nice line. Raise or lower Resolution and see what happens to the bends."
+  - "Nice line. Now give it a different thickness, or add a second line."

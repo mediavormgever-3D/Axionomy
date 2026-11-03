@@ -1,5 +1,5 @@
 # Creatieve opdracht (D-70). De teksten staan in teksten.nl.yaml en teksten.en.yaml onder creatief*.
-scene: begin
+scene: leeg
 controles:
 - id: mirror
   scene:

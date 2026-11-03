@@ -82,10 +82,10 @@ creatief:
     - "Make at least three falling things. Keep the floor still, press play and see what happens."
     - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
 creatief_vormen:
-  - "You do not have three falling things yet. Give them a Rigid Body in the Physics tab, set to Active."
+  - "You do not have three falling things yet. Click a shape and click Rigid Body in the Physics tab: Type is then Active. Make more shapes with Shift+D."
 creatief_vloer:
-  - "The floor is not taking part yet. Give it a Rigid Body and set Type to Passive, or everything falls through."
+  - "The floor is not taking part yet. Click it, click Rigid Body and set Type to Passive, or everything falls through."
 creatief_speel:
-  - "You have not played the simulation yet. Press the spacebar, and Shift+Left to go back to the start."
+  - "You are still at the start of the simulation. Press the spacebar and only stop once something has fallen."
 creatief_af:
-  - "Blender works all that out by itself. Now tilt one thing and see how everything falls differently."
+  - "Blender works all that out by itself. Now tilt one thing, go back with Shift and the left arrow, and see how everything falls differently."

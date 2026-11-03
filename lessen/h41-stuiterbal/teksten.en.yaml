@@ -76,6 +76,6 @@ creatief:
 creatief_stuiter:
   - "Your ball has too few keyframes for two bounces: high, low, less high, low. Add more with I."
 creatief_plet:
-  - "Your ball stays equally round everywhere. Make it flatter near the ground with S and set a keyframe there too."
+  - "Your ball stays equally round everywhere. Go to the frame where it hits the ground, flatten it with S and Z, and press I."
 creatief_af:
   - "Show it to someone without saying what kind of ball it is. Can they guess?"

@@ -46,15 +46,15 @@ terugblik:
 # Creatieve opdracht (D-70)
 creatief:
   waarom:
-    - "Creative task: pull a table or chair out of one cube. This does not count, it is for practice."
+    - "Creative task: pull a mushroom, a vase or a rocket out of one cube. This does not count, it is for practice."
   hoe:
-    - "First flatten the cube with S. Then select faces at the bottom and pull legs out with E."
+    - "In Edit Mode, select the top face and pull it up with E. Then make the new face wider or narrower with S, and keep pulling."
     - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
 creatief_extrude:
-  - "Your model has no new shape yet. Go to Edit Mode, choose a face and press E."
+  - "Your model is still the plain cube. Go to Edit Mode, press 3, click the top face and press E."
 creatief_delen:
-  - "I do not see parts sticking out yet. Is that right? Pull again with E, then make the face smaller with S."
+  - "I do not see sections with a different width yet. Is that right? After E, press S to make the new face wider or narrower."
 creatief_zelf:
-  - "Check it yourself: is it clearly a table or chair, and do the legs stand on the floor?"
+  - "Check it yourself from the side: do you clearly see wider and narrower sections, as you intended?"
 creatief_af:
-  - "You could sit at that. Now pull out a backrest, or put something on top."
+  - "Impressive, that was one cube. Now also pull a side face outwards: that gives your shape an arm or a branch."

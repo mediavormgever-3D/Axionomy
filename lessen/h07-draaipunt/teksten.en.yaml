@@ -64,13 +64,13 @@ terugblik:
 # Creatieve opdracht (D-70)
 creatief:
   waarom:
-    - "Creative task: make a barrier arm. This does not count, it is for practice."
+    - "Creative task: make a drawbridge. This does not count, it is for practice."
   hoe:
-    - "Make the plank swing up around one end, like the barrier at a level crossing."
+    - "Make the plank fold forward and down around its bottom edge, like the bridge of a castle coming down."
     - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
 creatief_pivot:
-  - "The plank is turning around its centre now. Put the 3D Cursor on one end with Shift and the right mouse button, and choose 3D Cursor under Pivot Point."
+  - "The plank is turning around its centre now. Put the 3D Cursor on the bottom edge with Shift and the right mouse button, and choose 3D Cursor under Pivot Point."
 creatief_draai:
-  - "The plank is still flat. Click it, press R and then the axis it should swing around."
+  - "The plank is still upright. Click it, press R and then X, and move the mouse."
 creatief_af:
-  - "That is how a hinge works. Look: the end at the 3D Cursor stays in its place."
+  - "That is how a hinge works. Look: the bottom edge at the 3D Cursor stays in its place."

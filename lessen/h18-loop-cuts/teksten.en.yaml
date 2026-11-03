@@ -48,13 +48,13 @@ creatief:
   waarom:
     - "Creative task: build a tower that gets narrower towards the top. This does not count, it is for practice."
   hoe:
-    - "Stretch the cube upwards, add rings with Ctrl+R and make each ring a bit smaller than the one below with S."
+    - "Make the cube tall with S and Z. Go to Edit Mode and make a ring with Ctrl+R. After placing it, it is still orange: press S right away and make it smaller. Do that a few times."
     - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
 creatief_cuts:
-  - "Your tower has no extra rings yet. Go to Edit Mode and press Ctrl+R, point at an edge, scroll for more rings and click twice."
+  - "Your tower has no extra rings yet. Go to Edit Mode, press Ctrl+R, point at an upright edge, click and click again."
 creatief_smal:
-  - "I do not see a tower getting narrower yet. Is that right? Select a ring with Alt and click, and make it smaller with S."
+  - "I do not see a tower getting narrower yet. Is that right? Press S right after placing a ring, while it is still orange."
 creatief_zelf:
   - "Check it yourself from the side: does the tower get narrower step by step towards the top?"
 creatief_af:
-  - "That is a nice tower. Now make one ring wider instead: that gives it a balcony."
+  - "That is a nice tower. Make the next ring wider instead: that gives it a balcony."

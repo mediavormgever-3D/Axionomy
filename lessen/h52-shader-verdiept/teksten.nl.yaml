@@ -87,15 +87,15 @@ terugblik:
 # Creatieve opdracht (D-70)
 creatief:
   waarom:
-    - "Creatieve opdracht: maak een sinaasappel, een golfbal of een stenen muur. Dit telt niet mee, het is om te oefenen."
+    - "Creatieve opdracht: maak van de bol een sinaasappel, een golfbal of een steen. Dit telt niet mee, het is om te oefenen."
   hoe:
     - "Geef het oppervlak reliëf met een Bump-node of een normal map, zonder het model zelf te veranderen."
     - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
 creatief_relief:
-  - "Er is nog geen reliëf verbonden. Voeg een Bump-node toe en verbind Normal met Normal van het materiaal."
+  - "Er is nog geen reliëf verbonden. Voeg een Noise Texture en een Bump toe. Sleep van Factor naar Height, en van Normal op de Bump naar Normal op de Principled BSDF."
 creatief_zichtbaar:
   - "Ik zie nog weinig reliëf. Klopt dat? Zet Strength bij de Bump-node hoger, of verander Scale bij de Noise Texture."
 creatief_zelf:
-  - "Kijk zelf van opzij: de rand van je vorm blijft glad, want het reliëf is gezichtsbedrog. Zie je dat?"
+  - "Kijk zelf naar de rand van de bol: die blijft glad, want het reliëf is gezichtsbedrog. Zie je dat?"
 creatief_af:
-  - "Dat lijkt echt, en het kost bijna geen rekenkracht. Probeer hetzelfde met echte vlakken en voel het verschil."
+  - "Dat lijkt echt, en het kost bijna geen rekenkracht. Probeer ook eens een andere Scale."

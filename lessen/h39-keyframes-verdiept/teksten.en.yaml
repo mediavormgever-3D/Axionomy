@@ -69,13 +69,13 @@ terugblik:
 # Creatieve opdracht (D-70)
 creatief:
   waarom:
-    - "Creative task: make a ball pulse and spin, like a living heart. This does not count, it is for practice."
+    - "Creative task: make the cube pulse and spin, like a living heart. This does not count, it is for practice."
   hoe:
     - "Animate the size and the rotation, not just the location."
     - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
 creatief_schaal:
-  - "The size is not animated yet. Go to a frame, change the size with S, and set a keyframe with I."
+  - "The size is not changing yet. Set a keyframe with I, go to another frame, change the size with S and press I again."
 creatief_draai:
-  - "The rotation is not animated yet. Go to a frame, turn with R, and set a keyframe with I."
+  - "The rotation is not changing yet. Go to another frame, turn with R and set a keyframe with I."
 creatief_af:
   - "That is alive. Drag a keyframe in the Timeline and see how the rhythm changes."

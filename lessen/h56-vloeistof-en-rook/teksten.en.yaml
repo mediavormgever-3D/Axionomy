@@ -83,8 +83,8 @@ creatief:
     - "Build the thing it comes out of, and use Quick Smoke or Quick Liquid. Keep the resolution low, or it gets very slow."
     - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
 creatief_effect:
-  - "You have no smoke or water yet. Select your shape and choose a Quick Effect in the Object menu."
+  - "You have no smoke or water yet. Click your shape, right-click in the viewport and choose Quick Smoke or Quick Liquid."
 creatief_speel:
-  - "You have not played it yet. Press the spacebar and look at it in Material Preview."
+  - "You are still at the start. Press the spacebar."
 creatief_af:
   - "You have a domain and a source. Raise the resolution a little: nicer, but do you notice how much slower it gets?"

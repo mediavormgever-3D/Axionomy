@@ -5,8 +5,8 @@ controles:
 - id: edit
   scene:
     modus_is: EDIT
-- id: vier
+- id: zeven
   scene:
     punten_geselecteerd:
-      minimaal: 4
-      maximaal: 4
+      minimaal: 7
+      maximaal: 7

@@ -2,9 +2,9 @@
 scene: begin
 weergave: SOLID
 controles:
-- id: draai
+- id: schuin
   scene:
-    gedraaid_object: {}
+    schuin_object: {}
 - id: lokaal
   scene:
     eigenschap:

@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Zet tools/feedback/creatief_bron.yaml om naar creatief.yaml en de teksten van elk hoofdstuk.
 
-    python -I -X utf8 tools/feedback/schrijf_creatief.py
+    python -I -X utf8 tools/feedback/schrijf_creatief.py [h17-extruderen,h18-loop-cuts]
 
 Opnieuw draaien mag: het blok creatieve teksten aan het eind van teksten.*.yaml wordt vervangen.
+Met hoofdstukken erbij blijven de andere onaangeroerd; handig als er tegelijk aan de lessen wordt gewerkt.
 """
 
 import json
@@ -31,7 +32,10 @@ def regels(sleutel, waarde):
 def schrijf_teksten(pad, teksten):
     tekst = pad.read_text(encoding="utf-8")
     if MERK in tekst:
-        tekst = tekst[:tekst.index(MERK)]
+        tekst, staart = tekst[:tekst.index(MERK)], tekst[tekst.index(MERK):]
+        vreemd = [k for k in (yaml.safe_load(staart) or {}) if not k.startswith("creatief")]
+        if vreemd:
+            sys.exit(f"{pad}: er staat iets anders achter het creatieve blok: {vreemd}")
     blok = [MERK]
     for sleutel in sorted(teksten, key=lambda s: (s != "creatief", s == "creatief_af", s == "creatief_zelf")):
         blok += regels(sleutel, teksten[sleutel])
@@ -40,7 +44,10 @@ def schrijf_teksten(pad, teksten):
 
 def main():
     bron = yaml.safe_load((ROOT / "tools" / "feedback" / "creatief_bron.yaml").read_text(encoding="utf-8"))
+    alleen = sys.argv[1].split(",") if len(sys.argv) > 1 else None
     for les_id, inhoud in bron.items():
+        if alleen and les_id not in alleen:
+            continue
         map_ = ROOT / "lessen" / les_id
         if not (map_ / "les.yaml").exists():
             print("nog geen hoofdstuk:", les_id)

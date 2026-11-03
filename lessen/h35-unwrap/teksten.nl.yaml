@@ -55,13 +55,11 @@ terugblik:
 # Creatieve opdracht (D-70)
 creatief:
   waarom:
-    - "Creatieve opdracht: kies zelf hoe groot je tegels zijn. Dit telt niet mee, het is om te oefenen."
+    - "Creatieve opdracht: kies zelf hoe groot het patroon op de plank is. Dit telt niet mee, het is om te oefenen."
   hoe:
-    - "Leg een afbeelding op de plank en vouw hem uit met Smart UV Project. Maak de UV-vorm dan kleiner of groter en kijk wat er gebeurt."
+    - "Vouw de plank uit met Smart UV Project. Maak de UV-vorm dan kleiner of groter en kijk wat er gebeurt."
     - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
-creatief_afbeelding:
-  - "De plank heeft nog geen afbeelding. Voeg een Image Texture toe en verbind die met Base Color."
 creatief_uv:
-  - "De UV-vorm is nog niet veranderd. Selecteer in Edit Mode alles, druk op U en kies Smart UV Project. Schaal daarna met S in de UV Editor."
+  - "De UV-vorm is nog niet veranderd. Klik op de plank, druk op Tab en A, dan op U, en kies Smart UV Project. Schaal daarna met S in de UV Editor."
 creatief_af:
-  - "Precies: een grotere UV-vorm geeft kleinere tegels. Probeer de vorm ook eens te verplaatsen met G."
+  - "Precies: een grotere UV-vorm geeft een kleiner patroon. Probeer de vorm ook eens te verplaatsen met G."

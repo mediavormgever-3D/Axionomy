@@ -58,9 +58,9 @@ creatief:
     - "Use at least two lamps with warm colours, not too bright. Look at it in Rendered."
     - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
 creatief_warm:
-  - "Your light is not warm yet. Click the lamp and choose an orange or yellow Color in the Data tab."
+  - "Your light is not warm yet. Click the lamp and choose an orange or yellow Color in the green tab."
 creatief_twee:
-  - "You still have only one lamp. Add one with Shift+A, under Light."
+  - "You still have only one lamp. Add one with Shift+A, for example a Point Light."
 creatief_warmbeeld:
   - "The light does not look warm yet. Is that right? Choose more orange at Color."
 creatief_donker:

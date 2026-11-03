@@ -61,12 +61,10 @@ terugblik:
 # Creatieve opdracht (D-70)
 creatief:
   waarom:
-    - "Creative task: play detective with an image. This does not count, it is for practice."
+    - "Creative task: play detective with the image. This does not count, it is for practice."
   hoe:
-    - "Give the cube an image. In Edit Mode, select a face and find which part of the image it sits on in the UV Editor."
+    - "Choose a face on the cube with a striking part of the image. Find where that patch is in the UV Editor."
     - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
-creatief_afbeelding:
-  - "The cube has no image yet. Add an Image Texture and connect it to Base Color."
 creatief_edit:
   - "You are not in Edit Mode yet. Click the cube and press Tab."
 creatief_vlak:

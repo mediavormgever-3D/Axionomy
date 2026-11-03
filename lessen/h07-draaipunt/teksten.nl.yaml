@@ -56,13 +56,13 @@ terugblik:
 # Creatieve opdracht (D-70)
 creatief:
   waarom:
-    - "Creatieve opdracht: maak een slagboom. Dit telt niet mee, het is om te oefenen."
+    - "Creatieve opdracht: maak een ophaalbrug. Dit telt niet mee, het is om te oefenen."
   hoe:
-    - "Laat de plank omhoog klappen om één uiteinde, net als de boom bij een overweg."
+    - "Laat de plank naar voren neerklappen om zijn onderrand, zoals de brug van een kasteel omlaag gaat."
     - "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."
 creatief_pivot:
-  - "De plank draait nu om zijn midden. Zet de 3D Cursor met Shift en de rechtermuisknop op een uiteinde, en kies bij Pivot Point de 3D Cursor."
+  - "De plank draait nu om zijn midden. Zet de 3D Cursor met Shift en de rechtermuisknop op de onderrand, en kies bij Pivot Point de 3D Cursor."
 creatief_draai:
-  - "De plank staat nog plat. Klik erop, druk op R en dan op de as waar hij omheen moet klappen."
+  - "De plank staat nog rechtop. Klik erop, druk op R en dan op X, en beweeg de muis."
 creatief_af:
-  - "Zo werkt een scharnier. Kijk maar: het uiteinde bij de 3D Cursor blijft op zijn plek."
+  - "Zo werkt een scharnier. Kijk maar: de onderrand bij de 3D Cursor blijft op zijn plek."

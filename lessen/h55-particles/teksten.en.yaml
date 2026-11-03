@@ -92,12 +92,12 @@ creatief:
     - "Choose how many particles you have, how fast they go, how long they live and what they look like."
     - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
 creatief_deeltjes:
-  - "There is no particle system yet. Click the Emitter, open the Particles tab and click the plus."
+  - "There is no particle system yet. Click the small ball, Emitter, open the Particles tab and click the plus."
 creatief_speel:
-  - "You have not played it yet, so there is nothing to see. Press the spacebar."
+  - "You are still at the start, so there is nothing to see yet. Press the spacebar and stop when there are particles."
 creatief_zichtbaar:
-  - "I see few particles yet. Is that right? Raise Number, or go to a later frame."
+  - "I see few particles yet. Is that right? Raise Number, or let the animation run longer."
 creatief_zelf:
   - "Check it yourself: when you play it, does it look like snow, sparks or fireflies?"
 creatief_af:
-  - "That is a lot of movement with a few numbers. Now give the particles a shape of their own."
+  - "That is a lot of movement with a few numbers. Now give the particles a shape of their own, in the Render panel."

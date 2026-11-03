@@ -6,4 +6,4 @@ controles:
     bewerkt:
       minimaal_vertices: 12
 - id: delen
-  beeld: Does the object have parts sticking out, like a table with legs or a chair?
+  beeld: Does the object have sections of different widths stacked on top of each other?

@@ -48,12 +48,11 @@ creatief:
   waarom:
     - "Creative task: be your own inspector. This does not count, it is for practice."
   hoe:
-    - "Make something with Extrude. Turn on Face Orientation and make sure everything is blue: blue is outside, red is inside."
+    - "Pull something out of the cube with E. In this chapter you see right away if it is correct: blue is outside, red is inside. Make sure no red is left."
+    - "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."
 creatief_extrude:
-  - "Your model is still the plain cube. Pull something out in Edit Mode with E."
-creatief_kleur:
-  - "Face Orientation is still off. Turn it on in the Overlays menu at the top of the viewport."
+  - "Your model has no new part yet. Click the cube, go to Edit Mode, choose a face and press E."
 creatief_normalen:
-  - "Some faces are still inside out. In Edit Mode, press A and then Shift+N to fix them."
+  - "There are still red faces: they are inside out. Click that object, go to Edit Mode, press A and then Shift+N."
 creatief_af:
   - "Everything points outwards. Make a habit of this: a quick check before you go on."
