@@ -7,6 +7,9 @@ Met --met-ai komt ook de map ai/ erin (D-70): dan is de zip ongeveer 2 GB groter
 """
 import re
 import sys
+import shutil
+import subprocess
+import tempfile
 import zipfile
 from pathlib import Path
 
@@ -48,8 +51,28 @@ def inhoud(pad, doel):
     return data
 
 
+def uit_laatste_commit():
+    """Lesmotor en lessen uit de laatste commit: zo gaat onaf werk uit de werkmap niet mee."""
+    tijdelijk = Path(tempfile.mkdtemp(prefix="blenama4d-zip-"))
+    paden = ["Start.bat", "tools/zip/LEESMIJ.txt", "app_template_scripts", "leerpad", "lessen"]
+    archief = tijdelijk / "head.zip"
+    subprocess.run(["git", "archive", "--format=zip", "-o", str(archief), "HEAD", "--", *paden], cwd=ROOT, check=True)
+    with zipfile.ZipFile(archief) as zf:
+        zf.extractall(tijdelijk / "head")
+    return tijdelijk, tijdelijk / "head"
+
+
 def main():
-    global DOEL
+    global DOEL, NAAM, ONDERDELEN
+    opruimen = None
+    if "--schoon" in sys.argv:
+        opruimen, bron = uit_laatste_commit()
+        versie = re.search(r'VERSIE = "([^"]+)"', (bron / "leerpad" / "__init__.py").read_text(encoding="utf-8")).group(1)
+        NAAM = f"Blenama4D-{versie}"
+        DOEL = ROOT / "dist" / f"{NAAM}.zip"
+        ONDERDELEN = [(bron / "Start.bat", "Start.bat"), (bron / "tools" / "zip" / "LEESMIJ.txt", "LEESMIJ.txt"),
+                      (bron / "app_template_scripts", "app_template_scripts"), (bron / "leerpad", "leerpad"),
+                      (bron / "lessen", "lessen"), (ROOT / "app" / "blender", "app/blender")]
     if "--met-ai" in sys.argv:
         if not (ROOT / "ai" / "ai.json").exists():
             sys.exit("De map ai/ ontbreekt: maak die met tools/feedback/maak_ai_map.py.")
@@ -69,6 +92,8 @@ def main():
                 zf.writestr(f"{NAAM}/{in_zip}", inhoud(pad, in_zip), compress_type=zipfile.ZIP_DEFLATED)
                 aantal += 1
     tijdelijk.replace(DOEL)
+    if opruimen is not None:
+        shutil.rmtree(opruimen, ignore_errors=True)
     print(f"{DOEL} ({aantal} bestanden, {DOEL.stat().st_size / 1e6:.0f} MB)")
 
 
