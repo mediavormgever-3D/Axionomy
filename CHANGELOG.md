@@ -4,6 +4,20 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Versies
 
 ## [Onuitgebracht]
 
+## [0.4.2] – 3-11-2026 – Blok B (UV-mapping) en crash-reparatie
+
+### Toegevoegd
+- Bouwfase 3, blok B (leerfase 6, UV-mapping): H34 *Waarom UV's*, H35 *Unwrap en de UV Editor* (Smart UV Project, G en S in de UV Editor), H36 *Seams* (Alt-klik, Mark Seam, Unwrap), H37 *Textuur controleren* (Color Grid, echte textuur).
+- Motor: UV Editor naast de viewport; U-menu; predicaten `uv_veranderd`, `uv_grootte`, `uv_beeld_veranderd`, `seams`, `uv_eilanden`, `uv_niet_uitgerekt`, `node_afbeelding`; hoofdstukveld `uit` (een editor tijdelijk weg voor meer ruimte); raster-textuur in de beginscene.
+- Scenariotest H34–H37 (43 controles). `tools/keymap_dump.py` en `leerpad/tests/maak_voortgang.py` als hulpmiddelen.
+
+### Gewijzigd
+- Shader Editor en UV Editor zetten zichzelf passend als je een ander materiaal of object kiest.
+
+### Gerepareerd
+- Crash doordat de motor de mesh las terwijl een operator in Edit Mode liep (D-62). Zips 0.4.0 en 0.4.1 hebben dit nog: gebruik deze versie.
+- Timers: alleen TIMER0 en TIMER1 blijven aan (D-58). Zip 0.4.1 zette ze allemaal aan.
+
 ## [0.4.1] – 3-11-2026 – Knop Hoofdstukken en eigen stem
 
 ### Toegevoegd
