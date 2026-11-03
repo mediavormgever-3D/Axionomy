@@ -11,7 +11,7 @@ import math
 from dataclasses import dataclass, field
 
 import bmesh
-
+import bpy
 from mathutils import Quaternion, Vector
 
 AS = {"X": Vector((1.0, 0.0, 0.0)), "Y": Vector((0.0, 1.0, 0.0)), "Z": Vector((0.0, 0.0, 1.0))}
@@ -60,6 +60,8 @@ class Omgeving:
     modus: str = "OBJECT"                               # modus van het actieve object: OBJECT, EDIT, ...
     selectiemodus: tuple = (True, False, False)         # Edit Mode: (vertex, edge, face)
     start_vertices: dict = field(default_factory=dict)  # naam → [Vector] (lokaal) bij stapbegin
+    start_kwast: tuple = None                           # (grootte, naam) van de sculpt-kwast bij stapbegin
+    start_curve: dict = field(default_factory=dict)     # naam → [Vector] (punten van de curve) bij stapbegin
     start_mesh_aantal: dict = field(default_factory=dict)  # naam → {VERT, EDGE, FACE} bij stapbegin
     _mesh: dict = field(default_factory=dict)           # cache per meting: naam → mesh-gegevens
     properties_tab: str = ""                            # actieve tab van de Properties-editor
@@ -1086,10 +1088,83 @@ def modaal_geannuleerd(arg, omg):
     return geheugen["gelukt"]
 
 
+# --- Geavanceerd modelleren: sculpten, vlakken tellen, curves en Booleans --------------------
+
+def kwast_stand(scene):
+    """(grootte, naam) van de sculpt-kwast. De grootte staat in de kwast of, gedeeld, in de instellingen."""
+    paint = scene.tool_settings.sculpt
+    kwast = paint.brush if paint is not None else None
+    if kwast is None:
+        return None
+    samen = paint.unified_paint_settings
+    return (samen.size if samen.use_unified_size else kwast.size, kwast.name)
+
+
+def kwast_grootte_veranderd(arg, omg):
+    nu = kwast_stand(omg.scene)
+    return nu is not None and omg.start_kwast is not None and nu[0] != omg.start_kwast[0]
+
+
+def kwast_anders(arg, omg):
+    nu = kwast_stand(omg.scene)
+    return nu is not None and omg.start_kwast is not None and nu[1] != omg.start_kwast[1]
+
+
+def klei_richting(arg, omg):
+    """Een bult (uit) of een deuk (in): een vertex ligt `minimaal` verder van of dichter bij het midden dan bij stapbegin."""
+    m = _mesh(arg, omg)
+    begin = omg.start_vertices.get(arg["object"])
+    if m is None or begin is None or len(begin) != len(m["co"]):
+        return False
+    teken = 1.0 if arg["richting"] == "uit" else -1.0
+    return max((teken * (a.length - b.length) for a, b in zip(m["co"], begin)), default=0.0) >= arg["minimaal"]
+
+
+def vlakken(arg, omg):
+    """Het aantal vlakken na de modifiers: wat je ziet, en wat de statistieken laten zien."""
+    obj = omg.objecten.get(arg["object"])
+    if obj is None or obj.type != 'MESH':
+        return False
+    n = len(obj.evaluated_get(bpy.context.evaluated_depsgraph_get()).data.polygons)
+    return arg.get("minimaal", 0) <= n <= arg.get("maximaal", n)
+
+
+def curve_coordinaten(obj):
+    """De punten van een curve, ook in Edit Mode (Blender geeft dan de bewerkte punten)."""
+    if obj is None or obj.type != 'CURVE':
+        return []
+    return [p.co.xyz.copy() for spline in obj.data.splines
+            for p in (spline.bezier_points if spline.type == 'BEZIER' else spline.points)]
+
+
+def curve_punten(arg, omg):
+    return len(curve_coordinaten(omg.objecten.get(arg["object"]))) >= arg["minimaal"]
+
+
+def curve_vervormd(arg, omg):
+    nu = curve_coordinaten(omg.objecten.get(arg["object"]))
+    begin = omg.start_curve.get(arg["object"])
+    if not nu or begin is None or len(nu) != len(begin):
+        return False
+    return max((a - b).length for a, b in zip(nu, begin)) >= arg["minimaal"]
+
+
+def curve_dikte(arg, omg):
+    obj = omg.objecten.get(arg["object"])
+    return obj is not None and obj.type == 'CURVE' and obj.data.bevel_depth >= arg["minimaal"]
+
+
+def boolean_met(arg, omg):
+    """Een Boolean-modifier met dit object als mes. Een object kan er meer hebben."""
+    obj = omg.objecten.get(arg["object"])
+    return obj is not None and any(m.type == 'BOOLEAN' and m.object is not None and m.object.name == arg["mes"]
+                                   for m in obj.modifiers)
+
+
 PREDICATEN = {naam: functie for naam, functie in globals().items()
               if callable(functie) and not naam.startswith("_") and naam not in
               {"evalueer", "operatornaam", "Kijk", "Omgeving", "Quaternion", "Vector", "dataclass", "field",
-               "mesh_gegevens", "node_toestand", "uv_coordinaten"}}
+               "mesh_gegevens", "node_toestand", "uv_coordinaten", "kwast_stand", "curve_coordinaten"}}
 
 
 def evalueer(pred, omg):

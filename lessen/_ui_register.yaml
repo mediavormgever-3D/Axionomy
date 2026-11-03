@@ -633,3 +633,101 @@ toets.pose:
     - {keymap: Pose, operator: pose.select_all, toets: A, waarde: PRESS}
     - {keymap: Pose, operator: transform.translate, toets: LEFTMOUSE, waarde: CLICK_DRAG}
     - {keymap: Pose, operator: anim.keyframe_insert, toets: I}
+
+# --- Geavanceerd modelleren (H45–H49) ------------------------------------------------------
+
+header.sculpt:
+  mechanisme: header
+  naam: Sculpt Mode
+  element: sculpt
+
+toets.kwast:
+  mechanisme: toets
+  naam: Sculpt brush (drag)
+  toetsen:
+    - {keymap: Sculpt, operator: sculpt.brush_stroke, toets: LEFTMOUSE, waarde: PRESS}
+
+toets.kwast_grootte:
+  mechanisme: toets
+  naam: Brush size and strength (F, Shift+F)
+  toetsen:
+    - {keymap: Sculpt, operator: wm.radial_control, toets: F}
+    - {keymap: Sculpt, operator: wm.radial_control, toets: F, shift: true}
+
+toets.kwast_omgekeerd:
+  mechanisme: toets
+  naam: Sculpt brush, inverted (Ctrl+drag)
+  toetsen:
+    - {keymap: Sculpt, operator: sculpt.brush_stroke, toets: LEFTMOUSE, waarde: PRESS, ctrl: true}
+
+toets.kwast_glad:
+  mechanisme: toets
+  naam: Sculpt brush, smooth (Shift+drag)
+  toetsen:
+    - {keymap: Sculpt, operator: sculpt.brush_stroke, toets: LEFTMOUSE, waarde: PRESS, shift: true}
+
+toets.kwast_kiezen:
+  mechanisme: toets
+  naam: Choose a brush (Shift+Space, V, G)
+  toetsen:
+    - {keymap: Sculpt, operator: wm.call_asset_shelf_popover, toets: SPACE, shift: true}
+    - {keymap: Sculpt, operator: brush.asset_activate, toets: G}
+    - {keymap: Sculpt, operator: brush.asset_activate, toets: V}
+
+overlay.statistieken:
+  mechanisme: overlay
+  naam: Statistics
+  eigenschap: show_stats
+
+menu.modifier_decimate:
+  mechanisme: menu
+  naam: Add Modifier ▸ Decimate
+  menu: OBJECT_MT_modifier_add
+  items:
+    - {operator: object.modifier_add, tekst: Decimate, icoon: MOD_DECIM, eigenschappen: {type: DECIMATE}}
+
+menu.modifier_remesh:
+  mechanisme: menu
+  naam: Add Modifier ▸ Remesh
+  menu: OBJECT_MT_modifier_add
+  items:
+    - {operator: object.modifier_add, tekst: Remesh, icoon: MOD_REMESH, eigenschappen: {type: REMESH}}
+
+menu.curve:
+  mechanisme: menu
+  naam: Add ▸ Bezier
+  menu: VIEW3D_MT_add
+  items:
+    - {operator: curve.primitive_bezier_curve_add, tekst: Bezier, icoon: CURVE_BEZCURVE}
+
+toets.curve:
+  mechanisme: toets
+  naam: Edit a curve (E, G, R, S)
+  toetsen:
+    - {keymap: Curve, operator: curve.extrude_move, toets: E}
+    - {keymap: Curve, operator: curve.select_all, toets: A, waarde: PRESS}
+    - {keymap: Curve, operator: transform.translate, toets: G}
+    - {keymap: Curve, operator: transform.rotate, toets: R}
+    - {keymap: Curve, operator: transform.resize, toets: S}
+    - {keymap: Curve, operator: transform.translate, toets: LEFTMOUSE, waarde: CLICK_DRAG}
+
+menu.modifier_boolean:
+  mechanisme: menu
+  naam: Add Modifier ▸ Boolean
+  menu: OBJECT_MT_modifier_add
+  items:
+    - {operator: object.modifier_add, tekst: Boolean, icoon: MOD_BOOLEAN, eigenschappen: {type: BOOLEAN}}
+
+menu.modifier_bevel:
+  mechanisme: menu
+  naam: Add Modifier ▸ Bevel
+  menu: OBJECT_MT_modifier_add
+  items:
+    - {operator: object.modifier_add, tekst: Bevel, icoon: MOD_BEVEL, eigenschappen: {type: BEVEL}}
+
+menu.modifier_weighted_normal:
+  mechanisme: menu
+  naam: Add Modifier ▸ Weighted Normal
+  menu: OBJECT_MT_modifier_add
+  items:
+    - {operator: object.modifier_add, tekst: Weighted Normal, icoon: MOD_NORMALEDIT, eigenschappen: {type: WEIGHTED_NORMAL}}

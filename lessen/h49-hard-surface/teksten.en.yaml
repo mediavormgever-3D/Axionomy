@@ -1,0 +1,69 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Hard-Surface
+  leerdoel: You make a hard, manufactured object with a Bevel modifier and Weighted Normal, and you know why together they give tight faces and soft edges.
+_links:
+  "Nog eens: Bevel met de hand (H20)": "Again: Bevel by hand (H20)"
+  "Nog eens: Boolean (H48)": "Again: Boolean (H48)"
+  "Blender Manual: Bevel-modifier": "Blender Manual: Bevel modifier"
+  "Blender Manual: Weighted Normal-modifier": "Blender Manual: Weighted Normal modifier"
+
+demo:
+  - "A phone, a robot, a spaceship: hard shapes with tight faces and soft edges. This is called hard-surface."
+  - "You no longer make those edges one by one. A Bevel modifier rounds all the edges at once, and you can always adjust it."
+
+boolean:
+  waarom:
+    - "First a shape to work on, with what you have just learned."
+  hoe:
+    - "Click the block. Give it a Boolean with Cutter as the knife, and hide Cutter with its eye."
+boolean_hint:
+  - "Add Modifier, Boolean, the Object field, Cutter. Then the eye behind Cutter in the Outliner. There is now a round cut-out in the top."
+
+bevel:
+  waarom:
+    - "In H20 you made bevels by hand. The Bevel modifier does all the sharp edges at once, also those of the cut-out."
+  hoe:
+    - "Choose Add Modifier and then Bevel."
+bevel_hint:
+  - "The Bevel modifier goes below the Boolean. That's right: first cut, then round off."
+
+instellen:
+  waarom:
+    - "Amount is the width of the edge. Segments is the number of steps in the curve. Real objects have narrow edges."
+  hoe:
+    - "Set Amount to 0.05 and Segments to 3."
+instellen_hint:
+  - "Double-click in the Amount field, type 0.05 and press Enter. Do the same with Segments and 3."
+
+glad:
+  waarom:
+    - "The edges are there, but you can still see facets."
+  hoe:
+    - "Right-click in the viewport and choose Shade Smooth. Look closely: the big faces now look blotchy."
+glad_hint:
+  - "Make sure the block is selected. Right-click in the viewport, Shade Smooth. The blotchiness belongs to this step; you'll solve it in a moment."
+
+weighted:
+  waarom:
+    - "Those blotches appear because the small edge faces count just as much as the big faces. Weighted Normal lets the big faces go first, so that they are tight again."
+  hoe:
+    - "Choose Add Modifier and then Weighted Normal. See what happens to the blotches."
+weighted_hint:
+  - "The modifier has to be at the bottom, below the Bevel. A new modifier goes there by itself."
+
+eindopdracht:
+  waarom:
+    - "Phase project! Turn this block into something hard, like a console, a helmet or a robot head."
+  hoe:
+    - "Use a Boolean with Cutter, a Bevel, Shade Smooth and Weighted Normal. Feel free to move, scale or add more: it's your design."
+eindopdracht_hint:
+  - "The order in the modifiers is Boolean, Bevel, Weighted Normal. First move Cutter to where you want a cut-out. Right-click for Shade Smooth."
+
+terugblik:
+  waarom:
+    - "Beautiful! With this the learning phase on advanced modeling is done."
+    - "Boolean cuts, Bevel rounds the edges, Shade Smooth makes it smooth and Weighted Normal keeps the faces tight. That's the recipe for hard-surface."
+  hoe:
+    - "Click Next."

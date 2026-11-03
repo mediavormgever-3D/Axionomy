@@ -31,12 +31,14 @@ def _header_draw(self, context):
     if "modus" in elementen:
         # Twee knoppen in plaats van Blenders modusmenu: dat menu toont ook Sculpt, Paint enz.
         rij = layout.row(align=True)
-        if obj is not None and obj.type in {'MESH', 'ARMATURE'}:
+        if obj is not None and obj.type in {'MESH', 'ARMATURE', 'CURVE'}:
             modus = obj.mode
             rij.operator("object.mode_set", text="Object Mode", icon='OBJECT_DATAMODE', depress=modus == 'OBJECT').mode = 'OBJECT'
             rij.operator("object.mode_set", text="Edit Mode", icon='EDITMODE_HLT', depress=modus == 'EDIT').mode = 'EDIT'
             if obj.type == 'ARMATURE':
                 rij.operator("object.mode_set", text="Pose Mode", icon='POSE_HLT', depress=modus == 'POSE').mode = 'POSE'
+            if obj.type == 'MESH' and "sculpt" in elementen:
+                rij.operator("object.mode_set", text="Sculpt Mode", icon='SCULPTMODE_HLT', depress=modus == 'SCULPT').mode = 'SCULPT'
         else:
             # Zonder actieve mesh kent object.mode_set alleen OBJECT; dan tonen we de knoppen grijs.
             rij.enabled = False
@@ -60,6 +62,10 @@ def _header_draw(self, context):
 
 def _tools_gefilterd(context, mode=None):
     toegestaan = _interface().gereedschappen
+    if (mode or context.mode) == 'SCULPT':
+        # Alleen de kwast. Hij moet erin staan: Blender start een tool via deze lijst, en zonder tool
+        # weigert sculpt.brush_stroke elke streek (gemeten: poll False, D-64).
+        toegestaan = {"builtin.brush"}
     vorige_scheiding = True
     from bl_ui.space_toolsystem_toolbar import VIEW3D_PT_tools_active
     for item in _tools_origineel.__get__(None, VIEW3D_PT_tools_active)(context, mode=mode):

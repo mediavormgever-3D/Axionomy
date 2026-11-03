@@ -1,0 +1,79 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Retopology
+  leerdoel: You know that a sculpted model has very many faces and that this is heavy. You can read the number of faces, make the model lighter with Decimate and Remesh, and make the result permanent with Apply.
+_links:
+  "Nog eens: Modifiers (H22)": "Again: Modifiers (H22)"
+  "Blender Manual: Decimate-modifier": "Blender Manual: Decimate modifier"
+  "Blender Manual: Remesh-modifier": "Blender Manual: Remesh modifier"
+  "Blender Manual: Retopologie": "Blender Manual: Retopology"
+_namen:
+  Rots: Rock
+
+demo:
+  - "A sculpted model has tens of thousands of faces. That looks nice, but it's too heavy for a game or an animation."
+  - "Retopology means rebuilding the same model with far fewer faces. Here you do it automatically. For important characters, makers also do it by hand."
+
+tellen:
+  waarom:
+    - "At the top left of the viewport there are now the statistics. Faces is the number of faces."
+  hoe:
+    - "Click the rock. Read how many Faces it has."
+tellen_hint:
+  - "Click the big bumpy ball. The numbers are at the top left, next to the Toolbar."
+
+kijken:
+  waarom:
+    - "You only see that many faces when you look at the lines."
+  hoe:
+    - "Click Wireframe at the top right. Do you see how close together the lines are?"
+kijken_hint:
+  - "Wireframe is the first of the four shading buttons at the top right."
+
+decimate:
+  waarom:
+    - "Decimate is the fastest way. Blender removes faces in the places where it shows the least."
+  hoe:
+    - "In the Modifiers tab, choose Add Modifier and then Decimate. Set Ratio to 0.1. That leaves you a tenth of the faces. Look at Faces."
+decimate_hint:
+  - "The Modifiers tab is the blue wrench. Double-click in the Ratio field, type 0.1 and press Enter."
+
+weghalen:
+  waarom:
+    - "Decimate is fast, but it leaves a messy pattern of triangles. Sometimes you want even faces. Because a modifier doesn't really change the model, you can simply remove it."
+  hoe:
+    - "Click the cross on the right of the modifier's title bar."
+weghalen_hint:
+  - "The cross is at the far right of the line that says Decimate."
+
+remesh:
+  waarom:
+    - "Remesh rebuilds the whole surface from equal squares. That also lets you go on sculpting well later."
+  hoe:
+    - "Choose Add Modifier and then Remesh. Set Voxel Size to 0.2. The bigger that number, the fewer faces. Look at Faces again."
+remesh_hint:
+  - "Double-click in the Voxel Size field, type 0.2 and press Enter. Faces has to get below 3000."
+
+apply:
+  waarom:
+    - "A modifier lies on top of your model. With Apply you make it real: after that the model consists of the faces you see."
+  hoe:
+    - "In the modifier's title bar, click the down arrow and choose Apply."
+apply_hint:
+  - "The arrow is on the right of the modifier's title bar, next to the cross. Don't choose the cross after that: it throws the modifier away without applying it."
+
+eindopdracht:
+  waarom:
+    - "Final task! Make this rock light enough for a game."
+  hoe:
+    - "The rock has all its faces again. Bring it down to between 300 and 2000 faces, with Decimate or Remesh. Make it permanent with Apply."
+eindopdracht_hint:
+  - "Decimate with Ratio 0.05 gives about 1000 faces. Remesh with Voxel Size 0.2 doesn't give many more. Then the arrow and Apply."
+
+terugblik:
+  waarom:
+    - "Well done! Your model is now much lighter and looks almost the same."
+    - "The statistics show the number of faces. Decimate removes faces, Remesh rebuilds the surface, and Apply makes a modifier permanent."
+  hoe:
+    - "Click Next."

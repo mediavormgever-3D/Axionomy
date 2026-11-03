@@ -1,0 +1,61 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Een telefoon, een robot, een ruimteschip: harde vormen met strakke vlakken en zachte randjes. Dat heet hard-surface."
+  - "Die randjes maak je niet meer een voor een. Een Bevel-modifier rondt alle randen tegelijk af, en je kunt hem altijd nog aanpassen."
+
+boolean:
+  waarom:
+    - "Eerst een vorm om aan te werken, met wat je net hebt geleerd."
+  hoe:
+    - "Klik op het blok. Geef het een Boolean met Cutter als mes, en verberg Cutter met zijn oogje."
+boolean_hint:
+  - "Add Modifier, Boolean, het vak Object, Cutter. Dan het oogje achter Cutter in de Outliner. Er zit nu een ronde uitsparing in de bovenkant."
+
+bevel:
+  waarom:
+    - "In H20 maakte je bevels met de hand. De Bevel-modifier doet alle scherpe randen tegelijk, ook die van de uitsparing."
+  hoe:
+    - "Kies Add Modifier en dan Bevel."
+bevel_hint:
+  - "De Bevel-modifier komt onder de Boolean te staan. Dat is goed: eerst snijden, dan afronden."
+
+instellen:
+  waarom:
+    - "Amount is de breedte van het randje. Segments is het aantal stapjes in de bocht. Echte voorwerpen hebben smalle randjes."
+  hoe:
+    - "Zet Amount op 0.05 en Segments op 3."
+instellen_hint:
+  - "Dubbelklik in het vak Amount, typ 0.05 en druk op Enter. Doe hetzelfde met Segments en 3."
+
+glad:
+  waarom:
+    - "De randjes zijn er, maar je ziet nog facetten."
+  hoe:
+    - "Klik met de rechtermuisknop in de viewport en kies Shade Smooth. Kijk goed: de grote vlakken zien er nu vlekkerig uit."
+glad_hint:
+  - "Zorg dat het blok gekozen is. Rechtsklik in de viewport, Shade Smooth. Het vlekkerige hoort bij deze stap, dat los je zo op."
+
+weighted:
+  waarom:
+    - "Die vlekken komen doordat de kleine randvlakjes evenveel meetellen als de grote vlakken. Weighted Normal laat de grote vlakken voorgaan, zodat ze weer strak zijn."
+  hoe:
+    - "Kies Add Modifier en dan Weighted Normal. Kijk wat er met de vlekken gebeurt."
+weighted_hint:
+  - "De modifier moet onderaan staan, onder de Bevel. Een nieuwe modifier komt daar vanzelf."
+
+eindopdracht:
+  waarom:
+    - "Fase-project! Maak van dit blok iets hards, zoals een console, een helm of een robotkop."
+  hoe:
+    - "Gebruik een Boolean met Cutter, een Bevel, Shade Smooth en Weighted Normal. Verplaats, schaal of voeg gerust meer toe: het is jouw ontwerp."
+eindopdracht_hint:
+  - "De volgorde in de modifiers is Boolean, Bevel, Weighted Normal. Schuif Cutter eerst naar waar je een uitsparing wilt hebben. Rechtsklik voor Shade Smooth."
+
+terugblik:
+  waarom:
+    - "Prachtig! Hiermee is de leerfase geavanceerd modelleren klaar."
+    - "Boolean snijdt, Bevel rondt de randen af, Shade Smooth maakt het glad en Weighted Normal houdt de vlakken strak. Dat is het recept voor hard-surface."
+  hoe:
+    - "Klik op Verder."

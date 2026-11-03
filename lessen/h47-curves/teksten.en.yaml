@@ -1,0 +1,67 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Curves
+  leerdoel: You know that a curve is a line with flowing bends. You can add a Bezier curve, move its points, extend it and turn it into a tube with Bevel.
+_links:
+  "Nog eens: Extrude (H17)": "Again: Extrude (H17)"
+  "Blender Manual: Curves": "Blender Manual: Curves"
+
+demo:
+  - "A cable, a hose, a flower stem: those are flowing lines. You don't make them with faces, but with a curve."
+  - "A curve is a line through a few points. Blender calculates the bends between them, and you can make it thick to form a tube."
+
+toevoegen:
+  waarom:
+    - "A curve is a kind of object of its own. You add it like any other object."
+  hoe:
+    - "In the viewport, press Shift+A and choose Bezier."
+toevoegen_hint:
+  - "Shift+A with the mouse in the viewport, and then Bezier. The line appears at the 3D Cursor."
+
+bewerken:
+  waarom:
+    - "Just like a mesh, you edit a curve in Edit Mode. Each point has two handles, and they decide the bend."
+  hoe:
+    - "Make sure the curve is selected and press Tab."
+bewerken_hint:
+  - "Click the line if it isn't orange. Point in the viewport and press Tab."
+
+punt:
+  waarom:
+    - "Every curve starts with two points. If you move a point, the bend follows by itself."
+  hoe:
+    - "Click the point at one end, in the middle between the two handles. Press G, move the mouse and click."
+punt_hint:
+  - "Grab the middle dot of an end, not the handle next to it. G, Z, 1 and Enter is fine too."
+
+verlengen:
+  waarom:
+    - "You make a curve longer with E, just like a mesh. A new point appears at the end."
+  hoe:
+    - "The end point is still selected. Press E, move the mouse and click."
+verlengen_hint:
+  - "Is the end point no longer orange? Click it first. E, X, 1 and Enter is fine too."
+
+dikte:
+  waarom:
+    - "A curve is still only a line. You won't see it in a render. With Bevel you give it thickness, and it becomes a tube."
+  hoe:
+    - "Press Tab for Object Mode. Open the green tab in Properties. Under Geometry, Bevel, set the Depth number to 0.1."
+dikte_hint:
+  - "The green tab has a little curve icon. Scroll down to Geometry; below it is Bevel with the Depth field. Double-click, type 0.1 and Enter."
+
+eindopdracht:
+  waarom:
+    - "Final task! Make a garden hose, a cable or a flower stem."
+  hoe:
+    - "Add a new curve, extend it to at least five points and make it bend, also upward. Then give it thickness."
+eindopdracht_hint:
+  - "Shift+A, Bezier. Tab. Click an end and then E three times: E, X, 1, Enter; E, Z, 1, Enter; E, Y, 1, Enter. Tab. Then Depth in the green tab."
+
+terugblik:
+  waarom:
+    - "Well done! This is how you make everything long and bendable."
+    - "A curve runs through points with handles. In Edit Mode you move them with G and extend with E. Bevel Depth turns it into a tube."
+  hoe:
+    - "Click Next."

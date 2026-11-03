@@ -1,0 +1,61 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Een kabel, een slang, een bloemsteel: dat zijn vloeiende lijnen. Die maak je niet met vlakken, maar met een curve."
+  - "Een curve is een lijn door een paar punten. Blender rekent de bochten ertussen uit, en je kunt hem dik maken tot een buis."
+
+toevoegen:
+  waarom:
+    - "Een curve is een eigen soort object. Je voegt hem toe zoals elk ander object."
+  hoe:
+    - "Druk in de viewport op Shift+A en kies Bezier."
+toevoegen_hint:
+  - "Shift+A met de muis in de viewport, en dan Bezier. De lijn verschijnt op de 3D Cursor."
+
+bewerken:
+  waarom:
+    - "Net als bij een mesh bewerk je een curve in Edit Mode. Elk punt heeft twee handvatten, en die bepalen de bocht."
+  hoe:
+    - "Zorg dat de curve gekozen is en druk op Tab."
+bewerken_hint:
+  - "Klik op de lijn als hij niet oranje is. Wijs in de viewport en druk op Tab."
+
+punt:
+  waarom:
+    - "Elke curve begint met twee punten. Verplaats je een punt, dan loopt de bocht vanzelf mee."
+  hoe:
+    - "Klik op het punt aan het ene uiteinde, in het midden tussen de twee handvatten. Druk op G, beweeg de muis en klik."
+punt_hint:
+  - "Pak het middelste bolletje van een uiteinde, niet het handvat ernaast. Dan G, Z, 1 en Enter is ook goed."
+
+verlengen:
+  waarom:
+    - "Een curve maak je langer met E, net als bij een mesh. Er komt een nieuw punt aan het uiteinde."
+  hoe:
+    - "Het eindpunt is nog gekozen. Druk op E, beweeg de muis en klik."
+verlengen_hint:
+  - "Is het eindpunt niet meer oranje? Klik er dan eerst op. Dan E, X, 1 en Enter is ook goed."
+
+dikte:
+  waarom:
+    - "Een curve is nu nog alleen een lijn. In een render zie je hem niet. Met Bevel geef je hem dikte, en dan wordt het een buis."
+  hoe:
+    - "Druk op Tab voor Object Mode. Open in Properties de groene tab. Zet onder Geometry, Bevel, het getal Depth op 0.1."
+dikte_hint:
+  - "De groene tab heeft een icoontje van een curve. Scrol omlaag tot Geometry; daaronder staat Bevel met het vak Depth. Dubbelklik, typ 0.1 en Enter."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Maak een tuinslang, een kabel of een bloemsteel."
+  hoe:
+    - "Voeg een nieuwe curve toe, verleng hem tot minstens vijf punten en laat hem bochten maken, ook omhoog. Geef hem daarna dikte."
+eindopdracht_hint:
+  - "Shift+A, Bezier. Tab. Klik op een uiteinde en dan drie keer E: E, X, 1, Enter; E, Z, 1, Enter; E, Y, 1, Enter. Tab. Dan Depth in de groene tab."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! Zo maak je alles wat lang en buigzaam is."
+    - "Een curve loopt door punten met handvatten. In Edit Mode verplaats je ze met G en verleng je met E. Bevel Depth maakt er een buis van."
+  hoe:
+    - "Klik op Verder."

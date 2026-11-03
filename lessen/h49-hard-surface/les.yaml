@@ -1,0 +1,75 @@
+id: h49-hard-surface
+nummer: 49
+titel: Hard-surface
+leerdoel: Je maakt een hard, gefabriceerd object met een Bevel-modifier en Weighted Normal, en je weet waarom die samen strakke vlakken en zachte randjes geven.
+vereist: [h48-boolean]
+demo: demo.py
+uit: [editor.shader, editor.uv, editor.graph, editor.timeline]
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [10, 10, 0.1], plek: [0, 0, -0.05]}
+  - {soort: kubus, naam: Block, plek: [0, 0, 1]}
+  - {soort: cilinder, naam: Cutter, plek: [0, 0, 2], schaal: [0.6, 0.6, 0.4]}
+
+stappen:
+  - id: boolean
+    tekst: boolean
+    vereist_scene: {bestaat: {object: Block}}
+    klaar_als:
+      alle:
+        - {boolean_met: {object: Block, mes: Cutter}}
+        - {verborgen: {object: Cutter}}
+    hint: {na_seconden: 60, tekst: boolean_hint}
+
+  - id: bevel
+    tekst: bevel
+    nieuw: menu.modifier_bevel
+    vereist_scene: {bestaat: {object: Block}}
+    klaar_als: {modifier: {object: Block, soort: BEVEL}}
+    hint: {na_seconden: 40, tekst: bevel_hint}
+
+  - id: instellen
+    tekst: instellen
+    vereist_scene: {bestaat: {object: Block}}
+    klaar_als:
+      alle:
+        - {modifier_eigenschap: {object: Block, soort: BEVEL, pad: width, kleiner_dan: 0.08}}
+        - {modifier_eigenschap: {object: Block, soort: BEVEL, pad: segments, groter_dan: 2}}
+    hint: {na_seconden: 45, tekst: instellen_hint}
+
+  - id: glad
+    tekst: glad
+    vereist_scene: {bestaat: {object: Block}}
+    klaar_als: {glad: {object: Block}}
+    hint: {na_seconden: 30, tekst: glad_hint}
+
+  - id: weighted
+    tekst: weighted
+    nieuw: menu.modifier_weighted_normal
+    vereist_scene: {bestaat: {object: Block}}
+    klaar_als: {modifier: {object: Block, soort: WEIGHTED_NORMAL}}
+    hint: {na_seconden: 40, tekst: weighted_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    nieuwe_scene: true
+    beginbeeld: true
+    vereist_scene: {bestaat: {object: Block}}
+    klaar_als:
+      alle:
+        - {boolean_met: {object: Block, mes: Cutter}}
+        - {modifier: {object: Block, soort: BEVEL}}
+        - {modifier: {object: Block, soort: WEIGHTED_NORMAL}}
+        - {glad: {object: Block}}
+    hint: {na_seconden: 120, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: Bevel met de hand (H20)", hoofdstuk: h20-bevelen, stap: bevel}
+      - {titel: "Nog eens: Boolean (H48)", hoofdstuk: h48-boolean, stap: toevoegen}
+    verdieping:
+      - {titel: "Blender Manual: Bevel-modifier", url: "https://docs.blender.org/manual/en/5.2/modeling/modifiers/generate/bevel.html"}
+      - {titel: "Blender Manual: Weighted Normal-modifier", url: "https://docs.blender.org/manual/en/5.2/modeling/modifiers/normals/weighted_normal.html"}

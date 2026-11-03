@@ -7,6 +7,16 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Versies
 ### Toegevoegd
 - `tools/feedback`: testset, meetscripts en rapport voor lokale formatieve AI-feedback op renders. Alleen meetgereedschap; er zit nog niets van in de lessen of de motor.
 
+## [0.5.2] – 3-11-2026 – Blok D: geavanceerd modelleren
+
+### Toegevoegd
+- Bouwfase 3, blok D (leerfase 8): H45 *Sculpting* (kwast, F, Ctrl, Shift, Shift+spatie), H46 *Retopologie* (statistieken, Decimate, Remesh, Apply; bewust vereenvoudigd, zie D-65), H47 *Curves* (Bezier, G en E op punten, Bevel Depth), H48 *Boolean* (mes kiezen en verbergen, Difference, Intersect), H49 *Hard-surface* (Bevel-modifier, Shade Smooth, Weighted Normal; fase-project). In het Nederlands en het Engels.
+- Motor: Sculpt Mode-knop, predicaten `klei_richting`, `kwast_grootte_veranderd`, `kwast_anders`, `vlakken`, `curve_punten`, `curve_vervormd`, `curve_dikte`, `boolean_met`; beginscene `klei`; stapveld `scene_erbij`; demo-hulpen `boetseer`, `modifier`, `curve`, `dikte`, `verberg`.
+- Scenariotest H45–H49 (68 controles); headless test voor de nieuwe predicaten (31 tests).
+
+### Gerepareerd
+- In Sculpt Mode blijft de kwast nu werken (D-64) en staan de object-pijlen niet meer in de weg. De kwastenbalk van Blender legt zich niet meer over de ondertitels.
+
 ## [0.5.1] – 3-11-2026 – Blok C: animatie en rigging
 
 ### Toegevoegd

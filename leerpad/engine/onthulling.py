@@ -84,7 +84,8 @@ def zet_scherm(window, interface):
             space = area.spaces.active
             _zet(space, "show_region_header", bool(interface.header))
             _zet(space, "show_region_toolbar", "show_region_toolbar" in interface.regio)
-            for naam in ("show_region_ui", "show_region_tool_header", "show_region_hud"):
+            # De kwastenbalk van Sculpt Mode (asset shelf) legt zich over de ondertitels; de spatiebalk opent hem los.
+            for naam in ("show_region_ui", "show_region_tool_header", "show_region_hud", "show_region_asset_shelf"):
                 _zet(space, naam, naam in interface.regio)
 
             for naam in GIZMOS:
@@ -140,6 +141,11 @@ def zet_scherm(window, interface):
                         space.context = sorted(interface.tabs)[0]
                     except TypeError:  # tab nu niet beschikbaar (bijv. geen object geselecteerd)
                         pass
+
+
+def zet_context_gizmo(space, interface, modus):
+    """Object-pijlen niet in Sculpt Mode: een streek zou ze vastpakken en het object verschuiven."""
+    _zet(space, "show_gizmo_context", bool(interface.gizmos & set(OBJECT_GIZMOS)) and modus != 'SCULPT')
 
 
 def _splits(window, area, richting, factor, soort):

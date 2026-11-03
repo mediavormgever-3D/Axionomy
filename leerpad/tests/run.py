@@ -463,6 +463,52 @@ def motor_speelt_een_opname_af():
 
 
 @test
+def sculpten_curves_en_booleans():
+    import bpy
+    from leerpad.engine import scene
+    klei = scene.maak_klei("Clay", (0, 0, 0))
+    omg = predicaten.Omgeving(objecten={"Clay": klei}, scene=bpy.context.scene)
+    omg.start_vertices["Clay"] = predicaten.mesh_gegevens(klei)["co"]
+    assert len(klei.data.polygons) == 5120 and all(p.use_smooth for p in klei.data.polygons)
+    assert predicaten.evalueer({"vlakken": {"object": "Clay", "minimaal": 5000, "maximaal": 6000}}, omg)
+    klei.data.vertices[0].co *= 1.2
+    klei.data.vertices[1].co *= 0.8
+    omg._mesh = {}
+    assert predicaten.evalueer({"klei_richting": {"object": "Clay", "richting": "uit", "minimaal": 0.2}}, omg)
+    assert predicaten.evalueer({"klei_richting": {"object": "Clay", "richting": "in", "minimaal": 0.2}}, omg)
+    assert not predicaten.evalueer({"klei_richting": {"object": "Clay", "richting": "uit", "minimaal": 0.6}}, omg)
+    mod = klei.modifiers.new("D", 'DECIMATE')
+    mod.ratio = 0.1
+    assert predicaten.evalueer({"vlakken": {"object": "Clay", "maximaal": 600}}, omg)
+
+    data = bpy.data.curves.new("Lijn", 'CURVE')
+    spline = data.splines.new('BEZIER')
+    spline.bezier_points.add(1)
+    lijn = bpy.data.objects.new("Lijn", data)
+    bpy.context.scene.collection.objects.link(lijn)
+    omg.objecten["Lijn"] = lijn
+    omg.start_curve["Lijn"] = predicaten.curve_coordinaten(lijn)
+    assert predicaten.evalueer({"curve_punten": {"object": "Lijn", "minimaal": 2}}, omg)
+    assert not predicaten.evalueer({"curve_punten": {"object": "Lijn", "minimaal": 3}}, omg)
+    assert not predicaten.evalueer({"curve_vervormd": {"object": "Lijn", "minimaal": 0.3}}, omg)
+    spline.bezier_points[0].co.z = 1.0
+    assert predicaten.evalueer({"curve_vervormd": {"object": "Lijn", "minimaal": 0.3}}, omg)
+    assert not predicaten.evalueer({"curve_dikte": {"object": "Lijn", "minimaal": 0.02}}, omg)
+    data.bevel_depth = 0.1
+    assert predicaten.evalueer({"curve_dikte": {"object": "Lijn", "minimaal": 0.02}}, omg)
+
+    blok = scene.maak_kubus("Block")
+    mes = scene.maak_cilinder("Cutter")
+    tweede = scene.maak_cilinder("Drill")
+    omg.objecten.update(Block=blok, Cutter=mes, Drill=tweede)
+    assert not predicaten.evalueer({"boolean_met": {"object": "Block", "mes": "Cutter"}}, omg)
+    blok.modifiers.new("A", 'BOOLEAN').object = mes
+    blok.modifiers.new("B", 'BOOLEAN').object = tweede
+    assert predicaten.evalueer({"boolean_met": {"object": "Block", "mes": "Cutter"}}, omg)
+    assert predicaten.evalueer({"boolean_met": {"object": "Block", "mes": "Drill"}}, omg)
+
+
+@test
 def elk_hoofdstuk_is_vertaald():
     register, lessen, fouten = lesloader.laad_alles()
     assert not validatie.valideer_vertaling(lessen, "en"), validatie.valideer_vertaling(lessen, "en")[:8]

@@ -346,3 +346,15 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 - Opnames horen bij de tekst (hash), dus elke taal heeft eigen audio: `audio/index.<taal>.json`. Een Nederlandse stem onder Engelse tekst kan zo niet.
 **Wisselen tijdens een hoofdstuk:** de tekst wisselt meteen en de stap en de scene blijven staan. Heeft het hoofdstuk vertaalde objectnamen, dan past de scene niet meer bij de controles en begint het hoofdstuk opnieuw bij stap 1. Dat is de eenvoudigste regel die altijd klopt [Zeker, getest, ook vanuit Edit Mode].
 **Textures:** H32 en H37 noemen in het Engels `wood.png` en `tiles.png`. Beide namen staan in de Textures-map, want een student die de Engelse tekst leest, moet precies dat bestand zien.
+
+### D-64 Het gereedschapsfilter laat de kwast door
+**Status:** Genomen
+**Keuze:** In Sculpt Mode staat alleen `builtin.brush` in de Toolbar; de asset shelf is altijd dicht en de object-pijlen staan uit. Kwasten kiest de student met Shift+spatie, V of G.
+**Reden:** Blender start een tool via `tools_from_context`, en daar zit ons filter op. Stond de kwast er niet in, dan had de tool geen runtime en weigerde `sculpt.brush_stroke` elke streek [Zeker, gemeten: poll False, na de reparatie True]. De shelf bedekte de onderste regel van de ondertitel, en de pijlen pakten een streek in het midden van het object af [Zeker, schermafdrukken].
+**Let op voor later:** bij elke nieuwe modus met een eigen tool moet die tool door het filter, ook als hij niet zichtbaar hoeft.
+
+### D-65 Retopologie is hier automatisch
+**Status:** Genomen. Kevin kan dit nog aanpassen.
+**Keuze:** H46 leert Decimate, Remesh en Apply, en zegt in de demo dat makers het voor belangrijke figuren ook met de hand doen. Vlakken met de hand overtrekken (snapping, Poly Build) zit er niet in.
+**Reden:** Met de hand retopologiseren vraagt snapping, Poly Build, loop-tools en veel oefentijd, en dat past niet in één hoofdstuk met één nieuw element per stap. Het doel "weet dat te veel vlakken zwaar is en kan dat oplossen" wordt wel gehaald. De link naar de handleiding staat bij Verdieping.
+

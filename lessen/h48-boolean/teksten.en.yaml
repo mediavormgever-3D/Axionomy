@@ -1,0 +1,67 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Boolean
+  leerdoel: With the Boolean modifier you can cut one shape out of another, join them or keep only the overlapping part, without really changing the shapes.
+_links:
+  "Nog eens: de Outliner (H10)": "Again: the Outliner (H10)"
+  "Blender Manual: Boolean-modifier": "Blender Manual: Boolean modifier"
+
+demo:
+  - "A hole in a wall or a slot in a block: with points and faces that's a lot of work."
+  - "With a Boolean you use one shape as a knife for the other. And because it's a modifier, you can still move the knife afterward."
+
+toevoegen:
+  waarom:
+    - "A Boolean is a modifier. You put it on the shape you want to change: the block."
+  hoe:
+    - "Click Block in the Outliner. In the Modifiers tab, choose Add Modifier and then Boolean."
+toevoegen_hint:
+  - "The block and the cylinder are inside each other, so choose Block in the Outliner. The Modifiers tab is the blue wrench."
+
+mes:
+  waarom:
+    - "The modifier still has to know which shape is the knife."
+  hoe:
+    - "In the modifier, click the Object field and choose Cutter."
+mes_hint:
+  - "The Object field is in the modifier, with a small orange square. Click it and choose Cutter in the list."
+
+verbergen:
+  waarom:
+    - "The hole is already there, but you can't see it: the cylinder is still inside. It only has to serve as a knife, so you can hide it."
+  hoe:
+    - "In the Outliner, click the eye behind Cutter."
+verbergen_hint:
+  - "The eye is on the right of the Cutter row. After that you see the hole in the block."
+
+operatie:
+  waarom:
+    - "Difference takes the knife out of the block. Union joins them. Intersect only keeps what they both occupy."
+  hoe:
+    - "In the modifier, click Intersect. What's left?"
+operatie_hint:
+  - "The three buttons Intersect, Union and Difference are at the top of the modifier."
+
+verschuiven:
+  waarom:
+    - "The block itself hasn't really changed. If you move the knife, the hole simply moves along."
+  hoe:
+    - "Set the modifier back to Difference. Click the eye of Cutter to see it again, click Cutter in the Outliner, and move it aside with G, Y, 0.5 and Enter."
+verschuiven_hint:
+  - "First Difference, then the eye, then click Cutter in the Outliner. Then point in the viewport and type G, Y, 0.5 and Enter."
+
+eindopdracht:
+  waarom:
+    - "Final task! Drill two holes in the block."
+  hoe:
+    - "Give Block two Boolean modifiers: one with Cutter as the knife, the other with Drill. Then hide both knives."
+eindopdracht_hint:
+  - "Click Block in the Outliner. Add Modifier, Boolean, choose Cutter. Add Modifier, Boolean again, choose Drill. Then the eyes of Cutter and Drill."
+
+terugblik:
+  waarom:
+    - "Great job! This is how you make holes, slots and cut-outs in a few clicks."
+    - "A Boolean uses another object as a knife. Difference cuts out, Union joins and Intersect keeps the overlap. You can hide the knife and always move it later."
+  hoe:
+    - "Click Next."

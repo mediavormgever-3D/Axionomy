@@ -86,8 +86,77 @@ class Demo:
         self.objecten.append(obj.name)
         return obj.name
 
+    def klei(self, plek=(0.0, 0.0, 1.6), onderverdeling=5, bobbels=False):
+        obj = scene.maak_klei("Demo-klei", plek, onderverdeling, bobbels)
+        obj.scale = (0.0, 0.0, 0.0)
+        obj["_leerpad_demo"] = True
+        self.objecten.append(obj.name)
+        return obj.name
+
+    def curve(self, punten, plek=(0.0, 0.0, 0.0)):
+        """Een Bezier-lijn door `punten`; zonder dikte, dat doet `dikte`."""
+        data = bpy.data.curves.new("Demo-curve", 'CURVE')
+        data.dimensions = '3D'
+        data.bevel_resolution = 4
+        spline = data.splines.new('BEZIER')
+        spline.bezier_points.add(len(punten) - 1)
+        for punt, co in zip(spline.bezier_points, punten):
+            punt.co = co
+            punt.handle_left_type = punt.handle_right_type = 'AUTO'
+        obj = bpy.data.objects.new("Demo-curve", data)
+        obj.location = plek
+        bpy.context.scene.collection.objects.link(obj)
+        obj["_leerpad_demo"] = True
+        self.objecten.append(obj.name)
+        return obj.name
+
     def _obj(self, naam):
         return bpy.data.objects.get(naam)
+
+    # --- geavanceerd modelleren ------------------------------------------------------------
+
+    def boetseer(self, naam, begin, duur, punt, kracht=0.5, breedte=0.5):
+        """Een bult (met negatieve kracht: een deuk) groeit rond `punt`, zoals een kwast dat doet."""
+        basis, doel = [], Vector(punt)
+
+        def zet(f):
+            obj = self._obj(naam)
+            if obj is None:
+                return
+            if not basis:
+                basis.extend(v.co.copy() for v in obj.data.vertices)
+            for v, b in zip(obj.data.vertices, basis):
+                d = (b - doel).length
+                if d < 3.0 * breedte:
+                    v.co = b + b.normalized() * kracht * min(1.0, f) * math.exp(-(d / breedte) ** 2)
+            obj.data.update()
+        self._actie(begin, duur, zet)
+
+    def modifier(self, naam, begin, soort, **instellingen):
+        """Op tijdstip `begin` een modifier erbij, bijv. een Boolean met een ander object als mes."""
+        def zet(_f):
+            obj = self._obj(naam)
+            if obj is None or obj.modifiers.get(f"Demo-{soort}") is not None:
+                return
+            mod = obj.modifiers.new(f"Demo-{soort}", soort)
+            for veld, waarde in instellingen.items():
+                setattr(mod, veld, self._obj(waarde) if veld == "object" else waarde)
+        self._actie(begin, 0.01, zet)
+
+    def verberg(self, naam, begin):
+        def zet(_f):
+            obj = self._obj(naam)
+            if obj is not None:
+                obj.hide_viewport = True
+        self._actie(begin, 0.01, zet)
+
+    def dikte(self, naam, begin, duur, naar):
+        """Een curve wordt een buis."""
+        def zet(f):
+            obj = self._obj(naam)
+            if obj is not None:
+                obj.data.bevel_depth = naar * min(1.0, f)
+        self._actie(begin, duur, zet)
 
     # --- materialen ------------------------------------------------------------------------
 
@@ -322,10 +391,10 @@ class Demo:
         for naam in self.objecten:
             obj = bpy.data.objects.get(naam)
             if obj is not None:
-                mesh = obj.data
+                data, verzameling = obj.data, bpy.data.curves if obj.type == 'CURVE' else bpy.data.meshes
                 bpy.data.objects.remove(obj)
-                if mesh is not None and mesh.users == 0:
-                    bpy.data.meshes.remove(mesh)
+                if data is not None and data.users == 0:
+                    verzameling.remove(data)
         self.objecten.clear()
         self.lijnen.clear()
         for naam in self.materialen:

@@ -1,0 +1,61 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Een gat in een muur of een sleuf in een blok: met punten en vlakken is dat veel werk."
+  - "Met een Boolean gebruik je de ene vorm als mes voor de andere. En omdat het een modifier is, kun je het mes daarna nog verschuiven."
+
+toevoegen:
+  waarom:
+    - "Een Boolean is een modifier. Die zet je op de vorm die je wilt veranderen: het blok."
+  hoe:
+    - "Klik in de Outliner op Block. Kies in de Modifiers-tab Add Modifier en dan Boolean."
+toevoegen_hint:
+  - "Het blok en de cilinder staan in elkaar, dus kies Block in de Outliner. De Modifiers-tab is de blauwe moersleutel."
+
+mes:
+  waarom:
+    - "De modifier moet nog weten welke vorm het mes is."
+  hoe:
+    - "Klik in de modifier op het vak Object en kies Cutter."
+mes_hint:
+  - "Het vak Object staat in de modifier, met een klein oranje vierkantje. Klik erop en kies Cutter in de lijst."
+
+verbergen:
+  waarom:
+    - "Het gat is er al, maar je ziet het niet: de cilinder staat er nog in. Hij hoeft alleen als mes te dienen, dus je mag hem verbergen."
+  hoe:
+    - "Klik in de Outliner op het oogje achter Cutter."
+verbergen_hint:
+  - "Het oogje staat rechts op de regel van Cutter. Daarna zie je het gat in het blok."
+
+operatie:
+  waarom:
+    - "Difference haalt het mes uit het blok. Union voegt ze samen. Intersect houdt alleen over wat ze allebei innemen."
+  hoe:
+    - "Klik in de modifier op Intersect. Wat blijft er over?"
+operatie_hint:
+  - "De drie knoppen Intersect, Union en Difference staan boven in de modifier."
+
+verschuiven:
+  waarom:
+    - "Het blok zelf is niet echt veranderd. Verschuif je het mes, dan schuift het gat gewoon mee."
+  hoe:
+    - "Zet de modifier terug op Difference. Klik op het oogje van Cutter om hem weer te zien, klik op Cutter in de Outliner, en schuif hem opzij met G, Y, 0.5 en Enter."
+verschuiven_hint:
+  - "Eerst Difference, dan het oogje, dan Cutter aanklikken in de Outliner. Wijs daarna in de viewport en typ G, Y, 0.5 en Enter."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Boor twee gaten in het blok."
+  hoe:
+    - "Geef Block twee Boolean-modifiers: de ene met Cutter als mes, de andere met Drill. Verberg daarna allebei de messen."
+eindopdracht_hint:
+  - "Klik in de Outliner op Block. Add Modifier, Boolean, kies Cutter. Nog een keer Add Modifier, Boolean, kies Drill. Dan de oogjes van Cutter en Drill."
+
+terugblik:
+  waarom:
+    - "Knap gedaan! Zo maak je in een paar klikken gaten, sleuven en uitsparingen."
+    - "Een Boolean gebruikt een ander object als mes. Difference snijdt uit, Union voegt samen en Intersect houdt de overlap. Het mes kun je verbergen en altijd nog verschuiven."
+  hoe:
+    - "Klik op Verder."

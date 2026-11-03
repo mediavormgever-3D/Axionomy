@@ -105,6 +105,15 @@ PREDICATEN = {
     "botten": {"verplicht": {"object", "minimaal"}, "optioneel": set()},
     "pose_gedraaid": {"verplicht": {"object", "minimaal"}, "optioneel": set()},
     "gewichten": {"verplicht": {"object", "armatuur"}, "optioneel": set()},
+    # Geavanceerd modelleren
+    "kwast_grootte_veranderd": "vlag",
+    "kwast_anders": "vlag",
+    "klei_richting": {"verplicht": {"object", "richting", "minimaal"}, "optioneel": set()},
+    "vlakken": {"verplicht": {"object"}, "optioneel": {"minimaal", "maximaal"}},
+    "curve_punten": {"verplicht": {"object", "minimaal"}, "optioneel": set()},
+    "curve_vervormd": {"verplicht": {"object", "minimaal"}, "optioneel": set()},
+    "curve_dikte": {"verplicht": {"object", "minimaal"}, "optioneel": set()},
+    "boolean_met": {"verplicht": {"object", "mes"}, "optioneel": set()},
 }
 
 # Mechanisme → verplichte velden in het UI-register (§2.4). Elk item mag ook `toetsen` hebben.
@@ -136,7 +145,7 @@ PROPERTIES_TABS = {
     "PARTICLES": "show_properties_particles", "PHYSICS": "show_properties_physics",
 }
 
-HEADER_ELEMENTEN = {"pivot", "orientatie", "modus", "selectiemodus", "xray", "shading"}
+HEADER_ELEMENTEN = {"pivot", "orientatie", "modus", "selectiemodus", "xray", "shading", "sculpt"}
 EDITORS = {"OUTLINER", "PROPERTIES", "TIMELINE", "SHADER", "UV", "GRAPH"}
 
 LEERPADKNOPPEN = {"beginbeeld"}
@@ -146,7 +155,7 @@ TOETSVELDEN = {"keymap", "operator", "toets", "waarde", "shift", "ctrl", "alt", 
 STAPSOORTEN = {"gewoon", "eindopdracht", "terugblik"}
 
 STAPVELDEN = {"id", "tekst", "nieuw", "klaar_als", "hint", "soort", "aanwijzen", "vereist_scene",
-              "tijdelijk_uit", "herhaling", "verdieping", "mag_al_waar", "beginbeeld", "nieuwe_scene"}
+              "tijdelijk_uit", "herhaling", "verdieping", "mag_al_waar", "beginbeeld", "nieuwe_scene", "scene_erbij"}
 
 AANWIJZEN = {"punt", "punten", "doos", "assen"}
 
@@ -156,7 +165,7 @@ LESVELDEN = {"id", "nummer", "titel", "leerdoel", "vereist", "demo", "beginscene
 # Viewport Shading bij het begin van een hoofdstuk (standaard SOLID; materialen zie je pas in MATERIAL).
 WEERGAVEN = {"SOLID", "MATERIAL", "RENDERED", "WIREFRAME"}
 
-BEGINSCENE_SOORTEN = {"kubus", "pijl", "plank", "bol", "cilinder", "camera", "licht", "buis"}
+BEGINSCENE_SOORTEN = {"kubus", "pijl", "plank", "bol", "cilinder", "camera", "licht", "buis", "klei"}
 
 # Een object in de beginscene kan een materiaal krijgen: `materiaal: {kleur: [r, g, b], ...}`.
 MATERIAALVELDEN = {"naam", "kleur", "metallic", "roughness", "textuur"}

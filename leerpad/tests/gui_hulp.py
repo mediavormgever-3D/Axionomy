@@ -100,21 +100,21 @@ def klik(x, y, knop='LEFTMOUSE'):
     _event(knop, 'RELEASE', x, y)
 
 
-def sleep(van, naar, knop='MIDDLEMOUSE', shift=False, stappen=12):
+def sleep(van, naar, knop='MIDDLEMOUSE', shift=False, stappen=12, ctrl=False):
     """Slepen in kleine stukjes en in een menselijk tempo: `yield from h.sleep(...)`.
 
     Alle gebeurtenissen tegelijk versturen werkt niet voor elke operator: pannen
     (Shift + middelste muisknop) bewoog dan niet (gemeten).
     """
     (x0, y0), (x1, y1) = van, naar
-    _event('MOUSEMOVE', 'NOTHING', x0, y0, shift)
-    _event(knop, 'PRESS', x0, y0, shift)
+    _event('MOUSEMOVE', 'NOTHING', x0, y0, shift, ctrl)
+    _event(knop, 'PRESS', x0, y0, shift, ctrl)
     yield 0.05
     for i in range(1, stappen + 1):
         f = i / stappen
-        _event('MOUSEMOVE', 'NOTHING', x0 + (x1 - x0) * f, y0 + (y1 - y0) * f, shift)
+        _event('MOUSEMOVE', 'NOTHING', x0 + (x1 - x0) * f, y0 + (y1 - y0) * f, shift, ctrl)
         yield 0.02
-    _event(knop, 'RELEASE', x1, y1, shift)
+    _event(knop, 'RELEASE', x1, y1, shift, ctrl)
     yield 0.05
 
 
@@ -399,3 +399,37 @@ def keyframe(frame=None):
     muis(*midden())
     druk('I')
     yield 0.3
+
+
+def menu_of(openen, zoekterm, gelukt, terugval):
+    """Een menu openen, `zoekterm` typen en Enter; lukt dat niet, dan de terugval. Geeft 'menu' of 'terugval'."""
+    openen()
+    yield 0.5
+    yield from typ_tekst(zoekterm)
+    yield 0.3
+    druk('RET')
+    yield 0.6
+    if gelukt():
+        return "menu"
+    druk('ESC')
+    yield 0.2
+    terugval()
+    yield 0.4
+    return "terugval"
+
+
+def modifier_toevoegen(soort, zoekterm):
+    """Add Modifier en zoeken: `hoe = yield from h.modifier_toevoegen('BEVEL', "bevel")`."""
+    def openen():
+        muis(*midden())
+        operator_in('PROPERTIES', bpy.ops.wm.call_menu, 'INVOKE_DEFAULT', name="OBJECT_MT_modifier_add")
+    return (yield from menu_of(openen, zoekterm,
+                               lambda: any(m.type == soort for m in bpy.context.view_layer.objects.active.modifiers),
+                               lambda: operator_in('PROPERTIES', bpy.ops.object.modifier_add, type=soort)))
+
+
+def outliner_klik(naam):
+    """Een object aanklikken in de Outliner (bovenste niveau, op naam gesorteerd)."""
+    namen = sorted((o.name for o in venster().scene.objects if o.parent is None), key=str.lower)
+    klik(*outliner_rij(1 + namen.index(naam)))
+    yield 0.4

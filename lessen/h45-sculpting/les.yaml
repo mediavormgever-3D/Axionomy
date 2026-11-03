@@ -1,0 +1,72 @@
+id: h45-sculpting
+nummer: 45
+titel: Sculpting
+leerdoel: Je kunt in Sculpt Mode boetseren alsof het klei is. Je trekt bulten, drukt deuken, strijkt glad en kiest een andere kwast.
+vereist: [h44-rigging]
+demo: demo.py
+uit: [editor.shader, editor.uv, editor.graph, editor.timeline]
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [8, 8, 0.1], plek: [0, 0, -0.05]}
+  - {soort: klei, naam: Clay, plek: [0, 0, 1.6]}
+
+stappen:
+  - id: modus
+    tekst: modus
+    nieuw: header.sculpt
+    vereist_scene: {bestaat: {object: Clay}}
+    klaar_als: {modus_is: SCULPT}
+    hint: {na_seconden: 30, tekst: modus_hint}
+
+  - id: bult
+    tekst: bult
+    nieuw: toets.kwast
+    vereist_scene: {bestaat: {object: Clay}}
+    klaar_als: {klei_richting: {object: Clay, richting: uit, minimaal: 0.03}}
+    hint: {na_seconden: 30, tekst: bult_hint}
+
+  - id: grootte
+    tekst: grootte
+    nieuw: toets.kwast_grootte
+    klaar_als: {kwast_grootte_veranderd: true}
+    hint: {na_seconden: 30, tekst: grootte_hint}
+
+  - id: deuk
+    tekst: deuk
+    nieuw: toets.kwast_omgekeerd
+    vereist_scene: {bestaat: {object: Clay}}
+    klaar_als: {klei_richting: {object: Clay, richting: in, minimaal: 0.03}}
+    hint: {na_seconden: 30, tekst: deuk_hint}
+
+  - id: glad
+    tekst: glad
+    nieuw: toets.kwast_glad
+    vereist_scene: {bestaat: {object: Clay}}
+    klaar_als: {mesh_vervormd: {object: Clay, minimaal: 0.005}}
+    hint: {na_seconden: 30, tekst: glad_hint}
+
+  - id: kwast
+    tekst: kwast
+    nieuw: toets.kwast_kiezen
+    klaar_als: {kwast_anders: true}
+    hint: {na_seconden: 40, tekst: kwast_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    nieuwe_scene: true
+    beginbeeld: true
+    vereist_scene: {bestaat: {object: Clay}}
+    klaar_als:
+      alle:
+        - {klei_richting: {object: Clay, richting: uit, minimaal: 0.2}}
+        - {klei_richting: {object: Clay, richting: in, minimaal: 0.08}}
+    hint: {na_seconden: 120, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: Edit Mode (H14)", hoofdstuk: h14-mesh, stap: editmode}
+    verdieping:
+      - {titel: "Blender Manual: Sculpting", url: "https://docs.blender.org/manual/en/5.2/sculpt_paint/sculpting/index.html"}

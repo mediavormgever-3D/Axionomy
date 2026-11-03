@@ -1,0 +1,61 @@
+id: h47-curves
+nummer: 47
+titel: Curves
+leerdoel: Je weet dat een curve een lijn is met vloeiende bochten. Je kunt een Bezier-curve toevoegen, zijn punten verplaatsen, hem verlengen en er met Bevel een buis van maken.
+vereist: [h46-retopologie]
+demo: demo.py
+uit: [editor.shader, editor.uv, editor.graph, editor.timeline]
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [10, 10, 0.1], plek: [0, 0, -0.05]}
+
+stappen:
+  - id: toevoegen
+    tekst: toevoegen
+    nieuw: menu.curve
+    klaar_als: {aantal: {soort: CURVE, minimaal: 1}}
+    hint: {na_seconden: 30, tekst: toevoegen_hint}
+
+  - id: bewerken
+    tekst: bewerken
+    nieuw: toets.curve
+    vereist_scene: {bestaat: {object: BézierCurve}}
+    klaar_als: {alle: [{actief: {object: BézierCurve}}, {modus_is: EDIT}]}
+    hint: {na_seconden: 30, tekst: bewerken_hint}
+
+  - id: punt
+    tekst: punt
+    vereist_scene: {bestaat: {object: BézierCurve}}
+    klaar_als: {curve_vervormd: {object: BézierCurve, minimaal: 0.3}}
+    hint: {na_seconden: 45, tekst: punt_hint}
+
+  - id: verlengen
+    tekst: verlengen
+    vereist_scene: {bestaat: {object: BézierCurve}}
+    klaar_als: {curve_punten: {object: BézierCurve, minimaal: 3}}
+    hint: {na_seconden: 45, tekst: verlengen_hint}
+
+  - id: dikte
+    tekst: dikte
+    vereist_scene: {bestaat: {object: BézierCurve}}
+    klaar_als: {curve_dikte: {object: BézierCurve, minimaal: 0.02}}
+    hint: {na_seconden: 60, tekst: dikte_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    nieuwe_scene: true
+    beginbeeld: true
+    klaar_als:
+      alle:
+        - {curve_punten: {object: BézierCurve, minimaal: 5}}
+        - {curve_dikte: {object: BézierCurve, minimaal: 0.02}}
+    hint: {na_seconden: 120, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: Extrude (H17)", hoofdstuk: h17-extruderen, stap: extrude}
+    verdieping:
+      - {titel: "Blender Manual: Curves", url: "https://docs.blender.org/manual/en/5.2/modeling/curves/index.html"}

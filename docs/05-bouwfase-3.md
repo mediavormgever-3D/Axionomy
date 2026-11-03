@@ -116,3 +116,17 @@ De Engelse teksten zijn door mij vertaald en niet door een moedertaalspreker nag
 | F30 | Alt+I vraagt in Blender 5.2 om bevestiging ("Delete keyframes from selected objects?"). [Zeker, schermafdruk] | De tekst van H39 zegt nu: klik op Delete. |
 | F31 | In H43 zat de staart bijna helemaal achter het blok en draaide hij rond zijn eigen midden. [Zeker, schermafdruk] | Het blok beweegt nu dwars door beeld, de staart is zichtbaar en draait aan het blok (`oorsprong`). De opdracht is R, X, 45. |
 | F32 | In H40 stond "de bovenste bal" terwijl Auto de linker bal is. [Zeker] | Tekst aangepast. |
+
+## 9. Blok D (H45–H49)
+
+Scenariotest H45–H49 68/68, headless 31/31, validator in orde: 49 hoofdstukken, 306 stappen, 93 UI-ID's [Zeker]. Echt met muis en toetsenbord: kwaststreken met slepen, Ctrl en Shift, F, Shift+spatie, V en G, Shift+A, Tab, G en E op een curve, Add Modifier met zoeken, oogjes en klikken in de Outliner. Direct gezet, en zo genoemd in de test: de knop Sculpt Mode, velden in de Properties-editor, het kruisje en Apply in de kop van een modifier, Shade Smooth en de knop Wireframe.
+
+| # | Bevinding | Gevolg |
+|---|---|---|
+| F33 | Geen enkele kwaststreek deed iets: het filter hield `builtin.brush` tegen. [Zeker, gemeten] | D-64. |
+| F34 | De asset shelf bedekte de ondertitel, en de object-pijlen stonden midden op de klei. [Zeker, schermafdruk] | Shelf dicht, pijlen uit in Sculpt Mode. |
+| F35 | De kwastenlijst zit op **Shift**+spatie, want bij Blenders standaard is spatie afspelen. Mijn eerdere keymap-dump gaf spatie, omdat die een andere instelling gebruikte. De whitelist-audit ving dit. [Zeker] | Tekst en register aangepast. |
+| F36 | Alleen de lijst met kwasten openen en sluiten is getest; een kwast met de muis kiezen uit de lijst niet. G en V zijn wel echt getest. [Giswerk of klikken in de lijst goed gaat tot iemand het probeert] | Speel-checklist. |
+
+Speelpunten voor Kevin: voelt de standaard kwastgrootte goed op jullie schermen, en leest H46 duidelijk genoeg?
+

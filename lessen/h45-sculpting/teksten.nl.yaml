@@ -1,0 +1,69 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Modelleren met punten en vlakken is precies werk. Voor een gezicht of een rots is dat lastig."
+  - "Bij sculpting boetseer je met een kwast, alsof het klei is. Je trekt, drukt en strijkt tot de vorm klopt."
+
+modus:
+  waarom:
+    - "Tot nu toe verplaatste je punten, randen en vlakken. In Sculpt Mode werk je met een kwast op het hele oppervlak."
+  hoe:
+    - "Klik op de bol, Clay. Klik dan in de header op de nieuwe knop Sculpt Mode."
+modus_hint:
+  - "De knop staat linksboven, naast Edit Mode. Zie je hem niet? Klik dan eerst op de bol."
+
+bult:
+  waarom:
+    - "De cirkel om je muis is de kwast. De kwast Draw trekt het oppervlak naar je toe."
+  hoe:
+    - "Houd de linkermuisknop ingedrukt en sleep over de bol. Er komt een bult."
+bult_hint:
+  - "Sleep rustig over de bol zelf. Hoe vaker je over dezelfde plek gaat, hoe hoger de bult."
+
+grootte:
+  waarom:
+    - "Een grote kwast is voor grove vormen, een kleine voor details."
+  hoe:
+    - "Druk op F, beweeg de muis tot de cirkel groter of kleiner is, en klik."
+grootte_hint:
+  - "Druk één keer op F en houd hem niet ingedrukt. De cirkel verandert mee met je muis. Klik om te bevestigen. Met Shift en F doe je hetzelfde voor de kracht."
+
+deuk:
+  waarom:
+    - "Met Ctrl werkt de kwast andersom: hij duwt in plaats van dat hij trekt."
+  hoe:
+    - "Houd Ctrl ingedrukt en sleep over de bol. Er komt een deuk."
+deuk_hint:
+  - "Houd Ctrl de hele tijd vast terwijl je sleept. Laat eerst de muisknop los en dan pas Ctrl."
+
+glad:
+  waarom:
+    - "Ziet het er ruw uit? Met Shift wordt de kwast tijdelijk Smooth: hij strijkt het oppervlak glad."
+  hoe:
+    - "Houd Shift ingedrukt en sleep over de bult die je hebt gemaakt."
+glad_hint:
+  - "Houd Shift vast en sleep een paar keer over de rand van de bult. Die wordt zachter."
+
+kwast:
+  waarom:
+    - "Er zijn veel kwasten, elk met een eigen effect. Grab pakt een stuk vast en trekt het mee. Clay Strips bouwt op met stroken klei."
+  hoe:
+    - "Houd Shift ingedrukt en druk op de spatiebalk. Er opent een lijst met kwasten. Klik op een andere kwast, bijvoorbeeld Grab of Clay Strips."
+kwast_hint:
+  - "Wijs in de viewport, houd Shift ingedrukt en druk op de spatiebalk. Klik op een plaatje in de lijst. Met Esc sluit je de lijst zonder te kiezen. De letter G kiest meteen Grab."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Boetseer een gezicht."
+  hoe:
+    - "De bol is weer glad. Ga naar Sculpt Mode en kies met de letter V weer de kwast Draw. Maak een neus die uitsteekt en twee deuken als oogkassen. Gebruik F, Ctrl en Shift."
+eindopdracht_hint:
+  - "Neus: kleine kwast, vaak over dezelfde plek. Oogkassen: Ctrl en slepen. Te ruw? Shift en slepen. Mislukt? Ctrl+Z maakt het ongedaan."
+
+terugblik:
+  waarom:
+    - "Knap gedaan! Zo maken makers figuren, monsters en rotsen."
+    - "Sculpt Mode werkt met een kwast. Slepen trekt, Ctrl duwt, Shift strijkt glad, F verandert de grootte, en met Shift en de spatiebalk kies je een andere kwast."
+  hoe:
+    - "Klik op Verder."

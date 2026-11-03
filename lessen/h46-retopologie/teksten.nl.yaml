@@ -1,0 +1,69 @@
+# Elke zin is één ondertitel en straks één audiofragment (D-10).
+# Volgorde per stap: eerst waarom, dan hoe (D-16). Engelse Blender-termen blijven Engels.
+
+demo:
+  - "Een gesculpt model heeft tienduizenden vlakken. Dat is mooi, maar te zwaar voor een game of een animatie."
+  - "Retopologie betekent: hetzelfde model opnieuw opbouwen met veel minder vlakken. Hier doe je dat automatisch. Voor belangrijke figuren doen makers het ook met de hand."
+
+tellen:
+  waarom:
+    - "Linksboven in de viewport staan nu de statistieken. Faces is het aantal vlakken."
+  hoe:
+    - "Klik op de rots. Lees af hoeveel Faces hij heeft."
+tellen_hint:
+  - "Klik op de grote bobbelige bol. De getallen staan linksboven, naast de Toolbar."
+
+kijken:
+  waarom:
+    - "Zoveel vlakken zie je pas als je de lijnen bekijkt."
+  hoe:
+    - "Klik rechtsboven op Wireframe. Zie je hoe dicht de lijnen op elkaar zitten?"
+kijken_hint:
+  - "Wireframe is het eerste van de vier shading-knopjes rechtsboven."
+
+decimate:
+  waarom:
+    - "Decimate is de snelste manier. Blender haalt vlakken weg op de plekken waar dat het minst opvalt."
+  hoe:
+    - "Kies in de Modifiers-tab Add Modifier en dan Decimate. Zet Ratio op 0.1. Dan houd je een tiende van de vlakken over. Kijk naar Faces."
+decimate_hint:
+  - "De Modifiers-tab is de blauwe moersleutel. Dubbelklik in het vak Ratio, typ 0.1 en druk op Enter."
+
+weghalen:
+  waarom:
+    - "Decimate is snel, maar laat een rommelig patroon van driehoeken achter. Soms wil je gelijkmatige vlakken. Omdat een modifier het model niet echt verandert, kun je hem gewoon weghalen."
+  hoe:
+    - "Klik op het kruisje rechts in de kop van de modifier."
+weghalen_hint:
+  - "Het kruisje staat helemaal rechts op de regel waar Decimate staat."
+
+remesh:
+  waarom:
+    - "Remesh bouwt het hele oppervlak opnieuw op uit gelijke vierkantjes. Daarmee kun je later weer goed verder sculpten."
+  hoe:
+    - "Kies Add Modifier en dan Remesh. Zet Voxel Size op 0.2. Hoe groter dat getal, hoe minder vlakken. Kijk weer naar Faces."
+remesh_hint:
+  - "Dubbelklik in het vak Voxel Size, typ 0.2 en druk op Enter. Faces moet onder de 3000 komen."
+
+apply:
+  waarom:
+    - "Een modifier ligt over je model heen. Met Apply maak je hem echt: daarna bestaat het model uit de vlakken die je ziet."
+  hoe:
+    - "Klik in de kop van de modifier op het pijltje omlaag en kies Apply."
+apply_hint:
+  - "Het pijltje staat rechts in de kop van de modifier, naast het kruisje. Kies daarna niet het kruisje: dat gooit de modifier weg zonder hem toe te passen."
+
+eindopdracht:
+  waarom:
+    - "Eindopdracht! Maak deze rots licht genoeg voor een game."
+  hoe:
+    - "De rots heeft weer al zijn vlakken. Breng hem terug tot tussen de 300 en de 2000 vlakken, met Decimate of Remesh. Leg het vast met Apply."
+eindopdracht_hint:
+  - "Decimate met Ratio 0.05 geeft ongeveer 1000 vlakken. Remesh met Voxel Size 0.2 geeft er ook niet veel meer. Daarna het pijltje en Apply."
+
+terugblik:
+  waarom:
+    - "Goed gedaan! Je model is nu veel lichter en ziet er bijna hetzelfde uit."
+    - "De statistieken tonen het aantal vlakken. Decimate haalt vlakken weg, Remesh bouwt het oppervlak opnieuw op, en Apply legt een modifier vast."
+  hoe:
+    - "Klik op Verder."

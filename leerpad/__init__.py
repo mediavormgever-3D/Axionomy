@@ -5,7 +5,7 @@ De naam van het pakket staat alleen hier (D-24).
 """
 
 NAAM = "Blenama4D"
-VERSIE = "0.5.1"
+VERSIE = "0.5.2"
 
 
 def register():

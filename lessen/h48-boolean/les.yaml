@@ -1,0 +1,71 @@
+id: h48-boolean
+nummer: 48
+titel: Boolean
+leerdoel: Je kunt met de Boolean-modifier de ene vorm uit de andere snijden, ze samenvoegen of alleen het overlappende deel houden, zonder dat de vormen echt veranderen.
+vereist: [h47-curves]
+demo: demo.py
+uit: [editor.shader, editor.uv, editor.graph, editor.timeline]
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [10, 10, 0.1], plek: [0, 0, -0.05]}
+  - {soort: kubus, naam: Block, plek: [0, 0, 1]}
+  - {soort: cilinder, naam: Cutter, plek: [0, 0, 1], schaal: [0.5, 0.5, 1.5]}
+
+stappen:
+  - id: toevoegen
+    tekst: toevoegen
+    nieuw: menu.modifier_boolean
+    vereist_scene: {bestaat: {object: Block}}
+    klaar_als: {modifier: {object: Block, soort: BOOLEAN}}
+    hint: {na_seconden: 40, tekst: toevoegen_hint}
+
+  - id: mes
+    tekst: mes
+    vereist_scene: {bestaat: {object: Block}}
+    klaar_als: {boolean_met: {object: Block, mes: Cutter}}
+    hint: {na_seconden: 40, tekst: mes_hint}
+
+  - id: verbergen
+    tekst: verbergen
+    vereist_scene: {bestaat: {object: Cutter}}
+    klaar_als: {verborgen: {object: Cutter}}
+    hint: {na_seconden: 30, tekst: verbergen_hint}
+
+  - id: operatie
+    tekst: operatie
+    vereist_scene: {bestaat: {object: Block}}
+    klaar_als: {modifier_eigenschap: {object: Block, soort: BOOLEAN, pad: operation, is: INTERSECT}}
+    hint: {na_seconden: 30, tekst: operatie_hint}
+
+  - id: verschuiven
+    tekst: verschuiven
+    vereist_scene: {bestaat: {object: Cutter}}
+    klaar_als:
+      alle:
+        - {modifier_eigenschap: {object: Block, soort: BOOLEAN, pad: operation, is: DIFFERENCE}}
+        - {verplaatst: {object: Cutter, as: Y, minimaal: 0.3}}
+    hint: {na_seconden: 60, tekst: verschuiven_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    nieuwe_scene: true
+    beginbeeld: true
+    scene_erbij:
+      - {soort: cilinder, naam: Drill, plek: [0, 0, 1], schaal: [0.4, 0.4, 1.5], rotatie: [90, 0, 0]}
+    vereist_scene: {bestaat: {object: Block}}
+    klaar_als:
+      alle:
+        - {boolean_met: {object: Block, mes: Cutter}}
+        - {boolean_met: {object: Block, mes: Drill}}
+        - {verborgen: {object: Cutter}}
+        - {verborgen: {object: Drill}}
+    hint: {na_seconden: 90, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: de Outliner (H10)", hoofdstuk: h10-outliner, stap: verbergen}
+    verdieping:
+      - {titel: "Blender Manual: Boolean-modifier", url: "https://docs.blender.org/manual/en/5.2/modeling/modifiers/generate/booleans.html"}

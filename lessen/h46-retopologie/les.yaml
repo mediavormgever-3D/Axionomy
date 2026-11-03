@@ -1,0 +1,79 @@
+id: h46-retopologie
+nummer: 46
+titel: Retopologie
+leerdoel: Je weet dat een gesculpt model heel veel vlakken heeft en dat dat zwaar is. Je kunt het aantal vlakken aflezen, het model lichter maken met Decimate en Remesh, en het resultaat vastleggen met Apply.
+vereist: [h45-sculpting]
+demo: demo.py
+uit: [editor.shader, editor.uv, editor.graph, editor.timeline]
+beginscene:
+  - {soort: plank, naam: Floor, afmeting: [8, 8, 0.1], plek: [0, 0, -0.05]}
+  - {soort: klei, naam: Rots, plek: [0, 0, 1.6], onderverdeling: 6, bobbels: true}
+
+stappen:
+  - id: tellen
+    tekst: tellen
+    nieuw: overlay.statistieken
+    vereist_scene: {bestaat: {object: Rots}}
+    klaar_als: {geselecteerd: {object: Rots}}
+    hint: {na_seconden: 30, tekst: tellen_hint}
+
+  - id: kijken
+    tekst: kijken
+    klaar_als: {eigenschap: {pad: space.shading.type, is: WIREFRAME}}
+    hint: {na_seconden: 30, tekst: kijken_hint}
+
+  - id: decimate
+    tekst: decimate
+    nieuw: menu.modifier_decimate
+    vereist_scene: {bestaat: {object: Rots}}
+    klaar_als: {modifier_eigenschap: {object: Rots, soort: DECIMATE, pad: ratio, kleiner_dan: 0.15}}
+    hint: {na_seconden: 45, tekst: decimate_hint}
+
+  - id: weghalen
+    tekst: weghalen
+    vereist_scene: {bestaat: {object: Rots}}
+    klaar_als: {niet: {modifier: {object: Rots, soort: DECIMATE}}}
+    hint: {na_seconden: 30, tekst: weghalen_hint}
+
+  - id: remesh
+    tekst: remesh
+    nieuw: menu.modifier_remesh
+    vereist_scene: {bestaat: {object: Rots}}
+    klaar_als:
+      alle:
+        - {modifier: {object: Rots, soort: REMESH}}
+        - {vlakken: {object: Rots, maximaal: 3000}}
+    hint: {na_seconden: 45, tekst: remesh_hint}
+
+  - id: apply
+    tekst: apply
+    vereist_scene: {bestaat: {object: Rots}}
+    klaar_als:
+      alle:
+        - {niet: {modifier: {object: Rots, soort: REMESH}}}
+        - {vlakken: {object: Rots, maximaal: 3000}}
+    hint: {na_seconden: 30, tekst: apply_hint}
+
+  - id: eindopdracht
+    soort: eindopdracht
+    tekst: eindopdracht
+    nieuwe_scene: true
+    beginbeeld: true
+    vereist_scene: {bestaat: {object: Rots}}
+    klaar_als:
+      alle:
+        - {vlakken: {object: Rots, minimaal: 300, maximaal: 2000}}
+        - {niet: {modifier: {object: Rots, soort: REMESH}}}
+        - {niet: {modifier: {object: Rots, soort: DECIMATE}}}
+    hint: {na_seconden: 90, tekst: eindopdracht_hint}
+
+  - id: terugblik
+    soort: terugblik
+    tekst: terugblik
+    klaar_als: {knop: verder}
+    herhaling:
+      - {titel: "Nog eens: Modifiers (H22)", hoofdstuk: h22-modifiers, stap: subsurf}
+    verdieping:
+      - {titel: "Blender Manual: Decimate-modifier", url: "https://docs.blender.org/manual/en/5.2/modeling/modifiers/generate/decimate.html"}
+      - {titel: "Blender Manual: Remesh-modifier", url: "https://docs.blender.org/manual/en/5.2/modeling/modifiers/generate/remesh.html"}
+      - {titel: "Blender Manual: Retopologie", url: "https://docs.blender.org/manual/en/5.2/modeling/meshes/retopology.html"}

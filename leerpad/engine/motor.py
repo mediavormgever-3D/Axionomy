@@ -202,7 +202,7 @@ class Motor:
                 if stap["nieuwe_scene"] == "leeg":  # bijv. een fase-project: vanaf een lege wereld
                     scene.maak_leeg(instellingen_terug=False)
                 else:
-                    scene.bouw_beginscene(self.les, instellingen_terug=False)
+                    scene.bouw_beginscene(self.les, instellingen_terug=False, erbij=stap.get("scene_erbij"))
             scene.na_opbouw(window, f"{NAAM}: nieuwe scene")
         self.pas_ui_toe()
         if stap.get("beginbeeld") and window is not None:  # bijv. een eindopdracht begint met overzicht
@@ -337,6 +337,7 @@ class Motor:
         omg._mesh = {}
         actief_obj = window.view_layer.objects.active
         omg.modus = actief_obj.mode if actief_obj is not None else "OBJECT"
+        onthulling.zet_context_gizmo(space, self.interface, omg.modus)
         omg.selectiemodus = tuple(window.scene.tool_settings.mesh_select_mode)
         omg.properties_tab = next((a.spaces.active.context for a in window.screen.areas if a.type == 'PROPERTIES'), "")
         omg.stap_begin = self.stap_begin
@@ -356,6 +357,9 @@ class Motor:
             omg.start_nodes = {naam: predicaten.node_toestand(obj) for naam, obj in omg.objecten.items()
                                if getattr(obj, "active_material", None) is not None}
             omg.start_kijk = omg.kijk
+            omg.start_kwast = predicaten.kwast_stand(omg.scene)
+            omg.start_curve = {naam: predicaten.curve_coordinaten(obj) for naam, obj in omg.objecten.items()
+                               if obj.type == 'CURVE'}
             omg.start_plek = {naam: obj.location.copy() for naam, obj in omg.objecten.items()}
             omg.start_rotatie = {naam: obj.matrix_world.to_quaternion() for naam, obj in omg.objecten.items()}
             omg.start_schaal = {naam: obj.scale.copy() for naam, obj in omg.objecten.items()}

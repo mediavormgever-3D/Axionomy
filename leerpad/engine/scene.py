@@ -101,6 +101,18 @@ def maak_bol(naam, plek=(0.0, 0.0, 0.0)):
     return _maak_mesh(naam, plek, lambda bm: bmesh.ops.create_uvsphere(bm, u_segments=32, v_segments=16, radius=1.0, calc_uvs=True))
 
 
+def maak_klei(naam, plek=(0.0, 0.0, 0.0), onderverdeling=5, bobbels=False):
+    """Een fijne, gladde bol om in te boetseren (H45), of al bobbelig als een gesculpte rots (H46)."""
+    def bouw(bm):
+        bmesh.ops.create_icosphere(bm, subdivisions=onderverdeling, radius=1.5)
+        for vertex in bm.verts if bobbels else ():
+            x, y, z = vertex.co
+            vertex.co *= 1.0 + 0.18 * math.sin(3.1 * x) * math.sin(2.7 * y) + 0.1 * math.sin(5.3 * z + x)
+        for vlak in bm.faces:
+            vlak.smooth = True
+    return _maak_mesh(naam, plek, bouw)
+
+
 def maak_cilinder(naam, plek=(0.0, 0.0, 0.0)):
     """Zoals Add ▸ Mesh ▸ Cylinder (straal 1 m, hoogte 2 m)."""
     return _maak_mesh(naam, plek, lambda bm: bmesh.ops.create_cone(
@@ -180,11 +192,12 @@ def maak_materiaal(obj, naam=None, kleur=None, metallic=None, roughness=None, te
     return mat
 
 
-def bouw_beginscene(les, instellingen_terug=True):
+def bouw_beginscene(les, instellingen_terug=True, erbij=None):
     """De beginscene van een hoofdstuk. Met `instellingen_terug=False` (een verse scene binnen een
-    hoofdstuk) blijven 3D Cursor, Pivot Point en oriëntatie zoals de student ze net zette."""
+    hoofdstuk) blijven 3D Cursor, Pivot Point en oriëntatie zoals de student ze net zette. `erbij`
+    zijn extra objecten, bijv. een tweede mes voor een eindopdracht."""
     maak_leeg(instellingen_terug)
-    for item in les.get("beginscene", []) or []:
+    for item in (les.get("beginscene", []) or []) + (erbij or []):
         plek = item.get("plek", (0.0, 0.0, 0.0))
         if item["soort"] == "kubus":
             obj = maak_kubus(item["naam"], plek)
@@ -196,6 +209,8 @@ def bouw_beginscene(les, instellingen_terug=True):
             obj = maak_bol(item["naam"], plek)
         elif item["soort"] == "buis":
             obj = maak_buis(item["naam"], plek)
+        elif item["soort"] == "klei":
+            obj = maak_klei(item["naam"], plek, item.get("onderverdeling", 5), item.get("bobbels", False))
         elif item["soort"] == "camera":
             obj = bpy.data.objects.new(item["naam"], bpy.data.cameras.new(item["naam"]))
             obj.location = plek

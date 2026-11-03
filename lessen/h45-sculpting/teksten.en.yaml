@@ -1,0 +1,75 @@
+# English text for this chapter. Same keys as teksten.nl.yaml; one sentence is one subtitle and one audio clip.
+
+_les:
+  titel: Sculpting
+  leerdoel: You can sculpt in Sculpt Mode as if it were clay. You pull bumps, press dents, smooth things out and choose a different brush.
+_links:
+  "Nog eens: Edit Mode (H14)": "Again: Edit Mode (H14)"
+  "Blender Manual: Sculpting": "Blender Manual: Sculpting"
+
+demo:
+  - "Modeling with points and faces is precise work. For a face or a rock, that's difficult."
+  - "In sculpting you shape things with a brush, as if it were clay. You pull, press and smooth until the shape is right."
+
+modus:
+  waarom:
+    - "So far you moved points, edges and faces. In Sculpt Mode you work with a brush on the whole surface."
+  hoe:
+    - "Click the ball, Clay. Then, in the header, click the new Sculpt Mode button."
+modus_hint:
+  - "The button is at the top left, next to Edit Mode. Can't see it? Click the ball first."
+
+bult:
+  waarom:
+    - "The circle around your mouse is the brush. The Draw brush pulls the surface toward you."
+  hoe:
+    - "Hold the left mouse button and drag over the ball. A bump appears."
+bult_hint:
+  - "Drag calmly over the ball itself. The more often you go over the same spot, the higher the bump."
+
+grootte:
+  waarom:
+    - "A big brush is for rough shapes, a small one for details."
+  hoe:
+    - "Press F, move the mouse until the circle is bigger or smaller, and click."
+grootte_hint:
+  - "Press F once and don't hold it. The circle changes along with your mouse. Click to confirm. With Shift and F you do the same for the strength."
+
+deuk:
+  waarom:
+    - "With Ctrl the brush works the other way around: it pushes instead of pulling."
+  hoe:
+    - "Hold Ctrl and drag over the ball. A dent appears."
+deuk_hint:
+  - "Keep holding Ctrl while you drag. First let go of the mouse button, and only then of Ctrl."
+
+glad:
+  waarom:
+    - "Does it look rough? With Shift the brush temporarily becomes Smooth: it smooths the surface."
+  hoe:
+    - "Hold Shift and drag over the bump you made."
+glad_hint:
+  - "Hold Shift and drag a few times over the edge of the bump. It gets softer."
+
+kwast:
+  waarom:
+    - "There are many brushes, each with an effect of its own. Grab takes hold of a piece and pulls it along. Clay Strips builds up with strips of clay."
+  hoe:
+    - "Hold Shift and press the spacebar. A list of brushes opens. Click a different brush, for example Grab or Clay Strips."
+kwast_hint:
+  - "Point in the viewport, hold Shift and press the spacebar. Click a picture in the list. Esc closes the list without choosing. The letter G chooses Grab right away."
+
+eindopdracht:
+  waarom:
+    - "Final task! Sculpt a face."
+  hoe:
+    - "The ball is smooth again. Go to Sculpt Mode and use the letter V to choose the Draw brush again. Make a nose that sticks out and two dents as eye sockets. Use F, Ctrl and Shift."
+eindopdracht_hint:
+  - "Nose: small brush, often over the same spot. Eye sockets: Ctrl and drag. Too rough? Shift and drag. Went wrong? Ctrl+Z undoes it."
+
+terugblik:
+  waarom:
+    - "Great job! This is how makers create characters, monsters and rocks."
+    - "Sculpt Mode works with a brush. Dragging pulls, Ctrl pushes, Shift smooths, F changes the size, and with Shift and the spacebar you choose a different brush."
+  hoe:
+    - "Click Next."
