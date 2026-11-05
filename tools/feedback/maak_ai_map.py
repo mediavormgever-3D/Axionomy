@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Maak de map ai/ (het optionele AI-pakket) uit de gemeten bestanden, en desgewenst de zip.
 
-    python -I -X utf8 tools/feedback/maak_ai_map.py [--zip]
+    python -I -X utf8 tools/feedback/maak_ai_map.py [--zip] [--llama-zip <zip van llama.cpp>]
 
-Bron: testresultaten/feedback (llama-cpu en imajev-2b, met SHA-256 gecontroleerd bij het downloaden).
+Zet-Op.bat zet het model al in ai/model en geeft de zip van llama.cpp mee. Anders is de bron
+testresultaten/feedback (llama-cpu en imajev-2b, met SHA-256 gecontroleerd bij het downloaden).
 De zip pak je uit in de map van Blenama4D, naast Start.bat. Zonder deze map werkt alles gewoon door.
 """
 
@@ -18,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 BRON = ROOT / "testresultaten" / "feedback"
 DOEL = ROOT / "ai"
+MODELLEN = ("imajev-2b-Q4_K_M.gguf", "imajev-2b-mmproj-f16.gguf")
 VERSIE = re.search(r'VERSIE = "([^"]+)"', (ROOT / "leerpad" / "__init__.py").read_text(encoding="utf-8")).group(1)
 
 INSTELLINGEN = {"server": "llama/llama-server.exe", "model": "model/imajev-2b-Q4_K_M.gguf", "mmproj": "model/imajev-2b-mmproj-f16.gguf",
@@ -77,16 +79,26 @@ OpenMP-bibliotheek: zie llama/LICENSE-LLVM-OpenMP
 """
 
 
-def maak_map():
+def hoort_erbij(naam):
+    """Alleen de server en wat die nodig heeft, niet de andere programma's van llama.cpp."""
+    return naam in ("llama-server.exe", "llama-server-impl.dll", "LICENSE-LLVM-OpenMP") or (
+        naam.endswith(".dll") and not naam.endswith("-impl.dll"))
+
+
+def maak_map(llama_zip=None):
     (DOEL / "llama").mkdir(parents=True, exist_ok=True)
     (DOEL / "model").mkdir(exist_ok=True)
-    bron = BRON / "llama-cpu"
-    for pad in bron.iterdir():
-        behoud = pad.name in ("llama-server.exe", "llama-server-impl.dll", "LICENSE-LLVM-OpenMP") or (
-            pad.suffix == ".dll" and not pad.name.endswith("-impl.dll"))
-        if behoud and not (DOEL / "llama" / pad.name).exists():
-            shutil.copy2(pad, DOEL / "llama" / pad.name)
-    for naam in ("imajev-2b-Q4_K_M.gguf", "imajev-2b-mmproj-f16.gguf"):
+    if llama_zip:
+        with zipfile.ZipFile(llama_zip) as zf:
+            for pad in zf.namelist():
+                naam = Path(pad).name
+                if hoort_erbij(naam) and not (DOEL / "llama" / naam).exists():
+                    (DOEL / "llama" / naam).write_bytes(zf.read(pad))
+    else:
+        for pad in (BRON / "llama-cpu").iterdir():
+            if hoort_erbij(pad.name) and not (DOEL / "llama" / pad.name).exists():
+                shutil.copy2(pad, DOEL / "llama" / pad.name)
+    for naam in MODELLEN:
         if not (DOEL / "model" / naam).exists():
             shutil.copy2(BRON / "imajev-2b" / naam, DOEL / "model" / naam)
     (DOEL / "ai.json").write_text(json.dumps(INSTELLINGEN, indent=1), encoding="utf-8")
@@ -111,10 +123,11 @@ def maak_zip():
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--zip", action="store_true")
+    p.add_argument("--llama-zip")
     args = p.parse_args()
-    if not (BRON / "imajev-2b" / "imajev-2b-Q4_K_M.gguf").exists():
-        sys.exit("Het model ontbreekt in testresultaten/feedback/imajev-2b.")
-    maak_map()
+    if any(not (DOEL / "model" / naam).exists() and not (BRON / "imajev-2b" / naam).exists() for naam in MODELLEN):
+        sys.exit("Het model ontbreekt. Draai Zet-Op.bat in de projectmap.")
+    maak_map(args.llama_zip)
     if args.zip:
         maak_zip()
 

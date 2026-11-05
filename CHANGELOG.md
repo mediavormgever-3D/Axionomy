@@ -5,6 +5,7 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Versies
 ## [Onuitgebracht]
 
 ### Toegevoegd
+- Verder bouwen op een andere machine (D-75): `Zet-Op.bat` haalt Blender en het AI-pakket op, controleert ze met SHA-256 en test de motor. `CLAUDE.md` bevat de werkafspraken, `docs/10-verder-bouwen.md` wat waar staat.
 - Verdieping per onderwerp, als proef in H17, H26 en H41 (D-74): 11 korte stukken over meer gereedschap, workflows, best practices en inspiratie, in twee talen. Een vaste knop in de balk; de student kan altijd terug naar dezelfde plek, en het telt niet mee voor de voortgang. `docs/07-verdieping.md` beschrijft de opzet. Scenariotest `gui_verdieping.py`.
 - Creatieve opdracht aan het eind van elk hoofdstuk, in twee talen (D-70): zelf iets maken en om een tip vragen. Alleen formatief: het hoofdstuk is al af, de student kan altijd verder en er gaat niets naar de voortgang. Het werk wordt bewaard in Afbeeldingen\Blenama4D\Eigen werk.
 - Optioneel AI-pakket (D-71, D-73): een klein lokaal model kijkt mee en beantwoordt vaste ja/nee-vragen; de tips schreef een mens. Geen internet en geen admin nodig; zonder pakket krijgt de student vragen om zelf te kijken. `Meet-snelheid.bat` meet de snelheid op een laptop.

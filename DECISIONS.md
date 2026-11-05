@@ -415,3 +415,9 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 - De voortgang houdt verdiepingen apart bij. Ze tellen niet mee voor het afronden van een hoofdstuk en staan niet op de voortgangskaart.
 **Eigen keuzes die Kevin kan terugdraaien:** de knop staat er altijd, niet alleen na een hoofdstuk, zodat later terugkomen kan; voorbeeldscenes zijn zelf gebouwd; niets op de voortgangskaart.
 **Open voor Kevin:** de inhoud nakijken (workflows en best practices zijn door Claude geschreven, nog niet door een docent gelezen), en of het aantal gedane verdiepingen zichtbaar moet worden voor de docent.
+
+### D-75 Alles om verder te bouwen staat op GitHub; grote bestanden als bijlage, niet in git
+**Status:** Genomen (op verzoek van Kevin: "alles wat je nodig hebt om te blijven developen").
+**Keuze:** Code, lessen, documentatie en werkafspraken (`CLAUDE.md`) staan in git. Blender en het AI-pakket niet: `Zet-Op.bat` haalt ze op bij hun bron en controleert elk bestand met de SHA-256 uit `tools/opzet/bestanden.json`. Een eigen kopie staat als bijlagen in de privé-release `dev-bestanden`; daarop valt het script terug als een bron verdwijnt.
+**Reden:** Een bestand in git mag niet groter zijn dan 100 MB, en Blender en het model zouden de repo bij elke kloon 2,4 GB zwaarder maken. Git LFS heeft een beperkt gratis tegoed voor opslag en verkeer. Een release kent die grens van 100 MB niet (tot 2 GB per bestand) en houdt de repo klein. Het model komt van een derde; die kan het weghalen, dus een eigen kopie is nodig. De licenties staan dat toe (Blender GPL, llama.cpp MIT, imajev Apache-2.0).
+**Niet meegenomen:** meetresultaten, stemproef-modellen, Blender-broncode. Zie `docs/10-verder-bouwen.md`.

@@ -14,15 +14,20 @@ Dit is geen officieel product van de Blender Foundation. Het leerpakket gebruikt
 | [docs/08-handleiding-docent.md](docs/08-handleiding-docent.md) | docentenhandleiding: uitrollen, beoordelen, inspreken, een hoofdstuk toevoegen |
 | [docs/09-testprotocol.md](docs/09-testprotocol.md) | testprotocol voor studentlaptops, en de automatische tests |
 | [docs/06-creatieve-opdracht.md](docs/06-creatieve-opdracht.md) | de creatieve opdracht en het optionele AI-pakket |
+| [docs/10-verder-bouwen.md](docs/10-verder-bouwen.md) | verder bouwen op een andere machine: wat in GitHub staat en wat niet |
 | [PLAN.md](PLAN.md) | architectuur, bouwfasen, curriculum, risico's |
 | [DECISIONS.md](DECISIONS.md) | alle ontwerpkeuzes met reden |
 | [CHANGELOG.md](CHANGELOG.md) | wijzigingen |
 | [docs/03](docs/03-bouwfase-1.md), [04](docs/04-bouwfase-2.md), [05](docs/05-bouwfase-3.md) | per bouwfase: testresultaten, bevindingen, speel-checklists |
 | [docs/00-bronanalyse.md](docs/00-bronanalyse.md), [01](docs/01-poc-onthulling.md), [02](docs/02-stemtest.md) | bronanalyse, proof of concept, stemtest |
 
+## Verder bouwen op een andere machine
+
+Haal de repo op en dubbelklik op `Zet-Op.bat`. Dat haalt Blender en het AI-pakket op, controleert ze en test de motor. Zie [docs/10-verder-bouwen.md](docs/10-verder-bouwen.md). De werkafspraken staan in [CLAUDE.md](CLAUDE.md).
+
 ## Starten (Windows)
 
-1. Zet de officiële portable [Blender 5.2.3](https://download.blender.org/release/Blender5.2/) (Windows x64, zip) uitgepakt in `app/blender/`, zodat `app/blender/blender.exe` bestaat.
+1. Draai `Zet-Op.bat`, of zet de officiële portable [Blender 5.2.3](https://download.blender.org/release/Blender5.2/) (Windows x64, zip) uitgepakt in `app/blender/`, zodat `app/blender/blender.exe` bestaat.
 2. Dubbelklik op `Start.bat`.
 
 Er is geen installatie en er zijn geen adminrechten nodig; alleen `%APPDATA%\Blenama4D\` wordt beschreven. Voortgangskaarten komen in `Afbeeldingen\Blenama4D`.
