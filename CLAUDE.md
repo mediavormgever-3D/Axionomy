@@ -37,6 +37,7 @@ Nieuwe machine: draai `Zet-Op.bat`, zie [docs/10-verder-bouwen.md](docs/10-verde
 ## Versies (D-77)
 
 - Het nummer staat alleen in `leerpad/__init__.py` (`VERSIE`). Elke nieuwe versie krijgt een kop in `CHANGELOG.md`.
+- Een nieuw nummer hoort bij een afgerond stuk werk dat naar GitHub gaat, niet bij elke commit.
 - Kleine update: het laatste cijfer +1 (0.1.0 → 0.1.1). Grotere update: het middelste cijfer +1 en het laatste weer 0 (0.1.4 → 0.2.0), tot en met 0.99.
 - 1.0.0 alleen met akkoord van Kevin, zie hierboven.
 

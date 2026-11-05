@@ -437,4 +437,4 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 **Gevolgen:**
 - De versies van vóór 5 november, tot en met 1.0.0, zijn vervallen. In `CHANGELOG.md` staan ze onder "Eerdere nummering", met het voorvoegsel `oud-`.
 - Op GitHub staan nog de tag en de release `v1.0.0` uit de oude nummering. Die moeten weg of een andere naam krijgen vóór de echte 1.0.0, en tot die tijd toont GitHub ze als nieuwste release. Open bij Kevin.
-- Voorstel, nog te bevestigen door Kevin: een nieuw nummer hoort bij een afgerond stuk werk dat naar GitHub gaat, niet bij elke commit.
+- Een nieuw nummer hoort bij een afgerond stuk werk dat naar GitHub gaat, niet bij elke commit (bevestigd door Kevin, 5-11-2026).
