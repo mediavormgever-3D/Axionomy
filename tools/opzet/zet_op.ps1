@@ -18,7 +18,7 @@ function Voer-Uit {
     $oud = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
     try {
-        & $Programma @Argumenten
+        & $Programma @Argumenten | Out-Host  # wat het programma zegt, is voor de lezer; de functie geeft alleen de code terug
         return $LASTEXITCODE
     } finally {
         $ErrorActionPreference = $oud
@@ -40,10 +40,8 @@ function Haal-Van-Oorsprong {
 
 function Haal-Van-GitHub {
     param($Bestand, [string]$Deel)
-    # De inlog van git; die komt niet in beeld en niet in een bestand dat blijft staan.
-    $antwoord = "protocol=https`nhost=github.com`n`n" | git credential fill
-    $token = (($antwoord | Where-Object { $_ -like 'password=*' }) -replace '^password=', '')
-    if (-not $token) { throw 'Geen GitHub-inlog gevonden. Doe eerst git pull, dan vraagt Windows om in te loggen.' }
+    . (Join-Path $PSScriptRoot 'inlog.ps1')
+    $token = Get-GitHubToken
     $koppen = @{ Authorization = "Bearer $token"; Accept = 'application/vnd.github+json'; 'X-GitHub-Api-Version' = '2022-11-28' }
     $release = Invoke-RestMethod -Headers $koppen -Uri "https://api.github.com/repos/$($lijst.repo)/releases/tags/$($lijst.release)"
     $bijlage = $release.assets | Where-Object { $_.name -eq $Bestand.naam }

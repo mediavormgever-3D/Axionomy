@@ -22,9 +22,8 @@ function Zoek {
 $paden = @{}
 foreach ($b in $lijst.bestanden) { $paden[$b.naam] = Zoek $b }
 
-$antwoord = "protocol=https`nhost=github.com`n`n" | git credential fill
-$token = (($antwoord | Where-Object { $_ -like 'password=*' }) -replace '^password=', '')
-if (-not $token) { throw 'Geen GitHub-inlog gevonden. Doe eerst een git push, dan vraagt Windows om in te loggen.' }
+. (Join-Path $PSScriptRoot 'inlog.ps1')
+$token = Get-GitHubToken
 $koppen = @{ Authorization = "Bearer $token"; Accept = 'application/vnd.github+json'; 'X-GitHub-Api-Version' = '2022-11-28' }
 $api = "https://api.github.com/repos/$repo"
 
