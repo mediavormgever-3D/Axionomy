@@ -1,4 +1,4 @@
-# Blenama4D
+# Axionomy — Mastering Blender from the grid up
 
 Een leeromgeving waarin eerstejaars studenten mediavormgeving de **echte Blender** leren, in een interface die met elk hoofdstuk groeit. Bij de start zien ze alleen een lege 3D-ruimte; stap voor stap komt er precies één nieuw stuk interface of één nieuw concept bij. De uitleg is Nederlands of Engels (te kiezen in het menu rechts in de leerpadbalk), met tekst en stem. De Blender-interface blijft Engels. Het pakket draait volledig offline op de laptop van de student.
 
