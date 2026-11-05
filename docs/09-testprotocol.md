@@ -114,7 +114,7 @@ app/blender/blender.exe -b --factory-startup --python-exit-code 1 --python tools
 De volledige regressie vanuit een zip, in PowerShell. Er opent steeds een Blender-venster; echte muis en toetsenbord worden genegeerd. Reken op een half uur tot een uur:
 
 ```powershell
-.\leerpad\tests\regressie.ps1 -Zip dist\Axionomy-1.0.0.zip
+.\leerpad\tests\regressie.ps1 -Zip dist\Axionomy-0.1.0.zip
 ```
 
 De uitkomsten per test staan in `testresultaten\<test>\`, met `rapport.json` en schermafdrukken.

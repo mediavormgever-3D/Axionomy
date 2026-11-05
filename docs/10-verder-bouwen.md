@@ -59,3 +59,4 @@ Stand op 5 november 2026; kijk ook in DECISIONS.md.
 - Advies van de privacyfunctionaris over de AI-feedback.
 - Verdieping: de proef bekijken, de inhoud laten nakijken, en bepalen of het in een versie komt (D-74).
 - Licentie van het pakket (D-13).
+- Wat er gebeurt met de tag en de release `v1.0.0` uit de oude nummering (D-77).

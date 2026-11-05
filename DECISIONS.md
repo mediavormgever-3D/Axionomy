@@ -430,3 +430,11 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 - De zip 1.0.0 op GitHub Releases is onder de vorige naam gebouwd. De volgende zip maak je met `tools\zip\Maak-Zip.bat`.
 - De inspreeksite en de stemtestpagina bewaren hun gegevens in de browser onder een nieuwe sleutel. Wat daar al stond, toont de pagina niet meer. Een meeneembestand dat al verstuurd is, houdt zijn eigen sleutel en werkt gewoon.
 - De uitspraak in `tools/stem/lexicon.yaml` ("Aksie-onnomie") is een gok. Het oor beslist, zoals bij de andere termen.
+
+### D-77 Nummering opnieuw vanaf 0.1.0; 1.0.0 alleen met akkoord van Kevin
+**Status:** Genomen door Kevin (5-11-2026).
+**Keuze:** De versie gaat terug naar 0.1.0; daarvandaan bouwen we verder. Kleine, incrementele update: het laatste cijfer +1 (0.1.1, 0.1.2, …). Grotere update: het middelste cijfer +1 en het laatste weer 0 (0.2.0), tot en met 0.99. De eerste echte release is 1.0.0, en die keurt Kevin goed. Het nummer staat alleen in `leerpad/__init__.py` (`VERSIE`); de zip, het AI-pakket en de release lezen het daar.
+**Gevolgen:**
+- De versies van vóór 5 november, tot en met 1.0.0, zijn vervallen. In `CHANGELOG.md` staan ze onder "Eerdere nummering", met het voorvoegsel `oud-`.
+- Op GitHub staan nog de tag en de release `v1.0.0` uit de oude nummering. Die moeten weg of een andere naam krijgen vóór de echte 1.0.0, en tot die tijd toont GitHub ze als nieuwste release. Open bij Kevin.
+- Voorstel, nog te bevestigen door Kevin: een nieuw nummer hoort bij een afgerond stuk werk dat naar GitHub gaat, niet bij elke commit.

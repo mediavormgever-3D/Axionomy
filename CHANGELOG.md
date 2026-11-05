@@ -1,8 +1,12 @@
 # CHANGELOG
 
-Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Versies volgen de bouwfasen.
+Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Nummering volgens D-77: kleine update 0.1.x, grotere update 0.x.0, de eerste echte release 1.0.0 alleen met akkoord van Kevin.
 
 ## [Onuitgebracht]
+
+## [0.1.0] – 5-11-2026 – Startpunt Axionomy
+
+Nieuwe nummering (D-77). De stand op 5 november: alle 60 hoofdstukken in het Nederlands en het Engels, plus wat hieronder staat.
 
 ### Toegevoegd
 - Verder bouwen op een andere machine (D-75): `Zet-Op.bat` haalt Blender en het AI-pakket op, controleert ze met SHA-256 en test de motor. `CLAUDE.md` bevat de werkafspraken, `docs/10-verder-bouwen.md` wat waar staat.
@@ -13,9 +17,16 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Versies
 - `tools/feedback`: testset, meetscripts en trainscripts (D-72). `docs/06-creatieve-opdracht.md` beschrijft de opzet. Scenariotest `gui_creatief.py`.
 
 ### Gewijzigd
+- Versienummer opnieuw vanaf 0.1.0 (D-77). De versies van vóór 5 november staan hieronder als oude nummering.
 - De naam is nu Axionomy, overal (D-76): app-template `Axionomy`, gebruikersmap `%APPDATA%\Axionomy`, beelden in `Afbeeldingen\Axionomy`, zip `Axionomy-<versie>.zip`, repo `mediavormgever-3D/Axionomy`. Voortgang uit 1.0.0 komt niet mee.
 
-## [1.0.0] – 3-11-2026 – Alle 60 hoofdstukken
+---
+
+# Eerdere nummering (30-10 tot 5-11-2026)
+
+Deze versies zijn gebouwd vóór de nieuwe nummering (D-77). Hun nummers zijn vervallen en staan hier met het voorvoegsel `oud-`, zodat ze niet botsen met nieuwe versies.
+
+## [oud-1.0.0] – 3-11-2026 – Alle 60 hoofdstukken
 
 ### Toegevoegd
 - Studentenhandleiding (NL en EN), docentenhandleiding, testprotocol voor studentlaptops en een tweetalige LEESMIJ in de zip (`docs/07`, `08`, `09`).
@@ -25,7 +36,7 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Versies
 ### Nog niet
 Gesproken uitleg, een speelronde met studenten, snelheid op studentlaptops, een echte microfoon op de inspreeksite, macOS.
 
-## [0.6.0] – 3-11-2026 – Blok G: alle 60 hoofdstukken
+## [oud-0.6.0] – 3-11-2026 – Blok G: alle 60 hoofdstukken
 
 ### Toegevoegd
 - Bouwfase 3, blok G (leerfase 11, afwerking): H57 *Eevee en Cycles* (Render-tab, Render Engine, Max Samples, vergelijken), H58 *Compositing* (Compositor, Glare, Threshold, Bright/Contrast), H59 *Video Editor* (clips toevoegen, schuiven, knippen met K, weghalen met X, video met Ctrl+F12), H60 *Exporteren* (knop Export met glTF, FBX en OBJ; eindwerk). In het Nederlands en het Engels. Daarmee zijn alle 60 hoofdstukken er.
@@ -36,7 +47,7 @@ Gesproken uitleg, een speelronde met studenten, snelheid op studentlaptops, een 
 ### Gewijzigd
 - Bij elk hoofdstuk staat de engine weer op Eevee, en Cycles begint met hooguit 128 samples en een minuut per beeld (D-67).
 
-## [0.5.4] – 3-11-2026 – Blok F: simulaties
+## [oud-0.5.4] – 3-11-2026 – Blok F: simulaties
 
 ### Toegevoegd
 - Bouwfase 3, blok F (leerfase 10): H53 *Rigid Body* (Active, Passive, afspelen en terug met Shift+pijl links; een toren die instort), H54 *Cloth* (Cloth en Collision; een kleed over twee voorwerpen), H55 *Particles* (Number, Normal, Lifetime, Render As; een fontein), H56 *Vloeistof en rook* (Quick Smoke, Quick Liquid, domain, Resolution Divisions). In het Nederlands en het Engels.
@@ -46,7 +57,7 @@ Gesproken uitleg, een speelronde met studenten, snelheid op studentlaptops, een 
 ### Gewijzigd
 - Een nieuwe scene stopt nu het afspelen en gooit de vorige simulatie weg, zodat de volgende op frame 1 begint. Losse node groups, curves en particle-instellingen worden opgeruimd, dus een nieuw schema heet weer gewoon *Geometry Nodes*.
 
-## [0.5.3] – 3-11-2026 – Blok E: procedureel
+## [oud-0.5.3] – 3-11-2026 – Blok E: procedureel
 
 ### Toegevoegd
 - Bouwfase 3, blok E (leerfase 9): H50 *Geometry Nodes* (modifier, New, nodes op de lijn zetten, Transform Geometry, Subdivision Surface, Set Shade Smooth), H51 *Instances* (Distribute Points on Faces, Instance on Points, Cone, Join Geometry, Object Info), H52 *Shader nodes verdiept* (Bump, normal map, Non-Color). In het Nederlands en het Engels.
@@ -54,7 +65,7 @@ Gesproken uitleg, een speelronde met studenten, snelheid op studentlaptops, een 
 - `tegels-normal.png` en `tiles-normal.png`, zelf gegenereerd bij de tegels van H32.
 - Scenariotest H50–H52 (44 controles).
 
-## [0.5.2] – 3-11-2026 – Blok D: geavanceerd modelleren
+## [oud-0.5.2] – 3-11-2026 – Blok D: geavanceerd modelleren
 
 ### Toegevoegd
 - Bouwfase 3, blok D (leerfase 8): H45 *Sculpting* (kwast, F, Ctrl, Shift, Shift+spatie), H46 *Retopologie* (statistieken, Decimate, Remesh, Apply; bewust vereenvoudigd, zie D-65), H47 *Curves* (Bezier, G en E op punten, Bevel Depth), H48 *Boolean* (mes kiezen en verbergen, Difference, Intersect), H49 *Hard-surface* (Bevel-modifier, Shade Smooth, Weighted Normal; fase-project). In het Nederlands en het Engels.
@@ -64,14 +75,14 @@ Gesproken uitleg, een speelronde met studenten, snelheid op studentlaptops, een 
 ### Gerepareerd
 - In Sculpt Mode blijft de kwast nu werken (D-64) en staan de object-pijlen niet meer in de weg. De kwastenbalk van Blender legt zich niet meer over de ondertitels.
 
-## [0.5.1] – 3-11-2026 – Blok C: animatie en rigging
+## [oud-0.5.1] – 3-11-2026 – Blok C: animatie en rigging
 
 ### Toegevoegd
 - Bouwfase 3, blok C (leerfase 7, animatie): H38 *Tijd in frames* (Output-tab, End, Frame Rate), H39 *Keyframes verdiept* (draaiing en grootte, slepen in de Timeline, Alt+I), H40 *De Graph Editor* (Bezier, Linear, Constant), H41 *De stuiterbal* (Vector-handles, squash), H42 *Anticipatie*, H43 *Boog en naloop*, H44 *Rigging, de basis* (armature, bones met E, Automatic Weights, Pose Mode). In het Nederlands en het Engels.
 - Motor: Graph Editor als editor onder de viewport; Pose Mode-knop in de header; predicaten `keyframe_op`, `fcurve_waarde`, `animatie_verandert`, `interpolatie`, `keyframes_geselecteerd`, `handle_soort`, `botten`, `pose_gedraaid`, `gewichten`; in de beginscene `buis`, `beweging`, `ouder` en `oorsprong` (eigen draaipunt).
 - Scenariotest H38–H44 (67 controles) en `leerpad/tests/regressie.ps1`: de volledige regressie vanuit een zip met één opdracht.
 
-## [0.5.0] – 3-11-2026 – Engelse versie
+## [oud-0.5.0] – 3-11-2026 – Engelse versie
 
 ### Toegevoegd
 - Taalkeuze Nederlands of Engels (D-63): menu met de wereldbol rechts in de leerpadbalk, en knoppen in de naamvraag bij de eerste start. De keuze wordt onthouden in de voortgang. Wisselen kan altijd, ook tijdens een demo of in Edit Mode.
@@ -85,7 +96,7 @@ Gesproken uitleg, een speelronde met studenten, snelheid op studentlaptops, een 
 ### Gerepareerd
 - Foutmelding in de console als een aanwijsdoos naar een net weggegooid object wees (gevonden in de regressie, geen gevolg voor de student).
 
-## [0.4.2] – 3-11-2026 – Blok B (UV-mapping) en crash-reparatie
+## [oud-0.4.2] – 3-11-2026 – Blok B (UV-mapping) en crash-reparatie
 
 ### Toegevoegd
 - Bouwfase 3, blok B (leerfase 6, UV-mapping): H34 *Waarom UV's*, H35 *Unwrap en de UV Editor* (Smart UV Project, G en S in de UV Editor), H36 *Seams* (Alt-klik, Mark Seam, Unwrap), H37 *Textuur controleren* (Color Grid, echte textuur).
@@ -99,7 +110,7 @@ Gesproken uitleg, een speelronde met studenten, snelheid op studentlaptops, een 
 - Crash doordat de motor de mesh las terwijl een operator in Edit Mode liep (D-62). Zips 0.4.0 en 0.4.1 hebben dit nog: gebruik deze versie.
 - Timers: alleen TIMER0 en TIMER1 blijven aan (D-58). Zip 0.4.1 zette ze allemaal aan.
 
-## [0.4.1] – 3-11-2026 – Knop Hoofdstukken en eigen stem
+## [oud-0.4.1] – 3-11-2026 – Knop Hoofdstukken en eigen stem
 
 ### Toegevoegd
 - Knop *Hoofdstukken* in de leerpadbalk: alle hoofdstukken per leerfase, en springen geeft precies de interface van dat hoofdstuk, vooruit en terug (D-61). Scenariotest `gui_spring.py`.
@@ -111,7 +122,7 @@ Gesproken uitleg, een speelronde met studenten, snelheid op studentlaptops, een 
 - Timers: alleen TIMER0 en TIMER1 blijven aan (D-58). De eerdere regel "alle timers aan" kon Blender laten crashen.
 - Menu-items staan nu altijd in dezelfde volgorde (de volgorde kon per start verschillen).
 
-## [0.4.0] – 31-10-2026 – Bouwfase 3, blok A: H29–H33
+## [oud-0.4.0] – 31-10-2026 – Bouwfase 3, blok A: H29–H33
 
 ### Toegevoegd
 - Bouwfase 3, blok A (leerfase 5, materialen): H29 *Wat is een materiaal* (Material-tab, New, Material Preview, Base Color), H30 *Glans en metaal* (Roughness, Metallic; goud), H31 *De Shader Editor* (nodes kiezen, verslepen, rondkijken, verbinden, Shift+A ▸ Emission; gloeiende bol), H32 *Image Texture* (Open, verbinden; houten kist en tegelvloer), H33 *Procedurele textures* (Noise Texture, Color Ramp; lava of marmer).
@@ -135,7 +146,7 @@ Gesproken uitleg, een speelronde met studenten, snelheid op studentlaptops, een 
 - Crash bij een klik in de Outliner vlak nadat de motor de scene opnieuw had opgebouwd (D-59).
 - Waarschuwing over een ongeldige escape (`\B`) in een docstring van `predicaten.py`.
 
-## [0.3.0] – 30-10-2026 – Bouwfase 2: H14–H28
+## [oud-0.3.0] – 30-10-2026 – Bouwfase 2: H14–H28
 
 ### Toegevoegd
 - Bouwfase 2, blok D (leerfase 3, Edit Mode): H14 *Waar bestaat een model uit?* (Tab, vertices/edges/faces), H15 *Selecteren in Edit Mode* (Select Mode 1/2/3, X-Ray), H16 *Vervormen* (G/R/S op onderdelen; piramide), H17 *Extruderen* (E; toren met uitbouw), H18 *Loop cuts* (Ctrl+R, scrollwiel; raster).
@@ -148,7 +159,7 @@ Gesproken uitleg, een speelronde met studenten, snelheid op studentlaptops, een 
 - Motor: header-element Viewport Shading; mechanisme `voorkeur` (camera- en perspectiefknoppen bij de gizmo); Timeline als editor onderin; beginscene-soorten camera en licht; render-instellingen per hoofdstuk met uitvoer naar Afbeeldingen\Axionomy (D-49); handlers voor render en animatie-render; predicaten `in_camerabeeld`, `gerenderd`, `animatie_gerenderd`, `keyframes`, `bestand_bewaard`, `speelt`; het render-venster (tijdelijk scherm) wordt overgeslagen (D-50).
 - Zip `dist/Axionomy-0.3.0.zip` met H01–H28. Volledige regressie vanuit de uitgepakte zip: alle zeven scenariotests groen, 318/318 controles.
 
-## [0.2.0] – 30-10-2026 – Bouwfase 2: H03–H13
+## [oud-0.2.0] – 30-10-2026 – Bouwfase 2: H03–H13
 
 ### Toegevoegd
 - Bouwfase 2, blok A: H03 *Standpunten* (Navigation gizmo, Orthographic/Perspective), H04 *Draaien* (R, R + as, graden typen; pijl naar een doel), H05 *Schalen* (S, S + as, factor typen; van kubus naar plank).
@@ -167,7 +178,7 @@ Gesproken uitleg, een speelronde met studenten, snelheid op studentlaptops, een 
 - Doelvakken worden altijd bovenop getekend (ook als ze in een object liggen).
 - `punt_dichtbij`/`punten_bekeken` meten met kijkrichting en afstand in plaats van de schermprojectie (D-36).
 
-## [0.1.0] – 30-10-2026 – Bouwfase 1
+## [oud-0.1.0] – 30-10-2026 – Bouwfase 1
 
 ### Toegevoegd
 - Lesmotor `leerpad/`: lessen inlezen en valideren (eigen validator met de didactische regels), UI-register met de mechanismen toets, overlay, gizmo en leerpadknop, sneltoets-whitelist, onthulling, predicaten (kijken, objecten, gebeurtenissen, combinaties), stappenmotor met de regels uit D-29, vangnet (hint, herhaal, reset stap via momentopname, vorig hoofdstuk, beginbeeld, vrij spelen), voortgang (JSON, atomisch, back-up), voortgangskaart (PNG), demospeler, audio-afspelen per zin.
@@ -183,7 +194,7 @@ Gesproken uitleg, een speelronde met studenten, snelheid op studentlaptops, een 
 ### Gewijzigd
 - De zip bevat nu Axionomy zelf (`dist/Axionomy-0.1.0.zip`) in plaats van de PoC; `tools/zip/Start-Axionomy.bat` vervalt, `Start.bat` staat bovenin.
 
-## [0.0] – 30-10-2026 – Bouwfase 0
+## [oud-0.0] – 30-10-2026 – Bouwfase 0
 
 ### Gewijzigd
 - Naam: **Axionomy** (app-template, gebruikersmap, zip); het Python-pakket blijft `leerpad` (D-24).

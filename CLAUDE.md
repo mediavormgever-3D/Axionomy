@@ -16,6 +16,7 @@ Nieuwe machine: draai `Zet-Op.bat`, zie [docs/10-verder-bouwen.md](docs/10-verde
 - Het AI-model: imajev 2B is een voorlopige keuze (D-71), te vervangen in `ai/ai.json`.
 - Hoe de didactiek uitpakt: hij speelt het zelf en beoordeelt het.
 - Downloads vragen zijn akkoord, tenzij hij er zelf om vroeg.
+- Release 1.0.0, de eerste echte release: alleen met zijn akkoord (D-77). Maak die zip, tag of release nooit op eigen initiatief.
 
 ## Harde grenzen
 
@@ -26,12 +27,18 @@ Nieuwe machine: draai `Zet-Op.bat`, zie [docs/10-verder-bouwen.md](docs/10-verde
 
 ## Git en GitHub
 
-- De repo `mediavormgever-3D/Axionomy` is **privé**. Controleer dat voor elke push: `curl -s -o /dev/null -w "%{http_code}" https://api.github.com/repos/mediavormgever-3D/Axionomy` moet 404 geven.
+- De repo `mediavormgever-3D/Axionomy` is **privé**. Controleer dat voor elke push: `curl -s -o /dev/null -w "%{http_code}" https://api.github.com/repos/mediavormgever-3D/Axionomy` moet 404 geven. In een cloudsessie van Claude logt de proxy zelf in en geeft dezelfde opdracht 200; kijk daar of `curl -s https://api.github.com/repos/mediavormgever-3D/Axionomy` de regel `"private": true` bevat.
 - Is de repo ooit openbaar, stop dan en overleg met Kevin. In de geschiedenis staan proeven van een gekloonde stem (`docs/stemtest/audio/chatterbox/demo-nl-referentie`).
 - Commit klein en vaak, en houd `CHANGELOG.md` en `DECISIONS.md` bij.
 - Vraagt een push om in te loggen en lukt dat niet in jouw shell, draai hem dan in het Terminal-paneel van Kevin; daar kan Git Credential Manager de browser openen.
 - Werken er meer sessies tegelijk in dezelfde map, commit dan met paden erbij (`git commit -- <paden>`). Anders neem je het halve werk van de ander mee.
 - `app/`, `ai/`, `dist/`, `build/` en `testresultaten/` staan niet in git. Grote bestanden horen in `tools/opzet/bestanden.json` met hun SHA-256, niet in de repo.
+
+## Versies (D-77)
+
+- Het nummer staat alleen in `leerpad/__init__.py` (`VERSIE`). Elke nieuwe versie krijgt een kop in `CHANGELOG.md`.
+- Kleine update: het laatste cijfer +1 (0.1.0 → 0.1.1). Grotere update: het middelste cijfer +1 en het laatste weer 0 (0.1.4 → 0.2.0), tot en met 0.99.
+- 1.0.0 alleen met akkoord van Kevin, zie hierboven.
 
 ## Testen
 
