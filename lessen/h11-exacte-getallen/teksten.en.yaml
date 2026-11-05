@@ -57,7 +57,7 @@ eindopdracht:
   waarom:
     - "Final task! Put three objects exactly in place, using numbers."
   hoe:
-    - "The cube at X 3, Y 3, Z 1. The sphere at X minus 3, Y 3, Z 1, with Scale 0.5. The cylinder at X 0, Y minus 3, Z 1, with Rotation X 90."
+    - "The cube at X 3, Y 3, Z 1. The sphere at X -3, Y 3, Z 1, with Scale 0.5. The cylinder at X 0, Y -3, Z 1, with Rotation X 90."
     - "Click the object first each time, then type the numbers in Properties."
 eindopdracht_hint:
   - "Type a minus with the minus key: -3. For Scale, set all three fields to 0.5. Tip: drag down a column of fields to choose them all at once."

@@ -105,7 +105,12 @@ def laad_lexicon(engine):
 
 
 def pas_lexicon_toe(zin, regels):
-    """Vervang hele woorden/woordgroepen; langste eerst, zodat 'Edit Mode' vóór 'Edit' gaat."""
+    """Vervang hele woorden/woordgroepen; langste eerst, zodat 'Edit Mode' vóór 'Edit' gaat.
+
+    Een min vóór een getal staat in de ondertitel als teken ("X -3"), want dat typt de student.
+    De stem zegt het voluit (issue #11).
+    """
+    zin = re.sub(r"(?<![\w.])-(?=\d)", "min ", zin)
     for term in sorted(regels, key=len, reverse=True):
         zin = re.sub(rf"(?<![\w-]){re.escape(term)}(?![\w-])", regels[term], zin)
     return zin

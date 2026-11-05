@@ -25,7 +25,7 @@ laag:
   hoe:
     - "Go to frame 13. Press G, Z, type -3 and press Enter, so that the ball is on the ground. Then press I."
 laag_hint:
-  - "Blue line on 13, then G, Z, minus 3, Enter and I. The bottom of the ball has to touch the floor."
+  - "Blue line on 13, then G, Z, -3, Enter and I. The bottom of the ball has to touch the floor."
 
 omhoog:
   waarom:

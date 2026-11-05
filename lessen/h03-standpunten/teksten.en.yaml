@@ -60,6 +60,7 @@ eindopdracht:
     - "Check it from the front, the side and the top. Only when it is right in all three views does it really fit."
 eindopdracht_hint:
   - "Look from above and position it with G and X, and with G and Y. Then look from the front or side and set the height with G and Z."
+  - "Is the ghost box out of view? Move the view with Shift and the middle mouse button, just like in chapter 1."
 
 terugblik:
   waarom:

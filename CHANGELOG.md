@@ -4,6 +4,17 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Nummeri
 
 ## [Onuitgebracht]
 
+## [0.1.1] – 5-11-2026 – Eerste testronde verwerkt
+
+Uit de issues van de eerste tester op GitHub.
+
+### Gewijzigd
+- De ondertitel toont wat de student moet doen (de hoe-zinnen) in geel, zodat de handeling opvalt tussen de uitleg (#3).
+- Orientatie en pivot staan in de header in het midden, zoals in Blender, en niet meer direct naast de modusknoppen (#9).
+- Een min vóór een getal staat in de ondertitel als teken (`X -3`), zoals de student het typt; de stem zegt het voluit (#11). H11, H19 en H41.
+- De hint van de H03-eindopdracht herhaalt Pan (Shift en middelste muisknop), voor als het spookvak buiten beeld staat (#4).
+- README begint met spelen of testen vanuit de zip; verder bouwen staat daaronder, apart (#1).
+
 ## [0.1.0] – 5-11-2026 – Startpunt Axionomy
 
 Nieuwe nummering (D-77). De stand op 5 november: alle 60 hoofdstukken in het Nederlands en het Engels, plus wat hieronder staat.

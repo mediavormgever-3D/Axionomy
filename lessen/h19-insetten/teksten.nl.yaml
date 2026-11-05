@@ -17,7 +17,7 @@ naar_binnen:
   waarom:
     - "Het binnenvlak is nog geselecteerd. Als je dat naar beneden extrudeert, ontstaat een holte."
   hoe:
-    - "Druk op E en beweeg de muis naar beneden, of typ E, min 1 en Enter. Kijk er schuin in."
+    - "Druk op E en beweeg de muis naar beneden, of typ E, -1 en Enter. Kijk er schuin in."
 naar_binnen_hint:
   - "Typ E, dan -1 (de mintoets en de 1), dan Enter. Draai het beeld om in de bak te kijken."
 

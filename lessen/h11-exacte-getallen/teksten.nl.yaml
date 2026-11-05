@@ -49,7 +49,7 @@ eindopdracht:
   waarom:
     - "Eindopdracht! Zet drie objecten precies op hun plek, met getallen."
   hoe:
-    - "De kubus op X 3, Y 3, Z 1. De bol op X min 3, Y 3, Z 1, met Scale 0.5. De cilinder op X 0, Y min 3, Z 1, met Rotation X 90."
+    - "De kubus op X 3, Y 3, Z 1. De bol op X -3, Y 3, Z 1, met Scale 0.5. De cilinder op X 0, Y -3, Z 1, met Rotation X 90."
     - "Klik telkens eerst op het object, en typ dan de getallen in Properties."
 eindopdracht_hint:
   - "Een min typ je met de mintoets: -3. Bij Scale moet je alle drie de vakjes op 0.5 zetten. Tip: sleep in een kolom vakjes naar beneden om ze in één keer te kiezen."

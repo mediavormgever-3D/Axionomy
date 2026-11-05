@@ -24,7 +24,7 @@ naar_binnen:
   waarom:
     - "The inner face is still selected. If you extrude it downward, you get a hollow."
   hoe:
-    - "Press E and move the mouse down, or type E, minus 1 and Enter. Look into it at an angle."
+    - "Press E and move the mouse down, or type E, -1 and Enter. Look into it at an angle."
 naar_binnen_hint:
   - "Type E, then -1 (the minus key and the 1), then Enter. Orbit the view to look into the tub."
 
