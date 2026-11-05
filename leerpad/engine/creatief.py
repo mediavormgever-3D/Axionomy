@@ -552,7 +552,7 @@ class Fase:
                 self.van_model = True
 
     def bewaar_werk(self):
-        """Het werk van de student gaat niet verloren: een beeld en het bestand in Afbeeldingen/Blenama4D/Eigen werk."""
+        """Het werk van de student gaat niet verloren: een beeld en het bestand in Afbeeldingen/Axionomy/Eigen werk."""
         m = self.m
         window = bpy.context.window_manager.windows[0]
         if not m.omg.start_objecten and not _meshes_in(window):

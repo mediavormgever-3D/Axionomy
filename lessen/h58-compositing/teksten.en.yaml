@@ -55,9 +55,9 @@ eindopdracht:
   waarom:
     - "Final task! Make it your own image."
   hoe:
-    - "Choose the numbers for Glare and Bright/Contrast yourself. Render with F12, and save the image with Image, Save As in Pictures, Blenama4D."
+    - "Choose the numbers for Glare and Bright/Contrast yourself. Render with F12, and save the image with Image, Save As in Pictures, Axionomy."
 eindopdracht_hint:
-  - "Try a lower Threshold on Glare. F12. In the render window Image, Save As, and then the folder Pictures, Blenama4D."
+  - "Try a lower Threshold on Glare. F12. In the render window Image, Save As, and then the folder Pictures, Axionomy."
 
 terugblik:
   waarom:

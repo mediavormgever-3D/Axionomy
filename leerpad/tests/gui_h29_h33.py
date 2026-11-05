@@ -245,7 +245,7 @@ def h32():
     ok = yield from h.wacht_op_stap("toevoegen", "h32-image-texture")
     h.check("Demo ▸ Toevoegen", ok)
     map_ = platform.texturemap()
-    h.check("Textures gekopieerd naar Afbeeldingen\\Blenama4D\\Textures",
+    h.check("Textures gekopieerd naar Afbeeldingen\\Axionomy\\Textures",
             (map_ / "hout.png").exists() and (map_ / "tegels.png").exists(), str(map_))
     yield from h.klik_object("Crate")
     yield from home()

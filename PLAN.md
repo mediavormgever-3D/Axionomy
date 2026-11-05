@@ -25,10 +25,10 @@ De student start `Start.bat` en ziet een lege 3D-ruimte met een grid. Bovenin st
 ### 2.1 Mappen
 
 ```
-Blenema4D/                     ← projectroot (zie D-01)
+Axionomy/                     ← projectroot (zie D-01)
 ├─ app/                        # officiële portable Blender 5.2.x LTS (niet in git, D-02)
 ├─ app_template_scripts/       # dunne schil: de app-template die Blender opstart (D-03)
-│  └─ startup/bl_app_templates_system/Blenama4D/   (vaste plek die Blender verwacht)
+│  └─ startup/bl_app_templates_system/Axionomy/   (vaste plek die Blender verwacht)
 │     ├─ __init__.py           #   laadt het pakket leerpad/ en roept register() aan
 │     ├─ startup.blend         #   lege scene + layouts (gegenereerd door tools/bouw_startup.py)
 │     └─ userpref.blend        #   keymap- en app-voorkeuren (gegenereerd)
@@ -77,10 +77,10 @@ Wat afwijkt van jouw richtlijn: de map `app_template_scripts/` is erbij gekomen.
 
 ```
 Start.bat
-  ├─ maakt %APPDATA%\Blenama4D\blender aan (moet bestaan, anders valt Blender terug op zijn normale map)
-  ├─ zet BLENDER_USER_RESOURCES = %APPDATA%\Blenama4D\blender         ← eigen map, nooit de normale Blender-map
+  ├─ maakt %APPDATA%\Axionomy\blender aan (moet bestaan, anders valt Blender terug op zijn normale map)
+  ├─ zet BLENDER_USER_RESOURCES = %APPDATA%\Axionomy\blender         ← eigen map, nooit de normale Blender-map
   ├─ zet BLENDER_SYSTEM_SCRIPTS = <pakketmap>\app_template_scripts ← hier vindt Blender onze app-template
-  └─ start app\blender\blender.exe --app-template Blenama4D
+  └─ start app\blender\blender.exe --app-template Axionomy
         └─ app_template/__init__.py → leerpad.register()
               ├─ voorkeuren vastzetten (niet opslaan, geen splash, geen hoeken splitsen, ...)
               ├─ keymap-whitelist toepassen
@@ -88,9 +88,9 @@ Start.bat
               └─ onthulling toepassen → alleen wat al ontgrendeld is
 ```
 
-De voortgang en de Blender-instellingen van het pakket staan in `%APPDATA%\Blenama4D\` op de laptop van de student, dus **buiten** de pakketmap. Zo overleeft de voortgang het vervangen van het pakket door een nieuwere versie (D-04). **[Zeker]** dat de mechanismen bestaan (bronanalyse §4). **[Waarschijnlijk]** dat het zonder adminrechten werkt: er is geen installatie, geen registry en geen schrijfactie in de pakketmap.
+De voortgang en de Blender-instellingen van het pakket staan in `%APPDATA%\Axionomy\` op de laptop van de student, dus **buiten** de pakketmap. Zo overleeft de voortgang het vervangen van het pakket door een nieuwere versie (D-04). **[Zeker]** dat de mechanismen bestaan (bronanalyse §4). **[Waarschijnlijk]** dat het zonder adminrechten werkt: er is geen installatie, geen registry en geen schrijfactie in de pakketmap.
 
-Het pakket heet **Blenama4D** (Kevin, 30-10-2026): de zichtbare naam, de app-template en de gebruikersmap. Het Python-pakket van de lesmotor heet `leerpad` (D-24).
+Het pakket heet **Axionomy** (Kevin, 30-10-2026): de zichtbare naam, de app-template en de gebruikersmap. Het Python-pakket van de lesmotor heet `leerpad` (D-24).
 
 ### 2.3 Hoe een hoofdstuk eruitziet (data, geen code)
 
@@ -182,7 +182,7 @@ Met de algemene `eigenschap` kun je ook later (keyframes, materialen, modifiers)
 
 ### 2.7 Voortgang
 
-- Intern: één JSON-bestand per student, met schemaversie, in `%APPDATA%\Blenama4D\`. Opslaan na elke voltooide stap en bij afsluiten. Atomisch schrijven (eerst naar tijdelijk bestand, dan vervangen) en de vorige versie als back-up bewaren (D-12).
+- Intern: één JSON-bestand per student, met schemaversie, in `%APPDATA%\Axionomy\`. Opslaan na elke voltooide stap en bij afsluiten. Atomisch schrijven (eerst naar tijdelijk bestand, dan vervangen) en de vorige versie als back-up bewaren (D-12).
 - Inhoud per hoofdstuk: status, voltooide stappen, aantal hints en resets, tijd en datum.
 - **Inleveren via Canvas: de voortgangskaart (PNG)** (D-19). Na elk hoofdstuk, en altijd via de knop *Voortgangskaart maken*, maakt het pakket één afbeelding met:
   - naam van de student (één keer gevraagd bij de eerste start, alleen lokaal opgeslagen)
@@ -191,7 +191,7 @@ Met de algemene `eigenschap` kun je ook later (keyframes, materialen, modifiers)
   - een strook met alle hoofdstukken, voltooide in kleur
   - tijd en aantal hints
 
-  De afbeelding komt in `Afbeeldingen\Blenama4D\` en de motor opent die map, zodat de student het bestand direct in Canvas kan slepen. **[Waarschijnlijk]** te maken met `gpu.offscreen` + `blf` (onafhankelijk van de vensterindeling).
+  De afbeelding komt in `Afbeeldingen\Axionomy\` en de motor opent die map, zodat de student het bestand direct in Canvas kan slepen. **[Waarschijnlijk]** te maken met `gpu.offscreen` + `blf` (onafhankelijk van de vensterindeling).
 - Later, in de animatiehoofdstukken: een korte **video** (viewport-render van de animatie van de student), want Canvas accepteert ook video. **[Waarschijnlijk]**
 
 ### 2.8 Wat de student ziet: leerpadbalk, ondertitels, aanwijzen
@@ -442,8 +442,8 @@ Leerdoel: aanzichten (voor, zij, boven) en het verschil tussen perspectief en or
 
   Exacte namen en groottes meld ik vlak voor elke download.
 - **C. GitHub.** Onder welk account of welke organisatie komt de repo (bijv. `mediavormgever-3D`), met welke naam, en privé of openbaar? Mijn advies: voorlopig **privé**, later openbaar (GPL).
-- ~~**C. GitHub.**~~ `mediavormgever-3D/Blenama4D` (Kevin, 30-10-2026).
-- ~~**D. Naam.**~~ **Blenama4D** (Kevin, 30-10-2026) → D-24.
+- ~~**C. GitHub.**~~ `mediavormgever-3D/Axionomy` (Kevin, 30-10-2026).
+- ~~**D. Naam.**~~ **Axionomy** (Kevin, 30-10-2026) → D-24.
 - ~~**D-26.**~~ Knop-contextmenu geaccepteerd (Kevin, 30-10-2026).
 
 ### Beantwoord op 30-10-2026
@@ -472,4 +472,4 @@ Leerdoel: aanzichten (voor, zij, boven) en het verschil tussen perspectief en or
 7. **Volgorde.** Jouw bouwfase 2 eindigt bij "eerste render en eerste animatie", maar animatie staat in leerfase 7, ná materialen en UV. Voorstel: een kort hoofdstuk *Eerste animatie* direct na de eerste render, en de diepte later in leerfase 7 (spiraal). Akkoord?
 8. **Stappen zonder handeling.** Mag een puur uitlegmoment (zoals "welkom" of de terugblik) afgesloten worden met een knop *Verder*, of moet echt elke stap een handeling in Blender hebben?
 9. **H02: eerst pijlen of eerst G?** Mijn voorstel is eerst de gekleurde verplaatspijlen: die zijn zichtbaar, klikbaar en hebben dezelfde kleuren als de assen uit H01. Daarna G als "de snelle manier", zoals in internettutorials. Of wil je meteen G?
-10. **Naam en git.** Wat wordt de naam van het pakket ("Blenema4D" is nu alleen de mapnaam)? Ik heb hier een lokale git-repo aangemaakt; wil je later een remote (bijv. bij `mediavormgever-3D` op GitHub)?
+10. **Naam en git.** Wat wordt de naam van het pakket (nu alleen de mapnaam)? Ik heb hier een lokale git-repo aangemaakt; wil je later een remote (bijv. bij `mediavormgever-3D` op GitHub)? *Beantwoord: de naam is Axionomy (D-76); de repo staat privé op GitHub als `mediavormgever-3D/Axionomy` (D-75).*

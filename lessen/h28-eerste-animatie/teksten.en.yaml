@@ -49,7 +49,7 @@ video:
   waarom:
     - "You hand in an animation as a video. Rendering works just like with an image, but now for every frame."
   hoe:
-    - "Press Ctrl and F12. Blender renders all the frames and saves the video by itself in Pictures, Blenama4D. That can take a minute."
+    - "Press Ctrl and F12. Blender renders all the frames and saves the video by itself in Pictures, Axionomy. That can take a minute."
 video_hint:
   - "Hold Ctrl and then press F12. Wait until the bar in the render window is full, and then close that window."
 
@@ -63,7 +63,7 @@ eindopdracht_hint:
 
 terugblik:
   waarom:
-    - "Well done! Your animation is a video in Pictures, Blenama4D: ready to hand in."
+    - "Well done! Your animation is a video in Pictures, Axionomy: ready to hand in."
     - "An animation consists of frames; with I you set a keyframe, with the spacebar you play it and with Ctrl+F12 you render a video. With this the foundation is complete."
   hoe:
     - "Click Next."

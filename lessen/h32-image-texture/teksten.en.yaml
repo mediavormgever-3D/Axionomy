@@ -25,7 +25,7 @@ openen:
   hoe:
     - "In the node, click Open. The Textures folder opens. Double-click wood.png."
 openen_hint:
-  - "Open is in the Image Texture node, with a little folder in front of it. Isn't the Textures folder open? Click Pictures on the left and open Blenama4D and then Textures."
+  - "Open is in the Image Texture node, with a little folder in front of it. Isn't the Textures folder open? Click Pictures on the left and open Axionomy and then Textures."
 
 verbinden:
   waarom:
@@ -46,7 +46,7 @@ eindopdracht_hint:
 terugblik:
   waarom:
     - "Well done! The crate is made of wood and the floor has tiles."
-    - "An Image Texture puts an image on your object. This also works with your own photos: put them in Pictures, Blenama4D, Textures."
+    - "An Image Texture puts an image on your object. This also works with your own photos: put them in Pictures, Axionomy, Textures."
   hoe:
     - "Click Next."
 

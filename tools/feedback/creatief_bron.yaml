@@ -1127,13 +1127,13 @@ h59-video-editor:
     creatief: {waarom: ["Creatieve opdracht: maak je eigen montage. Dit telt niet mee, het is om te oefenen."], hoe: ["Knip de clips in stukken en zet ze in een andere volgorde, zodat er iets verrassends gebeurt. Bewaar je video.", "Wil je een tip? Klik bovenin op Geef me een tip. Klaar? Klik op Volgend hoofdstuk."]}
     creatief_stukken: ["Je hebt nog minder dan drie stukken. Voeg een clip toe met Shift+A en Movie, of knip er een met K op de blauwe streep."]
     creatief_rij: ["Er staan nog stukken over elkaar heen. Sleep ze, of gebruik G, zodat elk stuk begint waar het vorige ophoudt."]
-    creatief_bewaard: ["Je video is nog niet bewaard. Druk op Ctrl+F12: Blender bewaart hem in Pictures, Blenama4D."]
+    creatief_bewaard: ["Je video is nog niet bewaard. Druk op Ctrl+F12: Blender bewaart hem in Pictures, Axionomy."]
     creatief_af: ["Dat is montage: dezelfde beelden, een ander verhaal. Maak een stuk eens veel korter en kijk wat dat doet met het ritme."]
   en:
     creatief: {waarom: ["Creative task: make your own edit. This does not count, it is for practice."], hoe: ["Cut the clips into pieces and put them in a different order, so something surprising happens. Save your video.", "Want a tip? Click Give Me a Tip at the top. Done? Click Next Chapter."]}
     creatief_stukken: ["You have fewer than three pieces. Add a clip with Shift+A and Movie, or cut one with K at the blue line."]
     creatief_rij: ["Some pieces still overlap. Drag them, or use G, so each piece starts where the previous one ends."]
-    creatief_bewaard: ["Your video is not saved yet. Press Ctrl+F12: Blender saves it in Pictures, Blenama4D."]
+    creatief_bewaard: ["Your video is not saved yet. Press Ctrl+F12: Blender saves it in Pictures, Axionomy."]
     creatief_af: ["That is editing: the same images, a different story. Make one piece much shorter and see what that does to the rhythm."]
 
 h60-exporteren:

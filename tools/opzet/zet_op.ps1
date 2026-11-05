@@ -83,14 +83,14 @@ function Haal {
     Move-Item -Force $deel $doel
 }
 
-"Blenama4D: ontwikkelmap opzetten in $root"
+"Axionomy: ontwikkelmap opzetten in $root"
 ""
 foreach ($nodig in 'git', 'curl.exe', 'tar.exe') {
     if (-not (Get-Command $nodig -ErrorAction SilentlyContinue)) { throw "$nodig ontbreekt. Windows 10 of 11 heeft curl en tar; Git moet je zelf installeren." }
 }
 $schijf = New-Object IO.DriveInfo ([IO.Path]::GetPathRoot($root))
 if ($schijf.AvailableFreeSpace -lt 5GB) { throw "Er is minder dan 5 GB vrij op $($schijf.Name). Nodig: 1 GB voor Blender en 2 GB voor het AI-pakket, plus ruimte om uit te pakken." }
-if ($root.Length -gt 100) { "Let op: deze map staat diep ($($root.Length) tekens). Blender kan dan bestanden missen; een kort pad zoals C:\Dev\Blenema4D is beter." }
+if ($root.Length -gt 100) { "Let op: deze map staat diep ($($root.Length) tekens). Blender kan dan bestanden missen; een kort pad zoals C:\Dev\Axionomy is beter." }
 
 # --- Blender ---------------------------------------------------------------------------------
 $blender = Join-Path $root 'app\blender\blender.exe'
@@ -117,7 +117,7 @@ if (-not (Test-Path $python)) { throw 'In app\blender staat geen Blender 5.2. Ha
 # --- AI-pakket -------------------------------------------------------------------------------
 if ($ZonderAI) {
     ""
-    "AI-pakket overgeslagen; Blenama4D werkt ook zonder (D-71)."
+    "AI-pakket overgeslagen; Axionomy werkt ook zonder (D-71)."
 } else {
     ""
     "AI-pakket (optioneel, ongeveer 2 GB)"
@@ -145,7 +145,7 @@ if (-not $ZonderTest) {
 
 ""
 "Klaar. Zo ga je verder:"
-"  Start.bat                                  Blenama4D starten"
+"  Start.bat                                  Axionomy starten"
 "  tools\inspreken\Inspreken.bat              de inspreeksite"
 "  leerpad\tests\regressie.ps1                alle tests in Blender (lang)"
 "  tools\zip\Maak-Zip.bat                     de zip voor studenten"

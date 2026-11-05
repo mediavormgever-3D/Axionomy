@@ -5,5 +5,5 @@ from .windows import afbeeldingenmap, gebruikersmap, open_map, stop_mee_met_blen
 
 
 def texturemap():
-    """Afbeeldingen/Blenama4D/Textures: textures uit de lessen, en eigen foto's van de student."""
+    """Afbeeldingen/Axionomy/Textures: textures uit de lessen, en eigen foto's van de student."""
     return afbeeldingenmap() / "Textures"

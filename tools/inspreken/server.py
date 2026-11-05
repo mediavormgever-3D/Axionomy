@@ -49,7 +49,7 @@ _SCHRIJVEN = threading.Lock()   # meerdere verbindingen tegelijk, maar één opn
 
 def _argumenten():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    p = argparse.ArgumentParser(description="Inspreeksite van Blenama4D")
+    p = argparse.ArgumentParser(description="Inspreeksite van Axionomy")
     p.add_argument("--poort", type=int, default=8765)
     p.add_argument("--opnames", type=Path, default=HIER / "opnames", help="map voor de ruwe opnames")
     p.add_argument("--lessen", type=Path, default=lesloader.LESSENMAP)
@@ -307,7 +307,7 @@ class Handler(BaseHTTPRequestHandler):
             van, tot = int(vraag.get("van", ["1"])[0]), int(vraag.get("tot", ["999"])[0])
             taal = _taal(vraag)
             return self._antwoord(meeneembestand(van, tot, taal), "text/html; charset=utf-8", {
-                "Content-Disposition": f'attachment; filename="Blenama4D-inspreken-{taal}-H{van:02d}-H{tot:02d}.html"'})
+                "Content-Disposition": f'attachment; filename="Axionomy-inspreken-{taal}-H{van:02d}-H{tot:02d}.html"'})
         return self._antwoord({"ok": False}, status=404)
 
     def do_POST(self):

@@ -7,17 +7,20 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Versies
 ### Toegevoegd
 - Verder bouwen op een andere machine (D-75): `Zet-Op.bat` haalt Blender en het AI-pakket op, controleert ze met SHA-256 en test de motor. `CLAUDE.md` bevat de werkafspraken, `docs/10-verder-bouwen.md` wat waar staat.
 - Verdieping per onderwerp, als proef in H17, H26 en H41 (D-74): 11 korte stukken over meer gereedschap, workflows, best practices en inspiratie, in twee talen. Een vaste knop in de balk; de student kan altijd terug naar dezelfde plek, en het telt niet mee voor de voortgang. `docs/07-verdieping.md` beschrijft de opzet. Scenariotest `gui_verdieping.py`.
-- Creatieve opdracht aan het eind van elk hoofdstuk, in twee talen (D-70): zelf iets maken en om een tip vragen. Alleen formatief: het hoofdstuk is al af, de student kan altijd verder en er gaat niets naar de voortgang. Het werk wordt bewaard in Afbeeldingen\Blenama4D\Eigen werk.
+- Creatieve opdracht aan het eind van elk hoofdstuk, in twee talen (D-70): zelf iets maken en om een tip vragen. Alleen formatief: het hoofdstuk is al af, de student kan altijd verder en er gaat niets naar de voortgang. Het werk wordt bewaard in Afbeeldingen\Axionomy\Eigen werk.
 - Optioneel AI-pakket (D-71, D-73): een klein lokaal model kijkt mee en beantwoordt vaste ja/nee-vragen; de tips schreef een mens. Geen internet en geen admin nodig; zonder pakket krijgt de student vragen om zelf te kijken. `Meet-snelheid.bat` meet de snelheid op een laptop.
 - Creatieve opdrachten voor H57 tot en met H60. Alle tips nagelopen tegen wat de student in dat hoofdstuk al kent; onder meer H17 (een kubus heeft maar één vlak aan de onderkant), H18 (Alt-klik komt pas in H36), H21 (geen Overlays-menu), H34 en H35 (geen Shader Editor) en H56.
 - `tools/feedback`: testset, meetscripts en trainscripts (D-72). `docs/06-creatieve-opdracht.md` beschrijft de opzet. Scenariotest `gui_creatief.py`.
+
+### Gewijzigd
+- De naam is nu Axionomy, overal (D-76): app-template `Axionomy`, gebruikersmap `%APPDATA%\Axionomy`, beelden in `Afbeeldingen\Axionomy`, zip `Axionomy-<versie>.zip`, repo `mediavormgever-3D/Axionomy`. Voortgang uit 1.0.0 komt niet mee.
 
 ## [1.0.0] – 3-11-2026 – Alle 60 hoofdstukken
 
 ### Toegevoegd
 - Studentenhandleiding (NL en EN), docentenhandleiding, testprotocol voor studentlaptops en een tweetalige LEESMIJ in de zip (`docs/07`, `08`, `09`).
 - `tools/zip/maak_zip.py --schoon`: de zip uit de laatste commit, zodat onaf werk uit de werkmap niet meegaat. `tools/zip/publiceer_release.ps1`: de zip als bijlage bij een GitHub Release.
-- Volledige regressie vanuit de uitgepakte zip: 19 runs, **1033 controles, 0 fouten** [Zeker]. Zip: `Blenama4D-1.0.0.zip`, 414 MB, gebouwd uit commit ad87654, met H01–H60, zonder AI-pakket en zonder verdieping (D-74).
+- Volledige regressie vanuit de uitgepakte zip: 19 runs, **1033 controles, 0 fouten** [Zeker]. Zip 1.0.0 (gebouwd onder de vorige naam), 414 MB, gebouwd uit commit ad87654, met H01–H60, zonder AI-pakket en zonder verdieping (D-74).
 
 ### Nog niet
 Gesproken uitleg, een speelronde met studenten, snelheid op studentlaptops, een echte microfoon op de inspreeksite, macOS.
@@ -77,7 +80,7 @@ Gesproken uitleg, een speelronde met studenten, snelheid op studentlaptops, een 
 - Validator `valideer_vertaling`; headless tests voor vertaling, namen en interface (30 tests); scenariotest `gui_taal.py` met drie startpunten (46 + 8 + 9 controles).
 
 ### Gewijzigd
-- De naamvraag heeft als titel alleen Blenama4D en als knop OK, zodat die niet Nederlands blijven nadat je Engels kiest.
+- De naamvraag heeft als titel alleen Axionomy en als knop OK, zodat die niet Nederlands blijven nadat je Engels kiest.
 
 ### Gerepareerd
 - Foutmelding in de console als een aanwijsdoos naar een net weggegooid object wees (gevonden in de regressie, geen gevolg voor de student).
@@ -112,10 +115,10 @@ Gesproken uitleg, een speelronde met studenten, snelheid op studentlaptops, een 
 
 ### Toegevoegd
 - Bouwfase 3, blok A (leerfase 5, materialen): H29 *Wat is een materiaal* (Material-tab, New, Material Preview, Base Color), H30 *Glans en metaal* (Roughness, Metallic; goud), H31 *De Shader Editor* (nodes kiezen, verslepen, rondkijken, verbinden, Shift+A ▸ Emission; gloeiende bol), H32 *Image Texture* (Open, verbinden; houten kist en tegelvloer), H33 *Procedurele textures* (Noise Texture, Color Ramp; lava of marmer).
-- Motor: Material-tab met eigen panels en mechanisme `invoer` (D-51); Shader Editor als editor onder de viewport met gefilterd Add-menu (D-57); predicaten `materiaal`, `shader_invoer`, `kleuren_verschillend`, `node_bestaat`, `node_verbonden`, `node_geselecteerd`, `node_verplaatst`, `node_beeld_veranderd`, `kleurverloop_gekleurd`; beginscene met `materiaal`; hoofdstukveld `weergave` (D-56); textures per hoofdstuk naar Afbeeldingen\Blenama4D\Textures (D-54); demo-hulpen voor materialen en textures.
+- Motor: Material-tab met eigen panels en mechanisme `invoer` (D-51); Shader Editor als editor onder de viewport met gefilterd Add-menu (D-57); predicaten `materiaal`, `shader_invoer`, `kleuren_verschillend`, `node_bestaat`, `node_verbonden`, `node_geselecteerd`, `node_verplaatst`, `node_beeld_veranderd`, `kleurverloop_gekleurd`; beginscene met `materiaal`; hoofdstukveld `weergave` (D-56); textures per hoofdstuk naar Afbeeldingen\Axionomy\Textures (D-54); demo-hulpen voor materialen en textures.
 - `tools/textures/maak_textures.py`: zelf gemaakte textures `hout.png` en `tegels.png`.
 - Headless tests voor materialen en nodes en voor timer-items (24 tests); scenariotest H29–H33 (65 controles) met echte Shift+A, node-klikken, slepen en verbinden; testhulp voor de Shader Editor in `gui_hulp.py`. Volledige regressie H01–H33: 384/384.
-- Zip `dist/Blenama4D-0.4.0.zip` met H01–H33. Scenariotests H24–H28 (42/42) en H29–H33 (65/65) ook vanuit de uitgepakte zip.
+- Zip `dist/Axionomy-0.4.0.zip` met H01–H33. Scenariotests H24–H28 (42/42) en H29–H33 (65/65) ook vanuit de uitgepakte zip.
 - `docs/05-bouwfase-3.md` met testresultaten, bevindingen en een speel-checklist.
 
 ### Gewijzigd
@@ -142,8 +145,8 @@ Gesproken uitleg, een speelronde met studenten, snelheid op studentlaptops, een 
 - Motor: `alleen_in` voor hoofdstukgebonden UI (D-46); gefilterde menu's Add Modifier en rechtsklik in Object Mode, met eigenschappen per item (D-47); predicaten `normalen_buiten`, `modifier`, `modifier_eigenschap`, `glad`, `properties_tab`, `hol`; beginscene met `omgedraaid`; demo-hulp `schuif`.
 - Scenariotest H19–H23 (35 controles; Add Modifier en rechtsklik via de echte menu's).
 - Bouwfase 2, blok F (leerfase 4, Bouwfase 2 af): H24 *Viewport Shading*, H25 *De camera* (camera-view, Focal Length, kadreren), H26 *Licht* (Power, Sun, kleur), H27 *Eerste render* (F12, Image ▸ Save As), H28 *Eerste animatie* (Timeline, keyframes met I, spatie, Ctrl+F12 naar MP4). *Eerste animatie* is H28 in plaats van H27b (D-48).
-- Motor: header-element Viewport Shading; mechanisme `voorkeur` (camera- en perspectiefknoppen bij de gizmo); Timeline als editor onderin; beginscene-soorten camera en licht; render-instellingen per hoofdstuk met uitvoer naar Afbeeldingen\Blenama4D (D-49); handlers voor render en animatie-render; predicaten `in_camerabeeld`, `gerenderd`, `animatie_gerenderd`, `keyframes`, `bestand_bewaard`, `speelt`; het render-venster (tijdelijk scherm) wordt overgeslagen (D-50).
-- Zip `dist/Blenama4D-0.3.0.zip` met H01–H28. Volledige regressie vanuit de uitgepakte zip: alle zeven scenariotests groen, 318/318 controles.
+- Motor: header-element Viewport Shading; mechanisme `voorkeur` (camera- en perspectiefknoppen bij de gizmo); Timeline als editor onderin; beginscene-soorten camera en licht; render-instellingen per hoofdstuk met uitvoer naar Afbeeldingen\Axionomy (D-49); handlers voor render en animatie-render; predicaten `in_camerabeeld`, `gerenderd`, `animatie_gerenderd`, `keyframes`, `bestand_bewaard`, `speelt`; het render-venster (tijdelijk scherm) wordt overgeslagen (D-50).
+- Zip `dist/Axionomy-0.3.0.zip` met H01–H28. Volledige regressie vanuit de uitgepakte zip: alle zeven scenariotests groen, 318/318 controles.
 
 ## [0.2.0] – 30-10-2026 – Bouwfase 2: H03–H13
 
@@ -157,7 +160,7 @@ Gesproken uitleg, een speelronde met studenten, snelheid op studentlaptops, een 
 - Bouwfase 2, blok C: H11 *Exacte getallen* (Properties-editor: Location, Rotation, Scale), H12 *Ouders en kinderen* (Shift-klik, Ctrl+P, Alt+P; zonnestelsel), H13 *Groeperen* (Collections met M; fase-project sneeuwpop).
 - Motor: Properties-editor onder de Outliner met tab- en panelfilter (D-41); mechanisme `panel`; predicaten `object_eigenschap`, `actief`, `ouder_is`, `collectie`, `collectie_verborgen`; beginscene met `schaal`; `nieuwe_scene: leeg` (D-43).
 - Scenariotest H11–H13 (34 controles); gedeelde testhulp (Outliner-regels, typen, menu zoeken) in `gui_hulp.py`.
-- Zip `dist/Blenama4D-0.2.0.zip` met H01–H13; scenariotest H11–H13 vanuit de uitgepakte zip 34/34.
+- Zip `dist/Axionomy-0.2.0.zip` met H01–H13; scenariotest H11–H13 vanuit de uitgepakte zip 34/34.
 - Scenariotests melden apart als het testvenster bedekt was (dan werken schermafdrukken en gizmo-aanwijzen niet).
 
 ### Gewijzigd
@@ -169,7 +172,7 @@ Gesproken uitleg, een speelronde met studenten, snelheid op studentlaptops, een 
 ### Toegevoegd
 - Lesmotor `leerpad/`: lessen inlezen en valideren (eigen validator met de didactische regels), UI-register met de mechanismen toets, overlay, gizmo en leerpadknop, sneltoets-whitelist, onthulling, predicaten (kijken, objecten, gebeurtenissen, combinaties), stappenmotor met de regels uit D-29, vangnet (hint, herhaal, reset stap via momentopname, vorig hoofdstuk, beginbeeld, vrij spelen), voortgang (JSON, atomisch, back-up), voortgangskaart (PNG), demospeler, audio-afspelen per zin.
 - Leerpadbalk, ondertitelkaart en aanwijzen in 3D; naamvraag bij de eerste start.
-- `Start.bat` en app-template `Blenama4D` (zonder startup.blend, D-30).
+- `Start.bat` en app-template `Axionomy` (zonder startup.blend, D-30).
 - H01 *De ruimte* (12 stappen) en H02 *De kubus* (10 stappen), elk met demo, hints, eindopdracht en terugblik met herhaling en verdieping.
 - PyYAML 6.0.3 (MIT) meegeleverd in `leerpad/vendor/yaml`, zonder C-versnelling.
 - `tools/valideer_lessen.py`; headless tests (20) en een scenariotest voor H01 en H02 (84 controles) met `leerpad/tests/draai_gui.ps1`.
@@ -178,18 +181,18 @@ Gesproken uitleg, een speelronde met studenten, snelheid op studentlaptops, een 
 - Stem-pipeline `tools/stem/maak_audio.py` (Piper, Chatterbox, Parkiet; lexicon `tools/stem/lexicon.yaml`; cache op hash; duurcontrole per fragment). Zonder standaardstem: de keuze is aan Kevin. Getest in een proefmap; `lessen/` heeft nog geen audio.
 
 ### Gewijzigd
-- De zip bevat nu Blenama4D zelf (`dist/Blenama4D-0.1.0.zip`) in plaats van de PoC; `tools/zip/Start-Blenama4D.bat` vervalt, `Start.bat` staat bovenin.
+- De zip bevat nu Axionomy zelf (`dist/Axionomy-0.1.0.zip`) in plaats van de PoC; `tools/zip/Start-Axionomy.bat` vervalt, `Start.bat` staat bovenin.
 
 ## [0.0] – 30-10-2026 – Bouwfase 0
 
 ### Gewijzigd
-- Naam: **Blenama4D** (app-template, gebruikersmap, zip); het Python-pakket blijft `leerpad` (D-24).
+- Naam: **Axionomy** (app-template, gebruikersmap, zip); het Python-pakket blijft `leerpad` (D-24).
 - Muis met scrollwiel verplicht; invoerkeuze muis/touchpad vervalt (D-23). Knop-contextmenu geaccepteerd (D-26).
 
 ### Toegevoegd
-- Portable zip van de PoC: `tools/zip/maak_zip.py` maakt `dist/Blenama4D-PoC-0.3.zip` (413 MB, Blender 5.2.3 + PoC, zonder tests en caches) met `Start-Blenama4D.bat` en `LEESMIJ.txt`. Het startbestand waarschuwt als de zip niet is uitgepakt of te diep staat (Blender leest geen paden boven 260 tekens). `draai_poc_test.ps1 -Pakket <map>` test een uitgepakte zip: 56/56. `tools\zip\Maak-Zip.bat` maakt de zip met de Python van Blender zelf, zonder eigen Python-installatie.
+- Portable zip van de PoC: `tools/zip/maak_zip.py` maakt `dist/Axionomy-PoC-0.3.zip` (413 MB, Blender 5.2.3 + PoC, zonder tests en caches) met `Start-Axionomy.bat` en `LEESMIJ.txt`. Het startbestand waarschuwt als de zip niet is uitgepakt of te diep staat (Blender leest geen paden boven 260 tekens). `draai_poc_test.ps1 -Pakket <map>` test een uitgepakte zip: 56/56. `tools\zip\Maak-Zip.bat` maakt de zip met de Python van Blender zelf, zonder eigen Python-installatie.
 - Bouwfase 0, stap 0.4: lokale stemtest. Piper (5 CC0-stemmen), Chatterbox Multilingual (2 varianten) en Parkiet; luisterpagina `docs/stemtest/index.html` met blind luisteren en beoordelingsformulier; verslag `docs/02-stemtest.md`. XTTS-v2 bewust overgeslagen (licentie vraagt expliciet akkoord).
-- README.md en .gitattributes; remote `mediavormgever-3D/Blenama4D` op GitHub.
+- README.md en .gitattributes; remote `mediavormgever-3D/Axionomy` op GitHub.
 - Bouwfase 0, stap 0.3: proof of concept in `poc/` (`Start-PoC.bat`, app-template `LeerpadPoC`) en `docs/01-poc-onthulling.md`. Lege viewport, één stap ontgrendelen en weer vergrendelen; automatische GUI-test met gesimuleerde invoer (56/56), pixelvergelijking met een positieve controle, checklist voor Kevin.
 - `DECISIONS.md`: D-26 (knop-contextmenu als restrisico), D-27 (F3 dicht); aanvullingen op D-04 (`TEMP`/`TMP` omleiden) en D-06 (bron-keymaps aanpassen).
 - Blender 5.2.3 staat nu in `app/blender/` (niet in git).

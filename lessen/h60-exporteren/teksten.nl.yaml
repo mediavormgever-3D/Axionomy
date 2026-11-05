@@ -9,7 +9,7 @@ gltf:
   waarom:
     - "Bovenaan in de leerpadbalk staat nu de knop Export. glTF is de moderne keuze voor het web en voor apps: materialen en kleuren gaan mee."
   hoe:
-    - "Klik op Export en kies glTF. Het bestand staat al goed, in Pictures, Blenama4D. Klik rechtsonder op Export glTF 2.0."
+    - "Klik op Export en kies glTF. Het bestand staat al goed, in Pictures, Axionomy. Klik rechtsonder op Export glTF 2.0."
 gltf_hint:
   - "De knop Export staat rechts in de balk bovenaan, naast de taal. Er opent een venster. De knop om te bewaren staat daarin rechtsonder."
 
@@ -27,14 +27,14 @@ obj:
   hoe:
     - "Klik op Export en kies Wavefront. Klik in het venster rechtsonder op Export Wavefront OBJ."
 obj_hint:
-  - "Hetzelfde als de vorige twee. Kijk daarna in je map Pictures, Blenama4D: daar staan nu drie modellen."
+  - "Hetzelfde als de vorige twee. Kijk daarna in je map Pictures, Axionomy: daar staan nu drie modellen."
 
 eindopdracht:
   waarom:
     - "Eindwerk! Dit is de laatste opdracht, en je mag alles gebruiken wat je hebt geleerd."
   hoe:
     - "Maak er een eigen scene van. Voeg minstens twee voorwerpen toe, geef ze materialen, zet de camera en het licht goed."
-    - "Maak een render met F12 en bewaar die in Pictures, Blenama4D. Exporteer je model daarna met de knop Export."
+    - "Maak een render met F12 en bewaar die in Pictures, Axionomy. Exporteer je model daarna met de knop Export."
 eindopdracht_hint:
   - "Shift+A voor nieuwe vormen. Kijk door de camera met het knopje onder de gizmo. F12 en Image, Save As voor de render. Daarna Export en een bestandsvorm naar keuze."
 

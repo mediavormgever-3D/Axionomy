@@ -9,7 +9,7 @@ Zekerheidslabels: **[Zeker]** = gemeten of getest. **[Waarschijnlijk]** = afgele
 ## 1. Voorbereiding
 
 - Een laptop die lijkt op die van een student, liefst de zwakste die je verwacht.
-- Een **Windows-account zonder adminrechten**, dat nog nooit Blenama4D heeft gestart.
+- Een **Windows-account zonder adminrechten**, dat nog nooit Axionomy heeft gestart.
 - Een muis met scrollwiel.
 - **Download de zip via de browser**, zoals een student dat doet. Alleen dan geeft Windows de waarschuwing die een student ook krijgt. Een zip van een USB-stick test dat niet.
 
@@ -29,8 +29,8 @@ Noteer: laptopmodel, processor, videokaart, geheugen, schermresolutie, Windows-v
 
 | # | Controle | Verwacht | OK? |
 |---|---|---|---|
-| 6 | `%APPDATA%\Blenama4D` | Bestaat, met `voortgang.json` | |
-| 7 | `%APPDATA%\Blender Foundation` | Niet aangemaakt of veranderd door Blenama4D | |
+| 6 | `%APPDATA%\Axionomy` | Bestaat, met `voortgang.json` | |
+| 7 | `%APPDATA%\Blender Foundation` | Niet aangemaakt of veranderd door Axionomy | |
 | 8 | Een eigen Blender (als die er is) | Start nog met eigen instellingen en add-ons | |
 | 9 | De uitgepakte map | Na afloop niets bijgeschreven buiten `__pycache__` | |
 
@@ -44,7 +44,7 @@ Speel elk hoofdstuk hieronder helemaal uit, ook de eindopdracht. Spring met de k
 | 11 | H10 | Dubbelklikken op een naam in de Outliner en typen | |
 | 12 | H17 | Extruderen met echte muisbewegingen | |
 | 13 | H27 | **Image, Save As: de map vinden en bewaren met een echte dubbelklik** | |
-| 14 | H28 | Video met Ctrl+F12 staat in Afbeeldingen\Blenama4D en speelt af | |
+| 14 | H28 | Video met Ctrl+F12 staat in Afbeeldingen\Axionomy en speelt af | |
 | 15 | H31 | Nodes verbinden door te slepen; loslaten in lege ruimte opent een zoeklijst (bekend, D-52) | |
 | 16 | H32 | **Open in een Image Texture begint in de map Textures** | |
 | 17 | H36 | Alt-klik op een ring, U, Mark Seam, Unwrap | |
@@ -74,7 +74,7 @@ Speel elk hoofdstuk hieronder helemaal uit, ook de eindopdracht. Spring met de k
 | 36 | Vrij spelen en terug | Komt terug bij dezelfde stap | |
 | 37 | Creatieve opdracht: Geef me een tip | Tip verschijnt, ook zonder AI-pakket | |
 | 38 | Nieuwe versie uitpakken naast de oude | Voortgang blijft | |
-| 39 | Map weggooien, Blenama4D opnieuw uitpakken | Werkt; voortgang blijft | |
+| 39 | Map weggooien, Axionomy opnieuw uitpakken | Werkt; voortgang blijft | |
 
 ## 6. Hoe zwaar is het?
 
@@ -96,7 +96,7 @@ Duurt rook of water langer dan een paar minuten, of loopt de laptop vast? Noteer
 ## 7. Uitkomst
 
 - Elk punt dat niet OK is: hoofdstuk, stap, wat er gebeurde, en liefst een schermafdruk.
-- Vastgelopen zonder dat Reset stap hielp? Bewaar `%APPDATA%\Blenama4D`, ook de map `tmp`.
+- Vastgelopen zonder dat Reset stap hielp? Bewaar `%APPDATA%\Axionomy`, ook de map `tmp`.
 - Getest door, op, met welke versie.
 
 ## 8. De automatische tests
@@ -114,7 +114,7 @@ app/blender/blender.exe -b --factory-startup --python-exit-code 1 --python tools
 De volledige regressie vanuit een zip, in PowerShell. Er opent steeds een Blender-venster; echte muis en toetsenbord worden genegeerd. Reken op een half uur tot een uur:
 
 ```powershell
-.\leerpad\tests\regressie.ps1 -Zip dist\Blenama4D-1.0.0.zip
+.\leerpad\tests\regressie.ps1 -Zip dist\Axionomy-1.0.0.zip
 ```
 
 De uitkomsten per test staan in `testresultaten\<test>\`, met `rapport.json` en schermafdrukken.

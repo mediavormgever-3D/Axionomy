@@ -24,17 +24,17 @@ opslaan:
   waarom:
     - "The render is still only in Blender. To hand it in, you save it as a file."
   hoe:
-    - "In the render window, choose the Image menu and then Save As. Click Pictures on the left, open the Blenama4D folder and click Save As Image."
+    - "In the render window, choose the Image menu and then Save As. Click Pictures on the left, open the Axionomy folder and click Save As Image."
 opslaan_hint:
-  - "The Image menu is at the top left of the render window. The save window has shortcuts on the left: choose Pictures, and double-click the Blenama4D folder."
+  - "The Image menu is at the top left of the render window. The save window has shortcuts on the left: choose Pictures, and double-click the Axionomy folder."
 
 eindopdracht:
   waarom:
     - "Final task! Make your own render."
   hoe:
-    - "Change the scene: add something with Shift+A, move the lamp or give the light a color. Render with F12 and save the image in Pictures, Blenama4D again."
+    - "Change the scene: add something with Shift+A, move the lamp or give the light a color. Render with F12 and save the image in Pictures, Axionomy again."
 eindopdracht_hint:
-  - "First close the render window. Change something, press F12 and choose Image, Save As. Save in Pictures, Blenama4D."
+  - "First close the render window. Change something, press F12 and choose Image, Save As. Save in Pictures, Axionomy."
 
 terugblik:
   waarom:

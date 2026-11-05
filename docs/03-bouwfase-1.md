@@ -6,16 +6,16 @@ Zekerheidslabels: **[Zeker]** = gemeten of getest. **[Waarschijnlijk]** = afgele
 
 ## 1. Wat er nu is
 
-Dubbelklik `Start.bat` (of pak `dist\Blenama4D-0.1.0.zip` uit en start daar `Start.bat`). Blenama4D start de officiële Blender 5.2.3 met:
+Dubbelklik `Start.bat` (of pak `dist\Axionomy-0.1.0.zip` uit en start daar `Start.bat`). Axionomy start de officiële Blender 5.2.3 met:
 
 - **De lesmotor** (`leerpad/`): leest de lessen uit `lessen/`, zet per stap precies één stuk interface open, controleert of de student het echt gedaan heeft en bewaart de voortgang.
 - **H01 De ruimte** (12 stappen) en **H02 De kubus** (10 stappen), met demo, hints, eindopdracht en terugblik met herhaling en verdieping (links naar de Blender Manual 5.2, gecontroleerd).
 - **Leerpadbalk** bovenin: hoofdstuk, stap, *Verder* (alleen bij uitlegstappen), *Beginbeeld*, *Hint*, *Herhaal uitleg*, *Reset stap*, *Vorig hoofdstuk*, *Bekijk demo*, *Vrij spelen* (bij de terugblik) en *Voortgangskaart*.
 - **Ondertitelkaart** onderin: de zinnen van de stap één voor één; de huidige zin wit, eerdere grijs; hints in blauw.
 - **Aanwijzen in 3D**: pulserende stippen (oorsprong, "spot de stippen") en een doorzichtig blauw spookvak (H02).
-- **Voortgangskaart** (PNG) na elk hoofdstuk en via de knop: naam, hoofdstuk, datum, een beeld van de eindopdracht, leerdoel, tijd, stappen, hints, resets en een strook met alle hoofdstukken. Komt in `Afbeeldingen\Blenama4D`; de map gaat open.
-- **Eerste start**: Blenama4D vraagt de naam en meldt dat een muis met scrollwiel nodig is.
-- **Zip**: `tools\zip\Maak-Zip.bat` maakt `dist\Blenama4D-<versie>.zip` met de Python van Blender zelf.
+- **Voortgangskaart** (PNG) na elk hoofdstuk en via de knop: naam, hoofdstuk, datum, een beeld van de eindopdracht, leerdoel, tijd, stappen, hints, resets en een strook met alle hoofdstukken. Komt in `Afbeeldingen\Axionomy`; de map gaat open.
+- **Eerste start**: Axionomy vraagt de naam en meldt dat een muis met scrollwiel nodig is.
+- **Zip**: `tools\zip\Maak-Zip.bat` maakt `dist\Axionomy-<versie>.zip` met de Python van Blender zelf.
 
 Nog **niet**: gesproken uitleg. De stemkeuze is aan jou (D-28). De pipeline staat klaar: na je keuze maakt één commando alle audio, bijvoorbeeld `tools\stem\.venv-piper\Scripts\python.exe tools\stem\maak_audio.py --engine piper --stem nl_NL-alex-medium` (H01: 40 zinnen in 16 s, getest in een proefmap). Blender leest die bestanden en de ondertitels volgen de lengte van de audio [Zeker]. Ook nog niet: detectie van echte stilstand voor hints (nu: tijd sinds het begin van de stap).
 
@@ -86,7 +86,7 @@ Speel H01 en H02 met een gewone muis. Let vooral op wat de test niet kan beoorde
 11. Probeer *Reset stap*, *Hint*, *Herhaal uitleg*, *Vrij spelen* en *Vorig hoofdstuk*.
 12. Rechtsklik op een knop in de balk: het kleine Blender-menu (D-26) verschijnt; verder mag er niets open kunnen.
 
-Opnieuw beginnen: sluit Blenama4D en verwijder `%APPDATA%\Blenama4D\voortgang.json`.
+Opnieuw beginnen: sluit Axionomy en verwijder `%APPDATA%\Axionomy\voortgang.json`.
 
 ## 6. Niet geverifieerd
 

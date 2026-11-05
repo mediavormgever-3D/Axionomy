@@ -19,7 +19,7 @@ openen:
   hoe:
     - "Klik in de node op Open. De map Textures gaat open. Dubbelklik op hout.png."
 openen_hint:
-  - "Open staat in de Image Texture-node, met een mapje ervoor. Staat de map Textures niet open? Klik links op Pictures en open Blenama4D en dan Textures."
+  - "Open staat in de Image Texture-node, met een mapje ervoor. Staat de map Textures niet open? Klik links op Pictures en open Axionomy en dan Textures."
 
 verbinden:
   waarom:
@@ -40,7 +40,7 @@ eindopdracht_hint:
 terugblik:
   waarom:
     - "Goed gedaan! De kist is van hout en de vloer heeft tegels."
-    - "Een Image Texture legt een afbeelding op je object. Dat werkt ook met je eigen foto's: zet ze in Pictures, Blenama4D, Textures."
+    - "Een Image Texture legt een afbeelding op je object. Dat werkt ook met je eigen foto's: zet ze in Pictures, Axionomy, Textures."
   hoe:
     - "Klik op Verder."
 

@@ -56,9 +56,9 @@ eindopdracht:
   waarom:
     - "Final task! Find the limit of what still looks good."
   hoe:
-    - "Set Max Samples to 16 or 32. Render with F12 and look at the noise. Save the image with Image, Save As in Pictures, Blenama4D."
+    - "Set Max Samples to 16 or 32. Render with F12 and look at the noise. Save the image with Image, Save As in Pictures, Axionomy."
 eindopdracht_hint:
-  - "Double-click Max Samples and type 16. F12. In the render window choose Image, Save As. The folder Pictures, Blenama4D is the same as in H27."
+  - "Double-click Max Samples and type 16. F12. In the render window choose Image, Save As. The folder Pictures, Axionomy is the same as in H27."
 
 terugblik:
   waarom:

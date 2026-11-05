@@ -1,4 +1,4 @@
-"""Maakt dist/Blenama4D-<versie>.zip: portable Blender 5.2.3 plus de lesmotor en de lessen.
+"""Maakt dist/Axionomy-<versie>.zip: portable Blender 5.2.3 plus de lesmotor en de lessen.
 
 Zonder tests en Python-caches. Gebruik vanuit de projectmap (of dubbelklik Maak-Zip.bat):
     python tools/zip/maak_zip.py
@@ -16,7 +16,7 @@ from pathlib import Path
 HIER = Path(__file__).resolve().parent
 ROOT = HIER.parents[1]
 VERSIE = re.search(r'VERSIE = "([^"]+)"', (ROOT / "leerpad" / "__init__.py").read_text(encoding="utf-8")).group(1)
-NAAM = f"Blenama4D-{VERSIE}"
+NAAM = f"Axionomy-{VERSIE}"
 DOEL = ROOT / "dist" / f"{NAAM}.zip"
 
 # (bron, pad in de zip, onder de map NAAM)
@@ -53,7 +53,7 @@ def inhoud(pad, doel):
 
 def uit_laatste_commit():
     """Lesmotor en lessen uit de laatste commit: zo gaat onaf werk uit de werkmap niet mee."""
-    tijdelijk = Path(tempfile.mkdtemp(prefix="blenama4d-zip-"))
+    tijdelijk = Path(tempfile.mkdtemp(prefix="axionomy-zip-"))
     paden = ["Start.bat", "tools/zip/LEESMIJ.txt", "app_template_scripts", "leerpad", "lessen"]
     archief = tijdelijk / "head.zip"
     subprocess.run(["git", "archive", "--format=zip", "-o", str(archief), "HEAD", "--", *paden], cwd=ROOT, check=True)
@@ -68,7 +68,7 @@ def main():
     if "--schoon" in sys.argv:
         opruimen, bron = uit_laatste_commit()
         versie = re.search(r'VERSIE = "([^"]+)"', (bron / "leerpad" / "__init__.py").read_text(encoding="utf-8")).group(1)
-        NAAM = f"Blenama4D-{versie}"
+        NAAM = f"Axionomy-{versie}"
         DOEL = ROOT / "dist" / f"{NAAM}.zip"
         ONDERDELEN = [(bron / "Start.bat", "Start.bat"), (bron / "tools" / "zip" / "LEESMIJ.txt", "LEESMIJ.txt"),
                       (bron / "app_template_scripts", "app_template_scripts"), (bron / "leerpad", "leerpad"),

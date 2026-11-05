@@ -41,7 +41,7 @@ video:
   waarom:
     - "Een animatie lever je in als video. Renderen gaat net als bij een afbeelding, maar nu voor elk frame."
   hoe:
-    - "Druk op Ctrl en F12. Blender rendert alle frames en bewaart de video vanzelf in Pictures, Blenama4D. Dat kan een minuutje duren."
+    - "Druk op Ctrl en F12. Blender rendert alle frames en bewaart de video vanzelf in Pictures, Axionomy. Dat kan een minuutje duren."
 video_hint:
   - "Ctrl ingedrukt houden en dan F12. Wacht tot de balk in het render-venster vol is, en sluit dan dat venster."
 
@@ -55,7 +55,7 @@ eindopdracht_hint:
 
 terugblik:
   waarom:
-    - "Goed gedaan! Je animatie staat als video in Pictures, Blenama4D: klaar om in te leveren."
+    - "Goed gedaan! Je animatie staat als video in Pictures, Axionomy: klaar om in te leveren."
     - "Een animatie bestaat uit frames; met I zet je een keyframe, met spatie speel je af en met Ctrl+F12 render je een video. Hiermee is het fundament compleet."
   hoe:
     - "Klik op Verder."

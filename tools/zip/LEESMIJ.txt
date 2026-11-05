@@ -1,20 +1,20 @@
-Blenama4D
+Axionomy
 =========
 Nederlands hieronder. English further down.
 
 WAT IS DIT?
-Blenama4D leert je Blender, stap voor stap, in 60 hoofdstukken. Je werkt in de
+Axionomy leert je Blender, stap voor stap, in 60 hoofdstukken. Je werkt in de
 echte Blender 5.2.3, maar je ziet alleen wat je al hebt geleerd. Bij elke stap
 komt er een ding bij. De uitleg staat onderin beeld, in het Nederlands of
 het Engels; Blender zelf blijft Engels.
 
 STARTEN
 1. Pak de hele zip uit (rechtsklik op de zip - Alles uitpakken).
-   Kies een kort pad, bijvoorbeeld C:\Blenama4D of je Bureaublad.
+   Kies een kort pad, bijvoorbeeld C:\Axionomy of je Bureaublad.
 2. Dubbelklik op Start.bat.
    Waarschuwt Windows? Klik op Meer informatie en dan op Toch uitvoeren.
    Start.bat is niet digitaal ondertekend; dat hoeft alleen de eerste keer.
-3. De eerste keer vraagt Blenama4D je naam en je taal.
+3. De eerste keer vraagt Axionomy je naam en je taal.
 
 VERDIEPING
 Wil je dieper op een onderwerp ingaan? Bovenin staat de knop Verdieping, met bijvoorbeeld
@@ -37,17 +37,17 @@ Voortgangskaart een afbeelding van je voortgang om in te leveren
 Foutje gemaakt? Ctrl+Z maakt het ongedaan.
 
 INLEVEREN
-Na elk hoofdstuk maakt Blenama4D een voortgangskaart (een afbeelding) in de
-map Afbeeldingen\Blenama4D. Die map gaat vanzelf open. Sleep de afbeelding
+Na elk hoofdstuk maakt Axionomy een voortgangskaart (een afbeelding) in de
+map Afbeeldingen\Axionomy. Die map gaat vanzelf open. Sleep de afbeelding
 in je Canvas-opdracht. Na een hoofdstuk krijg je ook een creatieve opdracht;
 die telt niet mee en je mag hem overslaan.
 
 WAAR KOMT WAT?
 - Het programma staat helemaal in deze map. Je werk en je voortgang komen er niet in.
-- Je voortgang en de instellingen staan in %APPDATA%\Blenama4D. Daardoor
+- Je voortgang en de instellingen staan in %APPDATA%\Axionomy. Daardoor
   ben je je voortgang niet kwijt als je een nieuwe versie uitpakt. Een eigen
   Blender-installatie wordt niet aangeraakt.
-- Verwijderen: gooi deze map weg, en %APPDATA%\Blenama4D als je ook je
+- Verwijderen: gooi deze map weg, en %APPDATA%\Axionomy als je ook je
   voortgang kwijt wilt.
 
 BEKEND
@@ -58,18 +58,18 @@ BEKEND
 
 
 WHAT IS THIS?
-Blenama4D teaches you Blender, step by step, in 60 chapters. You work in the
+Axionomy teaches you Blender, step by step, in 60 chapters. You work in the
 real Blender 5.2.3, but you only see what you have already learned. Each step
 adds one thing. The explanation is at the bottom of the screen, in Dutch or
 English; Blender itself stays in English.
 
 STARTING
 1. Extract the whole zip (right-click the zip - Extract All).
-   Choose a short path, for example C:\Blenama4D or your Desktop.
+   Choose a short path, for example C:\Axionomy or your Desktop.
 2. Double-click Start.bat.
    Does Windows warn you? Click More info and then Run anyway.
    Start.bat isn't digitally signed; you only have to do this the first time.
-3. The first time, Blenama4D asks for your name and your language.
+3. The first time, Axionomy asks for your name and your language.
 
 WHAT YOU NEED
 - Windows 10 or 11, 64-bit. No admin rights needed, nothing gets installed.
@@ -87,16 +87,16 @@ Progress Card   an image of your progress to hand in
 Made a mistake? Ctrl+Z undoes it.
 
 HANDING IN
-After each chapter, Blenama4D makes a progress card (an image) in the folder
-Pictures\Blenama4D. That folder opens by itself. Drag the image into your
+After each chapter, Axionomy makes a progress card (an image) in the folder
+Pictures\Axionomy. That folder opens by itself. Drag the image into your
 Canvas assignment. After a chapter you also get a creative task; it doesn't
 count and you may skip it.
 
 WHERE IS EVERYTHING?
 - The program is entirely in this folder. Your work and progress don't go in it.
-- Your progress and settings are in %APPDATA%\Blenama4D, so you keep your
+- Your progress and settings are in %APPDATA%\Axionomy, so you keep your
   progress when you extract a new version. Your own Blender isn't touched.
-- To remove: delete this folder, and %APPDATA%\Blenama4D if you also want to
+- To remove: delete this folder, and %APPDATA%\Axionomy if you also want to
   lose your progress.
 
 GOOD TO KNOW
@@ -110,5 +110,5 @@ Blender is free software under the GNU GPL, (c) Blender Foundation. The licenses
 are in app\blender\license. The source is at https://www.blender.org/download/source/
 The lesson engine (leerpad) is GPL-3.0-or-later. Included: PyYAML (MIT, see
 leerpad\vendor\yaml\LICENSE).
-Blenama4D is not a product of the Blender Foundation.
-Blenama4D is geen product van de Blender Foundation.
+Axionomy is not a product of the Blender Foundation.
+Axionomy is geen product van de Blender Foundation.

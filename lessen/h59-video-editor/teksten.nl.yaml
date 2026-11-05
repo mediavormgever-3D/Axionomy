@@ -19,7 +19,7 @@ clip:
   hoe:
     - "Wijs in de Video Editor, druk op Shift+A en kies Movie. Dubbelklik op clip-1.mp4. De clip hangt nu aan je muis: klik om hem neer te zetten."
 clip_hint:
-  - "De muis moet in de Video Editor staan. Is de map Textures niet open? Klik links op Pictures, en open Blenama4D en dan Textures. Na het dubbelklikken beweegt de clip met je muis mee, tot je klikt."
+  - "De muis moet in de Video Editor staan. Is de map Textures niet open? Klik links op Pictures, en open Axionomy en dan Textures. Na het dubbelklikken beweegt de clip met je muis mee, tot je klikt."
 
 tweede:
   waarom:
@@ -57,7 +57,7 @@ eindopdracht:
   waarom:
     - "Eindopdracht! Maak er een echte video van."
   hoe:
-    - "Schuif de twee overgebleven clips achter elkaar, zo dicht mogelijk bij het begin. Druk op Ctrl+F12: Blender bewaart de video in Pictures, Blenama4D."
+    - "Schuif de twee overgebleven clips achter elkaar, zo dicht mogelijk bij het begin. Druk op Ctrl+F12: Blender bewaart de video in Pictures, Axionomy."
 eindopdracht_hint:
   - "Sleep de clips met de muis. Ctrl ingedrukt houden en dan F12. Wacht tot de balk in het render-venster vol is, en sluit dan dat venster."
 
@@ -80,6 +80,6 @@ creatief_stukken:
 creatief_rij:
   - "Er staan nog stukken over elkaar heen. Sleep ze, of gebruik G, zodat elk stuk begint waar het vorige ophoudt."
 creatief_bewaard:
-  - "Je video is nog niet bewaard. Druk op Ctrl+F12: Blender bewaart hem in Pictures, Blenama4D."
+  - "Je video is nog niet bewaard. Druk op Ctrl+F12: Blender bewaart hem in Pictures, Axionomy."
 creatief_af:
   - "Dat is montage: dezelfde beelden, een ander verhaal. Maak een stuk eens veel korter en kijk wat dat doet met het ritme."

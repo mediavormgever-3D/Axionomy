@@ -1,5 +1,5 @@
 # Volledige regressie vanuit een uitgepakte zip: alle scenariotests, op volgorde, een voor een.
-#   .\leerpad\tests\regressie.ps1 -Zip dist\Blenama4D-0.5.0.zip
+#   .\leerpad\tests\regressie.ps1 -Zip dist\Axionomy-0.5.0.zip
 param(
     [Parameter(Mandatory = $true)][string]$Zip,
     [int]$TimeoutSeconden = 500

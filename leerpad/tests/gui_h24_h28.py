@@ -150,7 +150,7 @@ def h27():
     h.check("F12 rendert (nieuw venster) ▸ Opslaan", ok, f"{len(bpy.context.window_manager.windows)} vensters")
     pad = bewaar_render("mijn-render.png")
     ok = yield from h.wacht_op_stap("eindopdracht", "h27-eerste-render")
-    h.check("Render bewaard in Afbeeldingen\\Blenama4D (save_render, als Save As) ▸ Eindopdracht", ok and pad.exists())
+    h.check("Render bewaard in Afbeeldingen\\Axionomy (save_render, als Save As) ▸ Eindopdracht", ok and pad.exists())
     yield 1.5
     obj("Light").data.color = (0.4, 0.6, 1.0)
     h.muis(*h.midden())
@@ -201,7 +201,7 @@ def h28():
     h.druk('F12', ctrl=True)
     ok = yield from h.wacht_op_stap("eindopdracht", "h28-eerste-animatie", 300)
     video = sorted((h.UITVOER / "afbeeldingen").glob("*.mp4"))
-    h.check("Ctrl+F12 rendert een video in Afbeeldingen\\Blenama4D ▸ Eindopdracht", ok and bool(video), [v.name for v in video])
+    h.check("Ctrl+F12 rendert een video in Afbeeldingen\\Axionomy ▸ Eindopdracht", ok and bool(video), [v.name for v in video])
     yield from naar_frame(24)
     yield from h.klik_object("Ball")
     yield from h.g_typ('G', 'Z', "3")

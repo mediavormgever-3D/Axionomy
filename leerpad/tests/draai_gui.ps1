@@ -1,4 +1,4 @@
-# Draait een GUI-test van Blenama4D met een geisoleerde gebruikersmap in testresultaten\<naam>.
+# Draait een GUI-test van Axionomy met een geisoleerde gebruikersmap in testresultaten\<naam>.
 # Er verschijnt een Blender-venster; echte muis en toetsenbord worden genegeerd (--enable-event-simulate).
 #   .\leerpad\tests\draai_gui.ps1 -Script gui_h01_h02.py
 #   .\leerpad\tests\draai_gui.ps1 -Script gui_h01_h02.py -Pakket <uitgepakte zip>
@@ -35,7 +35,7 @@ $env:LEERPAD_GEEN_VERKENNER = '1'
 if ($naam -notlike 'gui_creatief*') { $env:LEERPAD_GEEN_CREATIEF = '1' } else { Remove-Item Env:LEERPAD_GEEN_CREATIEF -ErrorAction SilentlyContinue }
 
 $blender = Join-Path $bron 'app\blender\blender.exe'
-$argumenten = @('--app-template', 'Blenama4D', '--enable-event-simulate',
+$argumenten = @('--app-template', 'Axionomy', '--enable-event-simulate',
                 '--python', ('"' + (Join-Path $tests $Script) + '"'))
 
 $proces = Start-Process -FilePath $blender -ArgumentList $argumenten -PassThru `

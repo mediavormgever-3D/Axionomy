@@ -121,7 +121,7 @@ def schema_en_predicaten_zijn_gelijk():
 # --- voortgang -----------------------------------------------------------------------------
 
 def _gebruikersmap():
-    map_ = Path(tempfile.mkdtemp(prefix="blenama4d-test-"))
+    map_ = Path(tempfile.mkdtemp(prefix="axionomy-test-"))
     (map_ / "blender").mkdir()
     os.environ["BLENDER_USER_RESOURCES"] = str(map_ / "blender")
     return map_

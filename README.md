@@ -30,7 +30,7 @@ Haal de repo op en dubbelklik op `Zet-Op.bat`. Dat haalt Blender en het AI-pakke
 1. Draai `Zet-Op.bat`, of zet de officiële portable [Blender 5.2.3](https://download.blender.org/release/Blender5.2/) (Windows x64, zip) uitgepakt in `app/blender/`, zodat `app/blender/blender.exe` bestaat.
 2. Dubbelklik op `Start.bat`.
 
-Er is geen installatie en er zijn geen adminrechten nodig; alleen `%APPDATA%\Blenama4D\` wordt beschreven. Voortgangskaarten komen in `Afbeeldingen\Blenama4D`.
+Er is geen installatie en er zijn geen adminrechten nodig; alleen `%APPDATA%\Axionomy\` wordt beschreven. Voortgangskaarten komen in `Afbeeldingen\Axionomy`.
 
 Een portable zip voor studenten maak je met een dubbelklik op `tools\zip\Maak-Zip.bat` (gebruikt de Python in Blender). De zip komt in `dist\` (± 410 MB).
 

@@ -5,7 +5,7 @@
 
 Zet-Op.bat zet het model al in ai/model en geeft de zip van llama.cpp mee. Anders is de bron
 testresultaten/feedback (llama-cpu en imajev-2b, met SHA-256 gecontroleerd bij het downloaden).
-De zip pak je uit in de map van Blenama4D, naast Start.bat. Zonder deze map werkt alles gewoon door.
+De zip pak je uit in de map van Axionomy, naast Start.bat. Zonder deze map werkt alles gewoon door.
 """
 
 import argparse
@@ -25,15 +25,15 @@ VERSIE = re.search(r'VERSIE = "([^"]+)"', (ROOT / "leerpad" / "__init__.py").rea
 INSTELLINGEN = {"server": "llama/llama-server.exe", "model": "model/imajev-2b-Q4_K_M.gguf", "mmproj": "model/imajev-2b-mmproj-f16.gguf",
                 "temperatuur": 1.646, "beeld": [480, 360], "threads": 0, "versneller": ""}
 
-LEESMIJ = """Blenama4D: AI-pakket (optioneel)
+LEESMIJ = """Axionomy: AI-pakket (optioneel)
 ================================
 
 Hiermee kijkt een klein model mee bij de creatieve opdrachten aan het eind van een hoofdstuk.
-Zonder dit pakket werkt Blenama4D gewoon: dan krijgt de student alleen de controles op de scene,
+Zonder dit pakket werkt Axionomy gewoon: dan krijgt de student alleen de controles op de scene,
 en vragen om zelf te kijken.
 
 INSTALLEREN
-Pak deze zip uit in de map van Blenama4D, zodat de map "ai" naast Start.bat staat.
+Pak deze zip uit in de map van Axionomy, zodat de map "ai" naast Start.bat staat.
 Er wordt niets geinstalleerd en er zijn geen adminrechten nodig.
 
 WAT HET DOET
@@ -44,10 +44,10 @@ WAT HET DOET
 
 NODIG
 - Ongeveer 2 GB schijfruimte en 3 GB vrij werkgeheugen. Is er te weinig vrij, dan vraagt
-  Blenama4D de student om zelf te kijken.
+  Axionomy de student om zelf te kijken.
 
 EEN WERKPLEK VAN SCHOOL GEBRUIKEN
-Maak op de laptop van de student %APPDATA%\\Blenama4D\\ai.json met:
+Maak op de laptop van de student %APPDATA%\\Axionomy\\ai.json met:
   {"op_afstand": "http://adres-van-de-werkplek:8791", "sleutel": "afgesproken-sleutel"}
 De render gaat dan over het schoolnetwerk naar de werkplek. Start daar llama-server met
 --host, --port en --api-key. Overleg dit eerst met de privacyfunctionaris.
@@ -110,7 +110,7 @@ def maak_map(llama_zip=None):
 
 
 def maak_zip():
-    doel = ROOT / "dist" / f"Blenama4D-AI-pakket-{VERSIE}.zip"
+    doel = ROOT / "dist" / f"Axionomy-AI-pakket-{VERSIE}.zip"
     doel.parent.mkdir(exist_ok=True)
     with zipfile.ZipFile(doel.with_suffix(".zip.tmp"), "w", zipfile.ZIP_STORED) as zf:  # het model is nauwelijks te comprimeren
         for pad in sorted(DOEL.rglob("*")):

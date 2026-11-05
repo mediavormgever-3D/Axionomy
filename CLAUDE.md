@@ -1,4 +1,4 @@
-# Blenama4D: werkafspraken
+# Axionomy: werkafspraken
 
 Portable leerpakket waarmee eerstejaars mediavormgeving (mbo) de echte Blender 5.2.3 LTS leren, in een interface die per stap groeit. Lessen zijn data (`lessen/<id>/les.yaml`, `teksten.nl.yaml`, `teksten.en.yaml`), de motor staat in `leerpad/`. Opdrachtgever en beslisser is Kevin, hoofd van de vakgroep 3D.
 
@@ -21,12 +21,12 @@ Nieuwe machine: draai `Zet-Op.bat`, zie [docs/10-verder-bouwen.md](docs/10-verde
 
 - Geen live internet of AI nodig in het eindproduct. Het AI-pakket is optioneel en lokaal; elk hoofdstuk werkt zonder.
 - De AI-feedback is alleen formatief: geen cijfer, geen invloed op de voortgang, niets op de voortgangskaart, geen profiel. Docenten beoordelen elders. Een model schrijft niets aan de student; tips zijn teksten van een mens.
-- Geen adminrechten, geen registry, niets buiten de pakketmap en de gebruikersmap (`%APPDATA%\Blenama4D`, plus `Afbeeldingen\Blenama4D`).
+- Geen adminrechten, geen registry, niets buiten de pakketmap en de gebruikersmap (`%APPDATA%\Axionomy`, plus `Afbeeldingen\Axionomy`).
 - Verdieping is een proef in H17, H26 en H41 (D-74): niet uitrollen voordat Kevin de proef heeft bekeken. De inhoud is nog niet door een docent gelezen.
 
 ## Git en GitHub
 
-- De repo `mediavormgever-3D/Blenama4D` is **privé**. Controleer dat voor elke push: `curl -s -o /dev/null -w "%{http_code}" https://api.github.com/repos/mediavormgever-3D/Blenama4D` moet 404 geven.
+- De repo `mediavormgever-3D/Axionomy` is **privé**. Controleer dat voor elke push: `curl -s -o /dev/null -w "%{http_code}" https://api.github.com/repos/mediavormgever-3D/Axionomy` moet 404 geven.
 - Is de repo ooit openbaar, stop dan en overleg met Kevin. In de geschiedenis staan proeven van een gekloonde stem (`docs/stemtest/audio/chatterbox/demo-nl-referentie`).
 - Commit klein en vaak, en houd `CHANGELOG.md` en `DECISIONS.md` bij.
 - Vraagt een push om in te loggen en lukt dat niet in jouw shell, draai hem dan in het Terminal-paneel van Kevin; daar kan Git Credential Manager de browser openen.

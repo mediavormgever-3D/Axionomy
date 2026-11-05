@@ -17,17 +17,17 @@ opslaan:
   waarom:
     - "De render staat nog alleen in Blender. Om hem in te leveren, bewaar je hem als bestand."
   hoe:
-    - "Kies in het render-venster het menu Image en dan Save As. Klik links op Pictures, open de map Blenama4D en klik op Save As Image."
+    - "Kies in het render-venster het menu Image en dan Save As. Klik links op Pictures, open de map Axionomy en klik op Save As Image."
 opslaan_hint:
-  - "Het menu Image staat linksboven in het render-venster. In het bewaarvenster staan links snelkoppelingen: kies Pictures, en dubbelklik op de map Blenama4D."
+  - "Het menu Image staat linksboven in het render-venster. In het bewaarvenster staan links snelkoppelingen: kies Pictures, en dubbelklik op de map Axionomy."
 
 eindopdracht:
   waarom:
     - "Eindopdracht! Maak je eigen render."
   hoe:
-    - "Verander de scene: zet er iets bij met Shift+A, verplaats de lamp of geef het licht een kleur. Render met F12 en bewaar de afbeelding weer in Pictures, Blenama4D."
+    - "Verander de scene: zet er iets bij met Shift+A, verplaats de lamp of geef het licht een kleur. Render met F12 en bewaar de afbeelding weer in Pictures, Axionomy."
 eindopdracht_hint:
-  - "Sluit eerst het render-venster. Pas iets aan, druk op F12 en kies Image, Save As. Bewaar in Pictures, Blenama4D."
+  - "Sluit eerst het render-venster. Pas iets aan, druk op F12 en kies Image, Save As. Bewaar in Pictures, Axionomy."
 
 terugblik:
   waarom:

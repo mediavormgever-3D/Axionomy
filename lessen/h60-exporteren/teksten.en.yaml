@@ -15,7 +15,7 @@ gltf:
   waarom:
     - "At the top of the path bar there is now the Export button. glTF is the modern choice for the web and for apps: materials and colors come along."
   hoe:
-    - "Click Export and choose glTF. The file is already in the right place, in Pictures, Blenama4D. Click Export glTF 2.0 at the bottom right."
+    - "Click Export and choose glTF. The file is already in the right place, in Pictures, Axionomy. Click Export glTF 2.0 at the bottom right."
 gltf_hint:
   - "The Export button is on the right of the bar at the top, next to the language. A window opens. The button to save is at the bottom right of it."
 
@@ -33,14 +33,14 @@ obj:
   hoe:
     - "Click Export and choose Wavefront. In the window, click Export Wavefront OBJ at the bottom right."
 obj_hint:
-  - "The same as the previous two. Then look in your folder Pictures, Blenama4D: there are now three models there."
+  - "The same as the previous two. Then look in your folder Pictures, Axionomy: there are now three models there."
 
 eindopdracht:
   waarom:
     - "Final piece! This is the last task, and you can use everything you've learned."
   hoe:
     - "Make it a scene of your own. Add at least two objects, give them materials, set up the camera and the light."
-    - "Make a render with F12 and save it in Pictures, Blenama4D. Then export your model with the Export button."
+    - "Make a render with F12 and save it in Pictures, Axionomy. Then export your model with the Export button."
 eindopdracht_hint:
   - "Shift+A for new shapes. Look through the camera with the button below the gizmo. F12 and Image, Save As for the render. Then Export and a file format of your choice."
 

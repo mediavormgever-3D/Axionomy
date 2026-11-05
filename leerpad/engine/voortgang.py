@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Voortgang van de student: één JSON-bestand met schemaversie, atomisch, met back-up (D-12).
 
-Het bestand staat in %APPDATA%\\Blenama4D\\voortgang.json, buiten de pakketmap (D-04),
+Het bestand staat in %APPDATA%\\Axionomy\\voortgang.json, buiten de pakketmap (D-04),
 zodat het een nieuwe versie van het pakket overleeft.
 """
 

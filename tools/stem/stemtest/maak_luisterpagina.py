@@ -81,7 +81,7 @@ SJABLOON = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stemtest Blenama4D</title>
+<title>Stemtest Axionomy</title>
 <style>
 :root { --bg:#f7f7f5; --kaart:#fff; --tekst:#1d1d1b; --zacht:#6b6b66; --rand:#e2e2dc; --accent:#2f6fde; }
 @media (prefers-color-scheme: dark) {
@@ -113,7 +113,7 @@ textarea { width:100%; min-height:38px; }
 </head>
 <body>
 <main>
-<h1>Stemtest Blenama4D</h1>
+<h1>Stemtest Axionomy</h1>
 <p class="lead">Dezelfde negen zinnen, ingesproken door acht lokale stemmen. Alles draait offline; er is niets naar een clouddienst gestuurd.</p>
 
 <div class="balk">
@@ -145,7 +145,7 @@ textarea { width:100%; min-height:38px; }
 <script>
 const STEMMEN = {{STEMMEN}};
 const CRITERIA = ["natuurlijk", "engels", "tempo", "uur"];
-const SLEUTEL = "blenama4d-stemtest";
+const SLEUTEL = "axionomy-stemtest";
 let opgeslagen = {};
 try { opgeslagen = JSON.parse(localStorage.getItem(SLEUTEL) || "{}"); } catch (e) { opgeslagen = {}; }
 function bewaar() { try { localStorage.setItem(SLEUTEL, JSON.stringify(opgeslagen)); } catch (e) {} }
@@ -192,7 +192,7 @@ function teken() {
 
 document.getElementById("blind").onchange = teken;
 document.getElementById("kopieer").onclick = async () => {
-  const regels = ["Stemtest Blenama4D, beoordeling (1-5): natuurlijk / Engelse termen / tempo / een uur luisteren"];
+  const regels = ["Stemtest Axionomy, beoordeling (1-5): natuurlijk / Engelse termen / tempo / een uur luisteren"];
   STEMMEN.forEach(s => {
     const b = opgeslagen[s.id] || {};
     regels.push(`${letter[s.id]} = ${s.naam}: ${CRITERIA.map(c => b[c] || "–").join(" / ")}${b.opmerking ? " — " + b.opmerking : ""}`);

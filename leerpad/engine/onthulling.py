@@ -40,7 +40,7 @@ def zet_voorkeuren():
     prefs.apps.show_corner_split = False
     prefs.apps.show_edge_resize = False
     prefs.apps.show_regions_visibility_toggle = False
-    # Open in een Image Texture-node begint in Afbeeldingen\Blenama4D\Textures (image_open_invoke
+    # Open in een Image Texture-node begint in Afbeeldingen\Axionomy\Textures (image_open_invoke
     # gebruikt deze map; gemeten). Daar zet de motor de textures van een hoofdstuk neer.
     prefs.filepaths.texture_directory = str(platform.texturemap()) + os.sep
 

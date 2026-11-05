@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Blenama4D: de lesmotor die Blender stap voor stap onthult.
+"""Axionomy: de lesmotor die Blender stap voor stap onthult.
 
 De naam van het pakket staat alleen hier (D-24).
 """
 
-NAAM = "Blenama4D"
+NAAM = "Axionomy"
 VERSIE = "1.0.0"
 
 

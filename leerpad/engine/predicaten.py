@@ -781,7 +781,7 @@ def gewichten(arg, omg):
 
 
 def bestand_bewaard(arg, omg):
-    """Er staat een nieuw bestand (bijv. .png of .mp4) in Afbeeldingen/Blenama4D, gemaakt na het stapbegin."""
+    """Er staat een nieuw bestand (bijv. .png of .mp4) in Afbeeldingen/Axionomy, gemaakt na het stapbegin."""
     import time
     from .. import platform
     map_ = platform.afbeeldingenmap()

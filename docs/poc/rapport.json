@@ -9,12 +9,12 @@
     {
       "naam": "Gebruikersmap is geïsoleerd",
       "ok": true,
-      "detail": "C:\\Users\\mulderk\\Desktop\\Blenema4D\\poc\\testresultaten\\gebruikersmap\\blender"
+      "detail": "C:\\Users\\mulderk\\Desktop\\Axionomy\\poc\\testresultaten\\gebruikersmap\\blender"
     },
     {
       "naam": "Tijdelijke map ligt binnen de eigen gebruikersmap (niet in %TEMP%)",
       "ok": true,
-      "detail": "C:\\Users\\mulderk\\Desktop\\Blenema4D\\poc\\testresultaten\\gebruikersmap\\tmp\\blender_a29224"
+      "detail": "C:\\Users\\mulderk\\Desktop\\Axionomy\\poc\\testresultaten\\gebruikersmap\\tmp\\blender_a29224"
     },
     {
       "naam": "Eén venster",

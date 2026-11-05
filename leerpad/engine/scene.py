@@ -289,7 +289,7 @@ def maak_compositor(scene):
 
 
 def zet_render(scene, instelling):
-    """Render-instellingen van een hoofdstuk. Uitvoer gaat naar Afbeeldingen\\Blenama4D (Canvas, D-19)."""
+    """Render-instellingen van een hoofdstuk. Uitvoer gaat naar Afbeeldingen\\Axionomy (Canvas, D-19)."""
     from .. import platform
     instelling = instelling or {}
     render = scene.render
@@ -318,7 +318,7 @@ def zet_render(scene, instelling):
 
 
 def kopieer_textures(les):
-    """Textures tot en met dit hoofdstuk (mappen `textures/`) naar Afbeeldingen/Blenama4D/Textures.
+    """Textures tot en met dit hoofdstuk (mappen `textures/`) naar Afbeeldingen/Axionomy/Textures.
 
     Daar opent *Open* in een Image Texture-node (filepaths.texture_directory, zie onthulling).
     Een bestand dat er al staat, blijft staan: de student kan het hebben aangepast.

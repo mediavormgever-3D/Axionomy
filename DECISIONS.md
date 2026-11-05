@@ -11,7 +11,7 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 
 ### D-01 Projectroot is deze map; `source files/` blijft buiten git
 **Status:** Genomen (30-10-2026)
-**Keuze:** De repository is `Blenema4D/`, met de structuur uit de opdracht direct daaronder. De opdracht noemt de root `blender-leerpakket/`; die naam gebruiken we voor de zip die `bouw_pakket.py` maakt, tot er een definitieve naam is (vraag 10). `source files/` (1,9 GB) en `app/` (de Blender-binary) komen niet in git.
+**Keuze:** De repository is `Axionomy/`, met de structuur uit de opdracht direct daaronder. De opdracht noemt de root `blender-leerpakket/`; die naam gebruiken we voor de zip die `bouw_pakket.py` maakt, tot er een definitieve naam is (vraag 10). `source files/` (1,9 GB) en `app/` (de Blender-binary) komen niet in git.
 **Reden:** Je Blender-bron staat hier al. Een extra submap maakt alle paden een niveau dieper zonder voordeel. Binaries en de bronboom horen niet in een git-repo.
 **Alternatief:** een submap `blender-leerpakket/`. Dat is later eenvoudig te verplaatsen.
 
@@ -30,10 +30,10 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 
 ### D-04 Isolatie via een eigen gebruikersmap op de laptop van de student
 **Status:** Genomen (na antwoord Kevin: eigen laptops)
-**Keuze:** `Start.bat` maakt `%APPDATA%\Blenama4D\blender` aan en zet `BLENDER_USER_RESOURCES` daarop. De voortgang komt in `%APPDATA%\Blenama4D\`. Het pakket schrijft niets in zijn eigen map. Voorkeuren worden nooit automatisch opgeslagen (`use_preferences_save = False`).
+**Keuze:** `Start.bat` maakt `%APPDATA%\Axionomy\blender` aan en zet `BLENDER_USER_RESOURCES` daarop. De voortgang komt in `%APPDATA%\Axionomy\`. Het pakket schrijft niets in zijn eigen map. Voorkeuren worden nooit automatisch opgeslagen (`use_preferences_save = False`).
 **Reden:** De eigen Blender (portable of geïnstalleerd) van de student blijft onaangeroerd, en andersom. De voortgang overleeft het vervangen van de pakketmap door een nieuwe versie; studenten gooien de oude map vaak gewoon weg [Giswerk]. De map moet vooraf bestaan, anders negeert Blender de variabele en valt hij terug op zijn normale map [Waarschijnlijk, `appdir.cc:506`]. Daarom maakt `Start.bat` hem eerst aan.
 **Alternatief:** alles in de pakketmap (echt "portable", bijv. op een USB-stick). Dan raakt de student zijn voortgang kwijt bij een update.
-**Aanvulling na PoC (B6):** `Start.bat` zet ook `TEMP` en `TMP` naar `%APPDATA%\Blenama4D\tmp`. Anders schrijft Blender `quit.blend`, autosaves en crashlogs naar de algemene Windows-tempmap, en overschrijft het daar de `quit.blend` van de gewone Blender van de student [Zeker, gemeten].
+**Aanvulling na PoC (B6):** `Start.bat` zet ook `TEMP` en `TMP` naar `%APPDATA%\Axionomy\tmp`. Anders schrijft Blender `quit.blend`, autosaves en crashlogs naar de algemene Windows-tempmap, en overschrijft het daar de `quit.blend` van de gewone Blender van de student [Zeker, gemeten].
 
 ### D-05 De bovenbalk wordt de leerpadbalk
 **Status:** Kevin (30-10-2026: "Yes, prima")
@@ -104,7 +104,7 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 
 ### D-19 Voortgang inleveren als afbeelding: de voortgangskaart (PNG)
 **Status:** Genomen (op basis van antwoord Kevin: inleveren via Canvas, meestal plaatje of video)
-**Keuze:** Het pakket maakt per hoofdstuk, en op verzoek, één PNG met naam, hoofdstuk, datum, een beeld van de eindopdracht, een hoofdstukkenstrook, tijd en hints. Het bestand komt in `Afbeeldingen\Blenama4D\`, en die map wordt geopend. De interne JSON blijft de bron van waarheid.
+**Keuze:** Het pakket maakt per hoofdstuk, en op verzoek, één PNG met naam, hoofdstuk, datum, een beeld van de eindopdracht, een hoofdstukkenstrook, tijd en hints. Het bestand komt in `Afbeeldingen\Axionomy\`, en die map wordt geopend. De interne JSON blijft de bron van waarheid.
 **Reden:** Canvas-inleveropdrachten met afbeeldingen zijn de gewoonte; een docent ziet zo in één oogopslag wat er gedaan is, zonder extra tool. Het beeld van de eindopdracht laat zien dat de student het echt heeft gemaakt.
 **Bewust niet:** een controlecode tegen knoeien. Die zou alleen schijnveiligheid geven, omdat de sleutel in het pakket zou zitten. Wil je dat toch, dan kan het later.
 
@@ -129,9 +129,9 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 **Reden:** Blender is ontworpen voor een driekopsmuis, en H01 leunt op de middelste muisknop. Eén invoermethode houdt de lessen eenvoudig. Een touchpad werkt waar Blender dat vanzelf ondersteunt, want de predicaten kijken naar de toestand (D-07), maar dat beloven we niet.
 **Vervangt:** het eerdere voorstel met een invoerkeuze tussen muis en touchpad.
 
-### D-24 Naam Blenama4D; Python-pakket `leerpad`
-**Status:** Kevin (30-10-2026: naam "Blenama4D")
-**Keuze:** Zichtbare naam, app-template, gebruikersmap (`%APPDATA%\Blenama4D`), map voor voortgangskaarten (`Afbeeldingen\Blenama4D`) en de naam van de zip: **Blenama4D**. Het Python-pakket van de lesmotor heet `leerpad`, zoals in de architectuur van de opdracht. De naam staat op één plek in de code.
+### D-24 Naam Axionomy; Python-pakket `leerpad`
+**Status:** Kevin (30-10-2026: naam "Axionomy")
+**Keuze:** Zichtbare naam, app-template, gebruikersmap (`%APPDATA%\Axionomy`), map voor voortgangskaarten (`Afbeeldingen\Axionomy`) en de naam van de zip: **Axionomy**. Het Python-pakket van de lesmotor heet `leerpad`, zoals in de architectuur van de opdracht. De naam staat op één plek in de code.
 **Opmerking [Giswerk]:** de naam doet denken aan "Blender" en "Cinema 4D" (een merk van Maxon). Voor gebruik binnen de opleiding zie ik geen probleem. Gaat het pakket ooit publiek, dan is het verstandig om dit kort te laten checken.
 
 ### D-25 Proof of concept in `poc/`, als wegwerpcode
@@ -263,9 +263,9 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 **Keuze:** Het hoofdstuk *Eerste animatie* (D-20) heeft nummer 28. De hoofdstukken van leerfase 5 en verder schuiven één nummer op (materialen begint bij H29).
 **Reden:** Hoofdstuknummers zijn hele getallen (sortering, voortgangskaart "H28"). Een "27b" zou in de motor een uitzondering vragen voor één hoofdstuk.
 
-### D-49 Renders en video's komen vanzelf in Afbeeldingen\Blenama4D
+### D-49 Renders en video's komen vanzelf in Afbeeldingen\Axionomy
 **Status:** Genomen
-**Keuze:** Een hoofdstuk kan render-instellingen meegeven (`render: {procent, eind_frame, video}`). De uitvoermap staat dan op `Afbeeldingen\Blenama4D`, naast de voortgangskaarten; een video wordt MP4 (H.264). H27 leert zelf bewaren via *Image ▸ Save As*; in H28 bewaart Ctrl+F12 de video vanzelf.
+**Keuze:** Een hoofdstuk kan render-instellingen meegeven (`render: {procent, eind_frame, video}`). De uitvoermap staat dan op `Afbeeldingen\Axionomy`, naast de voortgangskaarten; een video wordt MP4 (H.264). H27 leert zelf bewaren via *Image ▸ Save As*; in H28 bewaart Ctrl+F12 de video vanzelf.
 **Reden:** Studenten leveren in via Canvas (antwoord vraag 4). Eén vaste map maakt dat eenvoudig, en de Output-tab (formaat, codec, map) is te veel voor een eerste animatie. 50% resolutie en 48 frames houden renderen kort op een laptop.
 
 ### D-50 Het render-venster is gewoon Blender (restrisico)
@@ -286,11 +286,11 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 ### D-53 De bestandskiezer krijgt eigen sneltoetsen (H27)
 **Status:** Genomen
 **Keuze:** Vanaf H27 (*Image ▸ Save As*) werken in Blenders bestandskiezer: aanwijzen, klikken, dubbelklikken (map openen, bestand kiezen), scrollen, Enter en Esc. Verwijderen, hernoemen en nieuwe mappen blijven dicht. Ook scrollen in de Outliner en de Properties-editor (wiel en schuifbalk) gaat nu open, met de Outliner (H10).
-**Reden:** De hint van H27 vroeg om dubbelklikken op de map Blenama4D, maar de whitelist liet dat niet toe: een student was daar vastgelopen. Ook Esc (annuleren) en Enter werkten niet: die staan in Blenders Screen-keymap. Scrollen was nog niet nodig, maar wordt dat bij langere lijsten wel. Gevonden bij het ontwerpen van H32 (*Open* in een Image Texture).
+**Reden:** De hint van H27 vroeg om dubbelklikken op de map Axionomy, maar de whitelist liet dat niet toe: een student was daar vastgelopen. Ook Esc (annuleren) en Enter werkten niet: die staan in Blenders Screen-keymap. Scrollen was nog niet nodig, maar wordt dat bij langere lijsten wel. Gevonden bij het ontwerpen van H32 (*Open* in een Image Texture).
 
-### D-54 Textures staan in Afbeeldingen\Blenama4D\Textures
+### D-54 Textures staan in Afbeeldingen\Axionomy\Textures
 **Status:** Genomen
-**Keuze:** Een hoofdstuk met een map `textures/` (H32: `hout.png`, `tegels.png`) kopieert die bij de start naar *Afbeeldingen\Blenama4D\Textures*. Een bestand dat er al staat, blijft staan. *Open* in een Image Texture-node begint in die map (`filepaths.texture_directory`; [Zeker, gemeten]). De textures maakt `tools/textures/maak_textures.py` zelf (ruis en patronen), dus zonder download of licentievraag.
+**Keuze:** Een hoofdstuk met een map `textures/` (H32: `hout.png`, `tegels.png`) kopieert die bij de start naar *Afbeeldingen\Axionomy\Textures*. Een bestand dat er al staat, blijft staan. *Open* in een Image Texture-node begint in die map (`filepaths.texture_directory`; [Zeker, gemeten]). De textures maakt `tools/textures/maak_textures.py` zelf (ruis en patronen), dus zonder download of licentievraag.
 **Reden:** Eén vaste map naast de renders en voortgangskaarten (D-49). Studenten kunnen er ook hun eigen foto's in zetten.
 
 ### D-55 Demo's spelen op een leeg toneel
@@ -361,7 +361,7 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 
 ### D-66 De knop Export staat in de leerpadbalk
 **Status:** Genomen
-**Keuze:** In H60 komt rechts in de balk de knop Export, met glTF, FBX en OBJ. Hij opent Blenders eigen export-vensters, met de map Afbeeldingen\Blenama4D al ingevuld.
+**Keuze:** In H60 komt rechts in de balk de knop Export, met glTF, FBX en OBJ. Hij opent Blenders eigen export-vensters, met de map Afbeeldingen\Axionomy al ingevuld.
 **Reden:** De balk vervangt de Topbar (D-05), dus File ▸ Export bestaat hier niet. Een eigen knop is de kleinste oplossing, en in de echte Blender vindt een student het daarna zo terug. De map staat al goed, zodat het bestand op dezelfde plek belandt als de renders voor Canvas.
 
 ### D-67 Cycles kan niet per ongeluk uren duren
@@ -376,7 +376,7 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 
 ### D-70 Creatieve opdracht aan het eind van elk hoofdstuk, alleen formatief
 **Status:** Genomen (op verzoek van Kevin: "alleen formatief", "bouw helemaal af"). Voorlopig: de precieze vorm kan na de eerste playtest veranderen.
-**Keuze:** Na de terugblik volgt een creatieve opdracht met de knoppen Geef me een tip, Herhaal opdracht en Volgend hoofdstuk. Het hoofdstuk is dan al af en de student kan altijd verder. Eerst kijkt de motor naar de scene. Is daar niets mis en is het AI-pakket er, dan kijkt een klein model mee. De tips zijn vaste teksten van een mens, in twee talen, en kunnen ingesproken worden. Het werk wordt bewaard in Afbeeldingen\Blenama4D\Eigen werk.
+**Keuze:** Na de terugblik volgt een creatieve opdracht met de knoppen Geef me een tip, Herhaal opdracht en Volgend hoofdstuk. Het hoofdstuk is dan al af en de student kan altijd verder. Eerst kijkt de motor naar de scene. Is daar niets mis en is het AI-pakket er, dan kijkt een klein model mee. De tips zijn vaste teksten van een mens, in twee talen, en kunnen ingesproken worden. Het werk wordt bewaard in Afbeeldingen\Axionomy\Eigen werk.
 **Reden:** Docenten beoordelen elders; dit is voor het eigen leren van de student. Vaste tips kunnen vooraf worden nagelezen, een model dat zelf schrijft niet (gemeten: Gemma 4 E2B gaf onware zinnen). Niets gaat naar de voortgang of de voortgangskaart.
 **Scenariotests:** `draai_gui.ps1` zet `LEERPAD_GEEN_CREATIEF=1`, behalve voor `gui_creatief*`. De hoofdstuktests lopen dus door; `gui_creatief.py` test de hele weg en alle hoofdstukken.
 
@@ -421,3 +421,12 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 **Keuze:** Code, lessen, documentatie en werkafspraken (`CLAUDE.md`) staan in git. Blender en het AI-pakket niet: `Zet-Op.bat` haalt ze op bij hun bron en controleert elk bestand met de SHA-256 uit `tools/opzet/bestanden.json`. Een eigen kopie staat als bijlagen in de privé-release `dev-bestanden`; daarop valt het script terug als een bron verdwijnt.
 **Reden:** Een bestand in git mag niet groter zijn dan 100 MB, en Blender en het model zouden de repo bij elke kloon 2,4 GB zwaarder maken. Git LFS heeft een beperkt gratis tegoed voor opslag en verkeer. Een release kent die grens van 100 MB niet (tot 2 GB per bestand) en houdt de repo klein. Het model komt van een derde; die kan het weghalen, dus een eigen kopie is nodig. De licenties staan dat toe (Blender GPL, llama.cpp MIT, imajev Apache-2.0).
 **Niet meegenomen:** meetresultaten, stemproef-modellen, Blender-broncode. Zie `docs/10-verder-bouwen.md`.
+
+### D-76 De naam is Axionomy, overal
+**Status:** Genomen door Kevin (5-11-2026): de oude naam moet overal weg. Beantwoordt de naamvraag uit PLAN (vraag 10).
+**Keuze:** Het pakket heet overal Axionomy: de repo `mediavormgever-3D/Axionomy`, de app-template `Axionomy`, de gebruikersmap `%APPDATA%\Axionomy`, de beelden in `Afbeeldingen\Axionomy`, de zips `Axionomy-<versie>.zip` en `Axionomy-AI-pakket-<versie>.zip`, en alle teksten in de lessen. Ook oude beslissingen, rapporten en de changelog zijn aangepast; de vorige naam staat alleen nog in de git-geschiedenis.
+**Gevolgen:**
+- Voortgang en eigen werk van versie 1.0.0 staan in de oude gebruikersmap en komen niet mee. Er is nog geen speelronde met studenten geweest, dus er is geen overzetscript.
+- De zip 1.0.0 op GitHub Releases is onder de vorige naam gebouwd. De volgende zip maak je met `tools\zip\Maak-Zip.bat`.
+- De inspreeksite en de stemtestpagina bewaren hun gegevens in de browser onder een nieuwe sleutel. Wat daar al stond, toont de pagina niet meer. Een meeneembestand dat al verstuurd is, houdt zijn eigen sleutel en werkt gewoon.
+- De uitspraak in `tools/stem/lexicon.yaml` ("Aksie-onnomie") is een gok. Het oor beslist, zoals bij de andere termen.

@@ -4,13 +4,13 @@ Alles wat nodig is om verder te bouwen staat op GitHub. Blender en het model zij
 
 ## Opzetten
 
-Je hebt Windows 10 of 11 nodig, ongeveer 5 GB vrije schijfruimte en een account met toegang tot de privé-repo. Adminrechten zijn niet nodig voor Blenama4D zelf; alleen voor een gewone installatie van Git.
+Je hebt Windows 10 of 11 nodig, ongeveer 5 GB vrije schijfruimte en een account met toegang tot de privé-repo. Adminrechten zijn niet nodig voor Axionomy zelf; alleen voor een gewone installatie van Git.
 
 1. Installeer [Git for Windows](https://git-scm.com/download/win). Geen adminrechten? Gebruik de portable versie.
 2. Haal de repo op, in een kort pad. Windows vraagt de eerste keer om in te loggen bij GitHub.
 
    ```bash
-   git clone https://github.com/mediavormgever-3D/Blenama4D.git C:\Dev\Blenema4D
+   git clone https://github.com/mediavormgever-3D/Axionomy.git C:\Dev\Axionomy
    ```
 
 3. Dubbelklik op `Zet-Op.bat`. Dit duurt een paar minuten en eindigt met een test.
@@ -22,7 +22,7 @@ Je hebt Windows 10 of 11 nodig, ongeveer 5 GB vrije schijfruimte en een account 
 
 5. Werk je met Claude Code? Open de map en begin. `CLAUDE.md` staat in de repo, dus de werkafspraken komen vanzelf mee.
 
-Wil je het model niet: `Zet-Op.bat -ZonderAI`. Blenama4D werkt dan gewoon, en de student krijgt vragen om zelf te kijken.
+Wil je het model niet: `Zet-Op.bat -ZonderAI`. Axionomy werkt dan gewoon, en de student krijgt vragen om zelf te kijken.
 
 ## Wisselen tussen machines
 
@@ -36,7 +36,7 @@ Begin met `git pull` en eindig met `git push`. Werk je op twee machines tegelijk
 | Werkafspraken voor Claude | `CLAUDE.md` in git | met `git clone` |
 | Blender 5.2.3 (`app/blender`) | blender.org, plus een eigen kopie op GitHub | met `Zet-Op.bat` |
 | AI-pakket (`ai/`): llama.cpp en imajev 2B | hun eigen bron, plus een eigen kopie op GitHub | met `Zet-Op.bat` |
-| Zips voor studenten (`dist/`) | [GitHub Releases](https://github.com/mediavormgever-3D/Blenama4D/releases) | opnieuw te maken met `tools\zip\Maak-Zip.bat` |
+| Zips voor studenten (`dist/`) | [GitHub Releases](https://github.com/mediavormgever-3D/Axionomy/releases) | opnieuw te maken met `tools\zip\Maak-Zip.bat` |
 
 De eigen kopie staat in de privé-release `dev-bestanden`. `Zet-Op.bat` gebruikt die alleen als de oorspronkelijke bron niet meer werkt. Een nieuw groot bestand zet je met zijn SHA-256 in `tools/opzet/bestanden.json` en daarna op GitHub met `tools\opzet\publiceer_bestanden.ps1`.
 
@@ -47,7 +47,7 @@ De eigen kopie staat in de privé-release `dev-bestanden`. `Zet-Op.bat` gebruikt
 - **Stemproeven** (`tools/stem/modellen`, `tools/stem/.venv-*`): alleen nodig om de TTS-vergelijking uit `docs/02-stemtest.md` over te doen.
 - **Blender-broncode** (`source files/`): alleen naslag voor `docs/00-bronanalyse.md`. Te downloaden bij Blender zelf.
 - **Claude-geheugen en gesprekken**: die blijven op de oude machine. Wat ertoe doet, staat in `CLAUDE.md` en `DECISIONS.md`.
-- **Voortgang van een student** (`%APPDATA%\Blenama4D`): hoort bij de gebruiker, niet bij het project.
+- **Voortgang van een student** (`%APPDATA%\Axionomy`): hoort bij de gebruiker, niet bij het project.
 
 ## Open bij Kevin
 

@@ -6,10 +6,10 @@
 # `algemeen` geldt voor elke engine; een engine-blok vult aan of overschrijft.
 # Of een herspelling beter klinkt, beslist het oor (stemtest s2 en s2b).
 
-versie: 1
+versie: 2
 
 algemeen:
-  Blenama4D: "Blenama vier-dee"
+  Axionomy: "Aksie-onnomie"
   3D: "drie-dee"
   Blender: "Blender"
   Edit Mode: "Eddit Mood"

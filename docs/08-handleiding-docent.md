@@ -4,7 +4,7 @@
 
 ## 1. Wat dit is
 
-Blenama4D leert eerstejaars de echte Blender 5.2.3, in 60 hoofdstukken en 393 stappen. Bij de start zien ze een lege ruimte; elke stap zet precies één stuk interface of één nieuw concept aan. De uitleg is Nederlands of Engels; Blender zelf blijft Engels. Het draait offline op de laptop van de student, zonder installatie, adminrechten of account. De tests kijken naar wat er echt in de scene gebeurt, niet naar welke knop is ingedrukt.
+Axionomy leert eerstejaars de echte Blender 5.2.3, in 60 hoofdstukken en 393 stappen. Bij de start zien ze een lege ruimte; elke stap zet precies één stuk interface of één nieuw concept aan. De uitleg is Nederlands of Engels; Blender zelf blijft Engels. Het draait offline op de laptop van de student, zonder installatie, adminrechten of account. De tests kijken naar wat er echt in de scene gebeurt, niet naar welke knop is ingedrukt.
 
 Dit is geen vervanging van jullie lessen. Het leert de handelingen. Vormgeving, verhaal en beoordeling blijven bij jullie.
 
@@ -12,7 +12,7 @@ Dit is geen vervanging van jullie lessen. Het leert de handelingen. Vormgeving, 
 
 **Via Canvas, OneDrive of de GitHub Release.** Studenten downloaden de zip (ongeveer 420 MB, uitgepakt ongeveer 1 GB) en volgen [de studentenhandleiding](07-handleiding-student.md). Windows waarschuwt bij de eerste start, omdat `Start.bat` niet digitaal ondertekend is. Dat staat in de handleiding.
 
-**Op schoolcomputers met Ansible.** Pak de zip uit op een vaste plek, bijvoorbeeld `C:\Blenama4D`, en zet een snelkoppeling naar `Start.bat` neer. De map zelf hoeft alleen leesbaar te zijn: alles wat verandert, komt in `%APPDATA%\Blenama4D` van de ingelogde gebruiker en in diens map Afbeeldingen. Er komt niets in het register en een eigen Blender wordt niet aangeraakt. [Waarschijnlijk: de scheiding is getest, een uitrol met Ansible nog niet.]
+**Op schoolcomputers met Ansible.** Pak de zip uit op een vaste plek, bijvoorbeeld `C:\Axionomy`, en zet een snelkoppeling naar `Start.bat` neer. De map zelf hoeft alleen leesbaar te zijn: alles wat verandert, komt in `%APPDATA%\Axionomy` van de ingelogde gebruiker en in diens map Afbeeldingen. Er komt niets in het register en een eigen Blender wordt niet aangeraakt. [Waarschijnlijk: de scheiding is getest, een uitrol met Ansible nog niet.]
 
 **Voor de eerste groep:** loop eerst [het testprotocol](09-testprotocol.md) na op een laptop zoals die van de studenten. Vooral de snelheid van de zware hoofdstukken is nog niet gemeten op zulke laptops.
 
@@ -20,7 +20,7 @@ Dit is geen vervanging van jullie lessen. Het leert de handelingen. Vormgeving, 
 
 ## 3. Voortgang en beoordelen
 
-Na elk hoofdstuk maakt het pakket een voortgangskaart (PNG) in `Afbeeldingen\Blenama4D`. De student levert die in via Canvas. Op de kaart staan naam, datum, hoofdstuk, leerdoel, tijd, stappen, hints en resets, de hoofdstukken die af zijn, en een beeld van de eindopdracht.
+Na elk hoofdstuk maakt het pakket een voortgangskaart (PNG) in `Afbeeldingen\Axionomy`. De student levert die in via Canvas. Op de kaart staan naam, datum, hoofdstuk, leerdoel, tijd, stappen, hints en resets, de hoofdstukken die af zijn, en een beeld van de eindopdracht.
 
 Zo lees je een kaart:
 

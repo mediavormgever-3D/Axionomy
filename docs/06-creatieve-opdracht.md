@@ -9,7 +9,7 @@ Aan het eind van elk hoofdstuk maakt de student zelf iets en kan die om een tip 
 3. Geef me een tip kijkt eerst naar de scene. Ontbreekt daar iets, dan volgt meteen die tip.
 4. Is de scene in orde en is het AI-pakket er, dan kijkt een klein model mee. De student kan intussen doorwerken. Bij een duidelijk nee komt de tip die daarbij hoort, met de zin "De computer kan het mis hebben. Jij beslist."
 5. Zonder pakket, of als het niet lukt, krijgt de student een vraag om zelf te kijken.
-6. Volgend hoofdstuk bewaart het werk als beeld en als .blend in Afbeeldingen\Blenama4D\Eigen werk.
+6. Volgend hoofdstuk bewaart het werk als beeld en als .blend in Afbeeldingen\Axionomy\Eigen werk.
 
 Er gaat niets naar de voortgang of de voortgangskaart. Het beeld voor het model wordt na gebruik gewist.
 
@@ -50,10 +50,10 @@ Regels:
 
 ## Het AI-pakket
 
-`python -I -X utf8 tools/feedback/maak_ai_map.py --zip` maakt de map `ai/` en `dist/Blenama4D-AI-pakket-<versie>.zip`. Uitgepakt staat `ai` naast `Start.bat`. Met `python tools/zip/maak_zip.py --met-ai` zit het in de hoofdzip.
+`python -I -X utf8 tools/feedback/maak_ai_map.py --zip` maakt de map `ai/` en `dist/Axionomy-AI-pakket-<versie>.zip`. Uitgepakt staat `ai` naast `Start.bat`. Met `python tools/zip/maak_zip.py --met-ai` zit het in de hoofdzip.
 
 - Model: imajev 2B Q4_K_M met mmproj (Apache-2.0), server: llama.cpp b12068 (MIT). Samen 2,0 GB.
-- Instellingen staan in `ai/ai.json`. Een eigen `%APPDATA%\Blenama4D\ai.json` gaat daaroverheen, bijv. het adres van een werkplek op school.
+- Instellingen staan in `ai/ai.json`. Een eigen `%APPDATA%\Axionomy\ai.json` gaat daaroverheen, bijv. het adres van een werkplek op school.
 - De server draait op lage prioriteit, is alleen lokaal bereikbaar, stopt na 5 minuten zonder vraag en stopt ook als Blender crasht.
 - Bij minder dan 3 GB vrij werkgeheugen start het model niet; de student kijkt dan zelf.
 

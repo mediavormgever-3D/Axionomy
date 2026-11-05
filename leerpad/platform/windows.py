@@ -13,7 +13,7 @@ _FOLDERID_PICTURES = "{33E28130-4E1E-4676-835A-98395C3BC3BB}"
 
 
 def gebruikersmap():
-    """%APPDATA%\\Blenama4D, of de map waar Start.bat (of een test) Blender naartoe stuurde."""
+    """%APPDATA%\\Axionomy, of de map waar Start.bat (of een test) Blender naartoe stuurde."""
     blender = os.environ.get("BLENDER_USER_RESOURCES")
     if blender:
         return Path(blender).parent
@@ -40,7 +40,7 @@ def _bekende_map(guid):
 
 
 def afbeeldingenmap():
-    """Afbeeldingen\\Blenama4D: hier komen de voortgangskaarten (D-19)."""
+    """Afbeeldingen\\Axionomy: hier komen de voortgangskaarten (D-19)."""
     eigen = os.environ.get("LEERPAD_AFBEELDINGEN")  # voor tests
     if eigen:
         return Path(eigen)

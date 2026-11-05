@@ -4,11 +4,11 @@
 param(
     [Parameter(Mandatory = $true)][string]$Versie,
     [Parameter(Mandatory = $true)][string]$Commit,
-    [string]$Repo = 'mediavormgever-3D/Blenama4D'
+    [string]$Repo = 'mediavormgever-3D/Axionomy'
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$zip = Join-Path $root "dist\Blenama4D-$Versie.zip"
+$zip = Join-Path $root "dist\Axionomy-$Versie.zip"
 if (-not (Test-Path $zip)) { throw "Niet gevonden: $zip" }
 $tag = "v$Versie"
 
@@ -28,7 +28,7 @@ Portable leerpakket voor Blender 5.2.3, voor Windows. 60 hoofdstukken, Nederland
 
 Pak de hele zip uit en dubbelklik op Start.bat. Zie LEESMIJ.txt in de zip. Een muis met scrollwiel is verplicht.
 "@
-$body = @{ tag_name = $tag; target_commitish = (git rev-parse $Commit);name = "Blenama4D $Versie"; body = $tekst } | ConvertTo-Json
+$body = @{ tag_name = $tag; target_commitish = (git rev-parse $Commit);name = "Axionomy $Versie"; body = $tekst } | ConvertTo-Json
 try {
     $release = Invoke-RestMethod -Headers $koppen -Uri "$api/releases/tags/$tag"
     "Release $tag bestaat al; de zip wordt vervangen."
@@ -36,7 +36,7 @@ try {
     $release = Invoke-RestMethod -Method Post -Headers $koppen -Uri "$api/releases" -Body $body -ContentType 'application/json'
     "Release $tag gemaakt."
 }
-$naam = "Blenama4D-$Versie.zip"
+$naam = "Axionomy-$Versie.zip"
 foreach ($bijlage in $release.assets) {
     if ($bijlage.name -eq $naam) { Invoke-RestMethod -Method Delete -Headers $koppen -Uri "$api/releases/assets/$($bijlage.id)" | Out-Null }
 }

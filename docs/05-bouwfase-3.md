@@ -21,7 +21,7 @@ Elk hoofdstuk heeft een demo, hints, een eindopdracht en een terugblik met herha
 - Shader Editor onder de viewport, zonder header (D-57); gefilterd Add-menu (Shift+A) in de Shader Editor.
 - Predicaten `materiaal`, `shader_invoer` (waarde, veranderd, gekoppeld), `kleuren_verschillend`, `node_bestaat`, `node_verbonden`, `node_geselecteerd`, `node_verplaatst`, `node_beeld_veranderd`, `kleurverloop_gekleurd`.
 - Beginscene met `materiaal` per object; hoofdstukveld `weergave` (D-56); meshes met een UV-map.
-- Textures per hoofdstuk naar *Afbeeldingen\Blenama4D\Textures*; *Open* begint daar (D-54). `tools/textures/maak_textures.py` maakt `hout.png` en `tegels.png`.
+- Textures per hoofdstuk naar *Afbeeldingen\Axionomy\Textures*; *Open* begint daar (D-54). `tools/textures/maak_textures.py` maakt `hout.png` en `tegels.png`.
 - Demo-hulpen `bol`, `materiaal`, `kleur`, `invoer`, `afbeelding`, `ruis`, `weergave`, en `decor`; demo's spelen op een leeg toneel (D-55).
 
 **Ook gerepareerd (eerdere hoofdstukken)**

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Blenama4D inspreken</title>
+<title>Axionomy inspreken</title>
 <style>
 /* Opnamecabine: Blender-grijs met zijn eigen oranje; rood betekent alleen "de opname loopt". */
 :root {
@@ -84,7 +84,7 @@ a { color: var(--accent); }
 <div id="app">
   <aside>
     <div class="kop">
-      <h1>Blenama4D inspreken</h1>
+      <h1>Axionomy inspreken</h1>
       <div class="totaal"><span id="totaal">Laden…</span><span id="rest"></span></div>
       <div class="balk"><i id="totaalbalk"></i></div>
       <label class="veld" id="taal-keuze">Taal van de zinnen<select id="taal"><option value="nl">Nederlands</option><option value="en">English</option></select></label>
@@ -210,7 +210,7 @@ const lokaal = {
   db: null,
   open() {
     return new Promise((ok, nee) => {
-      const v = indexedDB.open("blenama4d-inspreken", 1);
+      const v = indexedDB.open("axionomy-inspreken", 1);
       v.onupgradeneeded = () => v.result.createObjectStore("opnames");
       v.onsuccess = () => { this.db = v.result; ok(); };
       v.onerror = () => nee(v.error);
@@ -267,7 +267,7 @@ async function bewaarZip() {
   }
   const a = document.createElement("a");
   a.href = URL.createObjectURL(await maakZip(bestanden));
-  a.download = `Blenama4D-opnames-${($("spreker").value.trim() || "spreker").replace(/[^\w-]+/g, "_")}.zip`;
+  a.download = `Axionomy-opnames-${($("spreker").value.trim() || "spreker").replace(/[^\w-]+/g, "_")}.zip`;
   a.click();
   status(F("{} opnames opgeslagen in {}. Stuur dat bestand terug.", sleutels.length, a.download), "goed");
 }

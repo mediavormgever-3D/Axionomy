@@ -25,7 +25,7 @@ clip:
   hoe:
     - "Point in the Video Editor, press Shift+A and choose Movie. Double-click clip-1.mp4. The clip now hangs on your mouse: click to put it down."
 clip_hint:
-  - "The mouse has to be in the Video Editor. Isn't the Textures folder open? Click Pictures on the left, and open Blenama4D and then Textures. After double-clicking, the clip moves with your mouse until you click."
+  - "The mouse has to be in the Video Editor. Isn't the Textures folder open? Click Pictures on the left, and open Axionomy and then Textures. After double-clicking, the clip moves with your mouse until you click."
 
 tweede:
   waarom:
@@ -63,7 +63,7 @@ eindopdracht:
   waarom:
     - "Final task! Make it a real video."
   hoe:
-    - "Slide the two remaining clips one after the other, as close to the start as you can. Press Ctrl+F12: Blender saves the video in Pictures, Blenama4D."
+    - "Slide the two remaining clips one after the other, as close to the start as you can. Press Ctrl+F12: Blender saves the video in Pictures, Axionomy."
 eindopdracht_hint:
   - "Drag the clips with the mouse. Hold Ctrl and then press F12. Wait until the bar in the render window is full, and then close that window."
 
@@ -86,6 +86,6 @@ creatief_stukken:
 creatief_rij:
   - "Some pieces still overlap. Drag them, or use G, so each piece starts where the previous one ends."
 creatief_bewaard:
-  - "Your video is not saved yet. Press Ctrl+F12: Blender saves it in Pictures, Blenama4D."
+  - "Your video is not saved yet. Press Ctrl+F12: Blender saves it in Pictures, Axionomy."
 creatief_af:
   - "That is editing: the same images, a different story. Make one piece much shorter and see what that does to the rhythm."
