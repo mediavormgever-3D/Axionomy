@@ -438,3 +438,9 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 - De versies van vóór 5 november, tot en met 1.0.0, zijn vervallen. In `CHANGELOG.md` staan ze onder "Eerdere nummering", met het voorvoegsel `oud-`.
 - Op GitHub staan nog de tag en de release `v1.0.0` uit de oude nummering. Die moeten weg of een andere naam krijgen vóór de echte 1.0.0, en tot die tijd toont GitHub ze als nieuwste release. Open bij Kevin.
 - Een nieuw nummer hoort bij een afgerond stuk werk dat naar GitHub gaat, niet bij elke commit (bevestigd door Kevin, 5-11-2026).
+
+### D-78 Feedback in het spel, alleen in een testversie
+**Status:** Genomen door Kevin (5-11-2026): een testversie waarin testers opmerkingen achterlaten die in één bestand naar hem gaan; alleen in de testversie.
+**Keuze:** Een knop Feedback rechts in de leerpadbalk, alleen als `testversie.txt` in de pakketmap staat (`Maak-Testzip.bat`) of `LEERPAD_TESTVERSIE=1`. Een opmerking is een json met hoofdstuk, stap (ook de controle `klaar_als` en of die op dat moment waar was), de objecten in de scene, versie, taal en systeem, plus een schermafdruk van het hele venster op het moment van klikken. *Feedback versturen* maakt er één zip van in `Afbeeldingen\Axionomy\Feedback`; wat in de zip zit, gaat naar `verstuurd/`. `tools/testfeedback/lees_feedback.py` maakt van zips één overzicht.
+**Reden:** De eerste testronde op GitHub (12 issues) liet zien dat testers zelf moeten opschrijven waar ze zijn ("H07 stap 4 van 6"), en een melding als #7 was daardoor niet te herleiden. Met de stap, de controle en de scene erbij is een melding meteen na te spelen. Een zip mailen kan iedere tester, ook zonder GitHub-account.
+**Grenzen:** Geen internet; alleen schrijven in `Afbeeldingen\Axionomy`. De voortgang verandert niet. De naam uit de naamvraag gaat mee, zodat Kevin weet van wie een zip is; studenten krijgen deze knop niet.

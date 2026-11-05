@@ -4,6 +4,14 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Nummeri
 
 ## [Onuitgebracht]
 
+## [0.2.0] – 5-11-2026 – Feedback in de testversie
+
+### Toegevoegd
+- Testversie met de knop **Feedback** (D-78). Een tester kiest *Opmerking maken*, kiest wat voor opmerking het is (Iets werkt niet, Onduidelijk, Idee, Anders) en typt een zin. Hoofdstuk, stap, de controle van de stap, de objecten in de scene en een schermafdruk van het moment van klikken gaan vanzelf mee. *Feedback versturen* maakt er één zip van in `Afbeeldingen\Axionomy\Feedback` en opent die map. Geen internet; de voortgang verandert niet.
+- `tools\zip\Maak-Testzip.bat` (`maak_zip.py --test`): `dist\Axionomy-<versie>-test.zip`, met `testversie.txt`. Alleen daarin staat de knop; de gewone zip voor studenten heeft hem niet.
+- `tools/testfeedback/lees_feedback.py`: zet feedback-zips om in één overzicht in Markdown, gesorteerd op hoofdstuk en stap.
+- Scenariotest `gui_testfeedback.py` (echte dialoog, annuleren, versturen) en een headless test.
+
 ## [0.1.1] – 5-11-2026 – Eerste testronde verwerkt
 
 Uit de issues van de eerste tester op GitHub.

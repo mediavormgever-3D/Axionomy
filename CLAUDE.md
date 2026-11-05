@@ -54,6 +54,7 @@ app/blender/blender.exe -b --factory-startup --python-exit-code 1 --python leerp
 - Alles: `.\leerpad\tests\regressie.ps1` (lang). Elk nieuw blok krijgt een scenariotest en een regel in dat script.
 - Meld een wijziging in de motor pas als klaar na een test in de echte Blender. Bekijk bij iets zichtbaars ook de schermafdruk.
 - `draai_gui.ps1` zet `LEERPAD_GEEN_CREATIEF=1`, behalve voor `gui_creatief*`.
+- Testversie met de knop Feedback: `tools\zip\Maak-Testzip.bat` (D-78). Krijg je feedback-zips van testers, lees ze dan met `tools/testfeedback/lees_feedback.py <zips> --png <map>` en bekijk de schermafdrukken.
 
 ## Lessen en teksten
 

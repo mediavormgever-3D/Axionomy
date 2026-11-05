@@ -4,6 +4,8 @@ Zonder tests en Python-caches. Gebruik vanuit de projectmap (of dubbelklik Maak-
     python tools/zip/maak_zip.py
 
 Met --met-ai komt ook de map ai/ erin (D-70): dan is de zip ongeveer 2 GB groter en heet hij ...-met-AI.zip.
+Met --test wordt het een testversie (D-78): met de knop Feedback, en de naam ...-test.zip. Studenten
+krijgen de gewone zip.
 """
 import re
 import sys
@@ -18,6 +20,25 @@ ROOT = HIER.parents[1]
 VERSIE = re.search(r'VERSIE = "([^"]+)"', (ROOT / "leerpad" / "__init__.py").read_text(encoding="utf-8")).group(1)
 NAAM = f"Axionomy-{VERSIE}"
 DOEL = ROOT / "dist" / f"{NAAM}.zip"
+
+# Komt als testversie.txt in de testzip; daaraan herkent de motor een testversie (leerpad/engine/testfeedback.py).
+TESTVERSIE = """Dit is een TESTVERSIE van Axionomy.
+
+Rechtsboven in de balk staat de knop Feedback. Zie je iets dat niet werkt, onduidelijk is
+of beter kan? Klik op Feedback, Opmerking maken, kies wat voor opmerking het is en typ een
+zin. Het hoofdstuk, de stap en een schermafdruk gaan vanzelf mee.
+
+Klaar met testen? Kies Feedback, Feedback versturen. Er komt een zip in de map
+Afbeeldingen\\Axionomy\\Feedback, en die map gaat open. Mail die zip naar Kevin.
+
+Er gaat niets via internet. Je voortgang verandert niet door een opmerking.
+
+---
+
+This is a TEST VERSION of Axionomy. Top right in the bar is the Feedback button: Write a
+Comment saves a remark with the chapter, the step and a screenshot. When you are done,
+choose Send Feedback: a zip appears in Pictures\\Axionomy\\Feedback. Email it to Kevin.
+"""
 
 # (bron, pad in de zip, onder de map NAAM)
 ONDERDELEN = [
@@ -73,6 +94,10 @@ def main():
         ONDERDELEN = [(bron / "Start.bat", "Start.bat"), (bron / "tools" / "zip" / "LEESMIJ.txt", "LEESMIJ.txt"),
                       (bron / "app_template_scripts", "app_template_scripts"), (bron / "leerpad", "leerpad"),
                       (bron / "lessen", "lessen"), (ROOT / "app" / "blender", "app/blender")]
+    test = "--test" in sys.argv
+    if test:
+        NAAM = f"{NAAM}-test"
+        DOEL = DOEL.with_name(f"{NAAM}.zip")
     if "--met-ai" in sys.argv:
         if not (ROOT / "ai" / "ai.json").exists():
             sys.exit("De map ai/ ontbreekt: maak die met tools/feedback/maak_ai_map.py.")
@@ -91,6 +116,9 @@ def main():
             for pad, in_zip in bestanden(bron, doel):
                 zf.writestr(f"{NAAM}/{in_zip}", inhoud(pad, in_zip), compress_type=zipfile.ZIP_DEFLATED)
                 aantal += 1
+        if test:
+            zf.writestr(f"{NAAM}/testversie.txt", TESTVERSIE.replace("\n", "\r\n"))
+            aantal += 1
     tijdelijk.replace(DOEL)
     if opruimen is not None:
         shutil.rmtree(opruimen, ignore_errors=True)

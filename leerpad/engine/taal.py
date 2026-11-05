@@ -28,6 +28,27 @@ EN = {
     "Verdieping (opent in je browser)": "Explore (opens in your browser)",
     "Vrij spelen": "Free Play",
     "Voortgangskaart": "Progress Card",
+    # Feedback in een testversie (D-78)
+    "Feedback": "Feedback",
+    "Opmerking maken": "Write a Comment",
+    "Feedback versturen ({})": "Send Feedback ({})",
+    "Map met feedback openen": "Open Feedback Folder",
+    "Iets werkt niet": "Something is broken",
+    "Onduidelijk": "Unclear",
+    "Idee": "Idea",
+    "Anders": "Other",
+    "Bewaar": "Save",
+    "Wat wil je kwijt? Hoofdstuk, stap en een schermafdruk gaan vanzelf mee.":
+        "What do you want to tell us? The chapter, the step and a screenshot are added automatically.",
+    "Daarna: Feedback, Feedback versturen. Dan krijg je één zip om te mailen.":
+        "Afterwards: Feedback, Send Feedback. That gives you one zip file to email.",
+    "Feedback bewaard ({} klaar om te versturen).": "Feedback saved ({} ready to send).",
+    "Klaar: {}. Mail dit bestand naar je docent.": "Done: {}. Email this file to your teacher.",
+    "Schrijf op wat je opvalt. Hoofdstuk, stap en een schermafdruk gaan vanzelf mee":
+        "Write down what you notice. The chapter, the step and a screenshot are added automatically",
+    "Maak één zip van alle opmerkingen en open de map. Mail die zip naar je docent":
+        "Put all comments into one zip file and open the folder. Email that zip to your teacher",
+    "Open de map Afbeeldingen, Axionomy, Feedback": "Open the folder Pictures, Axionomy, Feedback",
     # Uitleg bij de knoppen
     "Ga naar de volgende stap": "Go to the next step",
     "Zet het beeld terug zoals het was bij het begin (handig als je verdwaald bent)":

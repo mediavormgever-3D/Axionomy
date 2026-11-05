@@ -9,7 +9,7 @@ keymaps die de whitelist dichtzet.
 import bpy
 
 from .. import NAAM
-from ..engine import taal, verdieping
+from ..engine import taal, testfeedback, verdieping
 from ..engine.taal import T
 
 _topbar_origineel = None
@@ -92,6 +92,12 @@ class LEERPAD_HT_balk(bpy.types.Header):
             rij.operator("leerpad.vrij_spelen", text=T("Vrij spelen"), icon='MESH_CUBE')
 
         layout.separator_spacer()
+        if testfeedback.actief():
+            # Alleen in een testversie (D-78): een opmerking met hoofdstuk, stap en schermafdruk.
+            n = testfeedback.aantal()
+            sub = layout.row()
+            sub.ui_units_x = 6 if n else 5
+            sub.menu("LEERPAD_MT_feedback", text=f"Feedback ({n})" if n else "Feedback", icon='TEXT')
         if m.interface.menu.get("LEERPAD_MT_export"):
             sub = layout.row()
             sub.ui_units_x = 4.5  # anders kapt Blender het label af door het icoon ("Exp...")
@@ -150,6 +156,132 @@ class LEERPAD_MT_verdiepingen(bpy.types.Menu):
                 klaar = m.voortgang["verdiepingen"].get(v["id"], {}).get("status") == "klaar"
                 tekst = f"{T(verdieping.SOORTEN[v['soort']])}: {v['titel']} ({v['minuten']} min)"
                 layout.operator("leerpad.verdieping", text=tekst, icon='CHECKMARK' if klaar else verdieping.ICONEN[v["soort"]]).verdieping = v["id"]
+
+
+class LEERPAD_MT_feedback(bpy.types.Menu):
+    """Testversie (D-78): opmerking maken, alles als één zip klaarzetten, de map openen."""
+    bl_label = "Feedback"
+
+    def draw(self, context):
+        layout = self.layout
+        n = testfeedback.aantal()
+        layout.operator("leerpad.feedback", text=T("Opmerking maken"), icon='TEXT')
+        sub = layout.row()
+        sub.enabled = n > 0
+        sub.operator("leerpad.feedback_versturen", text=T("Feedback versturen ({})").format(n), icon='EXPORT')
+        layout.operator("leerpad.feedback_map", text=T("Map met feedback openen"), icon='FILE_FOLDER')
+
+
+_soorten_cache = {}
+
+
+def _soorten(self, context):
+    # Blender bewaart de teksten van een dynamische lijst niet zelf; daarom een cache per taal.
+    code = taal.huidig()
+    if code not in _soorten_cache:
+        _soorten_cache[code] = [(sleutel, T(tekst), "") for sleutel, tekst in testfeedback.SOORTEN]
+    return _soorten_cache[code]
+
+
+def _tijdelijke_melding(m, tekst, seconden=5.0):
+    m.melding = tekst
+
+    def weg():
+        if m.melding == tekst:
+            m.melding = None
+            ververs()
+        return None
+    bpy.app.timers.register(weg, first_interval=seconden)
+
+
+class LEERPAD_OT_feedback(bpy.types.Operator):
+    """Een opmerking van een tester. De schermafdruk is van het moment van klikken, zonder dit venster."""
+    bl_idname = "leerpad.feedback"
+    bl_label = "Feedback"
+    bl_description = "Schrijf op wat je opvalt. Hoofdstuk, stap en een schermafdruk gaan vanzelf mee"
+
+    soort: bpy.props.EnumProperty(items=_soorten, name="Soort")
+    tekst: bpy.props.StringProperty(name="Opmerking", maxlen=2000)
+
+    @classmethod
+    def description(cls, context, properties):
+        return T(cls.bl_description)
+
+    @classmethod
+    def poll(cls, context):
+        return testfeedback.actief()
+
+    def invoke(self, context, event):
+        testfeedback.maak_schermafdruk(context.window, testfeedback.bezig_pad())
+        self.tekst = ""
+        return context.window_manager.invoke_props_dialog(self, width=560, title=T("Feedback"), confirm_text=T("Bewaar"))
+
+    def draw(self, context):
+        m = _motor()
+        layout = self.layout
+        if m.les:
+            plek = f"H{m.les['nummer']:02d} {m.les['titel']}"
+            if m.stap and m.modus in ("stap", "goed"):
+                plek += " · " + T("Stap {} van {}").format(m.stap_i + 1, len(m.les["stappen"]))
+            layout.label(text=plek, icon='BOOKMARKS')
+        layout.label(text=T("Wat wil je kwijt? Hoofdstuk, stap en een schermafdruk gaan vanzelf mee."))
+        layout.row().prop(self, "soort", expand=True)
+        layout.prop(self, "tekst", text="")
+        layout.label(text=T("Daarna: Feedback, Feedback versturen. Dan krijg je één zip om te mailen."), icon='INFO')
+
+    def execute(self, context):
+        m = _motor()
+        pad = testfeedback.bezig_pad()
+        if not pad.exists():  # zonder dialoog (een test of script): nu de schermafdruk
+            testfeedback.maak_schermafdruk(context.window or bpy.context.window_manager.windows[0], pad)
+        testfeedback.bewaar(m, self.soort, self.tekst, pad)
+        _tijdelijke_melding(m, T("Feedback bewaard ({} klaar om te versturen).").format(testfeedback.aantal()))
+        ververs()
+        return {'FINISHED'}
+
+    def cancel(self, context):
+        testfeedback.bezig_pad().unlink(missing_ok=True)
+
+
+class LEERPAD_OT_feedback_versturen(bpy.types.Operator):
+    bl_idname = "leerpad.feedback_versturen"
+    bl_label = "Feedback versturen"
+    bl_description = "Maak één zip van alle opmerkingen en open de map. Mail die zip naar je docent"
+
+    @classmethod
+    def description(cls, context, properties):
+        return T(cls.bl_description)
+
+    @classmethod
+    def poll(cls, context):
+        return testfeedback.actief() and testfeedback.aantal() > 0
+
+    def execute(self, context):
+        m = _motor()
+        zippad = testfeedback.verstuur(m.voortgang.get("naam") or "")
+        if zippad is not None:
+            _tijdelijke_melding(m, T("Klaar: {}. Mail dit bestand naar je docent.").format(zippad.name), 8.0)
+            testfeedback.open_map()
+        ververs()
+        return {'FINISHED'}
+
+
+class LEERPAD_OT_feedback_map(bpy.types.Operator):
+    bl_idname = "leerpad.feedback_map"
+    bl_label = "Map met feedback openen"
+    bl_description = "Open de map Afbeeldingen, Axionomy, Feedback"
+
+    @classmethod
+    def description(cls, context, properties):
+        return T(cls.bl_description)
+
+    @classmethod
+    def poll(cls, context):
+        return testfeedback.actief()
+
+    def execute(self, context):
+        testfeedback.open_map()
+        return {'FINISHED'}
 
 
 class LEERPAD_MT_taal(bpy.types.Menu):
@@ -362,6 +494,7 @@ class LEERPAD_OT_demo_esc(bpy.types.Operator):
 
 
 _klassen = (LEERPAD_HT_balk, LEERPAD_MT_verdiepingen, LEERPAD_MT_terugblik, LEERPAD_MT_hoofdstukken, LEERPAD_MT_taal, LEERPAD_MT_export, LEERPAD_OT_kies_taal,
+            LEERPAD_MT_feedback, LEERPAD_OT_feedback, LEERPAD_OT_feedback_versturen, LEERPAD_OT_feedback_map,
             LEERPAD_OT_ga_naar, LEERPAD_OT_spring_naar, LEERPAD_OT_verdieping, LEERPAD_OT_voortgangskaart,
             LEERPAD_OT_naam, LEERPAD_OT_demo_esc, *_KNOPPEN)
 

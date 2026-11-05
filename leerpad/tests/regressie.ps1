@@ -29,6 +29,7 @@ $lijst = @(
     @('gui_h50_h52.py', 'voortgang_na_h49.json'),
     @('gui_creatief.py', 'voortgang_na_h05.json'),
     @('gui_verdieping.py', 'voortgang_na_h05.json'),
+    @('gui_testfeedback.py', 'voortgang_na_h02.json'),
     @('gui_h53_h56.py', 'voortgang_na_h52.json'),
     @('gui_h57_h60.py', 'voortgang_na_h56.json'),
     @('gui_spring.py', 'voortgang_nieuw.json'),

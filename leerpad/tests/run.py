@@ -645,6 +645,56 @@ def verdieping_staat_los_van_de_leerlijn():
         assert any(deel in regel for regel in f), (wijziging, f[:3])
 
 
+
+@test
+def testfeedback_alleen_in_testversie_en_een_zip():
+    """D-78: zonder marker geen Feedback; een opmerking wordt json, versturen maakt één zip en laat de voortgang met rust."""
+    import zipfile
+    from leerpad.engine import testfeedback
+    oud = {k: os.environ.get(k) for k in ("LEERPAD_TESTVERSIE", "LEERPAD_AFBEELDINGEN")}
+    afbeeldingen = Path(tempfile.mkdtemp(prefix="axionomy-feedback-"))
+    os.environ["LEERPAD_AFBEELDINGEN"] = str(afbeeldingen)
+    os.environ.pop("LEERPAD_TESTVERSIE", None)
+    try:
+        assert not testfeedback.actief(), "zonder testversie.txt hoort er geen Feedback-knop te zijn"
+        os.environ["LEERPAD_TESTVERSIE"] = "1"
+        assert testfeedback.actief()
+        _, lessen, _ = lesloader.laad_alles()
+        les = next(x for x in lessen if x["id"] == "h11-exacte-getallen")
+        stap_i = next(i for i, s in enumerate(les["stappen"]) if s["id"] == "eindopdracht")
+        voortgang_voor = {"naam": "Één Tester", "hoofdstukken": {}}
+        m = SimpleNamespace(les=les, stap=les["stappen"][stap_i], stap_i=stap_i, modus="stap", verdieping=None,
+                            voortgang=copy.deepcopy(voortgang_voor), stap_begin=0.0, hint_getoond=False,
+                            omg=predicaten.Omgeving())
+        png = afbeeldingen / "scherm.png"
+        png.write_bytes(b"\x89PNG nep")
+        pad = testfeedback.bewaar(m, "fout", "  Schaal telt niet mee  ", png)
+        data = json.loads(pad.read_text(encoding="utf-8"))
+        assert data["opmerking"] == "Schaal telt niet mee" and data["soort"] == "fout", data
+        assert data["hoofdstuk"]["id"] == "h11-exacte-getallen" and data["stap"]["nummer"] == stap_i + 1
+        assert data["stap"]["totaal"] == len(les["stappen"]) and data["stap"]["klaar_als"] == les["stappen"][stap_i]["klaar_als"]
+        assert data["schermafdruk"] == pad.with_suffix(".png").name and pad.with_suffix(".png").exists() and not png.exists()
+        assert isinstance(data["objecten"], list) and data["versie"]
+        testfeedback.bewaar(m, "idee", "", None)
+        assert testfeedback.aantal() == 2
+        zippad = testfeedback.verstuur("Één Tester")
+        assert zippad.parent == afbeeldingen / "Feedback" and "feedback-Een-Tester-" in zippad.name, zippad.name
+        with zipfile.ZipFile(zippad) as zf:
+            namen = zf.namelist()
+            assert sum(n.endswith(".json") for n in namen) == 2 and sum(n.endswith(".png") for n in namen) == 1, namen
+            assert "Schaal telt niet mee" in zf.read("overzicht.txt").decode("utf-8")
+        assert testfeedback.aantal() == 0 and testfeedback.verstuur("x") is None
+        assert len(list((afbeeldingen / "Feedback" / "verstuurd").rglob("*.json"))) == 2
+        assert m.voortgang == voortgang_voor, "feedback mag de voortgang niet veranderen"
+    finally:
+        for k, w in oud.items():
+            if w is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = w
+        testfeedback._aantal = None
+
+
 def main():
     mislukt = 0
     for functie in TESTS:
