@@ -54,8 +54,11 @@ try {
         "  uploaden: $($b.naam) ($([math]::Round($b.grootte / 1MB)) MB)"
         $upload = "https://uploads.github.com/repos/$repo/releases/$($release.id)/assets?name=$($b.naam)"
         # -T verstuurt het bestand in stukken, zonder het eerst helemaal in het geheugen te laden.
+        $ErrorActionPreference = 'Continue'  # curl schrijft zijn voortgang naar stderr; dat is geen fout
         & curl.exe --fail --show-error --progress-bar --output NUL -X POST -H "@$kopBestand" -H 'Content-Type: application/octet-stream' -H 'Accept: application/vnd.github+json' -H 'Expect:' -T $paden[$b.naam] $upload
-        if ($LASTEXITCODE -ne 0) { throw "Upload van $($b.naam) mislukt (curl $LASTEXITCODE)." }
+        $code = $LASTEXITCODE
+        $ErrorActionPreference = 'Stop'
+        if ($code -ne 0) { throw "Upload van $($b.naam) mislukt (curl $code)." }
     }
 } finally {
     Remove-Item $kopBestand -Force
