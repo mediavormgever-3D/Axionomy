@@ -15,6 +15,7 @@ Dit is geen officieel product van de Blender Foundation. Het leerpakket gebruikt
 | [docs/09-testprotocol.md](docs/09-testprotocol.md) | testprotocol voor studentlaptops, en de automatische tests |
 | [docs/06-creatieve-opdracht.md](docs/06-creatieve-opdracht.md) | de creatieve opdracht en het optionele AI-pakket |
 | [docs/10-verder-bouwen.md](docs/10-verder-bouwen.md) | verder bouwen op een andere machine: wat in GitHub staat en wat niet |
+| [docs/11-comic-con.md](docs/11-comic-con.md) | Comic Con-editie: drie korte scènes met je naam, voor de stand (`Start-ComicCon.bat`) |
 | [PLAN.md](PLAN.md) | architectuur, bouwfasen, curriculum, risico's |
 | [DECISIONS.md](DECISIONS.md) | alle ontwerpkeuzes met reden |
 | [CHANGELOG.md](CHANGELOG.md) | wijzigingen |

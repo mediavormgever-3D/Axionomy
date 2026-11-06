@@ -5,7 +5,7 @@ De naam van het pakket staat alleen hier (D-24).
 """
 
 NAAM = "Axionomy"
-VERSIE = "0.1.0"
+VERSIE = "0.2.0"
 
 
 def register():

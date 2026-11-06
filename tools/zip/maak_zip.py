@@ -40,6 +40,8 @@ def bestanden(bron, doel):
             continue
         if doel == "leerpad" and relatief.parts[0] == "tests":
             continue
+        if doel == "app_template_scripts" and "AxionomyComicCon" in relatief.parts:
+            continue  # de Comic Con-editie hoort niet in de zip voor studenten (D-78)
         yield pad, f"{doel}/{relatief.as_posix()}"
 
 

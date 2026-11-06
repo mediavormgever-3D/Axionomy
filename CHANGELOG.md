@@ -4,6 +4,13 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Nummeri
 
 ## [Onuitgebracht]
 
+## [0.2.0] – 6-11-2026 – Comic Con-editie
+
+### Toegevoegd
+- Comic Con-editie (D-78): `Start-ComicCon.bat` start een uitgeklede Blender met drie begeleide scènes rond de naam van de bezoeker. *Opblazen*: de naam als ballon met echte Cloth-physics (Pressure, Gravity, Vertex Mass, Tension, Air Viscosity), een materiaalmenu en confetti op het hoogtepunt (D-79). *Comic*: toon shading, een zwarte lijn (Solidify) en een POW!. *Film*: genre, camerabeweging, Key Light en mist (D-81). Render levert een plaatje en een filmpje in `Afbeeldingen\Axionomy\Comic Con` (D-80). Uitleg in `docs/11-comic-con.md`.
+- Scenariotests `comiccon/tests/gui_opblazen.py`, `gui_comic_film.py` en `gui_naam.py`, met `draai_gui.ps1` (Windows) en `draai_gui.sh` (Linux).
+- Fonts Titan One, Luckiest Guy en Anton (D-82).
+
 ## [0.1.0] – 5-11-2026 – Startpunt Axionomy
 
 Nieuwe nummering (D-77). De stand op 5 november: alle 60 hoofdstukken in het Nederlands en het Engels, plus wat hieronder staat.
