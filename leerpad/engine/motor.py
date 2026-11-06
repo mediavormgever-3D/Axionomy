@@ -754,6 +754,8 @@ class Motor:
             "zinnen": self.zinnen[: self.zin_i + 1],
             "huidig": self.zin_i,
             "hint": self.hint_zinnen,
+            # De hoe-zinnen: wat de student moet doen. Die krijgen in de ondertitel een eigen kleur (issue #3).
+            "opdracht": set(lesloader.opdracht(les, stap["tekst"])) if les and stap and self.modus in ("stap", "goed") else set(),
             "melding": self.melding,
             "goed": self.modus == "goed",
             "creatief": self.creatief.weergave() if self.modus == "creatief" else None,

@@ -2,7 +2,7 @@
 
 Een uitgeklede Axionomy voor de stand op Heroes Dutch Comic Con (21 en 22 november 2026). Een bezoeker typt zijn naam en doet daarna drie korte, begeleide scènes in de echte Blender 5.2.3. Elke scène eindigt met een render.
 
-Het is een aparte app-template (`AxionomyComicCon`) naast Axionomy, met dezelfde Blender uit `app/blender`. De lesmotor (`leerpad/`) is niet veranderd (D-78).
+Het is een aparte app-template (`AxionomyComicCon`) naast Axionomy, met dezelfde Blender uit `app/blender`. De lesmotor (`leerpad/`) is niet veranderd (D-79).
 
 ## Starten
 

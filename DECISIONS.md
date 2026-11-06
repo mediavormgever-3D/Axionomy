@@ -437,30 +437,36 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 **Gevolgen:**
 - De versies van vóór 5 november, tot en met 1.0.0, zijn vervallen. In `CHANGELOG.md` staan ze onder "Eerdere nummering", met het voorvoegsel `oud-`.
 - Op GitHub staan nog de tag en de release `v1.0.0` uit de oude nummering. Die moeten weg of een andere naam krijgen vóór de echte 1.0.0, en tot die tijd toont GitHub ze als nieuwste release. Open bij Kevin.
-- Voorstel, nog te bevestigen door Kevin: een nieuw nummer hoort bij een afgerond stuk werk dat naar GitHub gaat, niet bij elke commit.
+- Een nieuw nummer hoort bij een afgerond stuk werk dat naar GitHub gaat, niet bij elke commit (bevestigd door Kevin, 5-11-2026).
 
-### D-78 Comic Con-editie: een aparte app-template naast Axionomy, geen eigen Blender-build
+### D-78 Feedback in het spel, alleen in een testversie
+**Status:** Genomen door Kevin (5-11-2026): een testversie waarin testers opmerkingen achterlaten die in één bestand naar hem gaan; alleen in de testversie.
+**Keuze:** Een knop Feedback rechts in de leerpadbalk, alleen als `testversie.txt` in de pakketmap staat (`Maak-Testzip.bat`) of `LEERPAD_TESTVERSIE=1`. Een opmerking is een json met hoofdstuk, stap (ook de controle `klaar_als` en of die op dat moment waar was), de objecten in de scene, versie, taal en systeem, plus een schermafdruk van het hele venster op het moment van klikken. *Feedback versturen* maakt er één zip van in `Afbeeldingen\Axionomy\Feedback`; wat in de zip zit, gaat naar `verstuurd/`. `tools/testfeedback/lees_feedback.py` maakt van zips één overzicht.
+**Reden:** De eerste testronde op GitHub (12 issues) liet zien dat testers zelf moeten opschrijven waar ze zijn ("H07 stap 4 van 6"), en een melding als #7 was daardoor niet te herleiden. Met de stap, de controle en de scene erbij is een melding meteen na te spelen. Een zip mailen kan iedere tester, ook zonder GitHub-account.
+**Grenzen:** Geen internet; alleen schrijven in `Afbeeldingen\Axionomy`. De voortgang verandert niet. De naam uit de naamvraag gaat mee, zodat Kevin weet van wie een zip is; studenten krijgen deze knop niet.
+
+### D-79 Comic Con-editie: een aparte app-template naast Axionomy, geen eigen Blender-build
 **Status:** Genomen (6-11-2026), op de branch `comiccon`. Kevin vroeg om "een uitgeklede Axionomy of een zelf gestripte Blender".
 **Keuze:** Een tweede app-template `AxionomyComicCon` met een eigen Python-pakket `comiccon/`, gestart met `Start-ComicCon.bat`. Zelfde Blender 5.2.3 uit `app/blender`, zelfde technieken als de lesmotor (Topbar vervangen, Properties-panels via poll() verbergen, sneltoetsen als whitelist, `window` in de context), maar zonder hoofdstukken, voortgang, stem of AI. `leerpad/` is niet veranderd. Gebruikersmap `%APPDATA%\Axionomy\ComicCon`, renders in `Afbeeldingen\Axionomy\Comic Con`: binnen de harde grenzen.
 **Reden:** Een eigen Blender-build (C++) is Kevins beslissing en kost weken; de app-template geeft hetzelfde resultaat voor deze drie scènes [Zeker, getest in Blender 5.2.3]. Los van de lesmotor, zodat de beurs geen risico is voor Axionomy en andersom.
 **Alternatief:** de Comic Con als hoofdstukken in de lesmotor. Die is gebouwd voor één nieuw ding per stap en voortgang per student; een bezoeker van vijf minuten past daar niet in.
 
-### D-79 Opblazen is echte Cloth met Pressure, op een naam die per letter geremesht is
+### D-80 Opblazen is echte Cloth met Pressure, op een naam die per letter geremesht is
 **Status:** Genomen.
 **Keuze:** Tekst ▸ mesh ▸ Merge by Distance ▸ Voxel Remesh **per letter** ▸ Cloth met Pressure. Pressure loopt met keyframes van 0 naar de waarde van de bezoeker; kleine letters (lange naam) krijgen meer druk (`druk_schaal`). Elk frame afspelen (`sync_mode = 'NONE'`); na een wijziging terug naar frame 1. Vóór de render: `ptcache.bake_all`, daarna weer vrijgeven.
 **Reden:** Blender maakt van tekst losse voor-, achter- en zijvlakken; zonder lassen is een letter geen gesloten vorm, en Remesh per stukje gaf een ontploffende simulatie [Zeker, gemeten]. Eén Remesh over de hele naam plakte letters en de puntjes van de ë aan elkaar [Zeker, gemeten]. Met frames overslaan krijgt Cloth gaten [Waarschijnlijk]. Bakken zorgt dat het filmpje laat zien wat de viewport liet zien, ook als de tijdlijn nooit helemaal afgespeeld is [Waarschijnlijk].
 
-### D-80 Render: plaatje van het hoogtepunt, dan het filmpje, dan afspelen
+### D-81 Render: plaatje van het hoogtepunt, dan het filmpje, dan afspelen
 **Status:** Genomen.
 **Keuze:** Na Render: physics bakken, plaatje (PNG) van het hoogtepunt, filmpje (MP4, H.264), en het filmpje in Blenders eigen speler (`render.play_rendered_anim`). Eevee, 1280×720, 24 samples; tijdens het renderen staat de viewport op Solid. Alles via Blenders gewone render-venster (zoals D-50).
 **Reden:** Het plaatje is er binnen een paar seconden; het filmpje duurt langer. De bezoeker ziet dus snel iets, en daarna het filmpje met de confetti. De rendertijd op de laptop van de stand is niet gemeten [Giswerk]; `comiccon/instellingen.py` heeft twee knoppen om hem korter te maken.
 
-### D-81 Scène 2 en 3: Comic (shading) en Film (licht en camera)
+### D-82 Scène 2 en 3: Comic (shading) en Film (licht en camera)
 **Status:** Voorstel, Kevin beoordeelt het door te spelen.
 **Keuze:** Kevin vroeg om er twee te verzinnen. Scène 2 *Comic*: toon shading, een zwarte lijn met Solidify, een POW! en een tekstvak, als stripplaatje. Scène 3 *Film*: je naam als filmtitel; genre, camerabeweging, Key Light en mist, als trailer.
 **Reden:** Samen met physics laten ze drie verschillende vakgebieden zien: simulatie, look development en licht/camera. Dat sluit aan bij beide richtingen (3D & Game Art, Art & Animation Design) [Giswerk: of het bezoekers aanspreekt, blijkt op de stand]. Comic past bij het publiek van de beurs. Elke scène heeft echte Blender-onderdelen die de bezoeker later in Axionomy terugziet.
 
-### D-82 Drie fonts in de repo
+### D-83 Drie fonts in de repo
 **Status:** Genomen.
 **Keuze:** Titan One (OFL), Luckiest Guy (Apache 2.0) en Anton (OFL) in `comiccon/fonts`, met hun licentie. Een naam mag alleen tekens bevatten die in alle drie staan (`naam.TEKENS`, gemeten met fontTools).
 **Reden:** Blenders eigen letter is te dun om op te blazen en past niet bij een strip of een filmtitel. Alle drie mogen worden meegeleverd; samen ± 300 kB.

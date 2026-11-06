@@ -22,18 +22,26 @@ Dit is geen officieel product van de Blender Foundation. Het leerpakket gebruikt
 | [docs/03](docs/03-bouwfase-1.md), [04](docs/04-bouwfase-2.md), [05](docs/05-bouwfase-3.md) | per bouwfase: testresultaten, bevindingen, speel-checklists |
 | [docs/00-bronanalyse.md](docs/00-bronanalyse.md), [01](docs/01-poc-onthulling.md), [02](docs/02-stemtest.md) | bronanalyse, proof of concept, stemtest |
 
-## Verder bouwen op een andere machine
+## Spelen of testen
 
-Haal de repo op en dubbelklik op `Zet-Op.bat`. Dat haalt Blender en het AI-pakket op, controleert ze en test de motor. Zie [docs/10-verder-bouwen.md](docs/10-verder-bouwen.md). De werkafspraken staan in [CLAUDE.md](CLAUDE.md).
+Je hebt alleen de zip nodig; daar zit Blender al in. Je hoeft Blender niet los te downloaden, en je hoeft niets te installeren.
 
-## Starten (Windows)
+1. Haal de zip `Axionomy-<versie>.zip` bij Kevin, of bij [Releases](https://github.com/mediavormgever-3D/Axionomy/releases) op GitHub.
+2. Klik met de rechtermuisknop op de zip en kies **Alles uitpakken**. Pak hem uit op een korte plek, bijvoorbeeld `C:\Axionomy` of het bureaublad.
+3. Open de uitgepakte map. Windows maakt er vaak nog een map met dezelfde naam in; open die ook, tot je `Start.bat` ziet.
+4. Dubbelklik op `Start.bat`. Komt er een blauw venster "Windows heeft uw pc beschermd"? Klik op **Meer informatie** en dan op **Toch uitvoeren**.
 
-1. Draai `Zet-Op.bat`, of zet de officiële portable [Blender 5.2.3](https://download.blender.org/release/Blender5.2/) (Windows x64, zip) uitgepakt in `app/blender/`, zodat `app/blender/blender.exe` bestaat.
-2. Dubbelklik op `Start.bat`.
+Meer, ook voor als het niet lukt: [docs/07-handleiding-student.md](docs/07-handleiding-student.md). Er wordt alleen geschreven in `%APPDATA%\Axionomy\` en in `Afbeeldingen\Axionomy`; adminrechten zijn niet nodig.
 
-Er is geen installatie en er zijn geen adminrechten nodig; alleen `%APPDATA%\Axionomy\` wordt beschreven. Voortgangskaarten komen in `Afbeeldingen\Axionomy`.
+## Verder bouwen (ontwikkelaars)
 
-Een portable zip voor studenten maak je met een dubbelklik op `tools\zip\Maak-Zip.bat` (gebruikt de Python in Blender). De zip komt in `dist\` (± 410 MB).
+Wil je aan Axionomy zelf werken, dan haal je de repo op in plaats van de zip:
+
+1. `git clone https://github.com/mediavormgever-3D/Axionomy.git C:\Dev\Axionomy` (Git for Windows nodig).
+2. Dubbelklik op `Zet-Op.bat`. Dat haalt Blender en het AI-pakket op, controleert ze met SHA-256 en test de motor.
+3. Dubbelklik op `Start.bat`.
+
+Zie [docs/10-verder-bouwen.md](docs/10-verder-bouwen.md); de werkafspraken staan in [CLAUDE.md](CLAUDE.md). Een portable zip voor studenten maak je met een dubbelklik op `tools\zip\Maak-Zip.bat` (gebruikt de Python in Blender). De zip komt in `dist\` (± 410 MB).
 
 ## Inspreken
 

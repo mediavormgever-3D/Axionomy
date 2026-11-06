@@ -4,12 +4,31 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Nummeri
 
 ## [Onuitgebracht]
 
-## [0.2.0] – 6-11-2026 – Comic Con-editie
+## [0.3.0] – 6-11-2026 – Comic Con-editie
 
 ### Toegevoegd
-- Comic Con-editie (D-78): `Start-ComicCon.bat` start een uitgeklede Blender met drie begeleide scènes rond de naam van de bezoeker. *Opblazen*: de naam als ballon met echte Cloth-physics (Pressure, Gravity, Vertex Mass, Tension, Air Viscosity), een materiaalmenu en confetti op het hoogtepunt (D-79). *Comic*: toon shading, een zwarte lijn (Solidify) en een POW!. *Film*: genre, camerabeweging, Key Light en mist (D-81). Render levert een plaatje en een filmpje in `Afbeeldingen\Axionomy\Comic Con` (D-80). Uitleg in `docs/11-comic-con.md`.
+- Comic Con-editie (D-79): `Start-ComicCon.bat` start een uitgeklede Blender met drie begeleide scènes rond de naam van de bezoeker. *Opblazen*: de naam als ballon met echte Cloth-physics (Pressure, Gravity, Vertex Mass, Tension, Air Viscosity), een materiaalmenu en confetti op het hoogtepunt (D-80). *Comic*: toon shading, een zwarte lijn (Solidify) en een POW!. *Film*: genre, camerabeweging, Key Light en mist (D-82). Render levert een plaatje en een filmpje in `Afbeeldingen\Axionomy\Comic Con` (D-81). Uitleg in `docs/11-comic-con.md`.
 - Scenariotests `comiccon/tests/gui_opblazen.py`, `gui_comic_film.py` en `gui_naam.py`, met `draai_gui.ps1` (Windows) en `draai_gui.sh` (Linux).
-- Fonts Titan One, Luckiest Guy en Anton (D-82).
+- Fonts Titan One, Luckiest Guy en Anton (D-83).
+
+## [0.2.0] – 5-11-2026 – Feedback in de testversie
+
+### Toegevoegd
+- Testversie met de knop **Feedback** (D-78). Een tester kiest *Opmerking maken*, kiest wat voor opmerking het is (Iets werkt niet, Onduidelijk, Idee, Anders) en typt een zin. Hoofdstuk, stap, de controle van de stap, de objecten in de scene en een schermafdruk van het moment van klikken gaan vanzelf mee. *Feedback versturen* maakt er één zip van in `Afbeeldingen\Axionomy\Feedback` en opent die map. Geen internet; de voortgang verandert niet.
+- `tools\zip\Maak-Testzip.bat` (`maak_zip.py --test`): `dist\Axionomy-<versie>-test.zip`, met `testversie.txt`. Alleen daarin staat de knop; de gewone zip voor studenten heeft hem niet.
+- `tools/testfeedback/lees_feedback.py`: zet feedback-zips om in één overzicht in Markdown, gesorteerd op hoofdstuk en stap.
+- Scenariotest `gui_testfeedback.py` (echte dialoog, annuleren, versturen) en een headless test.
+
+## [0.1.1] – 5-11-2026 – Eerste testronde verwerkt
+
+Uit de issues van de eerste tester op GitHub.
+
+### Gewijzigd
+- De ondertitel toont wat de student moet doen (de hoe-zinnen) in geel, zodat de handeling opvalt tussen de uitleg (#3).
+- Orientatie en pivot staan in de header in het midden, zoals in Blender, en niet meer direct naast de modusknoppen (#9).
+- Een min vóór een getal staat in de ondertitel als teken (`X -3`), zoals de student het typt; de stem zegt het voluit (#11). H11, H19 en H41.
+- De hint van de H03-eindopdracht herhaalt Pan (Shift en middelste muisknop), voor als het spookvak buiten beeld staat (#4).
+- README begint met spelen of testen vanuit de zip; verder bouwen staat daaronder, apart (#1).
 
 ## [0.1.0] – 5-11-2026 – Startpunt Axionomy
 

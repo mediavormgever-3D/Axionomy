@@ -95,6 +95,10 @@ Duurt rook of water langer dan een paar minuten, of loopt de laptop vast? Noteer
 
 ## 7. Uitkomst
 
+**Met de testversie** (`Axionomy-<versie>-test.zip`, gemaakt met `tools\zip\Maak-Testzip.bat`) gaat dit vanzelf: rechtsboven staat de knop **Feedback**. Kies *Opmerking maken* op het moment dat je iets ziet; hoofdstuk, stap, de scene en een schermafdruk gaan mee. Aan het eind: *Feedback, Feedback versturen*. De zip in `Afbeeldingen\Axionomy\Feedback` mail je naar Kevin (D-78).
+
+Zonder de testversie:
+
 - Elk punt dat niet OK is: hoofdstuk, stap, wat er gebeurde, en liefst een schermafdruk.
 - Vastgelopen zonder dat Reset stap hielp? Bewaar `%APPDATA%\Axionomy`, ook de map `tmp`.
 - Getest door, op, met welke versie.

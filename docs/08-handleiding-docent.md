@@ -14,6 +14,8 @@ Dit is geen vervanging van jullie lessen. Het leert de handelingen. Vormgeving, 
 
 **Op schoolcomputers met Ansible.** Pak de zip uit op een vaste plek, bijvoorbeeld `C:\Axionomy`, en zet een snelkoppeling naar `Start.bat` neer. De map zelf hoeft alleen leesbaar te zijn: alles wat verandert, komt in `%APPDATA%\Axionomy` van de ingelogde gebruiker en in diens map Afbeeldingen. Er komt niets in het register en een eigen Blender wordt niet aangeraakt. [Waarschijnlijk: de scheiding is getest, een uitrol met Ansible nog niet.]
 
+**Testers.** Geef testers de testversie: `tools\zip\Maak-Testzip.bat` maakt `dist\Axionomy-<versie>-test.zip`. Daarin staat rechtsboven de knop **Feedback**: een opmerking met hoofdstuk, stap en schermafdruk, aan het eind als één zip te mailen. Studenten krijgen de gewone zip, zonder die knop (D-78). Meerdere zips samenvatten: `tools/testfeedback/lees_feedback.py`.
+
 **Voor de eerste groep:** loop eerst [het testprotocol](09-testprotocol.md) na op een laptop zoals die van de studenten. Vooral de snelheid van de zware hoofdstukken is nog niet gemeten op zulke laptops.
 
 **Bijwerken.** Pak de nieuwe versie uit naast of over de oude. De voortgang staat buiten de map en blijft dus bewaard. Een hoofdstuk dat er al stond en waarvan de stappen zijn veranderd, begint bij een student die er midden in zat op een geldige stap.

@@ -48,6 +48,9 @@ def _header_draw(self, context):
         rij = layout.row(align=True)
         for i, (soort, icoon) in enumerate((('VERT', 'VERTEXSEL'), ('EDGE', 'EDGESEL'), ('FACE', 'FACESEL'))):
             rij.operator("mesh.select_mode", text="", icon=icoon, depress=tool_settings.mesh_select_mode[i]).type = soort
+    # Zoals in Blender: orientatie en pivot staan in het midden van de header, niet direct
+    # naast de modusknoppen (issue #9). Zo staat een knop meteen op de plek waar hij later blijft.
+    layout.separator_spacer()
     if "orientatie" in elementen:
         slot = context.scene.transform_orientation_slots[0]
         layout.row(align=True).prop_with_popover(slot, "type", text="", panel="VIEW3D_PT_transform_orientations")

@@ -3,7 +3,8 @@
 
 Eén kaart: bovenaan het hoofdstuk en de stap, daaronder de zinnen van de stap. De zin die
 nu wordt uitgesproken is wit, eerdere zinnen lichtgrijs; zinnen die nog moeten komen zijn
-nog niet te zien. Zo is de kaart ondertitel én geheugensteun tegelijk.
+nog niet te zien. Zo is de kaart ondertitel én geheugensteun tegelijk. Wat de student moet
+doen (de hoe-zinnen) is geel, zodat de handeling opvalt tussen de uitleg.
 """
 
 import blf
@@ -21,6 +22,8 @@ KOP = (0.95, 0.60, 0.20, 1.0)
 HINT = (0.55, 0.80, 1.0, 1.0)
 MELDING = (1.0, 0.82, 0.30, 1.0)
 GOED = (0.45, 0.90, 0.50, 1.0)
+OPDRACHT = (1.0, 0.86, 0.42, 1.0)        # hoe-zin die nu wordt uitgesproken
+OPDRACHT_EERDER = (0.88, 0.78, 0.52, 1.0)  # hoe-zin van eerder in de stap
 VLAK = (0.08, 0.09, 0.11, 0.82)
 
 
@@ -62,7 +65,10 @@ def _teken():
     if w["melding"]:
         regels += [(r, klein, MELDING) for r in _regels(w["melding"], klein, tekstbreedte)]
     for i, zin in enumerate(w["zinnen"]):
-        kleur = WIT if i == w["huidig"] else GRIJS
+        if zin in w.get("opdracht", ()):
+            kleur = OPDRACHT if i == w["huidig"] else OPDRACHT_EERDER
+        else:
+            kleur = WIT if i == w["huidig"] else GRIJS
         regels += [(r, groot, kleur) for r in _regels(zin, groot, tekstbreedte)]
     for zin in w["hint"]:
         regels += [(r, groot, HINT) for r in _regels(T("Hint: ") + zin, groot, tekstbreedte)]

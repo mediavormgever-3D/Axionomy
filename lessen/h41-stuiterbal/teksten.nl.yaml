@@ -19,7 +19,7 @@ laag:
   hoe:
     - "Ga naar frame 13. Druk op G, Z, typ -3 en druk op Enter, zodat de bal op de grond ligt. Druk daarna op I."
 laag_hint:
-  - "Blauwe streep op 13, dan G, Z, min 3, Enter en I. De onderkant van de bal moet de vloer raken."
+  - "Blauwe streep op 13, dan G, Z, -3, Enter en I. De onderkant van de bal moet de vloer raken."
 
 omhoog:
   waarom:
