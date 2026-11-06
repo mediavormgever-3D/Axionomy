@@ -64,6 +64,8 @@ def _naar_mesh(scene, obj, naam):
     bm = bmesh.new()
     bm.from_mesh(me)
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4)
+    # Alle vlakken naar buiten: anders laat de zwarte lijn (Solidify, scène 2) vlekken op de letters zien.
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     bm.to_mesh(me)
     bm.free()
     return me
