@@ -12,6 +12,18 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $lijst = Get-Content (Join-Path $PSScriptRoot 'bestanden.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 
+function Systeemprogramma {
+    # Het volledige pad naar een programma van Windows zelf (curl, tar). Op sommige pc's staat System32
+    # niet in PATH; dan vindt PowerShell 'curl.exe' niet, al staat het er gewoon.
+    param([string]$Naam)
+    $windows = if ($env:SystemRoot) { $env:SystemRoot } else { 'C:\Windows' }
+    $pad = Join-Path $windows "System32\$Naam"
+    if (Test-Path $pad) { return $pad }
+    $gevonden = Get-Command $Naam -ErrorAction SilentlyContinue
+    if ($gevonden) { return $gevonden.Source }
+    throw "$Naam ontbreekt. Windows 10 en 11 hebben het in $windows\System32."
+}
+
 function Voer-Uit {
     # Programma's schrijven hun voortgang naar stderr; dat is geen fout. Alleen de afsluitcode telt.
     param([string]$Programma, [string[]]$Argumenten)
@@ -35,7 +47,7 @@ function Klopt {
 function Haal-Van-Oorsprong {
     param($Bestand, [string]$Deel)
     if ((Test-Path $Deel) -and (Get-Item $Deel).Length -eq $Bestand.grootte) { return 0 }
-    return Voer-Uit 'curl.exe' @('--fail', '--location', '--retry', '3', '--continue-at', '-', '--progress-bar', '--output', $Deel, $Bestand.url)
+    return Voer-Uit $curl @('--fail', '--location', '--retry', '3', '--continue-at', '-', '--progress-bar', '--output', $Deel, $Bestand.url)
 }
 
 function Haal-Van-GitHub {
@@ -50,7 +62,7 @@ function Haal-Van-GitHub {
     $kopBestand = New-TemporaryFile
     try {
         Set-Content -Path $kopBestand -Value "Authorization: Bearer $token" -Encoding Ascii
-        return Voer-Uit 'curl.exe' @('--fail', '--location', '--retry', '3', '--progress-bar', '-H', "@$kopBestand", '-H', 'Accept: application/octet-stream', '--output', $Deel, $bijlage.url)
+        return Voer-Uit $curl @('--fail', '--location', '--retry', '3', '--progress-bar', '-H', "@$kopBestand", '-H', 'Accept: application/octet-stream', '--output', $Deel, $bijlage.url)
     } finally {
         Remove-Item $kopBestand -Force
     }
@@ -85,9 +97,9 @@ function Haal {
 
 "Axionomy: ontwikkelmap opzetten in $root"
 ""
-foreach ($nodig in 'git', 'curl.exe', 'tar.exe') {
-    if (-not (Get-Command $nodig -ErrorAction SilentlyContinue)) { throw "$nodig ontbreekt. Windows 10 of 11 heeft curl en tar; Git moet je zelf installeren." }
-}
+if (-not (Get-Command git -ErrorAction SilentlyContinue)) { throw 'git ontbreekt. Installeer Git for Windows en start dit opnieuw.' }
+$curl = Systeemprogramma 'curl.exe'
+$tar = Systeemprogramma 'tar.exe'
 $schijf = New-Object IO.DriveInfo ([IO.Path]::GetPathRoot($root))
 if ($schijf.AvailableFreeSpace -lt 5GB) { throw "Er is minder dan 5 GB vrij op $($schijf.Name). Nodig: 1 GB voor Blender en 2 GB voor het AI-pakket, plus ruimte om uit te pakken." }
 if ($root.Length -gt 100) { "Let op: deze map staat diep ($($root.Length) tekens). Blender kan dan bestanden missen; een kort pad zoals C:\Dev\Axionomy is beter." }
@@ -105,7 +117,7 @@ if (Test-Path $blender) {
     if (Test-Path $uitpak) { Remove-Item -Recurse -Force $uitpak }
     New-Item -ItemType Directory -Force $uitpak | Out-Null
     "  uitpakken..."
-    $code = Voer-Uit 'tar.exe' @('-xf', $zip, '-C', $uitpak)
+    $code = Voer-Uit $tar @('-xf', $zip, '-C', $uitpak)
     if ($code -ne 0) { throw "Uitpakken van Blender mislukt (tar $code)." }
     Move-Item (Join-Path $uitpak ($b.naam -replace '\.zip$', '')) (Join-Path $root 'app\blender')
     Remove-Item -Recurse -Force $uitpak

@@ -4,7 +4,10 @@ function Get-GitHubToken {
     $vraag = New-TemporaryFile
     try {
         [IO.File]::WriteAllText($vraag.FullName, "protocol=https`nhost=github.com`n`n", (New-Object Text.ASCIIEncoding))
-        $antwoord = cmd /c "git credential fill < `"$($vraag.FullName)`""
+        # Het volledige pad naar cmd: op sommige pc's staat System32 niet in PATH.
+        $windows = if ($env:SystemRoot) { $env:SystemRoot } else { 'C:\Windows' }
+        $cmd = if ($env:ComSpec) { $env:ComSpec } else { Join-Path $windows 'System32\cmd.exe' }
+        $antwoord = & $cmd /c "git credential fill < `"$($vraag.FullName)`""
     } finally {
         Remove-Item $vraag -Force
     }

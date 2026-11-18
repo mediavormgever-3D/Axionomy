@@ -24,6 +24,8 @@ Je hebt Windows 10 of 11 nodig, ongeveer 5 GB vrije schijfruimte en een account 
 
 Wil je het model niet: `Zet-Op.bat -ZonderAI`. Axionomy werkt dan gewoon, en de student krijgt vragen om zelf te kijken.
 
+`Zet-Op.bat` gebruikt de volledige paden naar PowerShell, curl, tar en cmd in `C:\Windows\System32`. Het werkt dus ook als die map niet in PATH staat. Alleen Git moet in PATH staan; de installatie van Git for Windows regelt dat.
+
 ## Wisselen tussen machines
 
 Begin met `git pull` en eindig met `git push`. Werk je op twee machines tegelijk, dan kan het botsen; dat is op te lossen, maar het kost tijd. Grote bestanden veranderen niet tussen machines, tenzij `tools/opzet/bestanden.json` verandert. Draai dan `Zet-Op.bat` opnieuw.

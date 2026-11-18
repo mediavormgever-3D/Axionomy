@@ -7,6 +7,8 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $lijst = Get-Content (Join-Path $PSScriptRoot 'bestanden.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 $repo, $tag = $lijst.repo, $lijst.release
+# Het volledige pad naar curl van Windows: op sommige pc's staat System32 niet in PATH.
+$curl = Join-Path $(if ($env:SystemRoot) { $env:SystemRoot } else { 'C:\Windows' }) 'System32\curl.exe'
 
 function Zoek {
     param($Bestand)
@@ -55,7 +57,7 @@ try {
         $upload = "https://uploads.github.com/repos/$repo/releases/$($release.id)/assets?name=$($b.naam)"
         # -T verstuurt het bestand in stukken, zonder het eerst helemaal in het geheugen te laden.
         $ErrorActionPreference = 'Continue'  # curl schrijft zijn voortgang naar stderr; dat is geen fout
-        & curl.exe --fail --show-error --progress-bar --output NUL -X POST -H "@$kopBestand" -H 'Content-Type: application/octet-stream' -H 'Accept: application/vnd.github+json' -H 'Expect:' -T $paden[$b.naam] $upload
+        & $curl --fail --show-error --progress-bar --output NUL -X POST -H "@$kopBestand" -H 'Content-Type: application/octet-stream' -H 'Accept: application/vnd.github+json' -H 'Expect:' -T $paden[$b.naam] $upload
         $code = $LASTEXITCODE
         $ErrorActionPreference = 'Stop'
         if ($code -ne 0) { throw "Upload van $($b.naam) mislukt (curl $code)." }

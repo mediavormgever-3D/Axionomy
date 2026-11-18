@@ -11,6 +11,8 @@ $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $zip = Join-Path $root "dist\Axionomy-$Versie.zip"
 if (-not (Test-Path $zip)) { throw "Niet gevonden: $zip" }
 $tag = "v$Versie"
+# Het volledige pad naar curl van Windows: op sommige pc's staat System32 niet in PATH.
+$curl = Join-Path $(if ($env:SystemRoot) { $env:SystemRoot } else { 'C:\Windows' }) 'System32\curl.exe'
 
 # De inlog die git ook gebruikt; hij komt niet in beeld en niet in een bestand.
 $antwoord = "protocol=https`nhost=github.com`n`n" | git credential fill
@@ -48,7 +50,7 @@ $upload = "https://uploads.github.com/repos/$Repo/releases/$($release.id)/assets
 $kopBestand = New-TemporaryFile
 try {
     Set-Content -Path $kopBestand -Value "Authorization: Bearer $token" -Encoding Ascii
-    & curl.exe --fail --silent --show-error --output NUL -H "@$kopBestand" -H 'Content-Type: application/zip' -H 'Accept: application/vnd.github+json' --data-binary "@$zip" $upload
+    & $curl --fail --silent --show-error --output NUL -H "@$kopBestand" -H 'Content-Type: application/zip' -H 'Accept: application/vnd.github+json' --data-binary "@$zip" $upload
     if ($LASTEXITCODE -ne 0) { throw "Upload mislukt (curl $LASTEXITCODE)." }
 } finally {
     Remove-Item $kopBestand -Force

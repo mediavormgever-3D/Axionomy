@@ -4,6 +4,9 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Nummeri
 
 ## [Onuitgebracht]
 
+### Gerepareerd
+- `Zet-Op.bat` werkt ook als `C:\Windows\System32` niet in PATH staat. Het start PowerShell met het volledige pad, en `zet_op.ps1` gebruikt de volledige paden naar curl en tar van Windows. Daarvoor stopte het meteen met *'powershell' is not recognized*. Ook `inlog.ps1` (cmd) en de twee publiceerscripts (curl) gebruiken nu volledige paden.
+
 ## [0.2.0] – 5-11-2026 – Feedback in de testversie
 
 ### Toegevoegd
