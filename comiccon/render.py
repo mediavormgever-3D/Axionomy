@@ -50,6 +50,8 @@ def _override(w):
 
 
 def _heeft_physics(sc):
+    if sc.rigidbody_world is not None:
+        return True
     for obj in sc.objects:
         if obj.particle_systems or any(m.type in {'CLOTH', 'SOFT_BODY'} for m in obj.modifiers):
             return True
