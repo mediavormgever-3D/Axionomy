@@ -29,6 +29,19 @@ def schermafdruk(naam):
     print("SCHERMAFDRUK", pad, flush=True)
 
 
+def sluit_speler():
+    """Sluit Blenders filmspeler (blender -a) na een render. pkill bestaat alleen op Linux."""
+    if sys.platform == "win32":
+        ps = os.path.join(os.environ.get("SystemRoot", r"C:\Windows"),
+                          "System32", "WindowsPowerShell", "v1.0", "powershell.exe")
+        opdracht = ("Get-CimInstance Win32_Process -Filter \"Name = 'blender.exe'\" | "
+                    "Where-Object { $_.CommandLine -like '* -a *' } | "
+                    "ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }")
+        subprocess.run([ps, "-NoProfile", "-Command", opdracht], check=False)
+    else:
+        subprocess.run(["pkill", "-f", "blender.*-a "], check=False)
+
+
 _muis = [0, 0]
 
 

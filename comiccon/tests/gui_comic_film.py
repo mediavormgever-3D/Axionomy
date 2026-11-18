@@ -2,7 +2,6 @@
 """Scenario scène 2 en 3: alle stappen, renderen, en terug naar scène 1 zonder opnieuw te bouwen."""
 
 import os
-import subprocess
 import sys
 
 import bpy
@@ -98,7 +97,7 @@ def scenario():
     yield lambda: not render.bezig()
     yield 2.0
     h.schermafdruk("s3_04_na_render")
-    subprocess.run(["pkill", "-f", "blender.*-a "], check=False)
+    h.sluit_speler()
     h.controleer(v.gerenderd, "trailer gerenderd")
     bestanden = sorted(os.listdir(os.environ["COMICCON_UITVOER"]))
     print("UITVOER", bestanden, flush=True)

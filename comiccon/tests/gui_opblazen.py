@@ -84,8 +84,7 @@ def scenario():
     h.controleer(any(b.endswith(".png") for b in bestanden), "plaatje bewaard")
     h.controleer(any(b.endswith(".mp4") for b in bestanden), "filmpje bewaard")
     h.controleer(v.gerenderd and v.stap >= 5, "renderen rondt de laatste stap af")
-    import subprocess
-    subprocess.run(["pkill", "-f", "blender.*-a "], check=False)  # de speler van het filmpje
+    h.sluit_speler()  # de speler van het filmpje
 
     # Volgende bezoeker: alles weg.
     kern.volgende_bezoeker()
