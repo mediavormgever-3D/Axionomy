@@ -324,7 +324,7 @@ STAPPEN = [
          blender="Renderen = het eindbeeld laten uitrekenen. Eevee doet licht, schaduw en reflecties in een paar tellen.",
          markeer={"render"}, tab='RENDER'),
 ]
-KLAAR = "Gelukt! Je filmpje staat in de map Comic Con. Klik bovenin op 2 Comic voor de volgende scène."
+KLAAR = "Gelukt! Je filmpje staat in de map Comic Con. Kies bovenin een volgende scène."
 
 
 # --- panels --------------------------------------------------------------------------------

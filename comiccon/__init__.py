@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Axionomy Comic Con-editie: drie korte, begeleide scènes met je eigen naam, in de echte Blender.
+"""Axionomy Comic Con-editie: korte, begeleide scènes met je eigen naam, in de echte Blender.
 
 Los van de lesmotor in leerpad/: dit pakket gebruikt dezelfde Blender (app/blender) en dezelfde
 technieken (app-template, gefilterde interface, sneltoetsen als whitelist), maar heeft geen

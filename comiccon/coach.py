@@ -124,7 +124,8 @@ def _welkom(region, s, k):
         _tekst(kf, regel, (region.width - b) / 2 + 4 * s, y - i * groot * 1.15 - 4 * s, groot, (0.75, 0.25, 0.05, 1))
         _tekst(kf, regel, (region.width - b) / 2, y - i * groot * 1.15, groot, GEEL if i == 0 else WIT)
     sub = round(18 * s)
-    onder = ["Drie korte opdrachten in Blender, het programma waarmee films en games gemaakt worden.",
+    aantal = {2: "Twee", 3: "Drie", 4: "Vier", 5: "Vijf", 6: "Zes"}.get(len(k.SCENES), str(len(k.SCENES)))
+    onder = [f"{aantal} korte opdrachten in Blender, het programma waarmee films en games gemaakt worden.",
              "Klik rechtsboven op  Start: typ je naam."]
     if k.T.melding:
         onder = [k.T.melding]

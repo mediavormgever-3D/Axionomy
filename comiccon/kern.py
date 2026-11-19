@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""De kern: de bezoeker, de drie scènes, de begeleiding (tik), de interface en het renderen.
+"""De kern: de bezoeker, de scènes, de begeleiding (tik), de interface en het renderen.
 
 Verloop voor één bezoeker:
 1. Start (of Volgende bezoeker): een lege wereld en het venster "Hoe heet je?".
-2. Scène 1 wordt gebouwd met de naam. Scène 2 en 3 pas als de bezoeker erheen gaat.
+2. Scène 1 wordt gebouwd met de naam. De andere pas als de bezoeker erheen gaat.
 3. Elke scène heeft een paar stappen. De tik kijkt 5× per seconde of de stap gedaan is.
 4. Render maakt een plaatje (en bij een animatie ook een filmpje) in Afbeeldingen\\Axionomy\\Comic Con.
 """
@@ -14,10 +14,10 @@ import bpy
 from bpy.app.handlers import persistent
 
 from . import coach, instellingen, interface, naam as naammod, render, sneltoetsen, ui
-from .scenes import comic, film, opblazen
+from .scenes import opblazen, slopen
 from .stappen import Voortgang
 
-SCENES = (opblazen, comic, film)
+SCENES = (opblazen, slopen)
 TIK = 0.2
 GOED_DUUR = 1.4
 LOBBY = "Comic Con"
@@ -160,6 +160,8 @@ def volgende_bezoeker():
         w.scene = sc
     for oud in [s for s in bpy.data.scenes if s.get("cc_id")]:
         bpy.data.scenes.remove(oud, do_unlink=True)
+    for col in list(bpy.data.collections):   # bijv. RigidBodyWorld en de blokken van Slopen; de lobby heeft er geen
+        bpy.data.collections.remove(col)
     bpy.data.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)
     T.naam, T.actief, T.voortgang, T.melding = "", None, {}, ""
     if w is not None:

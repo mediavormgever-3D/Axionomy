@@ -32,7 +32,7 @@ def ververs():
 class COMICCON_OT_naam(bpy.types.Operator):
     bl_idname = "comiccon.naam"
     bl_label = "Hoe heet je?"
-    bl_description = "Typ je naam: die komt in alle drie de scènes"
+    bl_description = "Typ je naam: die komt in alle scènes"
 
     naam: bpy.props.StringProperty(name="Naam", maxlen=instellingen.MAX_NAAM)
 
@@ -202,7 +202,7 @@ def _topbar_draw(self, context):
     rij.enabled = bool(T.naam) and not _render().bezig()
     for i, d in enumerate(k.SCENES):
         sub = rij.row(align=True)
-        sub.ui_units_x = 6
+        sub.ui_units_x = max(5.5, 1.5 + 0.55 * len(d.TITEL))
         op = sub.operator("comiccon.scene", text=f"{d.NUMMER}  {d.TITEL}", depress=T.actief == i,
                           icon='CHECKMARK' if _klaar(k, d) else 'NONE')
         op.index = i
