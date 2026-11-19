@@ -501,3 +501,8 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 **Status:** Genomen.
 **Keuze:** De naam is een Fluid Flow (Fire, Inflow, vanuit het oppervlak); een kubus is het Domain (Gas, Resolution Divisions `instellingen.VUUR_RESOLUTIE`, standaard 80). Cache: Replay, in `tempfile.gettempdir()` (via `Start-ComicCon.bat` is dat `%APPDATA%\Axionomy\ComicCon\tmp`), voor elke bezoeker een eigen map `comiccon_vuur_*`; bij het bouwen gaan oude mappen weg. De render rekent eerst alle frames door (`ptcache.bake_all` doet Mantaflow niet), dan plaatje en filmpje. De kleur komt van Blackbody Tint in een Principled Volume.
 **Reden:** *Quick Smoke* faalt zonder echte venstercontext (het roept zelf andere operators aan). Resolutie 96 kostte 0,5 s per frame op de i9 [Zeker]; met 80 blijft het eerste afspelen te doen. Binnen de harde grenzen: niets buiten de gebruikersmap.
+
+### D-89 Een eigen zip voor de Comic Con-stand, met de tests
+**Status:** Genomen (19-11-2026). Kevin vroeg om de zip.
+**Keuze:** `maak_zip.py --comiccon` maakt `dist/Axionomy-ComicCon-<versie>.zip`: `app/blender`, `comiccon/` met de map `tests`, de app-template `AxionomyComicCon`, `Start-ComicCon.bat` en `tools/zip/LEESMIJ-ComicCon.txt` als `LEESMIJ.txt`. Zonder `leerpad/`, `lessen/` en `Start.bat`. Alles behalve Blender komt uit de laatste commit (`git archive`), net als `--schoon`. De gewone zip voor studenten blijft zonder Comic Con (D-79).
+**Reden:** `comiccon/` importeert niets uit de lesmotor [Zeker, gezocht in de code]. De tests gaan mee zodat je op de standcomputer met `comiccon/tests/Meet-Tijden.bat` kunt meten zonder git-checkout; ze draaien alleen als iemand dat bestand start.

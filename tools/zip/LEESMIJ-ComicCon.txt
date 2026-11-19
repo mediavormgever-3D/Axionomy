@@ -1,0 +1,76 @@
+Axionomy Comic Con
+==================
+Voor de stand op Heroes Dutch Comic Con (21 en 22 november 2026).
+
+WAT IS DIT?
+Een bezoeker typt zijn naam en kiest uit vijf korte scenes in de echte
+Blender 5.2.3. Elke scene eindigt met een render: een plaatje en een filmpje.
+  1 Opblazen       de naam als ballon (Cloth)
+  2 Slopen         een kogel door een muur van blokken (Rigid Body)
+  3 Desintegreren  de naam valt uiteen tot stof (particles, Force Fields)
+  4 Groeien        de naam groeit op uit objecten (Geometry Nodes)
+  5 Vuur           de naam in vlammen (Mantaflow)
+
+STARTEN
+1. Pak de hele zip uit (rechtsklik op de zip - Alles uitpakken).
+   Kies een kort pad, bijvoorbeeld C:\ComicCon of het Bureaublad.
+2. Dubbelklik op Start-ComicCon.bat.
+   Waarschuwt Windows? Klik op Meer informatie en dan op Toch uitvoeren.
+3. Blender opent op volledig scherm met het venster "Welkom! Hoe heet je?".
+   De bezoeker typt zijn naam en klikt op Start! (of twee keer Enter).
+
+AAN DE STAND
+- Bovenin kiest de bezoeker een scene. Een kaart onderin zegt wat je doet;
+  de knop of het veld van die stap licht rood op.
+- Vastgelopen? Klik op Sla over.
+- Volgende bezoeker (rechtsboven): alles van de vorige bezoeker gaat weg,
+  behalve de renders.
+- Rechtsboven zit het menu Voor de docent: de map met renders openen,
+  volledig scherm aan of uit, en afsluiten. Ctrl+Q sluit ook af.
+- Bij Slopen en Vuur rekent Blender de simulatie uit als je de eerste keer
+  afspeelt. Dat gaat langzamer dan echte tijd; de tweede keer is het vloeiend.
+- Na Render: eerst de simulatie, dan het plaatje, dan het filmpje. Dat
+  filmpje speelt in Blenders eigen speler; Esc sluit hem.
+
+RENDERS
+De renders staan in Afbeeldingen\Axionomy\Comic Con (Pictures op een Engelse
+Windows), bijvoorbeeld "2026-11-21 14.03.05 Daniel - Slopen.png" en een mp4.
+Reken op ongeveer 5 MB per render (plaatje plus filmpje).
+LET OP: in de bestandsnamen staan voornamen van bezoekers, en veel bezoekers
+zijn minderjarig. Spreek vooraf af wat je met de renders doet (meegeven,
+mailen, of na de beurs wissen).
+
+VOOR DE BEURS: TIJDEN METEN
+Dubbelklik op comiccon\tests\Meet-Tijden.bat. Dan gaat vijf keer een
+Blender-venster open dat zichzelf bestuurt (ongeveer 10 minuten). Laat het
+venster zichtbaar; muis en toetsenbord doen daar niets. Daarna staan er
+regels als "TIJD Slopen: totaal 46.0 s": zo lang wacht een bezoeker na Render.
+Duurt het te lang? Zet dan in comiccon\instellingen.py:
+  RENDER_PROCENT = 50   (640x360, ongeveer 3x sneller)
+  SAMPLES = 12          (meer ruis, ongeveer 2x sneller)
+  VUUR_RESOLUTIE = 64   (grover vuur, sneller uitgerekend)
+Op een snelle computer mag VUUR_RESOLUTIE juist omhoog (96 of 112).
+Speel ook zelf een ronde met de muis, en kijk of de interface groot genoeg is
+op dat scherm (UI_SCHAAL in hetzelfde bestand).
+
+NODIG
+- Windows 10 of 11, 64-bit. Geen adminrechten, er wordt niets geinstalleerd.
+- Een muis met scrollwiel.
+- Een snelle videokaart. Gemeten op een laptop met een RTX 4090: 30 tot 100
+  seconden wachten na Render, afhankelijk van de scene.
+- Ongeveer 1 GB voor het programma, plus ruimte voor de renders.
+
+WAAR KOMT WAT?
+- Het programma staat helemaal in deze map. Een eigen Blender wordt niet
+  aangeraakt.
+- Instellingen en de cache van het vuur staan in %APPDATA%\Axionomy\ComicCon.
+  De cache van een vorige bezoeker gaat vanzelf weg.
+- Verwijderen: gooi deze map weg, en %APPDATA%\Axionomy\ComicCon. Vergeet de
+  renders in Afbeeldingen\Axionomy\Comic Con niet.
+
+LICENTIES
+Blender is vrije software onder de GNU GPL, (c) Blender Foundation. De licenties
+staan in app\blender\license. De broncode staat op https://www.blender.org/download/source/
+De Comic Con-editie (comiccon) is GPL-3.0-or-later. De fonts Titan One en Anton
+vallen onder de SIL Open Font License, zie comiccon\fonts.
+Axionomy is geen product van de Blender Foundation.

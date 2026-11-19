@@ -53,11 +53,10 @@ Gemeten op 19 november op een laptop met een i9-13980HX en een RTX 4090 (Blender
 
 De stand krijgt een workstation met een RTX 5090. Het renderen gaat daar waarschijnlijk sneller [Waarschijnlijk]. Rigid Body (Slopen) en Mantaflow (Vuur) rekenen op de processor; Bullet gebruikt één kern, dus daar scheelt een snellere videokaart niets [Zeker voor Bullet; voor Mantaflow telt het aantal kernen].
 
-Meet het vóór de beurs op de standcomputer:
+Meet het vóór de beurs op de standcomputer: dubbelklik `comiccon\tests\Meet-Tijden.bat` (alle vijf scènes, ± 10 minuten), of draai één scène:
 
 ```powershell
 .\comiccon\tests\draai_gui.ps1 -Script gui_slopen.py -VolleRender
-.\comiccon\tests\draai_gui.ps1 -Script gui_vuur.py -VolleRender
 ```
 
 De uitvoer toont regels als `TIJD Slopen: filmpje 41.0 s`. Duurt het te lang, zet dan in `comiccon/instellingen.py`:
@@ -95,6 +94,10 @@ Zonder `-VolleRender` renderen de tests klein en kort: dat test de logica, niet 
 ## Fonts
 
 In `comiccon/fonts`: Titan One (Opblazen, Slopen, Groeien, Vuur; OFL) en Anton (Desintegreren; OFL), van Google Fonts. Een naam mag alleen tekens bevatten uit `naam.TEKENS`: letters met accenten (ë, é, ç, ø, ł, …), cijfers en `- ' . ! &`. Andere tekens (bijvoorbeeld een emoji) laat Blender weg.
+
+## De zip voor de standcomputer
+
+Dubbelklik `tools\zip\Maak-ComicConZip.bat`. Dan staat er `dist\Axionomy-ComicCon-<versie>.zip` (D-89): Blender, de Comic Con-editie, de tests en een `LEESMIJ.txt` voor de stand, zonder lesmotor en lessen. Alles behalve Blender komt uit de laatste commit, dus commit eerst. Op de standcomputer: uitpakken naar een kort pad en `Start-ComicCon.bat`; `Zet-Op.bat` is daar niet nodig.
 
 ## Verder bouwen
 

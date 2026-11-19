@@ -4,6 +4,15 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Nummeri
 
 ## [Onuitgebracht]
 
+## [0.4.1] – 19-11-2026 – Zip voor de Comic Con-stand
+
+### Toegevoegd
+- `tools/zip/Maak-ComicConZip.bat` (`maak_zip.py --comiccon`) maakt `dist/Axionomy-ComicCon-<versie>.zip` voor de standcomputer (D-89): Blender, de Comic Con-editie en een eigen LEESMIJ, zonder lesmotor en lessen.
+- `comiccon/tests/Meet-Tijden.bat`: meet met één dubbelklik de wachttijd na Render in alle vijf scènes, met volle render.
+
+### Gewijzigd
+- `Start-ComicCon.bat` zegt vijf scènes in plaats van drie (alleen het commentaar).
+
 ## [0.4.0] – 19-11-2026 – Comic Con: vijf scènes
 
 ### Toegevoegd
