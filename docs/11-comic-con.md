@@ -1,8 +1,8 @@
 # Comic Con-editie
 
-Een uitgeklede Axionomy voor de stand op Heroes Dutch Comic Con (21 en 22 november 2026). Een bezoeker typt zijn naam en doet daarna drie korte, begeleide scènes in de echte Blender 5.2.3. Elke scène eindigt met een render.
+Een uitgeklede Axionomy voor de stand op Heroes Dutch Comic Con (21 en 22 november 2026). Een bezoeker typt zijn naam en kiest daarna uit vijf korte, begeleide scènes in de echte Blender 5.2.3. Elke scène eindigt met een render: een plaatje en een filmpje.
 
-Het is een aparte app-template (`AxionomyComicCon`) naast Axionomy, met dezelfde Blender uit `app/blender`. De lesmotor (`leerpad/`) is niet veranderd (D-79).
+Het is een aparte app-template (`AxionomyComicCon`) naast Axionomy, met dezelfde Blender uit `app/blender`. De lesmotor (`leerpad/`) is niet veranderd (D-79). Welke scènes erin zitten en waarom: D-84.
 
 ## Starten
 
@@ -13,49 +13,68 @@ Het is een aparte app-template (`AxionomyComicCon`) naast Axionomy, met dezelfde
 
 Rechtsboven zit het menu ☰ *Voor de docent*: de map met renders openen, volledig scherm aan of uit, en afsluiten. Ctrl+Q sluit ook af.
 
-## De drie scènes
+## De vijf scènes
 
-Bovenin staan de knoppen **1 Opblazen**, **2 Comic** en **3 Film**. De bezoeker mag in elke volgorde. Een scène wordt pas gebouwd als iemand erheen gaat (± 1 seconde). Een kaart onderin het beeld geeft de stap, met een regel *In echte Blender: …* eronder. De knop of het veld van de stap licht rood op, en de juiste Properties-tab gaat vanzelf open. Een stap gaat pas door als de bezoeker het echt heeft gedaan. Wie vastloopt, klikt op **Sla over**.
+Bovenin staan de knoppen **1 Opblazen**, **2 Slopen**, **3 Desintegreren**, **4 Groeien** en **5 Vuur**. De bezoeker mag kiezen en in elke volgorde. Een scène wordt pas gebouwd als iemand erheen gaat (± 1 seconde). Een kaart onderin het beeld geeft de stap, met een regel *In echte Blender: …* eronder. De knop of het veld van de stap licht rood op, en de juiste Properties-tab gaat vanzelf open. Een stap gaat pas door als de bezoeker het echt heeft gedaan. Wie vastloopt, klikt op **Sla over**.
 
-| Scène | Wat de bezoeker doet | Wat er echt in Blender gebeurt | Render |
-|---|---|---|---|
-| **1 Opblazen** (physics) | Afspelen; Pressure hoger of onder nul; Gravity, Vertex Mass, Tension of Air Viscosity; een materiaal uit een lijstje (Ballon, Chroom, Goud, Snoep, Gelei, Glitter); renderen | De naam is een gesloten mesh met de Cloth-modifier en Pressure. Pressure loopt met keyframes op tot het hoogtepunt (frame 34). Daar spuit een particle system achter de naam confetti weg. De vloer heeft Collision. | Plaatje van het hoogtepunt + filmpje van 96 frames (4 s) |
-| **2 Comic** (shading) | Stijl (Held, Schurk, Retro, Manga) en kleur; dikte van de zwarte lijn; een geluid (POW!, BAM!, KAPOW!…) en een tekstvak; afspelen; renderen | Toon shading (Diffuse ▸ Shader to RGB ▸ Color Ramp), zwarte lijn met de Solidify-modifier (inverted hull), achtergrond van alleen nodes, orthografische camera | Stripplaatje |
-| **3 Film** (licht en camera) | Genre (Sci-fi, Horror, Fantasy, Actie); camerabeweging (Inzoomen, Rondje, Kraan omhoog, Schudden) en afspelen; kleur en sterkte van de Key Light; mist | Spot-lampen in een Volume Scatter-mist geven lichtbundels; een camera-rig met Track To; Depth of Field; vonken als particles; een flikkerlamp met een Noise-modifier op een F-Curve | Plaatje + trailer van 84 frames (3,5 s) |
+| Scène | Wat de bezoeker doet | Wat er echt in Blender gebeurt |
+|---|---|---|
+| **1 Opblazen** (Cloth) | Afspelen; Pressure; Gravity, Vertex Mass, Tension of Air Viscosity; een materiaal (Ballon, Chroom, Goud, Snoep, Gelei, Glitter) | De naam is een gesloten mesh met Cloth en Pressure (keyframes). Op het hoogtepunt spuit een particle system confetti weg. |
+| **2 Slopen** (Rigid Body) | Afspelen; een wapen (Sloopkogel, Kanonskogel, Meteoriet, Bowlingbal); Snelheid, Scale, een Explosie, Bounciness en Friction; een planeet (Maan tot Jupiter, of de ruimte); een materiaal (Speelgoed, Baksteen, IJs, Goud, Glas) | De naam in hoofdletters, uit ± 500 blokken, elk een Rigid Body (Start Deactivated). De kogel is Animated en volgt keyframes. De explosie is een Force Field. Gravity staat in de Scene-tab; bij de klap gaat de Speed van de Rigid Body World omlaag (slow motion) en op het eind weer omhoog. De camera schudt (Noise-modifier op de F-Curves). |
+| **3 Desintegreren** (particles) | Afspelen; een Force Field (Wind, Vortex, Turbulence, Zwart gat) en Strength; Number (hoe grof) en de richting (van links, rechts, boven of onder); een materiaal en de kleur van de gloed | Een particle system op de naam met de Explode-modifier: elke particle neemt een stukje mee. Een Blend-texture met Influence ▸ Time bepaalt wanneer welk stukje loslaat. Een tweede particle system maakt gloeiend stof. In het materiaal loopt een gloeiende rand mee. |
+| **4 Groeien** (Geometry Nodes) | Afspelen; waar de naam uit groeit (Blokjes, Munten, Kristallen, Bloemen, Donuts); Density, Scale, Random Rotation, Random Scale, Seed; Wave | Een Geometry Nodes-modifier: Distribute Points on Faces ▸ Instance on Points, met Random Value en Rotate Rotation. Groei en golf hangen aan Scene Time, zonder keyframes. De camera draait langzaam om de naam. |
+| **5 Vuur** (Mantaflow) | Afspelen; de kleur van het vuur (Kampvuur, Blauw, Groen, Paars); Fuel en Vorticity; wind | De naam is een Fluid Flow (Fire), een kubus eromheen het Domain (Gas). Het vuur is een Principled Volume (Blackbody, of Emission voor gekleurd vuur). Wind is een Force Field. De letters zijn houtskool met gloeiende sintels. |
 
-Na **Render** gebeurt dit vanzelf: de physics wordt gebakken, Blender rendert het plaatje (render-venster), daarna het filmpje, en het filmpje speelt in Blenders eigen speler. Esc sluit de speler. Tijdens het renderen staat de viewport op Solid, zodat de render sneller gaat.
+Na **Render** gebeurt dit vanzelf: de physics wordt uitgerekend, Blender rendert het plaatje van het hoogtepunt (render-venster), daarna het filmpje, en dat speelt in Blenders eigen speler. Esc sluit de speler. Tijdens het renderen staat de viewport op Solid.
+
+**Let op bij Slopen en Vuur:** de eerste keer afspelen rekent Blender de simulatie uit. Dat gaat langzamer dan echte tijd; de tweede keer is het vloeiend. De kaart zegt dat ook tegen de bezoeker.
 
 ## Waar de renders staan
 
-`Afbeeldingen\Axionomy\Comic Con`, bijvoorbeeld `2026-11-21 14.03.05 Daniël - Opblazen.png` en `… - Opblazen-0001-0096.mp4`. Blender zet de frames zelf achter de naam van een filmpje.
+`Afbeeldingen\Axionomy\Comic Con`, bijvoorbeeld `2026-11-21 14.03.05 Daniël - Slopen.png` en `… - Slopen-0001-0120.mp4`. Blender zet de frames zelf achter de naam van een filmpje.
 
 **Let op:** in de bestandsnamen staan de voornamen van bezoekers, en veel bezoekers zijn minderjarig. Spreek vooraf af wat je met de renders doet (meegeven, mailen, of na de beurs wissen) [Waarschijnlijk is dit een AVG-punt; dat beoordeelt de privacyfunctionaris].
 
-## Voor de beurs: testen op de laptop van de stand
+De cache van het vuur staat in `%APPDATA%\Axionomy\ComicCon\tmp\comiccon_vuur_*` (± 50–100 MB per bezoeker); bij elke nieuwe bezoeker in Vuur gaat de oude weg.
 
-De rendertijd hangt bijna helemaal af van de laptop. Hier is alles getest op een server zonder videokaart (softwarematig tekenen, 2 processorkernen). De tijden daarvan zeggen niets over de stand.
+## Tijden en de standcomputer
 
-Meet daarom vóór 20 november op de echte laptop:
+Gemeten op 19 november op een laptop met een i9-13980HX en een RTX 4090 (Blender rendert op de 4090), met volle render (1280×720, 24 samples):
+
+| Scène | Physics uitrekenen | Plaatje | Filmpje | Wachten na Render |
+|---|---|---|---|---|
+| Opblazen (96 frames) | 7,7 s | 1,2 s | 22,8 s | 32 s |
+| Slopen (120 frames) | 2,8 s* | 1,1 s | 42,2 s | 46 s |
+| Desintegreren (120 frames) | 4,8 s | 1,2 s | 59,0 s | 65 s |
+| Groeien (120 frames) | 0,2 s | 1,2 s | 59,7 s | 61 s |
+| Vuur (96 frames) | 47,3 s | 1,3 s | 52,6 s | 101 s |
+
+\* Slopen was al helemaal afgespeeld; anders kost het uitrekenen ± 10 s. Alle zes tests geslaagd [Zeker].
+
+De stand krijgt een workstation met een RTX 5090. Het renderen gaat daar waarschijnlijk sneller [Waarschijnlijk]. Rigid Body (Slopen) en Mantaflow (Vuur) rekenen op de processor; Bullet gebruikt één kern, dus daar scheelt een snellere videokaart niets [Zeker voor Bullet; voor Mantaflow telt het aantal kernen].
+
+Meet het vóór de beurs op de standcomputer:
 
 ```powershell
-.\comiccon\tests\draai_gui.ps1 -Script gui_opblazen.py -VolleRender
-.\comiccon\tests\draai_gui.ps1 -Script gui_comic_film.py -VolleRender
+.\comiccon\tests\draai_gui.ps1 -Script gui_slopen.py -VolleRender
+.\comiccon\tests\draai_gui.ps1 -Script gui_vuur.py -VolleRender
 ```
 
-De uitvoer toont regels als `TIJD Opblazen: filmpje 41.0 s`. Duurt een filmpje langer dan een halve minuut, zet dan in `comiccon/instellingen.py`:
+De uitvoer toont regels als `TIJD Slopen: filmpje 41.0 s`. Duurt het te lang, zet dan in `comiccon/instellingen.py`:
 - `RENDER_PROCENT = 50` (640×360, ongeveer 3× sneller), of
-- `SAMPLES = 12` (minder ruis-onderdrukking, ongeveer 2× sneller).
+- `SAMPLES = 12` (minder ruis-onderdrukking, ongeveer 2× sneller), of
+- `VUUR_RESOLUTIE = 64` (grover vuur, sneller uitgerekend). Op een snelle workstation mag hij juist omhoog (96 of 112) voor scherper vuur.
 
-Speel ook zelf één ronde met de muis: of het afspelen van scène 1 vloeiend genoeg is (de Cloth-simulatie rekent de eerste keer live mee), en of de interface groot genoeg is op dat scherm (`UI_SCHAAL`).
+Speel ook zelf één ronde met de muis: of het eerste afspelen van Slopen en Vuur te doen is, en of de interface groot genoeg is op dat scherm (`UI_SCHAAL`).
 
 ## Instellingen
 
-Alles staat in `comiccon/instellingen.py`: resolutie, samples, de tekst boven de filmtitel (`PRESENTEERT`), de maximale lengte van een naam (14) en de grootte van de interface.
+Alles staat in `comiccon/instellingen.py`: resolutie, samples, de resolutie van het vuur, de maximale lengte van een naam (14) en de grootte van de interface.
 
 ## Wat er dicht zit
 
 - Sneltoetsen zijn een whitelist (zoals D-06): alleen afspelen (spatie), door de tijdlijn klikken, de viewport draaien en zoomen (middelste muisknop, wiel), F12 (onze render) en Esc. Wissen, verplaatsen, opslaan, F3, Tab, N en T doen niets (getest).
-- De Properties-editor toont alleen onze panels, met Blenders namen (Pressure, Vertex Mass, Thickness, Density, …). De tabs zijn de echte tabs.
+- De Properties-editor toont alleen onze panels, met Blenders namen (Pressure, Mass, Strength, Number, Density, Fuel, …). De tabs zijn de echte tabs.
 - De viewport kijkt door de camera. Wie wegdraait, klikt op **Camera** in de header.
 
 ## Tests
@@ -64,12 +83,19 @@ Op Windows met `draai_gui.ps1` (hierboven), op Linux met `comiccon/tests/draai_g
 
 | Test | Wat |
 |---|---|
-| `gui_opblazen.py` | scène 1 helemaal, met render (plaatje + filmpje) en Volgende bezoeker |
-| `gui_comic_film.py` | scène 2 en 3 helemaal, alle stijlen en genres, renders, terug naar een eerdere scène |
 | `gui_naam.py` | naam typen met het toetsenbord, een teken dat de fonts niet kennen, spatie speelt af, gevaarlijke toetsen doen niets |
+| `gui_opblazen.py` | Opblazen helemaal, met render en Volgende bezoeker |
+| `gui_slopen.py` | Slopen: vóór de klap staat de naam stil, na de klap vliegen blokken; alle wapens, planeten en materialen; render |
+| `gui_desintegreren.py` | Desintegreren: alle Force Fields, richtingen en materialen, zwart gat; render |
+| `gui_groeien.py` | Groeien: alle objecten, meer Density = meer objecten, Wave; render; node groups weg na Volgende bezoeker |
+| `gui_vuur.py` | Vuur: cache in de tijdelijke map, alle kleuren, Fuel, Vorticity, wind; render |
 
 Zonder `-VolleRender` renderen de tests klein en kort: dat test de logica, niet de snelheid.
 
 ## Fonts
 
-In `comiccon/fonts`: Titan One (scène 1, OFL), Luckiest Guy (scène 2, Apache 2.0) en Anton (scène 3, OFL), van Google Fonts. Een naam mag alleen tekens bevatten die in alle drie staan: letters met accenten (ë, é, ç, ø, ł, …), cijfers en `- ' . ! &`. Andere tekens (bijvoorbeeld een emoji) laat Blender weg.
+In `comiccon/fonts`: Titan One (Opblazen, Slopen, Groeien, Vuur; OFL) en Anton (Desintegreren; OFL), van Google Fonts. Een naam mag alleen tekens bevatten uit `naam.TEKENS`: letters met accenten (ë, é, ç, ø, ł, …), cijfers en `- ' . ! &`. Andere tekens (bijvoorbeeld een emoji) laat Blender weg.
+
+## Verder bouwen
+
+`D:\AI\Axionomy-ComicCon` is een git-checkout van de branch `comiccon` (zelfde repo als `D:\AI\Axionomy`). De branch is nog niet samengevoegd met `main`.

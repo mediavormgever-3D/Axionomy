@@ -716,7 +716,7 @@ def _schok(cam):
 # --- begeleiding ---------------------------------------------------------------------------
 
 STAPPEN = [
-    Stap("Je naam is nu een muur van honderden blokken. Druk onderin op ▶ (of op de spatiebalk) en kijk wat er gebeurt.",
+    Stap("Je naam is nu een muur van honderden blokken. Druk onderin op ▶ (of op de spatiebalk). De eerste keer rekent Blender alles uit, dat gaat wat langzamer.",
          lambda v: v.afgespeeld(40),
          blender="elk blok is een Rigid Body: Blender rekent uit hoe het valt, botst en wegvliegt.",
          markeer={"play"}, tab='PHYSICS'),

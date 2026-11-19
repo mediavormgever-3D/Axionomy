@@ -4,6 +4,24 @@ Opbouw volgens [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/). Nummeri
 
 ## [Onuitgebracht]
 
+## [0.4.0] – 19-11-2026 – Comic Con: vijf scènes
+
+### Toegevoegd
+- Comic Con-scène **Slopen** (D-85): je naam als muur van ± 500 blokken, elk een Rigid Body. Vier wapens (sloopkogel, kanonskogel, meteoriet, bowlingbal), Snelheid, Scale, een explosie (Force Field), Bounciness en Friction, Gravity per planeet en slow motion (Speed van de Rigid Body World).
+- Comic Con-scène **Desintegreren** (D-86): je naam valt uiteen met de Explode-modifier; een Blend-texture met Influence ▸ Time bepaalt de richting. Force Fields: Wind, Vortex, Turbulence en een zwart gat. Number, materiaal en gloed.
+- Comic Con-scène **Groeien** (D-87): je naam groeit op uit blokjes, munten, kristallen, bloemen of donuts, met Geometry Nodes (Distribute Points on Faces, Instance on Points). Density, Scale, Random Rotation, Random Scale, Seed en een golf.
+- Comic Con-scène **Vuur** (D-88): je naam in vlammen met Mantaflow. Kampvuur, blauw, groen of paars vuur; Fuel, Vorticity en wind.
+- Scenariotests `gui_slopen.py`, `gui_desintegreren.py`, `gui_groeien.py` en `gui_vuur.py`. `instellingen.VUUR_RESOLUTIE`.
+
+### Gewijzigd
+- De Comic Con heeft vijf scènes; de bezoeker kiest zelf (D-84). Teksten zeggen niet meer 'drie scènes'.
+- `render.py` rekent een Rigid Body World mee in de bake, en Mantaflow frame voor frame.
+- Volgende bezoeker ruimt ook collecties op.
+- De Comic Con-tests sluiten de filmspeler ook op Windows (`gui_hulp.sluit_speler`); `pkill` bestaat alleen op Linux.
+
+### Verwijderd
+- De scènes Comic en Film (D-82 vervallen) en het font Luckiest Guy (D-83).
+
 ## [0.3.0] – 6-11-2026 – Comic Con-editie
 
 ### Toegevoegd
