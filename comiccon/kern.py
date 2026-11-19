@@ -14,10 +14,10 @@ import bpy
 from bpy.app.handlers import persistent
 
 from . import coach, instellingen, interface, naam as naammod, render, sneltoetsen, ui
-from .scenes import desintegreren, opblazen, slopen
+from .scenes import desintegreren, groeien, opblazen, slopen
 from .stappen import Voortgang
 
-SCENES = (opblazen, slopen, desintegreren)
+SCENES = (opblazen, slopen, desintegreren, groeien)
 TIK = 0.2
 GOED_DUUR = 1.4
 LOBBY = "Comic Con"
