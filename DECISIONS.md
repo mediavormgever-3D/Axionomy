@@ -462,12 +462,42 @@ Zekerheidslabels: [Zeker] / [Waarschijnlijk] / [Giswerk].
 **Reden:** Het plaatje is er binnen een paar seconden; het filmpje duurt langer. De bezoeker ziet dus snel iets, en daarna het filmpje met de confetti. De rendertijd op de laptop van de stand is niet gemeten [Giswerk]; `comiccon/instellingen.py` heeft twee knoppen om hem korter te maken.
 
 ### D-82 Scène 2 en 3: Comic (shading) en Film (licht en camera)
-**Status:** Voorstel, Kevin beoordeelt het door te spelen.
+**Status:** Vervallen (19-11-2026, zie D-84). Kevin speelde ze en vond ze niets.
 **Keuze:** Kevin vroeg om er twee te verzinnen. Scène 2 *Comic*: toon shading, een zwarte lijn met Solidify, een POW! en een tekstvak, als stripplaatje. Scène 3 *Film*: je naam als filmtitel; genre, camerabeweging, Key Light en mist, als trailer.
 **Reden:** Samen met physics laten ze drie verschillende vakgebieden zien: simulatie, look development en licht/camera. Dat sluit aan bij beide richtingen (3D & Game Art, Art & Animation Design) [Giswerk: of het bezoekers aanspreekt, blijkt op de stand]. Comic past bij het publiek van de beurs. Elke scène heeft echte Blender-onderdelen die de bezoeker later in Axionomy terugziet.
 
-### D-83 Drie fonts in de repo
-**Status:** Genomen.
-**Keuze:** Titan One (OFL), Luckiest Guy (Apache 2.0) en Anton (OFL) in `comiccon/fonts`, met hun licentie. Een naam mag alleen tekens bevatten die in alle drie staan (`naam.TEKENS`, gemeten met fontTools).
-**Reden:** Blenders eigen letter is te dun om op te blazen en past niet bij een strip of een filmtitel. Alle drie mogen worden meegeleverd; samen ± 300 kB.
+### D-83 Fonts in de repo
+**Status:** Genomen; bijgewerkt 19-11-2026 (Luckiest Guy weg met Comic, D-84).
+**Keuze:** Titan One (OFL) en Anton (OFL) in `comiccon/fonts`, met hun licentie. Een naam mag alleen tekens bevatten uit `naam.TEKENS`: gemeten met fontTools toen ook Luckiest Guy meedeed, dus aan de veilige kant.
+**Reden:** Blenders eigen letter is te dun om op te blazen of in blokken te hakken. Beide mogen worden meegeleverd.
 
+### D-84 Comic Con: vijf scènes; Comic en Film eruit
+**Status:** Genomen door Kevin (19-11-2026): "Opblazen leuk, die andere twee helemaal niet." Uit vier voorstellen koos hij alle vier. De stand krijgt een workstation met een RTX 5090.
+**Keuze:** 1 Opblazen (Cloth), 2 Slopen (Rigid Body), 3 Desintegreren (Explode-modifier, particles, Force Fields), 4 Groeien (Geometry Nodes), 5 Vuur (Mantaflow). De bezoeker kiest zelf welke. Elke scène heeft vijf of zes stappen, een render (plaatje + filmpje) en een scenariotest `comiccon/tests/gui_<scène>.py`.
+**Reden:** Kevin vond de simulatie leuk; vier van de vijf zijn nu simulaties met een zichtbare oorzaak en gevolg, en Groeien laat procedureel werken zien [Giswerk: of bezoekers het leuk vinden, blijkt op de stand].
+
+### D-85 Slopen: de kogel is altijd Animated; letters los van elkaar; vloer zonder marge
+**Status:** Genomen, alles gemeten in Blender 5.2.3 (`Willem-Jan`, kanonskogel, blokken op meer dan 1,6 m van de klap).
+**Keuze:**
+- De naam in hoofdletters, uit één laag van ± 500 blokken (`DOEL_CELLEN = 520`), elk een Rigid Body met *Start Deactivated*. Elke letter staat met de onderkant op de vloer; puntjes en accenten schuiven mee.
+- De kogel is de hele tijd *Animated*: elk frame een keyframe op Location, en na de klap gaat hij even langzaam als de rest (de F-Curve van Speed). Zo raakt hij de naam altijd op frame 36.
+- Tussen twee letters zit altijd een vakje ruimte, ook schuin. Per vakje weten we via de straal welk deel van de tekst het is.
+- Vloer en decor hebben een collision margin van 0.
+- De explosie is een Force Field met keyframes op Location (normaal 60 m onder de vloer), Max Distance 1,3 m.
+**Reden:** Een keyframe op *Animated* (van de kogel of van blokken) of op Strength van een veld maakte de hele naam in één frame wakker, en dan zakken W, M en A (trapjes blokken) overal in: 397 van de 930 blokken al vóór de klap, of 144 van de 306 ver weg. Letters die elkaar met een hoekje raken, zijn voor Bullet één simulation island. Met de standaardmarge van 4 cm zitten de onderste blokken al in de vloer: Bullet duwde letters 6 tot 12 cm omhoog. Twee lagen (930 blokken) kostten 32 s voor 120 frames, één laag 9 s (Bullet gebruikt één kern).
+**Gevolg:** De bezoeker kiest Scale in plaats van Mass: een Animated kogel heeft geen massa nodig.
+
+### D-86 Desintegreren: Explode met een Blend-texture op Time; Remesh Sharp
+**Status:** Genomen.
+**Keuze:** De naam in Anton, met Remesh *Sharp* (octree 7, ± 28.000 vlakjes). Particle system *Stukjes* (Emit From Faces) met Explode en Solidify. Een Blend-texture (ORCO) met Influence ▸ Time bepaalt de volgorde: van links, rechts, boven of onder. Een tweede particle system (Stof) op een kopie met dezelfde mesh. In het materiaal loopt een gloeiende rand mee: Generated-coördinaten tegen een Value-node met keyframes.
+**Reden:** Voxel Remesh maakte de letters rond. De Generated-coördinaten reizen met de scherven mee [Zeker, gezien in een render]. *Vanuit het midden* (Spherical met een omgekeerde Color Ramp) liep niet gelijk met het materiaal en is vervangen door *Van onder* [Zeker: het gat groeide veel langzamer dan de golf; waarom, weet ik niet]. Een Particle Texture Slot heeft in 5.2 geen *invert*.
+
+### D-87 Groeien: Geometry Nodes, inputs via mod.properties.inputs
+**Status:** Genomen.
+**Keuze:** Distribute Points on Faces (niet op de achterkant) ▸ Instance on Points, met Rotate Rotation (de richting van het oppervlak plus Random Rotation) en Random Value voor de grootte; groei en golf hangen aan Scene Time. Vijf objecten: blokjes, munten, kristallen, bloemen, donuts. De grootte schaalt mee met de letterhoogte, de dichtheid andersom.
+**Reden:** In Blender 5.2 zijn de inputs van een Geometry Nodes-modifier geen ID-properties meer: `mod["Socket_2"]` geeft een fout, het is `mod.properties.inputs.Socket_2.value` [Zeker]. Met willekeurige draaiing en een vaste grootte was een lange naam niet te lezen [Zeker, op de schermafdruk].
+
+### D-88 Vuur: Mantaflow zelf opgebouwd, Replay-cache in de tijdelijke map
+**Status:** Genomen.
+**Keuze:** De naam is een Fluid Flow (Fire, Inflow, vanuit het oppervlak); een kubus is het Domain (Gas, Resolution Divisions `instellingen.VUUR_RESOLUTIE`, standaard 80). Cache: Replay, in `tempfile.gettempdir()` (via `Start-ComicCon.bat` is dat `%APPDATA%\Axionomy\ComicCon\tmp`), voor elke bezoeker een eigen map `comiccon_vuur_*`; bij het bouwen gaan oude mappen weg. De render rekent eerst alle frames door (`ptcache.bake_all` doet Mantaflow niet), dan plaatje en filmpje. De kleur komt van Blackbody Tint in een Principled Volume.
+**Reden:** *Quick Smoke* faalt zonder echte venstercontext (het roept zelf andere operators aan). Resolutie 96 kostte 0,5 s per frame op de i9 [Zeker]; met 80 blijft het eerste afspelen te doen. Binnen de harde grenzen: niets buiten de gebruikersmap.

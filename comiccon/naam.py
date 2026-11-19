@@ -13,7 +13,8 @@ from mathutils import Matrix, Vector
 from . import paden
 from .instellingen import MAX_NAAM
 
-# Tekens die in alle drie de fonts staan (gemeten met fontTools, zie docs/11-comic-con.md).
+# Tekens die in Titan One en Anton staan (gemeten met fontTools toen ook Luckiest Guy meedeed; die
+# had de kleinste set, dus deze lijst is aan de veilige kant). Zie docs/11-comic-con.md.
 TEKENS = "!&'-.0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzª²³µ¹º¼½¾ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùúûüýþÿĀāĂăĄąĆćĈĉĊċČčĎďĐđĒēĔĕĖėĘęĚěĜĝĞğĠġĤĥħĨĩĪīĬĭĮįıĲĳĴĵĹĺĽľĿŀŁłŃńŇňŊŋŌōŎŏŐőŒœŔŕŗŘřŚśŜŝŞşŠšŤťŨũŪūŬŭŮůŰűŲųŴŵŶŷŸŹźŻżŽžˆˇ’ﬁﬂ"
 
 
@@ -64,7 +65,7 @@ def _naar_mesh(scene, obj, naam):
     bm = bmesh.new()
     bm.from_mesh(me)
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4)
-    # Alle vlakken naar buiten: anders laat de zwarte lijn (Solidify, scène 2) vlekken op de letters zien.
+    # Alle vlakken naar buiten (consistente normalen).
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     bm.to_mesh(me)
     bm.free()

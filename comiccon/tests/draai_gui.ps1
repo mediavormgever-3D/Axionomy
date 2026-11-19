@@ -1,7 +1,7 @@
 # Scenariotest van de Comic Con-editie in een echt Blender-venster (Windows).
 # Echte muis en toetsenbord worden genegeerd (--enable-event-simulate). Laat het venster zichtbaar.
 #   .\comiccon\tests\draai_gui.ps1 -Script gui_opblazen.py
-#   .\comiccon\tests\draai_gui.ps1 -Script gui_comic_film.py -VolleRender
+#   .\comiccon\tests\draai_gui.ps1 -Script gui_slopen.py -VolleRender
 # Zonder -VolleRender rendert de test op 25% met 4 samples en maar 6 frames film: dat is de logica, niet de snelheid.
 param(
     [Parameter(Mandatory = $true)][string]$Script,

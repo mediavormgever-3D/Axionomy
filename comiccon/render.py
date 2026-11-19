@@ -49,6 +49,10 @@ def _override(w):
     return dict(window=w, screen=w.screen, area=area, region=region)
 
 
+def _heeft_fluid(sc):
+    return any(m.type == 'FLUID' and m.fluid_type == 'DOMAIN' for obj in sc.objects for m in obj.modifiers)
+
+
 def _heeft_physics(sc):
     if sc.rigidbody_world is not None:
         return True
@@ -85,7 +89,12 @@ def _bak():
     sc = _scene()
     if sc is None:
         return _stop()
-    if _heeft_physics(sc):
+    if _heeft_fluid(sc):
+        # Mantaflow (Replay-cache) doet niet mee met ptcache.bake_all: alle frames één keer
+        # doorrekenen; de cache op schijf gebruikt de render daarna.
+        for frame in range(sc.frame_start, sc.frame_end + 1):
+            sc.frame_set(frame)
+    elif _heeft_physics(sc):
         with bpy.context.temp_override(window=_venster(), scene=sc):
             bpy.ops.ptcache.free_bake_all()
             bpy.ops.ptcache.bake_all(bake=True)

@@ -14,8 +14,9 @@ SAMPLES = int(os.environ.get("COMICCON_SAMPLES", "24"))       # Eevee, per beeld
 VIEWPORT_SAMPLES = 8                                           # Eevee in de viewport: snel genoeg om mee te spelen
 FPS = 24
 
-# Boven de filmtitel in scène 3.
-PRESENTEERT = "MEDIAVORMGEVING PRESENTEERT"
+# Scène Vuur: Resolution Divisions van het Mantaflow-domein. Hoger = scherper vuur, maar trager:
+# 80 kost op een i9-13980HX ± 0,4 s per frame (gemeten). Op een snelle workstation mag 96 of 112.
+VUUR_RESOLUTIE = int(os.environ.get("COMICCON_VUUR_RES", "80"))
 
 # Langer past niet mooi in beeld en maakt de physics traag (meer vertices).
 MAX_NAAM = 14
